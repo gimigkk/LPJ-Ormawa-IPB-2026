@@ -2,14 +2,15 @@ import { Dither } from "@/dither/Dither";
 import { wait } from "@/lib/scale";
 import { mark } from "@/ui/mark";
 import { Reveal } from "@/ui/Reveal";
+import { Legend, type LegendItem } from "./Legend";
 import { layoutRange, type RangeRow } from "./range.layout";
 import css from "./range.module.css";
 
 export type RangeProps = {
   label: string;
   data: RangeRow[];
-  /** Nama titik awal (cincin) dan titik akhir (penuh). */
-  ends: [string, string];
+  /** Nama dan warna titik awal dan titik akhir. */
+  ends: [LegendItem, LegendItem];
   format: (v: number) => string;
   axisFormat?: (v: number) => string;
   axis?: number;
@@ -20,33 +21,37 @@ export function Range({ label, data, ends, format, axisFormat = format, axis = 4
   const { rows, ticks } = layoutRange(data, axis);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <ul className={css.key}>{ends.map((name, i) => <li key={name}><i className={i ? css.full : css.ring} />{name}</li>)}</ul>
       <div className={css.range} style={{ "--n": rows.length }}>
         <div className={css.lines}>{ticks.map((t) => <i key={t.v} style={{ left: `${t.at}%` }}><span>{axisFormat(t.v)}</span></i>)}</div>
         {rows.map(({ d, from, to, back, speed }, i) => {
-          const tone = d.hot ? "accent" : "main";
-          const [low, high] = back ? [d.to, d.from] : [d.from, d.to];
+          const dots = [{ ...ends[0], v: d.from, at: from, speed: 0 }, { ...ends[1], v: d.to, at: to, speed }];
           return (
             <div
               key={d.name}
               className={css.row}
-              data-hi={d.hot || undefined}
-              data-back={back || undefined}
-              style={{ "--wait": `${wait(i, rows.length)}ms`, "--lo": `${Math.min(from, to)}%`, "--hi": `${Math.max(from, to)}%`, "--c": `var(--${tone})`, gridRow: i + 1 }}
-              {...mark(d.name, [`${ends[0]} ${format(d.from)}`, `${ends[1]} ${format(d.to)}`], i === 0)}
+              data-lead={d.lead || undefined}
+              style={{ "--wait": `${wait(i, rows.length)}ms`, gridRow: i + 1 }}
+              {...mark(d.name, dots.map((p) => `${p.name} ${format(p.v)}`), i === 0)}
             >
-              <div className={css.name}>{d.name}{d.sub && <small>{d.sub}</small>}</div>
+              <div className={css.name}>{d.name}</div>
               <div className={css.plot}>
-                <div className={css.link}><Dither tone={tone} speed={speed} swell={0.3} wave={{ base: 0.3, along: 0.5, skew: 0, amp: 0 }} /></div>
-                <span className={css.low}>{format(low)}</span>
-                <span className={css.high}>{format(high)}</span>
-                <i className={css.ring} style={{ left: `${from}%` }} />
-                <i className={css.full} style={{ left: `${to}%` }} />
+                <div className={css.link} style={{ left: `${Math.min(from, to)}%`, width: `${Math.abs(to - from)}%`, transformOrigin: back ? "100%" : "0" }}>
+                  <Dither tone={ends[1].tone} speed={speed} swell={0.34} wave={{ base: 0.5, along: 0.2, skew: 0, amp: 0 }} />
+                </div>
+                {dots.map((p, k) => (
+                  <div key={p.name} className={css.dot} data-end={k > 0 || undefined} style={{ left: `${p.at}%` }}>
+                    <Dither tone={p.tone} speed={p.speed} shape={{ type: "disc" }} wave={{ base: 0.32, along: 0.5, skew: 0, amp: 0 }} />
+                  </div>
+                ))}
+                {dots.map((p, k) => (
+                  <span key={p.name} className={css.value} style={{ color: `var(--${p.tone})`, ...((k > 0) === back ? { right: `${100 - p.at}%` } : { left: `${p.at}%` }) }}>{format(p.v)}</span>
+                ))}
               </div>
             </div>
           );
         })}
       </div>
+      <Legend items={ends} />
     </Reveal>
   );
 }

@@ -111,7 +111,7 @@ const text = {
       title: "Karakteristik Kepengurusan Ormawa Tahun 2026",
       note: "Posisi kepengurusan per Ormawa, dari 156 pelapor",
       all: "Semua",
-      ends: ["Median", "Rata-rata"] as [string, string],
+      ends: ["Median", "Rata-rata"],
     },
   },
 

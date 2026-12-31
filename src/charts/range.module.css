@@ -1,35 +1,29 @@
 .box { font-size: 0.875rem; line-height: 1.3; }
-.range { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 5px; padding-bottom: 26px; }
-.row { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 26px; transition: opacity 0.2s ease; }
+.range { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 8px; margin-bottom: 20px; padding-bottom: 26px; }
+.row { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; transition: opacity 0.2s ease; }
 [data-hot] .row:not([data-on]) { opacity: 0.35; }
-.name { padding-right: 14px; font-weight: 500; }
-.name small { margin-left: 5px; font-size: 0.75rem; color: var(--muted); }
-.row[data-hi] .name { font-weight: 700; color: var(--accent); }
+.row[data-lead] { margin-bottom: 4px; padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+.name { padding-right: 14px; font-weight: 500; text-align: right; }
+.row[data-lead] .name { font-weight: 700; color: var(--ink); }
 
 /* ruang kiri-kanan untuk angka di kedua ujung */
-.plot, .lines { position: relative; margin-inline: 34px 38px; }
-.plot { height: 26px; }
+.plot, .lines { position: relative; margin-inline: 34px 44px; }
+.plot { height: 24px; }
 .lines { grid-column: 2; grid-row: 1 / span var(--n); pointer-events: none; }
 .lines i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
 .lines span { position: absolute; top: calc(100% + 6px); translate: -50% 0; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.link { position: absolute; top: 50%; left: var(--lo); width: calc(var(--hi) - var(--lo)); height: 8px; margin-top: -4px; overflow: hidden; background: var(--c); transform-origin: 0 50%; }
-.row[data-back] .link { transform-origin: 100% 50%; }
-.ring, .full { flex: none; width: 14px; height: 14px; border: 3px solid var(--c, var(--main)); border-radius: 50%; background: var(--paper); }
-.full { background: var(--c, var(--main)); }
-.plot > :is(.ring, .full) { position: absolute; top: 50%; translate: -50% -50%; }
-.low, .high { position: absolute; top: 50%; translate: 0 -50%; font-size: 0.8125rem; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
-.low { right: calc(100% - var(--lo) + 11px); }
-.high { left: calc(var(--hi) + 11px); }
-
-.key { display: flex; gap: 6px 20px; margin-bottom: 14px; color: var(--muted); }
-.key li { display: flex; align-items: center; gap: 7px; }
+.link { position: absolute; top: 50%; height: 6px; margin-top: -3px; overflow: hidden; }
+.dot { position: absolute; top: 50%; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; overflow: hidden; }
+.value { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 14px; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) .plot { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .link { animation: stretch 0.7s calc(0.2s + var(--wait)) var(--ease-grow) backwards; }
-  :root[data-motion="flow"] [data-in] .ring { animation: show 0.25s var(--wait) backwards; }
-  :root[data-motion="flow"] [data-in] :is(.plot .full, .low, .high) { animation: show 0.3s calc(0.45s + var(--wait)) backwards; }
+  :root[data-motion="flow"] [data-in] .dot { animation: pop 0.45s var(--wait) var(--ease-out) backwards; }
+  :root[data-motion="flow"] [data-in] .dot[data-end] { animation-delay: calc(0.4s + var(--wait)); }
+  :root[data-motion="flow"] [data-in] .value { animation: show 0.3s calc(0.5s + var(--wait)) backwards; }
 }
 @keyframes stretch { from { transform: scaleX(0); } }
+@keyframes pop { from { scale: 0; } }
 @keyframes show { from { opacity: 0; } }

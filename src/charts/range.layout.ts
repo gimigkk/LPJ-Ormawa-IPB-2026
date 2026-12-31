@@ -1,6 +1,6 @@
 import { niceTicks, pacer } from "@/lib/scale";
 
-export type RangeRow = { name: string; from: number; to: number; sub?: string; hot?: boolean };
+export type RangeRow = { name: string; from: number; to: number; /** Baris ringkasan: ditebalkan dan dipisah garis dari yang lain. */ lead?: boolean };
 
 /** Posisi dalam persen 0..100. Garisnya selalu dari kiri ke kanan; `back` kalau nilai akhirnya lebih kecil. */
 export function layoutRange<D extends RangeRow>(data: D[], axis: number) {

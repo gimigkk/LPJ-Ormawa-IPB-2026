@@ -192,8 +192,8 @@ function Bab1({ lang }: { lang: Lang }) {
             <Panel {...caption(skala.panel)}>
               <Range
                 label={skala.panel.title}
-                ends={skala.panel.ends}
-                data={[{ name: skala.panel.all, ...semua, hot: true }, ...kepengurusan].map((d) => ({ name: d.name, from: d.median, to: d.rata, hot: "hot" in d }))}
+                ends={[{ name: skala.panel.ends[0], tone: "main" }, { name: skala.panel.ends[1], tone: "accent" }]}
+                data={[{ name: skala.panel.all, ...semua }, ...kepengurusan].map((d, i) => ({ name: d.name, from: d.median, to: d.rata, lead: !i }))}
                 format={(v) => num(v, 1)}
                 axisFormat={num}
               />
