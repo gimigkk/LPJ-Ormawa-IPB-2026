@@ -26,8 +26,8 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
     const size = cut ? `calc(${to - from}% - 2px)` : `${to - from}%`;
     const start = cut === "start" ? `calc(${from}% + 2px)` : `${from}%`;
     return v
-      ? { bottom: start, height: size, "--from": `translateY(${from}cqh)` }
-      : { left: start, width: size, "--from": `translateX(${-from}cqw)` };
+      ? { bottom: start, height: size, "--from-y": `${from}cqh` }
+      : { left: start, width: size, "--from-x": `${-from}cqw` };
   };
 
   const label = ({ text, note, gain }: NonNullable<(typeof rows)[number]["label"]>, number: ReactNode) => (
@@ -67,7 +67,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
           );
         })}
         {r.label && !stacked && !r.rail && (
-          <span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})`, ...(v ? { bottom: `${r.label.at}%`, "--from": `translateY(${r.label.at}cqh)` } : { left: `${r.label.at}%`, "--from": `translateX(${-r.label.at}cqw)` }) }}>
+          <span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})`, ...(v ? { bottom: `${r.label.at}%`, "--from-y": `${r.label.at}cqh` } : { left: `${r.label.at}%`, "--from-x": `${-r.label.at}cqw` }) }}>
             {label(r.label, <Num>{r.label.text}</Num>)}
           </span>
         )}

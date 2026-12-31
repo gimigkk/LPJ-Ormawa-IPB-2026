@@ -5,15 +5,28 @@ import type { ComponentProps, ElementType } from "react";
 /** Cukup terlihat: 35% tingginya, atau (kalau lebih tinggi dari layar) 40% layar terisi. */
 const seen = (e: IntersectionObserverEntry) => e.intersectionRatio >= 0.35 || e.intersectionRect.height > innerHeight * 0.4;
 
-let observer: IntersectionObserver | undefined;
+/** Sudah lewat dari layar: gerak masuknya langsung diselesaikan, tidak ada yang melihat. Yang tanpa henti dibiarkan. */
+const settle = (node: Element) => {
+  for (const a of node.getAnimations({ subtree: true })) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
+};
+
+let observers: { enter: IntersectionObserver; leave: IntersectionObserver } | undefined;
 function watch(node: Element | null) {
   if (!node) return;
-  observer ??= new IntersectionObserver((entries) => entries.filter(seen).forEach(({ target }) => {
-    target.setAttribute("data-in", "");
-    observer!.unobserve(target);
-  }), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-  observer.observe(node);
-  return () => observer!.unobserve(node);
+  observers ??= {
+    enter: new IntersectionObserver((entries) => entries.filter(seen).forEach(({ target }) => {
+      target.setAttribute("data-in", "");
+      observers!.enter.unobserve(target);
+      observers!.leave.observe(target);
+    }), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }),
+    leave: new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) return;
+      settle(target);
+      observers!.leave.unobserve(target);
+    }), { rootMargin: "40px" }), // karakter banner boleh keluar sedikit dari kotaknya
+  };
+  observers.enter.observe(node);
+  return () => Object.values(observers!).forEach((o) => o.unobserve(node));
 }
 
 /**

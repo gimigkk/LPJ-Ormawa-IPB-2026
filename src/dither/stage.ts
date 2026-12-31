@@ -1,12 +1,14 @@
 /**
- * Panggung: satu requestAnimationFrame untuk semua kanvas di halaman.
- * Yang jauh dari layar tidak dihitung maupun digambar. Gelombang jalan 30 fps.
+ * Panggung: satu detak untuk semua yang bergerak terus di halaman, yaitu kanvas dither dan karakter yang mengambang.
+ * Yang jauh dari layar tidak dihitung maupun digambar. Detaknya 30 kali per detik; di antaranya panggung tidur,
+ * supaya layar 144 Hz tidak ikut membangunkan halaman 144 kali per detik.
  */
+import { calm } from "@/lib/calm";
 import { getMotion, onMotion } from "@/lib/motion";
 import { compile, pack, render, type Shape, type Wave } from "./engine";
 import { hills, type Hills, type Moment } from "./hills";
 
-const BEAT = 1000 / 30; // ms
+const BEAT = 1000 / 30 - 2; // ms; detaknya jatuh di frame pertama sesudah ini
 const WAVELENGTH = 150; // px CSS antar puncak
 
 export type TextureOptions = {
@@ -24,43 +26,107 @@ export type TextureOptions = {
   enter?: number;
 };
 
-const byHost = new Map<Element, Set<Texture>>();
-const each = (run: (t: Texture) => void) => byHost.forEach((set) => set.forEach(run));
+/** Kapan perlu digerakkan lagi: tidak usah, di detak berikutnya, atau tiap frame. */
+const REST = 0, NEXT = 1, NOW = 2;
+type Need = typeof REST | typeof NEXT | typeof NOW;
 
-let observers: { size: ResizeObserver; view: IntersectionObserver } | undefined;
+type Actor = {
+  /** Terlihat, atau hampir (160 px dari layar). */
+  see: (visible: boolean) => void;
+  /** Masih agak jauh, tapi sudah waktunya bersiap. */
+  approach?: () => void;
+  resize?: () => void;
+  /** Satu langkah waktu, dalam detik. */
+  step: (dt: number, onBeat: boolean, flow: boolean) => Need;
+};
+
+const byHost = new Map<Element, Set<Actor>>();
+const each = (run: (a: Actor) => void) => byHost.forEach((set) => set.forEach(run));
+
+let observers: { size: ResizeObserver; view: IntersectionObserver; near: IntersectionObserver } | undefined;
 function watch() {
   if (observers) return observers;
   const watchDpr = () =>
-    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { each((t) => t.resize()); watchDpr(); }, { once: true });
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { each((a) => a.resize?.()); watchDpr(); }, { once: true });
   watchDpr();
   onMotion(wake);
   return (observers = {
-    size: new ResizeObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((t) => t.resize()))),
-    view: new IntersectionObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((t) => t.see(e.isIntersecting))), { rootMargin: "160px" }),
+    size: new ResizeObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((a) => a.resize?.()))),
+    view: new IntersectionObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((a) => a.see(e.isIntersecting))), { rootMargin: "160px" }),
+    near: new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && byHost.get(e.target)?.forEach((a) => a.approach?.())), { rootMargin: "1000px" }),
   });
 }
 
+/** Ikut panggung selama `host` ada. Mengembalikan cara keluarnya. */
+function join(host: Element, actor: Actor) {
+  if (!byHost.has(host)) byHost.set(host, new Set());
+  byHost.get(host)!.add(actor);
+  const all = Object.values(watch());
+  all.forEach((o) => o.observe(host));
+  return () => {
+    const set = byHost.get(host);
+    set?.delete(actor);
+    if (set?.size) return;
+    byHost.delete(host);
+    all.forEach((o) => o.unobserve(host));
+  };
+}
+
 let frame = 0;
+let nap = 0;
 let last = 0;
 let beat = 0;
+let due = 0; // detak yang dituju saat tidur; 0 = tidak sedang menuju detak
+let stamp = 0; // waktu frame sebelumnya
+let chained = false; // frame ini langsung menyusul frame sebelumnya
+let gap = 1000 / 60; // ms antar-frame di layar ini, diukur dari dua frame yang berurutan
 function wake() {
   if (frame) return;
-  last = performance.now();
+  if (!nap) last = performance.now();
+  clearTimeout(nap);
+  nap = due = 0;
   frame = requestAnimationFrame(tick);
 }
-function tick(now: number) {
+function tick(time: number) {
+  if (chained) gap = Math.max(4, Math.min(gap, time - stamp));
+  stamp = time;
+  const now = Math.max(time, due); // Chrome bisa memberi frame yang waktunya sudah lewat, padahal tampilnya di detak yang dituju
   const dt = Math.min(0.1, Math.max(0, now - last) / 1000);
   last = now;
-  const onBeat = now - beat >= BEAT - 2;
+  const onBeat = now - beat >= BEAT;
   if (onBeat) beat = now;
   const flow = getMotion() === "flow";
-  let busy = false;
-  each((t) => { if (t.step(dt, onBeat, flow)) busy = true; });
-  frame = busy ? requestAnimationFrame(tick) : 0;
+  let need = REST as Need;
+  each((a) => { need = Math.max(need, a.step(dt, onBeat, flow)) as Need; });
+  chained = need === NOW || (need === NEXT && !onBeat);
+  frame = chained ? requestAnimationFrame(tick) : 0;
+  due = 0;
+  if (!need || chained) return;
+  const slot = now + Math.ceil(BEAT / gap) * gap;
+  nap = window.setTimeout(() => { wake(); due = slot; }, Math.max(0, slot - gap / 2 - performance.now())); // bangun di tengah-tengah, tepat sebelum frame yang dituju
+}
+
+/** Jalankan animasi CSS yang tidak ada habisnya menurut detak panggung, bukan tiap frame layar. */
+export function follow(host: Element, loop: Animation) {
+  let visible = false;
+  let late = 0; // detik sejak terakhir digerakkan
+  loop.pause();
+  return join(host, {
+    see(now) { visible = now; if (now) wake(); },
+    step(dt, onBeat) {
+      if (!visible || loop.playState !== "paused") return REST; // animasinya dicabut kalau gerak dimatikan
+      late += dt;
+      if (onBeat) {
+        loop.currentTime = Number(loop.currentTime) + late * 1000;
+        late = 0;
+      }
+      return NEXT;
+    },
+  });
 }
 
 /** Satu kanvas dither yang mengisi induknya. */
-export class Texture {
+export class Texture implements Actor {
   private host: HTMLElement;
   private colors: Uint32Array;
   private levels: number;
@@ -68,7 +134,9 @@ export class Texture {
   private image?: ImageData;
   private pixels?: Uint32Array;
   private visible = false;
+  private near = false;
   private stale = true;
+  private shown = ""; // keadaan yang terakhir digambar
   travel = 0;
   time = 0; // detik bergerak
   gain = 0;
@@ -80,16 +148,19 @@ export class Texture {
     this.colors = pack(o.ramp);
     this.levels = o.ramp.length;
     this.entered = o.enter && getMotion() === "flow" ? 0 : 1;
-    if (!byHost.has(this.host)) byHost.set(this.host, new Set());
-    byHost.get(this.host)!.add(this);
-    const { size, view } = watch();
-    size.observe(this.host);
-    view.observe(this.host);
+    this.destroy = join(this.host, this);
   }
 
   resize() {
     this.stale = true;
     if (this.visible) this.build();
+    else if (this.near) this.approach();
+  }
+
+  /** Disiapkan selagi browsernya santai, supaya tidak menyendat saat akhirnya terlihat. */
+  approach() {
+    this.near = true;
+    if (this.stale) calm(() => { if (this.stale && this.near) this.build(); });
   }
 
   see(visible: boolean) {
@@ -125,38 +196,37 @@ export class Texture {
     this.canvas.style.height = `${rows * cell}px`;
     this.image = new ImageData(cols, rows);
     this.pixels = new Uint32Array(this.image.data.buffer);
+    this.shown = "";
     this.draw();
-    wake();
+    if (this.visible) wake();
   }
 
   private draw() {
     if (!this.paint) return;
+    const { shape } = this.o;
+    const moved = shape?.type === "hills" && shape.drift ? this.time : 0;
+    const state = `${Math.floor(this.travel * 256)} ${this.gain} ${this.entered} ${moved}`; // semua yang menentukan gambarnya
+    if (state === this.shown) return;
+    this.shown = state;
     this.paint(this.pixels!, this.colors, this);
     this.canvas.getContext("2d", { willReadFrequently: true })!.putImageData(this.image!, 0, 0); // kanvas kecil, lebih murah di CPU
   }
 
-  /** Satu langkah waktu; true kalau masih perlu frame berikutnya. */
   step(dt: number, onBeat: boolean, flow: boolean) {
     const { speed = 0, swell = 0.13, enter = 0 } = this.o;
     const entering = this.entered < 1;
-    if (!this.visible || !this.paint || !(speed || entering)) return false;
+    if (!this.visible || !this.paint || !(speed || entering)) return REST;
     if (entering) this.entered = flow ? Math.min(1, this.entered + (dt * 1000) / enter) : 1;
     const target = flow && speed ? swell : 0;
-    if (!this.gain && !target && !entering) return false;
-    this.gain += (target - this.gain) * Math.min(1, dt * 4);
+    if (!this.gain && !target && !entering) return REST;
+    this.gain += (target - this.gain) * (1 - Math.exp(-4 * dt));
     if (Math.abs(target - this.gain) < 0.003) this.gain = target;
     this.travel = (this.travel + (speed * dt) / this.wave) % 1;
     if (swell) this.time += dt * (this.gain / swell); // melambat dan berhenti bersama gelombangnya
     if (onBeat || entering || !this.gain) this.draw();
-    return this.gain > 0 || target > 0 || this.entered < 1;
+    if (this.entered < 1) return NOW;
+    return this.gain || target ? NEXT : REST;
   }
 
-  destroy() {
-    const set = byHost.get(this.host);
-    set?.delete(this);
-    if (set?.size) return;
-    byHost.delete(this.host);
-    observers?.size.unobserve(this.host);
-    observers?.view.unobserve(this.host);
-  }
+  destroy: () => void;
 }

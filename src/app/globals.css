@@ -33,5 +33,12 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink, currentColor); outline-offset: 3px; border-radius: 6px; }
 
+/*
+ * Gerak masuk yang elemennya banyak (gulungan angka, angka di ujung bar) menganimasikan angka ini, bukan `transform` atau `opacity` langsung.
+ * Kalau langsung, tiap elemen jadi lapisan GPU sendiri, dan ratusan lapisan membuat scroll tersendat.
+ */
+@property --away { syntax: "<number>"; inherits: false; initial-value: 0; } /* 1 = masih di titik mulai, 0 = sampai */
+@property --seen { syntax: "<number>"; inherits: false; initial-value: 1; } /* opacity */
+
 /* hanya untuk pembaca layar */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

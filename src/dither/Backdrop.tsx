@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { breathe } from "@/lib/calm";
 import { pack, print } from "./engine";
 import css from "./dither.module.css";
 
@@ -18,22 +19,29 @@ const LOCAL = 14; // sel, jarak pembanding untuk kontras setempat
 /**
  * Seberapa gelap tiap sel (0..1) saat gambarnya selebar latar, mulai dari baris ke-`skip` gambar itu.
  * Dibandingkan juga dengan sekitarnya, supaya bentuk di daerah yang sama gelap tetap terbaca.
+ * Dicicil, karena seluruhnya makan beberapa frame.
  */
-function darkness(image: HTMLImageElement, cols: number, rows: number, height: number, skip: number) {
+async function darkness(image: HTMLImageElement, cols: number, rows: number, height: number, skip: number) {
   const light = (draw: (g: CanvasRenderingContext2D) => void) => {
     const g = Object.assign(document.createElement("canvas"), { width: cols, height: rows }).getContext("2d", { willReadFrequently: true })!;
     draw(g);
     const { data } = g.getImageData(0, 0, cols, rows);
-    return (i: number) => (0.3 * data[i * 4] + 0.59 * data[i * 4 + 1] + 0.11 * data[i * 4 + 2]) / 255;
+    const out = new Float64Array(cols * rows);
+    for (let i = 0; i < out.length; i++) out[i] = (0.3 * data[i * 4] + 0.59 * data[i * 4 + 1] + 0.11 * data[i * 4 + 2]) / 255;
+    return out;
   };
   const sharp = light((g) => g.drawImage(image, 0, -skip, cols, height));
+  await breathe();
   const blurred = light((g) => {
     const [c, r] = [Math.ceil(cols / LOCAL), Math.ceil(rows / LOCAL)];
     g.drawImage(image, 0, -skip / LOCAL, cols / LOCAL, height / LOCAL);
     g.globalCompositeOperation = "copy";
     g.drawImage(g.canvas, 0, 0, c, r, 0, 0, c * LOCAL, r * LOCAL);
   });
-  return Float32Array.from({ length: cols * rows }, (_, i) => 0.62 * (0.95 - sharp(i)) + 2.6 * (blurred(i) - sharp(i)));
+  await breathe();
+  const dark = new Float32Array(cols * rows);
+  for (let i = 0; i < dark.length; i++) dark[i] = 0.62 * (0.95 - sharp[i]) + 2.6 * (blurred[i] - sharp[i]);
+  return dark;
 }
 
 export type BackdropProps = {
@@ -54,28 +62,39 @@ export function Backdrop({ src, from = 0, clear = false }: BackdropProps) {
   useEffect(() => {
     const canvas = ref.current!;
     const host = canvas.parentElement!;
-    let near = false;
     let gone = false;
     const paint = async () => {
-      if (!near) return;
       if (!pictures.has(src)) pictures.set(src, load(src));
       const image = await pictures.get(src)!.catch(() => undefined); // tanpa gambar, latarnya polos saja
       const [cols, rows] = [Math.ceil(host.offsetWidth / CELL), Math.ceil(host.offsetHeight / CELL)];
       if (gone || !image || !cols || !rows) return;
       const colors = pack(getComputedStyle(canvas).getPropertyValue("--print-ramp").split(",").map((c) => c.trim()));
-      Object.assign(canvas, { width: cols, height: rows });
-      Object.assign(canvas.style, { width: `${cols * CELL}px`, height: `${rows * CELL}px`, opacity: "1" });
-      const g = canvas.getContext("2d")!;
-      const out = g.createImageData(cols, rows);
       const height = (cols / image.width) * image.height;
       const skip = from * height;
-      print(new Uint32Array(out.data.buffer), colors, darkness(image, cols, rows, height, skip), { cols, end: height - skip, clear });
-      g.putImageData(out, 0, 0);
+      const dark = await darkness(image, cols, rows, height, skip);
+      const out = new ImageData(cols, rows);
+      print(new Uint32Array(out.data.buffer), colors, dark, { cols, end: height - skip, clear });
+      await breathe();
+      if (gone) return;
+      Object.assign(canvas, { width: cols, height: rows });
+      Object.assign(canvas.style, { width: `${cols * CELL}px`, height: `${rows * CELL}px`, opacity: "1" });
+      canvas.getContext("2d")!.putImageData(out, 0, 0);
     };
-    const size = new ResizeObserver(paint);
+
+    let busy = false;
+    let again = false; // ukurannya berubah lagi selagi mencetak
+    const size = new ResizeObserver(async () => {
+      again = true;
+      if (busy) return;
+      busy = true;
+      while (again && !gone) {
+        again = false;
+        await paint();
+      }
+      busy = false;
+    });
     const view = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      near = true;
       view.disconnect();
       size.observe(host);
     }, { rootMargin: "600px" });

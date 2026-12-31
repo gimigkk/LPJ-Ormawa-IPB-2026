@@ -37,7 +37,7 @@ src/
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Donut            bagian dari keseluruhan
-  dither/     mesin tekstur: engine dan hills (murni), stage (satu loop untuk semua kanvas), surfaces (latar bergerak),
+  dither/     mesin tekstur: engine dan hills (murni), stage (satu detak 30x per detik untuk semua yang bergerak terus), surfaces (latar bergerak),
               Backdrop (ilustrasi bab jadi latar abu-abu; diam)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         alat kecil untuk isi: angka bergulir, tooltip, gerak masuk, teks bertanda
@@ -45,7 +45,7 @@ src/
               tempat mendarat tautan, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh
   assets/     bab (ilustrasi pembuka), foto, karakter, logo, font
-  lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat
+  lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat, kerja di waktu santai
 ```
 
 Halamannya HTML biasa yang dibuat saat build, jadi teks dan angkanya tetap terbaca tanpa JavaScript.

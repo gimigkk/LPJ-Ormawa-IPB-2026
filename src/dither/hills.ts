@@ -23,7 +23,8 @@ export type Moment = { time: number; travel: number; gain: number; entered: numb
 export function hills({ cols, rows, levels, wavelength, seed = 0, drift = 0 }: { cols: number; rows: number; levels: number; wavelength: number; seed?: number; drift?: number }) {
   const top = levels - 1;
   const size = cols * rows;
-  const laid = { cols, rows, top, index: Uint32Array.from({ length: size }, (_, i) => i), base: new Int16Array(size), crest: new Uint8Array(size) };
+  const laid = { cols, rows, top, index: new Uint32Array(size), base: new Int16Array(size), crest: new Uint8Array(size) };
+  for (let i = 0; i < size; i++) laid.index[i] = i; // terisi penuh
   const light = Float32Array.from({ length: cols }, (_, x) => 0.1 + 0.9 * (x / cols) ** 1.3); // cahayanya dari kanan
   const grain = BAYER.map((b) => (top * GRAIN * (b - 0.5) + 0.5) * 256);
   const dim = Math.exp(-1 / (rows * SOFT));

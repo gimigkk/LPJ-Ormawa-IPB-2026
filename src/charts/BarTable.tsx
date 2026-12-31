@@ -67,7 +67,7 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
                         <div className={css.seg} data-tip-end style={{ left: 0, width: end, "--fill": `var(--${cell.tone}-ramp)` }}>
                           <Dither tone={cell.tone} speed={cell.speed} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
                         </div>
-                        {value(cell, <Num>{cell.text}</Num>, { left: end, "--from": `translateX(${-cell.to}cqw)`, color: `var(--${cell.tone})` })}
+                        {value(cell, <Num>{cell.text}</Num>, { left: end, "--from-x": `${-cell.to}cqw`, color: `var(--${cell.tone})` })}
                       </div>
                       <div className={css.ghost} aria-hidden>{value(cell, cell.text)}</div>
                     </>
