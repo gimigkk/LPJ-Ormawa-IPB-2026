@@ -28,8 +28,9 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 ```
 src/
   app/        rute. (id) = bahasa Indonesia di akar situs
-  chapters/   isi bab. bab1/text.id.ts naskah, data.ts angka, index.tsx susunannya
-  blocks/     bagian halaman: Section, Figure, Panel, Stats, Opener, Closer, teks
+  chapters/   isi bab. bab1/text.id.ts naskah, data.ts angka, sections/ satu berkas per subbab,
+              index.tsx urutannya. tools.ts dipakai semua bab
+  blocks/     bagian halaman: Opener, Section, Figure, Panel, Stats, Gallery, Closer, teks
   charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
                 Bars, BarTable   besar kecilnya nilai
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
@@ -39,7 +40,10 @@ src/
   dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar bergerak),
               Backdrop (ilustrasi bab jadi latar abu-abu; diam)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
-  ui/         angka bergulir, tooltip, gerak masuk, navigasi
+  ui/         alat kecil untuk isi: angka bergulir, tooltip, gerak masuk, teks bertanda
+  site/       navigasi, footer, dan perilaku halaman (tempat mendarat tautan, daftar yang menutup sendiri)
+  views/      kerangka satu halaman utuh
+  assets/     bab (ilustrasi pembuka), foto, karakter, font
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat
 ```
 
@@ -56,6 +60,7 @@ kolom sampai seimbang; taruh panelnya paling akhir. `Pair` cuma untuk dua kartu 
 Di bawah 1080px semuanya satu kolom.
 
 **Menambah bab.** Salin folder `chapters/bab1`, ganti isinya, lalu isi `module` bab itu di `chapters/index.ts`.
+Tiap berkas di `sections/` cuma menerima naskah subbabnya (`t`) dan format angka (`f`), jadi bisa dikerjakan sendiri-sendiri.
 Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.
 
 **Latar ilustrasi.** `Quote`, `Section`, dan `Closer` menerima `backdrop={{ src, from }}`: ilustrasi bab dicetak ulang jadi

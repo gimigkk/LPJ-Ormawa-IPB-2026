@@ -20,6 +20,9 @@ const bronze = t(["#c2620a", "#9a4a0c", "#78350f", "#5a270b"], "#78350f", "#9240
 const sky = t(["#e0f0ff", "#a5caf4", "#5ba0e8", "#2b7bd3"], "#0a4ea0", "#5ba0e8", "#0f172a");
 const blue = t(["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"], "#071770", "#0066cc");
 
+/** Kertas, teks, dan garis: sama di semua bab. tip = teks kedua di tooltip, yang latarnya --text. */
+export const NEUTRAL = { text: "#0f172a", muted: "#5b6b82", line: "#dfe2e7", paper: "#ffffff", tip: "#d5dde9" };
+
 /** Ilustrasi pucat di belakang isi: abu-abu netral, sama di semua bab. */
 export const PRINT = ["transparent", "#f5f5f5", "#ebebeb", "#e0e0e0"];
 

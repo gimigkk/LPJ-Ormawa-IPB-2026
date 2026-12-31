@@ -1,7 +1,7 @@
 import type { Chapter } from "@/chapters";
 import { dict, type Lang } from "@/lib/i18n";
-import { SiteFooter } from "@/ui/SiteFooter";
-import { SiteHeader } from "@/ui/SiteHeader";
+import { SiteFooter } from "@/site/SiteFooter";
+import { SiteHeader } from "@/site/SiteHeader";
 import css from "./view.module.css";
 
 /** Halaman satu bab, dipakai semua bahasa. */

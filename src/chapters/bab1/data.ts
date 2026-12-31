@@ -21,6 +21,11 @@ export const klaster = [
   { name: "IOMS", total: 3, lapor: 3 },
 ];
 
+const satu = (name: string) => klaster.find((k) => k.name === name)!;
+export const wilayah = satu("Wilayah");
+export const komunitas = satu("Komunitas");
+export const omda = satu("OMDA");
+
 /** Panel 1: asal selisih 184 ke 200. Tiga yang pertama = total - prev di atas; UKM dan Pusat dari naskah Subbab 1.1. */
 export const perubahan = [
   { name: "Komunitas", delta: 9 },

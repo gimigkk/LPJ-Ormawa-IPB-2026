@@ -42,7 +42,7 @@
 .lines { position: relative; pointer-events: none; }
 .lines i { position: absolute; border: 0 dashed var(--line); }
 .lines span { position: absolute; font-size: 0.75rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lines .zero { border-style: solid; border-color: #94a3b8; }
+.lines .zero { border-style: solid; border-color: var(--mute-solid); }
 [data-dir="h"] > .lines i { top: 0; bottom: 0; border-left-width: 1px; }
 [data-dir="h"] > .lines .tick span { top: calc(100% + 6px); translate: -50% 0; }
 

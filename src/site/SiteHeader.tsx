@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Chapter } from "@/chapters";
 import { dict, path, type Lang } from "@/lib/i18n";
+import { anchor } from "@/ui/rich";
 import { ChapterNav } from "./ChapterNav";
 import { Glass } from "./Glass";
 import { LanguageNav } from "./LanguageNav";
 import { Logo } from "./Logo";
-import { anchor } from "./rich";
 import { SectionNav } from "./SectionNav";
 import css from "./site.module.css";
 

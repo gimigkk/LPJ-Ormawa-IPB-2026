@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { chapters } from "@/chapters";
 import { languages } from "@/lib/i18n";
-import { SiteHeader } from "@/ui/SiteHeader";
+import { SiteHeader } from "@/site/SiteHeader";
 
 const html = renderToStaticMarkup(<SiteHeader lang="id" chapter={chapters[0]} />);
 

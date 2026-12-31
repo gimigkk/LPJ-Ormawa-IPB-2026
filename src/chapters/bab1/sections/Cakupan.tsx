@@ -1,0 +1,113 @@
+import { karakter } from "@/assets/karakter";
+import { Figure } from "@/blocks/Figure";
+import { Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
+import { Section } from "@/blocks/Section";
+import { Flow, Prose, Subheading } from "@/blocks/Text";
+import { Bars } from "@/charts/Bars";
+import { Units } from "@/charts/Units";
+import { sum } from "@/lib/scale";
+import { caption, head, legend } from "@/chapters/tools";
+import type { SectionProps } from "@/chapters/types";
+import { klaster, komunitas, omda, PELAPOR, TERDAFTAR } from "../data";
+import type { Text } from "../text.id";
+
+/** Prioritas pendampingan: paling banyak separuhnya melapor. */
+const priority = (k: { lapor: number; total: number }) => k.lapor / k.total <= 0.5;
+
+/** 1.6 Siapa yang sudah dan belum melapor, lalu arah pendampingannya. */
+export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupan"]>) {
+  const belum = TERDAFTAR - PELAPOR;
+
+  return (
+    <Section {...head(t)} art={karakter.media} seed={0.15}>
+      <Flow><Prose>{t.intro}</Prose></Flow>
+      <Panel inline {...caption(t.panel9)}>
+        <Units
+          label={t.panel9.title}
+          side
+          end
+          down={5}
+          narrow={10}
+          data={[{ name: t.panel9.yes, n: PELAPOR, tone: "main" }, { name: t.panel9.no, n: belum, tone: "mute" }].map(({ name, n, tone }) => ({
+            name, value: num(n), note: share(n, TERDAFTAR), parts: [{ n, tone }], tip: [t.panel9.tip(share(n, TERDAFTAR))],
+          }))}
+        />
+      </Panel>
+
+      <Subheading>{t.heading1}</Subheading>
+      <Figure {...t.figure} legend={legend(t.figure.legend, "main", "mute", "accent")}>
+        <Bars
+          label={t.figure.title}
+          data={klaster.map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
+          track="dither"
+          trackTo={100}
+          axis={4}
+          axisLabel={t.figure.axis}
+          hot={priority}
+          format={(v) => pct(v)}
+          axisFormat={(v) => pct(v, 0)}
+          note={(d) => `(${d.lapor}/${d.total})`}
+          gain={(d) => (d.name === "OMDA" ? { text: t.figure.gain, tone: "accent" } : undefined)}
+          tip={(d) => t.figure.tip(d.lapor, d.total)}
+        />
+      </Figure>
+      <Flow>
+        <Prose>{t.body1}</Prose>
+        <Panel {...caption(t.panel10)}>
+          <Units
+            label={t.panel10.title}
+            side
+            down={3}
+            data={[
+              { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent" },
+              { name: "OMDA", n: omda.total - omda.lapor, tone: "accent2" },
+            ].concat({ name: t.panel10.other, n: belum - sum([komunitas, omda].map((k) => k.total - k.lapor)), tone: "mute" })
+              .map(({ name, n, tone }) => ({ name, value: num(n), note: share(n, belum), parts: [{ n, tone }], tip: t.panel10.tip(n, share(n, belum)) }))}
+          />
+        </Panel>
+      </Flow>
+
+      <Flow>
+        <Subheading>{t.heading2}</Subheading>
+        <Prose>{t.body2}</Prose>
+        <Panel {...caption(t.panel11)} seed={0.35} foot={{ lead: t.panel11.foot, items: [{ value: t.panel11.next }] }}>
+          <Bars
+            label={t.panel11.title}
+            names="top"
+            track="flat"
+            trackTo={100}
+            thickness={18}
+            gap={14}
+            data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
+            hot={priority}
+            format={(v) => pct(v)}
+            rail={(d) => t.panel11.rail[d.name]}
+            tip={(d) => t.figure.tip(d.lapor, d.total)}
+          />
+          <PanelNote>{t.panel11.text}</PanelNote>
+          <PanelHeading>{t.panel11.heading}</PanelHeading>
+          <Steps items={t.panel11.steps} />
+        </Panel>
+      </Flow>
+
+      <Flow>
+        <Subheading>{t.heading3}</Subheading>
+        <Prose>{t.body3}</Prose>
+        <Panel {...caption(t.panel12)} seed={0.8} foot={{ lead: t.panel12.foot, items: [{ value: t.panel12.differ }] }}>
+          <Bars
+            label={t.panel12.title}
+            data={[TERDAFTAR, PELAPOR].map((value, i) => ({ ...t.panel12.sources[i], value }))}
+            names="top"
+            track="flat"
+            trackTo={TERDAFTAR}
+            thickness={18}
+            gap={14}
+            format={num}
+            sub={(d) => d.use}
+            tip={(d) => [d.use]}
+          />
+        </Panel>
+      </Flow>
+    </Section>
+  );
+}

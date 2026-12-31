@@ -1,8 +1,4 @@
 :root {
-  --text: #0f172a;
-  --muted: #5b6b82;
-  --line: #dfe2e7;
-  --paper: #ffffff;
   --radius: 16px;
   --gutter: clamp(18px, 4vw, 48px);
   --page: 1120px;
@@ -30,7 +26,7 @@ i { font-style: normal; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--ink, #071770); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--ink, currentColor); outline-offset: 3px; border-radius: 6px; }
 
 /* hanya untuk pembaca layar */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
