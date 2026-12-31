@@ -1,0 +1,44 @@
+.panel, .figure { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius); background: var(--paper); box-shadow: inset 0 0 0 1px var(--edge); }
+
+.caption { position: relative; font-size: 1rem; line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.caption b { font-weight: 600; }
+.caption small { display: block; margin-top: 3px; font-size: 0.8125rem; color: var(--muted); text-wrap: pretty; }
+
+/* ---------- kartu gambar ---------- */
+.figure { container: figure / inline-size; padding: 18px 22px 16px; }
+.figure[data-bare] { border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; background: none; }
+.figure > * { position: relative; }
+.figureMist { position: absolute !important; width: min(50%, 420px); height: min(46%, 210px); }
+.ribbon { width: fit-content; max-width: calc(100% - 72px); padding: 9px 12px 10px 14px; border-radius: 10px 0 0 10px; background: var(--soft); font-size: 1.125rem; }
+.chart { margin-top: 24px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
+.source { margin-left: auto; font-size: 0.75rem; }
+
+/* ---------- panel ---------- */
+.panel { container-type: inline-size; }
+.main { position: relative; padding: 18px 20px 20px; }
+.main > :not(i) { position: relative; }
+.main > :not(i, .caption) { margin-top: 16px; }
+.main > .heading { padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.main > .heading + * { margin-top: 10px; }
+.note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.steps { counter-reset: step; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); }
+.steps li::before { content: counter(step, decimal-leading-zero); font-weight: 600; color: var(--main-solid); font-variant-numeric: tabular-nums; }
+.notes { font-size: 0.9375rem; line-height: 1.4; }
+.notes dt { font-weight: 600; color: var(--ink); }
+.notes dd { margin-top: 2px; font-size: 0.8125rem; color: var(--muted); }
+.notes div + div { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* kertas sobek: tepi atas bergigi, sudut siku */
+.panel[data-paper] { border-radius: 0; background: #fdf8e8; box-shadow: none; mask: radial-gradient(circle 5px at 50% 0, #0000 96%, #000) 50% 0 / 15px 100% repeat-x; }
+.panel[data-paper] .main { padding-top: 22px; box-shadow: inset 1px 0 #ece2c4, inset -1px 0 #ece2c4; }
+
+@container figure (max-width: 460px) {
+  .ribbon { max-width: calc(100% - 36px); font-size: 1rem; }
+  .crumble { width: 40px; }
+  .source { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .figure { padding-inline: 16px; }
+}

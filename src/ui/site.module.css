@@ -1,0 +1,25 @@
+.top { position: sticky; z-index: 20; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 12px; max-width: calc(var(--page) + var(--gutter) * 2); height: var(--bar); margin-inline: auto; padding-inline: var(--gutter); }
+.bar > :last-child { margin-left: auto; margin-right: -10px; }
+.brand { flex: none; padding-block: 10px; font-weight: 600; font-size: 0.9375rem; color: var(--ink); text-decoration: none; }
+
+.sections { position: relative; display: flex; gap: 2px; min-width: 0; margin-inline: auto; overflow-x: auto; scrollbar-width: none; }
+.sections a { flex: none; display: grid; place-items: center; min-width: 44px; height: 40px; padding-inline: 10px; border-radius: 10px; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); text-decoration: none; }
+.sections a:hover { background: var(--soft); color: var(--ink); }
+.sections [aria-current] { background: var(--soft); color: var(--ink); font-weight: 650; }
+.sections a:focus-visible { outline-offset: -2px; }
+
+.footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 80px); max-width: calc(var(--page) + var(--gutter) * 2); margin: 96px auto 0; padding: 40px var(--gutter) 56px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
+.owner { max-width: 22em; font: 600 1.25rem/1.25 var(--display); color: var(--ink); }
+.owner + p { margin-top: 8px; }
+.draft { margin-top: 16px; max-width: 36em; }
+.footer ol { display: grid; gap: 4px; }
+.footer a { display: inline-block; padding-block: 4px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer li > span { display: inline-block; padding-block: 4px; }
+
+@media (max-width: 640px) {
+  .brand { max-width: 7.5em; padding-block: 4px; font-size: 0.8125rem; line-height: 1.2; }
+  .bar { gap: 8px; }
+  .footer { grid-template-columns: minmax(0, 1fr); margin-top: 72px; }
+}

@@ -1,0 +1,59 @@
+import { expect, test } from "vitest";
+import { layoutBars } from "@/charts/bars.layout";
+import { layoutTable } from "@/charts/table.layout";
+import { formatter } from "@/lib/format";
+import { niceTicks, pacer, wait } from "@/lib/scale";
+
+const { num, pct, signed } = formatter("id");
+
+test("format angka ikut bahasa", () => {
+  expect([num(10928), pct(78), signed(16), signed(-2), signed(24.32, 1)]).toEqual(["10.928", "78,0%", "+16", "−2", "+24,3"]);
+  expect([formatter("en").num(10928), formatter("en").pct(78)]).toEqual(["10,928", "78.0%"]);
+});
+
+test("garis bantu bulat dan mencakup nilai terbesar", () => {
+  expect(niceTicks(200)).toEqual([0, 50, 100, 150, 200]);
+  expect(niceTicks(76)).toEqual([0, 20, 40, 60, 80]);
+});
+
+test("nilai lebih besar, gelombang lebih cepat; baris terakhir tidak telat lama", () => {
+  const speed = pacer([3, 46, 76]);
+  expect([speed(3), speed(76), speed(0)]).toEqual([10, 120, 0]);
+  expect(speed(46)).toBeGreaterThan(speed(3));
+  expect(wait(1, 3)).toBe(70);
+  expect(wait(14, 15)).toBe(350);
+});
+
+test("bar tunggal: panjang sebanding nilai, angka di ujungnya", () => {
+  const { rows, ticks } = layoutBars({ label: "", format: num, axis: 4, data: [{ name: "a", value: 80 }, { name: "b", value: 20 }] });
+  expect(rows.map((r) => r.segs[0].to)).toEqual([100, 25]);
+  expect(rows[1].label).toMatchObject({ at: 25, text: "20" });
+  expect(ticks.at(-1)).toEqual({ at: 100, text: "80" });
+});
+
+test("bagian dari 100% menyambung tanpa celah, nilai nol dilewat", () => {
+  const { rows } = layoutBars({ label: "", format: num, data: [{ name: "x", a: 18, b: 0, c: 26 }], series: [{ key: "a", name: "A", tone: "main" }, { key: "b", name: "B", tone: "mute" }, { key: "c", name: "C", tone: "mute" }] });
+  const [a, c] = rows[0].segs;
+  expect(rows[0].segs).toHaveLength(2);
+  expect(c.from).toBe(a.to);
+  expect(c.to).toBeCloseTo(100);
+});
+
+test("sisa ber-dither: baris mulai setelah bar, kolom berdiri di belakangnya, angka pindah ke ujung sisa", () => {
+  const props = { label: "", format: num, track: "dither" as const, trackTo: 100, data: [{ name: "x", value: 40 }, { name: "penuh", value: 100 }] };
+  const [row, full] = layoutBars(props).rows;
+  expect(row.track).toMatchObject({ from: 40, to: 100, behind: false });
+  expect(row.label?.at).toBe(100);
+  expect(full.track).toBeUndefined();
+  expect(layoutBars({ ...props, dir: "v" }).rows[0].track).toMatchObject({ from: 0, to: 100, start: 0.4, behind: true });
+});
+
+test("tabel: tiap kolom punya skala dan sorotan sendiri", () => {
+  const { rows, columns } = layoutTable({
+    label: "", data: [{ name: "x", a: 10, b: 900 }, { name: "y", a: 5, b: 300 }],
+    columns: [{ key: "a", title: "A", bar: true, format: num }, { key: "b", title: "B", bar: true, format: num, hot: (d) => d.name === "x" }],
+  });
+  expect(rows[1].cells.map((c) => Math.round(c.to))).toEqual([50, 33]);
+  expect(rows[0].cells.map((c) => c.tone)).toEqual(["main", "accent"]);
+  expect(columns.map((c) => c.at)).toEqual([2, 4]);
+});

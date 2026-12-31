@@ -1,0 +1,7 @@
+.word { --wait: calc(var(--i) * 55ms); display: inline-block; overflow: clip; padding-block: 0.14em; margin-block: -0.14em; white-space: pre; vertical-align: top; }
+.rise { display: inline-block; }
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) .word { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .rise { animation: rise 0.8s var(--wait) var(--ease-out) backwards; }
+}
+@keyframes rise { from { transform: translateY(125%); } }

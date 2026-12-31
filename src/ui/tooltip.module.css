@@ -1,0 +1,4 @@
+.tip { position: fixed; z-index: 50; top: 0; left: 0; display: grid; gap: 2px; max-width: min(280px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #0f172a; color: #fff; font-size: 0.8125rem; line-height: 1.4; white-space: pre-line; pointer-events: none; opacity: 0; transition: opacity 0.12s; }
+.tip[data-show] { opacity: 1; }
+.tip b { font-weight: 600; }
+.tip span { color: #d5dde9; }

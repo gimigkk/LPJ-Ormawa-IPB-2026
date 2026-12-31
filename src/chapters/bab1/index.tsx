@@ -1,0 +1,413 @@
+import art from "@/assets/bab/bab-1.webp";
+import { karakter } from "@/assets/karakter";
+import { Closer } from "@/blocks/Closer";
+import { Figure } from "@/blocks/Figure";
+import { Opener, Summary } from "@/blocks/Opener";
+import { Notes, Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
+import { Section, type HeaderProps } from "@/blocks/Section";
+import { Stats } from "@/blocks/Stats";
+import { Column, Columns, Prose, Quote, Subheading } from "@/blocks/Text";
+import { Bars } from "@/charts/Bars";
+import { BarTable } from "@/charts/BarTable";
+import { formatter } from "@/lib/format";
+import type { Lang } from "@/lib/i18n";
+import { sum } from "@/lib/scale";
+import type { ChapterModule } from "../types";
+import { bidang, fakultas, kepengurusan, klaster, lintas, PELAPOR, POSISI, tahun, TERDAFTAR } from "./data";
+import id, { type Text } from "./text.id";
+
+const texts: Partial<Record<Lang, Text>> = { id };
+
+const head = ({ number, title, headline, note }: HeaderProps) => ({ number, title, headline, note });
+const find = (name: string) => klaster.find((k) => k.name === name)!;
+const legend = (names: string[], ...tones: string[]) => names.map((name, i) => ({ name, tone: tones[i] }));
+
+/** Susunan Bab 1, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts. */
+function Bab1({ lang }: { lang: Lang }) {
+  const t = texts[lang]!;
+  const { num, pct, signed } = formatter(lang);
+  const share = (n: number, of: number, digits?: number) => pct((n / of) * 100, digits);
+  const growth = (k: { total: number; prev?: number }) => signed(k.total - k.prev!);
+  const growthPct = (k: { total: number; prev?: number }) => `${signed((k.total / k.prev! - 1) * 100, 1)}%`;
+
+  const { ringkasan, jumlah, komposisi, skala, lintas: antar, cakupan } = t;
+  const [omda, komunitas, wilayah] = ["OMDA", "Komunitas", "Wilayah"].map(find);
+  const belum = TERDAFTAR - PELAPOR;
+  const tigaBidang = sum(bidang.map((b) => b.ukm + b.komunitas));
+  const lintasTotal = sum(lintas.map((d) => d.n));
+
+  return (
+    <>
+      <Opener art={art} focus="50% 74%" count={["01", "05"]} title={t.title} aside={t.aside} />
+
+      <Summary
+        title={ringkasan.title}
+        text={ringkasan.text}
+        stats={[num(TERDAFTAR), num(POSISI), share(PELAPOR, TERDAFTAR)].map((value, i) => ({ value, note: ringkasan.stats[i] }))}
+      />
+      <Columns>
+        <Prose>{ringkasan.left}</Prose>
+        <Prose>{ringkasan.right}</Prose>
+      </Columns>
+      <Quote>{ringkasan.quote}</Quote>
+
+      {/* 1.1 */}
+      <Section
+        {...head(jumlah)}
+        art={karakter.atlet}
+        figure={
+          <Figure bare {...jumlah.figure} legend={legend(jumlah.figure.legend, "main", "mute")}>
+            <Bars
+              label={jumlah.figure.title}
+              dir="v"
+              height={300}
+              data={tahun.map((d) => ({ ...d, value: d.lapor ?? d.total }))}
+              track="dither"
+              trackTo={(d) => d.total}
+              axis={4}
+              axisLabel={jumlah.figure.axis}
+              sub={(d) => jumlah.figure.by[d.lapor ? 1 : 0]}
+              format={num}
+              show={(d) => num(d.total)}
+              note={(d) => `(${share(d.total, TERDAFTAR, d.lapor ? 0 : 1)})`}
+              callouts={(d) => (d.lapor ? [{ at: (d.lapor + d.total) / 2, tone: "mute", ...jumlah.figure.no }, { at: d.lapor / 2, ...jumlah.figure.yes }] : [])}
+              tip={(d) => (d.lapor ? jumlah.figure.tipRoster : [jumlah.figure.tipSk(num(d.total))])}
+            />
+          </Figure>
+        }
+      >
+        <Columns>
+          <Column>
+            <Prose>{jumlah.intro}</Prose>
+            <Panel
+              number={jumlah.panel.number}
+              title={jumlah.panel.title}
+              foot={{ items: [signed(tahun[2].total - tahun[1].total), share(tahun[2].total - tahun[1].total, tahun[1].total)].map((value, i) => ({ value, label: jumlah.panel.up, note: jumlah.panel.foot[i], up: true })) }}
+            >
+              <Stats items={tahun.map((d, i) => ({ label: d.name, value: num(d.total), note: jumlah.panel.by[i] }))} />
+            </Panel>
+          </Column>
+          <Column>
+            <Subheading>{jumlah.heading}</Subheading>
+            <Prose>{jumlah.body}</Prose>
+          </Column>
+        </Columns>
+      </Section>
+
+      {/* 1.2 */}
+      <Section
+        {...head(komposisi)}
+        art={karakter.budaya}
+        seed={0.3}
+        figure={
+          <Figure bare {...komposisi.figure} legend={legend(komposisi.figure.legend, "main", "step4")}>
+            <Bars
+              label={komposisi.figure.title}
+              data={klaster}
+              value="total"
+              axis={4}
+              axisLabel={komposisi.figure.axis}
+              format={num}
+              note={(d) => `(${share(d.total, TERDAFTAR)})`}
+              gain={(d) => (d.prev ? { text: komposisi.figure.gain(d.name, growth(d), growthPct(d)), tone: d.name === "Wilayah" ? "mute" : undefined } : undefined)}
+              tip={(d) => komposisi.figure.tip(d.total, d.prev, d.prev ? growth(d) : undefined)}
+            />
+          </Figure>
+        }
+      >
+        <Columns>
+          <Column>
+            <Prose>{komposisi.intro}</Prose>
+            <Panel
+              number={komposisi.panel.number}
+              title={komposisi.panel.title}
+              note={komposisi.panel.note}
+              seed={0.3}
+              foot={{ items: [growth(komunitas), growthPct(omda)].map((value, i) => ({ value, ...komposisi.panel.foot[i] })) }}
+            >
+              <Stats items={[wilayah, komunitas, omda].map((k, i) => ({ label: k.name, value: growth(k), note: komposisi.panel.items[i] }))} />
+            </Panel>
+          </Column>
+          <Column>
+            <Subheading>{komposisi.heading1}</Subheading>
+            <Prose>{komposisi.body1}</Prose>
+            <Subheading>{komposisi.heading2}</Subheading>
+            <Prose>{komposisi.body2}</Prose>
+          </Column>
+        </Columns>
+      </Section>
+
+      {/* 1.3 */}
+      <Section
+        {...head(skala)}
+        art={karakter.pusat}
+        seed={0.55}
+        figure={
+          <Figure bare {...skala.figure} legend={legend(skala.figure.legend, "main", "accent")}>
+            <BarTable
+              label={skala.figure.title}
+              data={kepengurusan}
+              head={skala.figure.head}
+              sub={(d) => `(n=${d.n})`}
+              columns={[
+                { key: "posisi", title: skala.figure.total[0], short: skala.figure.total[1], bar: true, format: num, note: (d) => `(${share(d.posisi, POSISI)})`, hot: (d) => d.name === "Wilayah" },
+                { key: "rata", title: skala.figure.mean[0], short: skala.figure.mean[1], bar: true, weight: 1.35, format: (v) => num(v, 1), tag: (d) => (d.name === "Pusat" ? skala.figure.highest : d.name === "OMDA" ? skala.figure.lowest : undefined), hot: (d) => d.name === "OMDA" },
+                { key: "median", title: skala.figure.median, format: (v) => num(v, v % 1 ? 1 : 0) },
+                { key: "maks", title: skala.figure.max, format: num, hot: (d) => d.name === "Pusat" },
+              ]}
+              tip={(d) => skala.figure.tip(num(d.posisi), d.n, num(d.rata, 1), num(d.median, d.median % 1 ? 1 : 0), num(d.maks))}
+            />
+          </Figure>
+        }
+      >
+        <Columns>
+          <Column>
+            <Prose>{skala.intro}</Prose>
+            <Subheading>{skala.heading1}</Subheading>
+            <Prose>{skala.body1}</Prose>
+          </Column>
+          <Column>
+            <Subheading>{skala.heading2}</Subheading>
+            <Prose>{skala.body2}</Prose>
+            <Panel
+              number={skala.panel.number}
+              title={skala.panel.title}
+              note={skala.panel.note}
+              seed={0.55}
+              foot={{ items: [share(6478, POSISI), num(312)].map((value, i) => ({ value, note: skala.panel.foot[i] })) }}
+            >
+              <Stats items={[num(70.1, 1), num(64.5, 1), `${num(2.5, 1)}×`].map((value, i) => ({ value, ...skala.panel.items[i] }))} />
+            </Panel>
+          </Column>
+        </Columns>
+      </Section>
+
+      {/* 1.4 */}
+      <Section
+        {...head(t.fakultas)}
+        art={karakter.agro}
+        seed={0.75}
+        figure={
+          <Figure bare {...t.fakultas.figure} legend={legend(t.fakultas.figure.legend, "main", "accent", "mute")}>
+            <BarTable
+              label={t.fakultas.figure.title}
+              data={fakultas.map((d) => ({ ...d, name: t.fakultas.names[d.id] }))}
+              dense
+              strong={(d) => ["fahutan", "vokasi", "fkg"].includes(d.id)}
+              mute={(d) => ["sps", "pku"].includes(d.id)}
+              columns={[
+                { key: "ormawa", title: t.fakultas.figure.count[0], short: t.fakultas.figure.count[1], bar: true, axis: 4, format: num, tag: (d) => (d.id === "fahutan" ? t.fakultas.figure.highest : d.id === "fkg" ? t.fakultas.figure.lowest : undefined), hot: (d) => d.id === "fkg" },
+                { key: "posisi", title: t.fakultas.figure.seats[0], short: t.fakultas.figure.seats[1], bar: true, axis: 4, format: num, tag: (d) => (d.id === "vokasi" ? `(${pct(15.5)})` : undefined), hot: (d) => d.id === "vokasi" },
+              ]}
+              tip={(d) => t.fakultas.figure.tip(d.ormawa, num(d.posisi))}
+            />
+          </Figure>
+        }
+      >
+        <Columns>
+          <Column>
+            <Prose>{t.fakultas.intro}</Prose>
+            <Panel
+              number={t.fakultas.panel.number}
+              title={t.fakultas.panel.title}
+              note={t.fakultas.panel.note}
+              seed={0.75}
+              foot={{ items: ["13 / 13", "4 & 1"].map((value, i) => ({ value, note: t.fakultas.panel.foot[i] })) }}
+            >
+              <Stats items={[num(67), pct(15.5), num(32)].map((value, i) => ({ value, ...t.fakultas.panel.items[i] }))} />
+            </Panel>
+          </Column>
+          <Column>
+            <Subheading>{t.fakultas.heading}</Subheading>
+            <Prose>{t.fakultas.body}</Prose>
+          </Column>
+        </Columns>
+      </Section>
+
+      {/* 1.5 */}
+      <Section {...head(antar)} art={karakter.kelautan} seed={0.9}>
+        <Columns>
+          <Column>
+            <Prose>{antar.intro}</Prose>
+            <Panel
+              number={antar.panel5.number}
+              title={antar.panel5.title}
+              note={antar.panel5.note}
+              foot={{ items: [pct(94, 0), pct(1, 0)].map((value, i) => ({ value, note: antar.panel5.foot[i] })) }}
+            >
+              <Stats items={[share(lintasTotal, PELAPOR), `${lintasTotal} / ${PELAPOR}`].map((value, i) => ({ value, note: antar.panel5.items[i] }))} />
+            </Panel>
+          </Column>
+          <Panel
+            number={antar.panel6.number}
+            title={antar.panel6.title}
+            note={antar.panel6.note}
+            seed={0.9}
+            foot={{ lead: antar.panel6.foot, items: [{ value: share(lintasTotal, PELAPOR) }] }}
+          >
+            <Bars
+              label={antar.panel6.title}
+              data={lintas.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
+              thickness={18}
+              gap={12}
+              track="flat"
+              trackTo={100}
+              format={(v) => pct(v, 0)}
+              rail={(d) => pct(d.value, 0)}
+              sub={(d) => `${d.n}/${d.of}`}
+              tip={(d) => antar.panel6.tip(d.n, d.of)}
+            />
+          </Panel>
+        </Columns>
+        <Subheading>{antar.heading}</Subheading>
+        <Columns>
+          <Column>
+            <Prose>{antar.body}</Prose>
+            <Panel
+              paper
+              number={antar.panel7.number}
+              title={antar.panel7.title}
+              seed={0.4}
+              foot={{ items: [`${tigaBidang} / 55`, "36 & 19"].map((value, i) => ({ value, note: antar.panel7.foot[i] })) }}
+            >
+              <PanelNote>{antar.panel7.text}</PanelNote>
+            </Panel>
+          </Column>
+          <Panel
+            number={antar.panel8.number}
+            title={antar.panel8.title}
+            note={antar.panel8.note}
+            seed={0.15}
+            foot={{ lead: antar.panel8.foot, items: [{ value: `${tigaBidang} / 55` }] }}
+          >
+            <Bars
+              label={antar.panel8.title}
+              data={bidang.map((b, i) => ({ ...b, name: `${i + 1}. ${antar.panel8.names[b.id]}`, value: b.ukm + b.komunitas }))}
+              names="top"
+              track="flat"
+              thickness={20}
+              gap={18}
+              format={num}
+              sub={(d) => antar.panel8.sub(d.ukm, d.komunitas).join(" · ")}
+              tip={(d) => antar.panel8.sub(d.ukm, d.komunitas)}
+            />
+          </Panel>
+        </Columns>
+      </Section>
+
+      {/* 1.6 */}
+      <Section {...head(cakupan)} art={karakter.media} seed={0.15}>
+        <Columns>
+          <Prose>{cakupan.intro}</Prose>
+          <Panel
+            number={cakupan.panel9.number}
+            title={cakupan.panel9.title}
+            note={cakupan.panel9.note}
+            foot={{ items: [num(TERDAFTAR), `${PELAPOR} / ${belum}`].map((value, i) => ({ value, note: cakupan.panel9.foot[i] })) }}
+          >
+            <Stats items={[{ value: share(PELAPOR, TERDAFTAR), note: cakupan.panel9.items[0] }, { value: share(belum, TERDAFTAR), note: cakupan.panel9.items[1], tone: "mute" }]} />
+            <Bars
+              label={cakupan.panel9.title}
+              names="none"
+              thickness={18}
+              data={[{ name: cakupan.panel9.title, yes: PELAPOR, no: belum }]}
+              series={[{ key: "yes", name: cakupan.panel9.yes, tone: "main" }, { key: "no", name: cakupan.panel9.no, tone: "mute" }]}
+              format={num}
+            />
+          </Panel>
+        </Columns>
+
+        <Subheading>{cakupan.heading1}</Subheading>
+        <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent")}>
+          <Bars
+            label={cakupan.figure.title}
+            data={klaster.map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
+            track="dither"
+            trackTo={100}
+            axis={4}
+            axisLabel={cakupan.figure.axis}
+            hot={(d) => d.value <= 50}
+            format={(v) => pct(v)}
+            axisFormat={(v) => pct(v, 0)}
+            note={(d) => `(${d.lapor}/${d.total})`}
+            gain={(d) => (d.name === "OMDA" ? { text: cakupan.figure.gain, tone: "accent" } : undefined)}
+            tip={(d) => cakupan.figure.tip(d.lapor, d.total)}
+          />
+        </Figure>
+        <Columns>
+          <Prose>{cakupan.body1}</Prose>
+          <Panel
+            number={cakupan.panel10.number}
+            title={cakupan.panel10.title}
+            note={cakupan.panel10.note}
+            seed={0.6}
+            foot={{ items: [omda, komunitas].map((k, i) => ({ value: share(k.lapor, k.total), note: cakupan.panel10.foot[i] })) }}
+          >
+            <Stats items={[omda, komunitas].map((k, i) => ({ value: share(k.total - k.lapor, belum), note: cakupan.panel10.items[i], tone: i ? undefined : "accent" }))} />
+            <Bars
+              label={cakupan.panel10.title}
+              names="none"
+              thickness={18}
+              data={[{ name: cakupan.panel10.title, omda: 18, komunitas: 23, other: 3 }]}
+              series={[{ key: "omda", name: "OMDA", tone: "accent" }, { key: "komunitas", name: "Komunitas", tone: "mute" }, { key: "other", name: cakupan.panel10.other, tone: "mute" }]}
+              format={num}
+            />
+          </Panel>
+        </Columns>
+
+        <Subheading>{cakupan.heading2}</Subheading>
+        <Columns>
+          <Prose>{cakupan.body2}</Prose>
+          <Panel
+            number={cakupan.panel11.number}
+            title={cakupan.panel11.title}
+            note={cakupan.panel11.note}
+            seed={0.35}
+            foot={{ items: cakupan.panel11.foot }}
+          >
+            <Bars
+              label={cakupan.panel11.title}
+              names="top"
+              track="flat"
+              trackTo={100}
+              thickness={18}
+              gap={14}
+              data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
+              hot={(d) => d.name === "OMDA"}
+              format={(v) => pct(v)}
+              rail={(d) => cakupan.panel11.rail[d.name]}
+              tip={(d) => cakupan.figure.tip(d.lapor, d.total)}
+            />
+            <PanelNote>{cakupan.panel11.text}</PanelNote>
+            <PanelHeading>{cakupan.panel11.heading}</PanelHeading>
+            <Steps items={cakupan.panel11.steps} />
+          </Panel>
+        </Columns>
+
+        <Subheading>{cakupan.heading3}</Subheading>
+        <Columns>
+          <Prose>{cakupan.body3}</Prose>
+          <Panel paper number={cakupan.panel12.number} title={cakupan.panel12.title} seed={0.8} foot={{ items: cakupan.panel12.foot }}>
+            <Notes items={cakupan.panel12.items} />
+          </Panel>
+        </Columns>
+      </Section>
+
+      <Closer
+        title={t.closer.title}
+        text={t.closer.text}
+        stats={[{ value: num(PELAPOR), note: t.closer.stats[0] }, { value: num(POSISI), note: t.closer.stats[1] }, t.closer.next]}
+      />
+    </>
+  );
+}
+
+const bab1: ChapterModule = {
+  Page: Bab1,
+  description: (lang) => texts[lang]!.ringkasan.text,
+  sections: (lang) => {
+    const t = texts[lang]!;
+    return [t.jumlah, t.komposisi, t.skala, t.fakultas, t.lintas, t.cakupan].map(({ number, title }) => ({ number, title }));
+  },
+};
+export default bab1;

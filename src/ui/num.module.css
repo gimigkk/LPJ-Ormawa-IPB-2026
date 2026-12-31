@@ -1,0 +1,13 @@
+.drum { display: inline-flex; user-select: none; }
+.drum > span { white-space: pre; }
+.digit { position: relative; display: block; overflow: visible clip; } /* angka lebar boleh lewat ke samping */
+.drum[data-words] .digit { padding-bottom: 0.24em; margin-bottom: -0.24em; } /* ruang untuk kaki huruf j, p, g */
+.size { visibility: hidden; } /* lebar kolom ikut angka akhirnya */
+.reel { position: absolute; top: 0; left: 50%; width: max-content; translate: -50% 0; white-space: pre; text-align: center; transform: translateY(var(--to)); }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) .drum { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .reel { animation: roll 2s var(--wait, 0ms) cubic-bezier(0.1, 0.95, 0.2, 1) backwards; }
+  :root[data-motion="flow"] [data-in] .drum[data-words] .reel { animation-duration: 0.9s; animation-delay: calc(var(--wait, 0ms) + var(--i) * 45ms); animation-timing-function: var(--ease-out); }
+}
+@keyframes roll { from { transform: none; } }

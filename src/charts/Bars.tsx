@@ -1,0 +1,112 @@
+import type { CSSProperties, ReactNode } from "react";
+import { Dither } from "@/dither/Dither";
+import { wait } from "@/lib/scale";
+import { mark } from "@/ui/mark";
+import { Num } from "@/ui/Num";
+import { Reveal } from "@/ui/Reveal";
+import { layoutBars, type BarsProps, type Row } from "./bars.layout";
+import css from "./chart.module.css";
+
+/** Boleh patah setelah garis miring ("Fakultas/Departemen"). */
+export const breakable = (name: string) => name.replaceAll("/", "/\u200b");
+
+/**
+ * Satu komponen untuk keluarga bar: baris atau kolom, nilai tunggal atau bagian dari 100%.
+ * Bar utuh tumbuh dari titik nol bergiliran; angkanya menumpang di ujungnya.
+ */
+export function Bars<D extends Row>(p: BarsProps<D>) {
+  const { dir = "h", thickness = 26, gap = 14, height = 260 } = p;
+  const v = dir === "v";
+  const names = v ? "left" : (p.names ?? "left");
+  const stacked = names !== "left";
+  const { rows, ticks } = layoutBars(p);
+
+  /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
+  const along = (from: number, to: number, cut?: "start" | "end"): CSSProperties => {
+    const size = cut ? `calc(${to - from}% - 2px)` : `${to - from}%`;
+    const start = cut === "start" ? `calc(${from}% + 2px)` : `${from}%`;
+    return v
+      ? { bottom: start, height: size, "--from": `translateY(${from}cqh)` }
+      : { left: start, width: size, "--from": `translateX(${-from}cqw)` };
+  };
+
+  const label = ({ text, note, gain }: NonNullable<(typeof rows)[number]["label"]>, number: ReactNode) => (
+    <>
+      <b>{number ?? text}</b>
+      {note && <small>{note}</small>}
+      {gain && <small className={css.gain} style={gain.tone ? { color: `var(--${gain.tone})` } : undefined}>{gain.text}</small>}
+    </>
+  );
+
+  const body = rows.map((r, i) => (
+    <div
+      key={r.d.name}
+      className={css.row}
+      style={{ "--wait": `${wait(i, rows.length)}ms`, ...(stacked ? {} : v ? { gridColumn: i + 2 } : { gridRow: i + 1 }) }}
+      data-hi={r.hot || undefined}
+      {...mark(r.d.name, r.lines, i === 0)}
+    >
+      {names !== "none" && (
+        <div className={css.name}>
+          <span>{breakable(r.d.name)}</span>
+          {p.sub && <small>{p.sub(r.d)}</small>}
+        </div>
+      )}
+      <div className={css.plot}>
+        {r.track && (
+          <div className={p.track === "flat" ? `${css.seg} ${css.flat}` : css.seg} data-tip-end={r.track.behind || undefined} style={{ ...along(r.track.from, r.track.to, r.track.behind ? undefined : "start"), "--fill": "var(--mute-ramp)" }}>
+            {p.track === "dither" && <Dither tone="mute" shape={{ type: "bar", dir: v ? "up" : "right", start: +r.track.start.toFixed(4) }} wave={{ base: 0.12, along: 0.7, skew: -0.1, phase: i * 0.13 }} />}
+          </div>
+        )}
+        {r.segs.map((s, k) => {
+          const last = k === r.segs.length - 1;
+          return (
+            <div key={s.id} className={css.seg} data-tip-end={last || undefined} style={{ ...along(s.from, s.to, last ? undefined : "end"), "--fill": `var(--${s.tone}-ramp)` }}>
+              <Dither tone={s.tone} speed={s.speed} shape={{ type: "bar", dir: v ? "up" : "right" }} wave={{ phase: s.phase }} />
+            </div>
+          );
+        })}
+        {r.label && !stacked && !r.rail && (
+          <span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})`, ...(v ? { bottom: `${r.label.at}%`, "--from": `translateY(${r.label.at}cqh)` } : { left: `${r.label.at}%`, "--from": `translateX(${-r.label.at}cqw)` }) }}>
+            {label(r.label, <Num>{r.label.text}</Num>)}
+          </span>
+        )}
+        {r.callouts.map((c) => (
+          <span key={c.title} className={css.callout} style={{ bottom: `${c.at}%`, "--c": `var(--${c.tone ?? "main"})` }}>
+            <b>{c.title}</b>
+            {c.text}
+          </span>
+        ))}
+      </div>
+      {!v && names !== "none" && (r.rail || !r.label
+        ? <div className={css.rail} data-text>{r.rail}</div>
+        : names === "top"
+          ? <div className={css.rail}><Num>{r.label.text}</Num></div>
+          : <div className={css.ghost} aria-hidden><span className={css.value}>{label(r.label, null)}</span></div> /* salinan tak terlihat memesan ruang label */
+      )}
+    </div>
+  ));
+
+  return (
+    <Reveal className={css.chart} role="group" aria-label={p.label} data-marks="">
+      <div
+        className={css.bars}
+        data-dir={dir}
+        data-names={stacked ? "top" : "left"}
+        data-axis={ticks.length > 0 || undefined}
+        data-axis-label={!!p.axisLabel || undefined}
+        data-calls={rows.some((r) => r.callouts.length) || undefined}
+        style={{ "--n": rows.length, "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
+      >
+        {!stacked && (
+          <div className={css.lines}>
+            {ticks.map((t) => <i key={t.text} className={css.tick} style={v ? { bottom: `${t.at}%` } : { left: `${t.at}%` }}><span>{t.text}</span></i>)}
+            <i className={css.zero} style={v ? { bottom: 0 } : { left: 0 }} />
+            {p.axisLabel && <span className={css.axisLabel}>{p.axisLabel}</span>}
+          </div>
+        )}
+        {body}
+      </div>
+    </Reveal>
+  );
+}

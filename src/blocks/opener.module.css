@@ -1,0 +1,38 @@
+/* Di layar lebar tingginya melebihi layar supaya ilustrasinya (4:5) tidak banyak terpotong. */
+.opener { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(560px, 100svh - var(--bar), min(125vw, 165svh)); overflow: clip; background: var(--ink); color: #fff; }
+.art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* --melt = pita tempat gambarnya larut; di bawahnya warna rata, jadi teksnya tidak pernah kena piksel */
+.text { --melt: clamp(110px, 16svh, 200px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 14px clamp(32px, 5vw, 48px); align-items: end; padding: calc(var(--melt) + 8px) max(var(--gutter), (100% - var(--page)) / 2) clamp(36px, 6vh, 64px); }
+.scrim { position: absolute; z-index: -1; inset: 0; opacity: 0.9; } /* gambarnya masih samar di belakang teks */
+.scrim::after { content: ""; position: absolute; inset: calc(var(--melt) - 1px) 0 0; background: var(--ink); }
+.scrim > .veil { inset: 0 0 auto; height: var(--melt); }
+.title { grid-row: 1 / 3; font: 600 clamp(3rem, 5.4vw, 5rem)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.count { font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.count span { opacity: 0.65; }
+.aside { font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / 0.86); text-wrap: pretty; }
+.aside > :first-child { font-weight: 600; color: #fff; }
+
+.summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(32px, 6vw, 88px); align-items: end; margin-top: 40px; }
+.summary h2 { font: 600 clamp(2rem, 4vw, 3rem)/1.08 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); text-wrap: balance; }
+.summary h2 + p { margin-top: 12px; max-width: 30em; color: var(--muted); text-wrap: pretty; }
+
+@media screen {
+  :root[data-motion="flow"] [data-in] .art { animation: settle 2.4s var(--ease-out) backwards; }
+  :root[data-motion="flow"] [data-in] :is(.count, .aside) { animation: fade 0.8s 0.5s backwards; }
+}
+@keyframes settle { from { scale: 1.07; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* judulnya menempel di bawah layar selama ilustrasinya lewat di belakangnya */
+@media screen and (min-height: 600px) {
+  .text { position: sticky; bottom: 0; }
+}
+
+@media (max-width: 760px) {
+  .text { --melt: clamp(100px, 14svh, 150px); grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; }
+  .title { grid-row: auto; font-size: clamp(2.75rem, 12.5vw, 4.5rem); }
+  .count { order: -1; }
+  .aside { margin-top: 6px; }
+  .summary { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+}

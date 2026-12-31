@@ -1,0 +1,32 @@
+:root {
+  --text: #0f172a;
+  --muted: #5b6b82;
+  --line: #dfe2e7;
+  --paper: #ffffff;
+  --radius: 16px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --page: 1120px;
+  --bar: 56px; /* tinggi navigasi atas */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-grow: cubic-bezier(0.08, 0.95, 0.2, 1);
+  --display: var(--font-display), Georgia, serif; /* Beautique Display menyusul, lihat app/fonts.ts */
+  --figure: var(--font-figure), Georgia, serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 20px); background: var(--paper); }
+:root[data-motion="flow"] { scroll-behavior: smooth; }
+body { margin: 0; font: 400 1rem/1.6 var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+i { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink, #071770); outline-offset: 3px; border-radius: 6px; }
+
+/* hanya untuk pembaca layar */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

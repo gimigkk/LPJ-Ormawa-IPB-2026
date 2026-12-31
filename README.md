@@ -1,0 +1,64 @@
+# LPJ Ormawa IPB 2026
+
+Situs Laporan Pertanggungjawaban Ormawa IPB University 2026. Next.js, diekspor jadi berkas statis.
+Tempat mencoba chart baru tetap di repo playground; yang sudah disetujui baru dipindah ke sini.
+
+## Menjalankan
+
+Butuh Node 22.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run check    # lint, tipe, tes, build; jalankan sebelum commit
+```
+
+Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
+
+## Isi
+
+| Bab | Status |
+| --- | --- |
+| 1. Lanskap dan Dinamika Ormawa | Lengkap dari draft 1 Januari 2027 |
+| 2–5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
+| Beranda | Paling akhir, setelah semua bab jadi. Sekarang `/` menampilkan Bab 1 |
+
+## Peta kode
+
+```
+src/
+  app/        rute. (id) = bahasa Indonesia di akar situs
+  chapters/   isi bab. bab1/text.id.ts naskah, data.ts angka, index.tsx susunannya
+  blocks/     bagian halaman: Section, Figure, Panel, Stats, Opener, Closer, teks
+  charts/     Bars dan BarTable. *.layout.ts menghitung posisi (murni), *.tsx menggambar
+  dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar)
+  theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
+  ui/         angka bergulir, tooltip, gerak masuk, navigasi
+  lib/        format angka, skala, teks antarmuka, setelan gerak
+```
+
+Halamannya HTML biasa yang dibuat saat build, jadi teks dan angkanya tetap terbaca tanpa JavaScript.
+Yang jalan di browser cuma dither, tooltip, penanda gerak masuk, dan navigasi.
+
+## Yang sering dikerjakan
+
+**Mengubah kata atau angka.** Kata di `chapters/bab1/text.id.ts`, angka di `chapters/bab1/data.ts`.
+Di naskah, `**tebal**` jadi tebal, dan "Gambar 1" atau "Panel 2" otomatis jadi tautan.
+
+**Menambah bab.** Salin folder `chapters/bab1`, ganti isinya, lalu isi `module` bab itu di `chapters/index.ts`.
+Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.
+
+**Menambah bahasa Inggris.** Isi `en` di `lib/i18n.ts`, buat `text.en.ts` bertipe `Text` di tiap bab dan daftarkan
+di `texts` pada `index.tsx`-nya, lalu salin `app/(id)` ke `app/(en)/en` dan ganti `"id"` jadi `"en"`.
+Format angka ikut sendiri (10.928 jadi 10,928).
+
+**Mengganti font judul.** Playfair Display cuma pengganti Beautique Display. Taruh berkasnya di `src/assets/font/`,
+lalu ganti `display` di `app/fonts.ts` dengan `next/font/local`.
+
+## Sebelum rilis
+
+- [ ] Hapus `robots: { index: false }` di `app/(id)/layout.tsx` supaya bisa ditemukan di Google.
+- [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
+- [ ] Font Beautique Display beserta lisensi webnya.
+- [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
+- [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.

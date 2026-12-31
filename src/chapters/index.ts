@@ -1,0 +1,44 @@
+import type { Lang } from "@/lib/i18n";
+import type { ThemeName } from "@/theme/tones";
+import bab1 from "./bab1";
+import type { ChapterModule } from "./types";
+
+export type Chapter = {
+  number: number;
+  slug: Record<Lang, string>;
+  title: Record<Lang, string>;
+  theme: ThemeName;
+  /** Kosong = belum ada drafnya: halamannya tidak dibuat dan judulnya di footer belum jadi tautan. */
+  module?: ChapterModule;
+};
+
+/** Kelima bab. Judul Bab 2–5 dari repo riset, belum tentu sama dengan naskah akhirnya. */
+export const chapters: Chapter[] = [
+  {
+    number: 1, theme: "blue", module: bab1,
+    slug: { id: "lanskap", en: "landscape" },
+    title: { id: "Lanskap dan Dinamika Ormawa", en: "Landscape and Dynamics" },
+  },
+  {
+    number: 2, theme: "green",
+    slug: { id: "capaian", en: "achievements" },
+    title: { id: "Aksi, Capaian, dan Jangkauan", en: "Action, Achievement, and Reach" },
+  },
+  {
+    number: 3, theme: "purple",
+    slug: { id: "kolaborasi", en: "collaboration" },
+    title: { id: "Ruang Kolaborasi", en: "Collaboration" },
+  },
+  {
+    number: 4, theme: "gold",
+    slug: { id: "refleksi", en: "reflection" },
+    title: { id: "Refleksi Kinerja", en: "Reflection" },
+  },
+  {
+    number: 5, theme: "maroon",
+    slug: { id: "prestasi", en: "flagship" },
+    title: { id: "Jejak Prestasi dan Program Unggulan", en: "Flagship Programmes" },
+  },
+];
+
+export const bySlug = (lang: Lang, slug: string) => chapters.find((c) => c.module && c.slug[lang] === slug);
