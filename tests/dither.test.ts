@@ -37,6 +37,21 @@ test("latar yang memudar menyisakan sel kosong; lipatan mengisi penuh", () => {
   expect(draw({ type: "dune", seed: 0.3 }).tex.index.length).toBe(80 * 40);
 });
 
+test("kotak satuan: jumlahnya pas, kolom demi kolom, dan tidak saling menempel", () => {
+  const filled = (from: number, to: number) => new Set(compile({ cols: 40, rows: 20, levels: 5, shape: { type: "units", down: 2, from, to } }).index);
+  const cells = 9 * 9; // sisi 10 sel, satu di antaranya celah
+  expect(filled(0, 3).size).toBe(3 * cells);
+  expect(filled(0, 3).isDisjointFrom(filled(3, 8))).toBe(true);
+  expect([filled(1, 2).has(10 * 40), filled(1, 2).has(0)]).toEqual([true, false]); // kotak kedua ada di bawah yang pertama
+});
+
+test("juring donut cuma mengisi bagiannya, tanpa sel di luar lingkaran", () => {
+  const half = compile({ cols: 60, rows: 60, levels: 5, shape: { type: "arc", from: 0, to: 0.5, inner: 0.6 } });
+  const right = half.index.filter((i) => i % 60 >= 30).length;
+  expect(right / half.index.length).toBeGreaterThan(0.94);
+  expect(half.index).not.toContain(59);
+});
+
 test("warna dikemas RGBA dan transparent jadi kosong", () => {
   const bytes = new Uint8Array(pack(["#0066cc", "transparent"]).buffer);
   expect([...bytes]).toEqual([0x00, 0x66, 0xcc, 0xff, 0, 0, 0, 0]);

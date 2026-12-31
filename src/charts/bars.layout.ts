@@ -24,8 +24,8 @@ export type BarsProps<D extends Row> = {
   gain?: (d: D) => { text: string; tone?: string } | undefined;
   /** Teks di kolom kanan sebagai ganti angka di ujung bar. */
   rail?: (d: D) => string;
-  /** Baris yang disorot dengan warna aksen. */
-  hot?: (d: D) => boolean;
+  /** Baris yang disorot: true = warna aksen, atau nama tone lain. */
+  hot?: (d: D) => boolean | string;
   /** Sisa bar: polos atau ber-dither, sampai `trackTo`. */
   track?: "flat" | "dither";
   trackTo?: number | ((d: D) => number);
@@ -59,12 +59,13 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
   const speed = pacer(shares ? data.flatMap((d) => shares.map((s) => read(d, s.key))) : data.map((d) => read(d, key)));
 
   const rows = data.map((d, i) => {
-    const hot = p.hot?.(d) ?? false;
+    const lit = p.hot?.(d);
+    const hot = !!lit;
     const phase = (i * 0.33 + 0.1) % 1;
     const total = shares && sum(shares.map((s) => read(d, s.key)));
     const parts = shares
       ? shares.map((s) => ({ id: s.key, tone: s.tone, value: read(d, s.key), size: (read(d, s.key) / (total || 1)) * 100 }))
-      : [{ id: key, tone: hot ? "accent" : "main", value: read(d, key), size: read(d, key) }];
+      : [{ id: key, tone: typeof lit === "string" ? lit : lit ? "accent" : "main", value: read(d, key), size: read(d, key) }];
     let x = 0;
     const segs = parts.filter((s) => s.value > 0).map(({ size, value, ...s }) => ({ ...s, from: pos(x), to: pos((x += size)), speed: speed(value), phase }));
     const end = pos(x);

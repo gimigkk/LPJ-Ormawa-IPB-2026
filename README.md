@@ -30,7 +30,12 @@ src/
   app/        rute. (id) = bahasa Indonesia di akar situs
   chapters/   isi bab. bab1/text.id.ts naskah, data.ts angka, index.tsx susunannya
   blocks/     bagian halaman: Section, Figure, Panel, Stats, Opener, Closer, teks
-  charts/     Bars dan BarTable. *.layout.ts menghitung posisi (murni), *.tsx menggambar
+  charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
+                Bars, BarTable   besar kecilnya nilai
+                Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
+                Bridge           asal selisih dua jumlah
+                Range            jarak dua ukuran, misalnya median ke rata-rata
+                Scatter, Donut   hubungan dua angka, dan bagian dari keseluruhan
   dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         angka bergulir, tooltip, gerak masuk, navigasi
@@ -61,4 +66,5 @@ lalu ganti `display` di `app/fonts.ts` dengan `next/font/local`.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Font Beautique Display beserta lisensi webnya.
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
+- [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.

@@ -1,5 +1,5 @@
 /* Di layar lebar tingginya melebihi layar supaya ilustrasinya (4:5) tidak banyak terpotong. */
-.opener { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(560px, 100svh - var(--bar), min(125vw, 165svh)); overflow: clip; background: var(--ink); color: #fff; }
+.opener { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(560px, 100svh, min(125vw, 165svh)); overflow: clip; background: var(--ink); color: #fff; }
 .art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* --melt = pita tempat gambarnya larut; di bawahnya warna rata, jadi teksnya tidak pernah kena piksel */

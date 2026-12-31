@@ -21,6 +21,15 @@ export const klaster = [
   { name: "IOMS", total: 3, lapor: 3 },
 ];
 
+/** Panel 1: asal selisih 184 ke 200. Tiga yang pertama = total - prev di atas; UKM dan Pusat dari naskah Subbab 1.1. */
+export const perubahan = [
+  { name: "Komunitas", delta: 9 },
+  { name: "OMDA", delta: 7 },
+  { name: "Wilayah", delta: 2 },
+  { name: "UKM", delta: -1 },
+  { name: "Pusat", delta: -1 },
+];
+
 /** Gambar 3. Klasifikasinya dari formulir LPJ, jadi n per klaster sedikit beda dari daftar Ditmawa (Panel 12). */
 export const kepengurusan = [
   { name: "Pusat", n: 6, posisi: 586, rata: 97.7, median: 52.5, maks: 312 },
@@ -30,6 +39,9 @@ export const kepengurusan = [
   { name: "Komunitas", n: 19, posisi: 1045, rata: 55, median: 46, maks: 108 },
   { name: "OMDA", n: 16, posisi: 635, rata: 39.7, median: 34, maks: 80 },
 ];
+
+/** Panel 3: seluruh 156 pelapor. */
+export const semua = { rata: 70.1, median: 64.5 };
 
 /** Gambar 4. Namanya diterjemahkan lewat `id` di berkas teks. */
 export const fakultas = [

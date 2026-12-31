@@ -5,23 +5,28 @@ import { Figure } from "@/blocks/Figure";
 import { Opener, Summary } from "@/blocks/Opener";
 import { Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
-import { Stats } from "@/blocks/Stats";
 import { Column, Columns, Prose, Quote, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
+import { Donut } from "@/charts/Donut";
+import { Legend } from "@/charts/Legend";
+import { Range } from "@/charts/Range";
+import { Scatter } from "@/charts/Scatter";
+import { Bridge, Units } from "@/charts/Units";
 import { formatter } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import { sum } from "@/lib/scale";
 import type { ChapterModule } from "../types";
-import { bidang, fakultas, kepengurusan, klaster, lintas, PELAPOR, POSISI, tahun, TERDAFTAR } from "./data";
+import { bidang, fakultas, kepengurusan, klaster, lintas, PELAPOR, perubahan, POSISI, semua, tahun, TERDAFTAR } from "./data";
 import id, { type Text } from "./text.id";
 
 const texts: Partial<Record<Lang, Text>> = { id };
 
 const head = ({ number, title, headline, note }: HeaderProps) => ({ number, title, headline, note });
+const caption = ({ number, title, note }: { number: string; title: string; note?: string }) => ({ number, title, note });
 const find = (name: string) => klaster.find((k) => k.name === name)!;
-/** Klaster prioritas pendampingan: paling banyak separuhnya melapor. Selalu emas. */
-const priority = (k: { lapor: number; total: number }) => k.lapor / k.total <= 0.5;
+/** Klaster prioritas pendampingan (paling banyak separuhnya melapor) selalu keemasan: OMDA tua, Komunitas terang. */
+const gold = (k: { name: string; lapor: number; total: number }) => k.lapor / k.total <= 0.5 && (k.name === "OMDA" ? "accent" : "accent2");
 const legend = (names: string[], ...tones: string[]) => names.map((name, i) => ({ name, tone: tones[i] }));
 
 /** Susunan Bab 1, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts. */
@@ -41,6 +46,7 @@ function Bab1({ lang }: { lang: Lang }) {
     .map((d) => ({ ...d, of: kepengurusan.find((k) => k.name === d.name)!.n }));
   const peminat = sum(minat.map((d) => d.of));
   const lintasTotal = sum(lintas.map((d) => d.n));
+  const anggota = (name: string) => lintas.find((d) => d.name === name)!.n;
 
   return (
     <>
@@ -85,12 +91,16 @@ function Bab1({ lang }: { lang: Lang }) {
         <Columns>
           <Column>
             <Prose>{jumlah.intro}</Prose>
-            <Panel
-              number={jumlah.panel.number}
-              title={jumlah.panel.title}
-              foot={{ items: [signed(tahun[2].total - tahun[1].total), share(tahun[2].total - tahun[1].total, tahun[1].total)].map((value, i) => ({ value, label: jumlah.panel.up, note: jumlah.panel.foot[i], up: true })) }}
-            >
-              <Stats items={tahun.map((d, i) => ({ label: d.name, value: num(d.total), note: jumlah.panel.by[i] }))} />
+            <Panel {...caption(jumlah.panel)}>
+              <Bridge
+                label={jumlah.panel.title}
+                from={{ name: tahun[1].name, value: tahun[1].total }}
+                to={{ name: tahun[2].name, value: tahun[2].total }}
+                steps={perubahan}
+                format={num}
+                signed={signed}
+                tip={(d) => jumlah.panel.tip(d.delta, signed(d.delta))}
+              />
             </Panel>
           </Column>
           <Column>
@@ -124,14 +134,20 @@ function Bab1({ lang }: { lang: Lang }) {
         <Columns>
           <Column>
             <Prose>{komposisi.intro}</Prose>
-            <Panel
-              number={komposisi.panel.number}
-              title={komposisi.panel.title}
-              note={komposisi.panel.note}
-              seed={0.3}
-              foot={{ items: [growth(komunitas), growthPct(omda)].map((value, i) => ({ value, ...komposisi.panel.foot[i] })) }}
-            >
-              <Stats items={[wilayah, komunitas, omda].map((k, i) => ({ label: k.name, value: growth(k), note: komposisi.panel.items[i] }))} />
+            <Panel {...caption(komposisi.panel)}>
+              <Units
+                label={komposisi.panel.title}
+                down={3}
+                data={[komunitas, omda, wilayah].map((k) => ({
+                  name: k.name,
+                  sub: komposisi.panel.sub(k.prev!, k.total),
+                  value: growth(k),
+                  note: komposisi.panel.gain(k.name, growthPct(k)),
+                  parts: [{ n: k.prev!, tone: "main" }, { n: k.total - k.prev!, tone: "accent" }],
+                  tip: komposisi.figure.tip(k.total, k.prev, growth(k)),
+                }))}
+              />
+              <Legend items={legend(komposisi.panel.legend, "main", "accent")} />
             </Panel>
           </Column>
           <Column>
@@ -175,14 +191,14 @@ function Bab1({ lang }: { lang: Lang }) {
           <Column>
             <Subheading>{skala.heading2}</Subheading>
             <Prose>{skala.body2}</Prose>
-            <Panel
-              number={skala.panel.number}
-              title={skala.panel.title}
-              note={skala.panel.note}
-              seed={0.55}
-              foot={{ items: [share(6478, POSISI), num(312)].map((value, i) => ({ value, note: skala.panel.foot[i] })) }}
-            >
-              <Stats items={[num(70.1, 1), num(64.5, 1), `${num(2.5, 1)}×`].map((value, i) => ({ value, ...skala.panel.items[i] }))} />
+            <Panel {...caption(skala.panel)}>
+              <Range
+                label={skala.panel.title}
+                ends={skala.panel.ends}
+                data={[{ name: skala.panel.all, ...semua, hot: true }, ...kepengurusan].map((d) => ({ name: d.name, from: d.median, to: d.rata, hot: "hot" in d }))}
+                format={(v) => num(v, 1)}
+                axisFormat={num}
+              />
             </Panel>
           </Column>
         </Columns>
@@ -213,14 +229,16 @@ function Bab1({ lang }: { lang: Lang }) {
         <Columns>
           <Column>
             <Prose>{t.fakultas.intro}</Prose>
-            <Panel
-              number={t.fakultas.panel.number}
-              title={t.fakultas.panel.title}
-              note={t.fakultas.panel.note}
-              seed={0.75}
-              foot={{ items: ["13 / 13", "4 & 1"].map((value, i) => ({ value, note: t.fakultas.panel.foot[i] })) }}
-            >
-              <Stats items={[num(67), pct(15.5), num(32)].map((value, i) => ({ value, ...t.fakultas.panel.items[i] }))} />
+            <Panel {...caption(t.fakultas.panel)}>
+              <Scatter
+                label={t.fakultas.panel.title}
+                data={fakultas.filter((d) => d.ormawa > 4).map((d) => ({ id: d.id, name: t.fakultas.names[d.id], x: d.ormawa, y: d.posisi }))}
+                x={{ label: t.fakultas.panel.x, ticks: [30, 40, 50, 60, 70], domain: [26, 80], format: num }}
+                y={{ label: t.fakultas.panel.y, ticks: [0, 500, 1000, 1500], domain: [0, 1800], format: num }}
+                hot={(d) => d.id === "vokasi"}
+                name={(d) => (d.id in t.fakultas.panel.names ? { text: t.fakultas.panel.names[d.id], side: d.id === "vokasi" ? "left" : "right" } : undefined)}
+                tip={(d) => t.fakultas.figure.tip(d.x, num(d.y))}
+              />
             </Panel>
           </Column>
           <Column>
@@ -235,13 +253,19 @@ function Bab1({ lang }: { lang: Lang }) {
         <Columns>
           <Column>
             <Prose>{antar.intro}</Prose>
-            <Panel
-              number={antar.panel5.number}
-              title={antar.panel5.title}
-              note={antar.panel5.note}
-              foot={{ items: [pct(94, 0), pct(1, 0)].map((value, i) => ({ value, note: antar.panel5.foot[i] })) }}
-            >
-              <Stats items={[share(lintasTotal, PELAPOR), `${lintasTotal} / ${PELAPOR}`].map((value, i) => ({ value, note: antar.panel5.items[i] }))} />
+            <Panel {...caption(antar.panel5)}>
+              <Donut
+                label={antar.panel5.title}
+                center={{ value: share(lintasTotal, PELAPOR), label: antar.panel5.center }}
+                data={[
+                  { name: "UKM", value: anggota("UKM"), tone: "step4" },
+                  { name: "OMDA", value: anggota("OMDA"), tone: "step2" },
+                  { name: antar.panel5.other, value: lintasTotal - anggota("UKM") - anggota("OMDA"), tone: "step1" },
+                  { name: antar.panel5.none, value: PELAPOR - lintasTotal, tone: "mute" },
+                ]}
+                format={num}
+                tip={(d, part) => [antar.panel5.tip(d.value, PELAPOR), pct(part * 100)]}
+              />
             </Panel>
           </Column>
           <Panel
@@ -249,7 +273,6 @@ function Bab1({ lang }: { lang: Lang }) {
             title={antar.panel6.title}
             note={antar.panel6.note}
             seed={0.9}
-            foot={{ lead: antar.panel6.foot, items: [{ value: share(lintasTotal, PELAPOR) }] }}
           >
             <Bars
               label={antar.panel6.title}
@@ -274,7 +297,6 @@ function Bab1({ lang }: { lang: Lang }) {
               title={antar.panel7.title}
               note={antar.panel7.note}
               seed={0.4}
-              foot={{ lead: antar.panel7.foot, items: [{ value: `${peminat - tigaBidang} / ${peminat}` }] }}
             >
               <Bars
                 label={antar.panel7.title}
@@ -316,26 +338,20 @@ function Bab1({ lang }: { lang: Lang }) {
       <Section {...head(cakupan)} art={karakter.media} seed={0.15}>
         <Columns>
           <Prose>{cakupan.intro}</Prose>
-          <Panel
-            number={cakupan.panel9.number}
-            title={cakupan.panel9.title}
-            note={cakupan.panel9.note}
-            foot={{ items: [num(TERDAFTAR), `${PELAPOR} / ${belum}`].map((value, i) => ({ value, note: cakupan.panel9.foot[i] })) }}
-          >
-            <Stats items={[{ value: share(PELAPOR, TERDAFTAR), note: cakupan.panel9.items[0] }, { value: share(belum, TERDAFTAR), note: cakupan.panel9.items[1], tone: "mute" }]} />
-            <Bars
+          <Panel {...caption(cakupan.panel9)}>
+            <Units
               label={cakupan.panel9.title}
-              names="none"
-              thickness={18}
-              data={[{ name: cakupan.panel9.title, yes: PELAPOR, no: belum }]}
-              series={[{ key: "yes", name: cakupan.panel9.yes, tone: "main" }, { key: "no", name: cakupan.panel9.no, tone: "mute" }]}
-              format={num}
+              side
+              down={10}
+              data={[{ name: cakupan.panel9.yes, n: PELAPOR, tone: "main" }, { name: cakupan.panel9.no, n: belum, tone: "mute" }].map(({ name, n, tone }) => ({
+                name, value: num(n), note: share(n, TERDAFTAR), parts: [{ n, tone }], tip: [cakupan.panel9.tip(share(n, TERDAFTAR))],
+              }))}
             />
           </Panel>
         </Columns>
 
         <Subheading>{cakupan.heading1}</Subheading>
-        <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent")}>
+        <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent accent2")}>
           <Bars
             label={cakupan.figure.title}
             data={klaster.map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
@@ -343,7 +359,7 @@ function Bab1({ lang }: { lang: Lang }) {
             trackTo={100}
             axis={4}
             axisLabel={cakupan.figure.axis}
-            hot={priority}
+            hot={gold}
             format={(v) => pct(v)}
             axisFormat={(v) => pct(v, 0)}
             note={(d) => `(${d.lapor}/${d.total})`}
@@ -353,21 +369,16 @@ function Bab1({ lang }: { lang: Lang }) {
         </Figure>
         <Columns>
           <Prose>{cakupan.body1}</Prose>
-          <Panel
-            number={cakupan.panel10.number}
-            title={cakupan.panel10.title}
-            note={cakupan.panel10.note}
-            seed={0.6}
-            foot={{ items: [omda, komunitas].map((k, i) => ({ value: share(k.lapor, k.total), note: cakupan.panel10.foot[i] })) }}
-          >
-            <Stats items={[omda, komunitas].map((k, i) => ({ value: share(k.total - k.lapor, belum), note: cakupan.panel10.items[i], tone: priority(k) ? "accent" : undefined }))} />
-            <Bars
+          <Panel {...caption(cakupan.panel10)}>
+            <Units
               label={cakupan.panel10.title}
-              names="none"
-              thickness={18}
-              data={[{ name: cakupan.panel10.title, omda: 18, komunitas: 23, other: 3 }]}
-              series={[{ key: "omda", name: "OMDA", tone: "accent" }, { key: "komunitas", name: "Komunitas", tone: "accent" }, { key: "other", name: cakupan.panel10.other, tone: "mute" }]}
-              format={num}
+              side
+              down={4}
+              data={[
+                { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent2" },
+                { name: "OMDA", n: omda.total - omda.lapor, tone: "accent" },
+              ].concat({ name: cakupan.panel10.other, n: belum - sum([komunitas, omda].map((k) => k.total - k.lapor)), tone: "mute" })
+                .map(({ name, n, tone }) => ({ name, value: num(n), note: share(n, belum), parts: [{ n, tone }], tip: cakupan.panel10.tip(n, share(n, belum)) }))}
             />
           </Panel>
         </Columns>
@@ -380,7 +391,7 @@ function Bab1({ lang }: { lang: Lang }) {
             title={cakupan.panel11.title}
             note={cakupan.panel11.note}
             seed={0.35}
-            foot={{ items: cakupan.panel11.foot }}
+            foot={{ lead: cakupan.panel11.foot, items: [{ value: cakupan.panel11.next }] }}
           >
             <Bars
               label={cakupan.panel11.title}
@@ -390,7 +401,7 @@ function Bab1({ lang }: { lang: Lang }) {
               thickness={18}
               gap={14}
               data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
-              hot={priority}
+              hot={gold}
               format={(v) => pct(v)}
               rail={(d) => cakupan.panel11.rail[d.name]}
               tip={(d) => cakupan.figure.tip(d.lapor, d.total)}

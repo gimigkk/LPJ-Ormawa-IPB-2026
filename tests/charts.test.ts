@@ -1,6 +1,10 @@
 import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
+import { layoutDonut, sector } from "@/charts/donut.layout";
+import { layoutRange } from "@/charts/range.layout";
+import { layoutScatter } from "@/charts/scatter.layout";
 import { layoutTable } from "@/charts/table.layout";
+import { layoutBridge, layoutUnits } from "@/charts/units.layout";
 import { formatter } from "@/lib/format";
 import { niceTicks, pacer, wait } from "@/lib/scale";
 
@@ -56,4 +60,41 @@ test("tabel: tiap kolom punya skala dan sorotan sendiri", () => {
   expect(rows[1].cells.map((c) => Math.round(c.to))).toEqual([50, 33]);
   expect(rows[0].cells.map((c) => c.tone)).toEqual(["main", "accent"]);
   expect(columns.map((c) => c.at)).toEqual([2, 4]);
+});
+
+test("sorotan bisa memakai tone lain", () => {
+  const { rows } = layoutBars({ label: "", format: num, data: [{ name: "a", value: 1 }, { name: "b", value: 2 }, { name: "c", value: 3 }], hot: (d) => (d.name === "a" ? "accent2" : d.name === "b") });
+  expect(rows.map((r) => [r.hot, r.segs[0].tone])).toEqual([[true, "accent2"], [true, "accent"], [false, "main"]]);
+});
+
+test("kelompok kotak: bagiannya menyambung, kolom dibulatkan ke atas", () => {
+  const [d] = layoutUnits([{ name: "x", value: "", parts: [{ n: 37, tone: "main" }, { n: 0, tone: "mute" }, { n: 9, tone: "accent" }] }], 3);
+  expect(d.parts.map((p) => [p.from, p.to])).toEqual([[0, 37], [37, 46]]);
+  expect(d.cols).toBe(16);
+});
+
+test("tangga: tiap langkah mulai di ujung yang sebelumnya, juga saat turun", () => {
+  const view = layoutBridge(184, [{ name: "a", delta: 18 }, { name: "b", delta: -1 }, { name: "c", delta: -1 }]);
+  expect(view).toMatchObject({ span: 18, from: 0, to: 16 });
+  expect(view.steps.map((s) => [s.start, s.n])).toEqual([[0, 18], [17, 1], [16, 1]]);
+});
+
+test("rentang tahu kalau arahnya terbalik", () => {
+  const { rows, ticks } = layoutRange([{ name: "naik", from: 50, to: 100 }, { name: "turun", from: 75, to: 25 }], 4);
+  expect(rows.map((r) => [r.from, r.to, r.back])).toEqual([[50, 100, false], [75, 25, true]]);
+  expect(ticks).toHaveLength(5);
+});
+
+test("sebaran memakai domainnya sendiri di tiap sumbu", () => {
+  const axis = { label: "", ticks: [20], format: num };
+  const view = layoutScatter([{ name: "a", x: 20, y: 50 }], { ...axis, domain: [10, 30] }, { ...axis, domain: [0, 200] });
+  expect(view.dots[0]).toMatchObject({ x: 50, y: 25 });
+  expect(view.ticksX).toEqual([{ at: 50, text: "20" }]);
+});
+
+test("donut: juring menutup satu putaran, bentuknya berawal dari pusat", () => {
+  const slices = layoutDonut([{ name: "a", value: 69, tone: "main" }, { name: "b", value: 87, tone: "mute" }]);
+  expect(slices[0].share * 100).toBeCloseTo(44.2, 1);
+  expect([slices[0].from, slices[1].from, slices[1].to]).toEqual([0, slices[0].to, 1]);
+  expect(sector(0, 0.25)).toMatch(/^polygon\(50% 50%,/);
 });

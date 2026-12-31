@@ -6,7 +6,8 @@
   --radius: 16px;
   --gutter: clamp(18px, 4vw, 48px);
   --page: 1120px;
-  --bar: 56px; /* tinggi navigasi atas */
+  --bar: 60px; /* tinggi navigasi atas, dan jaraknya dari tepi layar */
+  --bar-top: 12px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-grow: cubic-bezier(0.08, 0.95, 0.2, 1);
   --display: var(--font-display), Georgia, serif; /* Beautique Display menyusul, lihat app/fonts.ts */
@@ -17,7 +18,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 20px); background: var(--paper); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-top) + var(--bar) + 20px); background: var(--paper); }
 :root[data-motion="flow"] { scroll-behavior: smooth; }
 body { margin: 0; font: 400 1rem/1.6 var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }

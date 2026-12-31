@@ -9,7 +9,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     <footer className={css.footer}>
       <div>
         <p className={css.owner}>{t.siteTitle}</p>
-        <p>{t.owner}</p>
+        <p>{t.owner.join(" ")}</p>
         <p className={css.draft}>{t.draft}</p>
       </div>
       <nav aria-label={t.chapters}>

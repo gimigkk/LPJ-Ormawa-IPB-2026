@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Mist } from "@/dither/surfaces";
 import { anchor } from "@/ui/rich";
 import { Caption } from "./Caption";
 import { Stats, type StatsProps } from "./Stats";
@@ -20,7 +19,6 @@ export type PanelProps = {
 export const Panel = ({ number, title, note, foot, seed, children }: PanelProps) => (
   <article id={anchor(number)} className={css.panel}>
     <div className={css.main}>
-      <Mist />
       <Caption number={number} title={title} note={note} />
       {children}
     </div>

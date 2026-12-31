@@ -18,6 +18,11 @@ type Probe = (x: number, y: number, o: Spot) => boolean;
 export type Shape =
   /** start = bagian awal yang tertutup bar lain (0..1); gradasinya baru mulai di situ. */
   | { type: "bar"; dir?: "right" | "up" | "down"; start?: number }
+  /** Juring donut, sudutnya dalam putaran. Tepinya dirapikan mask CSS. */
+  | { type: "arc"; from: number; to: number; inner: number }
+  | { type: "disc" }
+  /** Kotak ke `from` sampai sebelum `to`, diisi kolom demi kolom setinggi `down`. */
+  | { type: "units"; down: number; from: number; to: number }
   | { type: "mist" }
   | { type: "dune"; seed?: number };
 
@@ -36,6 +41,54 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
         o.a = Math.max(0, ((p + 0.5) / len - start) / (1 - start));
         o.c = (cross + 0.5) / wide;
         o.d = p - 0.8 * cross;
+        return true;
+      };
+    }
+
+    case "arc": {
+      const { from, to, inner } = shape;
+      const R = cols / 2;
+      const mid = ((inner + 1) / 2) * R;
+      return (x, y, o) => {
+        const dx = x + 0.5 - R;
+        const dy = y + 0.5 - rows / 2;
+        const r = Math.hypot(dx, dy);
+        if (r > R + 1) return false; // pusatnya ikut diisi: saat masuk, donut mulai sebagai pie utuh
+        const slack = 1.5 / (TAU * Math.max(r, 1)); // lebih satu sel di kedua sisi
+        let turn = (((Math.atan2(dx, -dy) / TAU - from) % 1) + 1) % 1;
+        if (turn > to - from + slack) {
+          if (turn < 1 - slack) return false;
+          turn = 0;
+        }
+        o.a = Math.min(1, turn / (to - from));
+        o.c = Math.min(1, 1 - (r / R - inner) / (1 - inner));
+        o.d = turn * TAU * mid;
+        return true;
+      };
+    }
+
+    /* Gelombangnya keluar dari pusat. */
+    case "disc":
+      return (x, y, o) => {
+        const dx = (2 * x + 1) / cols - 1;
+        const dy = (2 * y + 1) / rows - 1;
+        o.a = Math.min(1, Math.max(0, 0.5 + (dx + dy) / 2.83));
+        o.c = 0.5;
+        o.d = Math.hypot(dx, dy) * (cols / 2);
+        return true;
+      };
+
+    case "units": {
+      const { down, from, to } = shape;
+      const pitch = Math.max(2, Math.floor(rows / down));
+      return (x, y, o) => {
+        if (x % pitch === pitch - 1 || y % pitch === pitch - 1) return false; // celah satu sel
+        const row = Math.floor(y / pitch);
+        const i = Math.floor(x / pitch) * down + row;
+        if (row >= down || i < from || i >= to) return false;
+        o.a = (i - from + 0.5) / (to - from);
+        o.c = (row + 0.5) / down;
+        o.d = x - 0.8 * y;
         return true;
       };
     }

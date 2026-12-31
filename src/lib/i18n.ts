@@ -4,7 +4,7 @@ export type Lang = "id" | "en";
 const id = {
   siteName: "LPJ Ormawa IPB 2026",
   siteTitle: "Laporan Pertanggungjawaban Ormawa IPB University 2026",
-  owner: "Direktorat Kemahasiswaan IPB University",
+  owner: ["Direktorat Kemahasiswaan", "IPB University"],
   skip: "Lompat ke isi",
   chapters: "Daftar bab",
   sections: "Isi bab ini",
