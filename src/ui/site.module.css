@@ -16,22 +16,27 @@
 .open svg { flex: none; width: 10px; height: 6px; margin-left: 4px; fill: currentColor; shape-rendering: crispEdges; transition: rotate 0.2s ease; }
 .bar nav:has(:popover-open) .open svg { rotate: 180deg; }
 
-.list { position: fixed; inset: calc(var(--bar-top) + var(--bar) + 8px) calc(var(--edge) - var(--pad)) auto auto; width: min(440px, 100vw - 20px); margin: 0; padding: 8px 20px; border-radius: var(--radius); color: #fff; }
-.list li + li { border-top: 1px solid rgb(255 255 255 / 0.16); }
-.list li > * { display: grid; grid-template-columns: 2.25em minmax(0, 1fr) auto; align-items: baseline; padding-block: 11px; line-height: 1.35; color: rgb(255 255 255 / 0.82); text-decoration: none; }
+.list { position: fixed; inset: calc(var(--bar-top) + var(--bar) + 8px) calc(var(--edge) - var(--pad)) auto auto; width: max-content; max-width: calc(100vw - 20px); margin: 0; padding: 6px; border-radius: 12px; font-size: 0.875rem; color: #fff; }
+.list li > * { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; align-items: baseline; padding: 6px 10px; border-radius: 7px; line-height: 1.35; color: rgb(255 255 255 / 0.82); text-decoration: none; }
 .list b, .list a:hover, .list [aria-current] { color: #fff; }
-.list a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.list [aria-current] { font-weight: 600; }
+.list a:hover { background: rgb(255 255 255 / 0.12); }
+@media (pointer: coarse) { .list li > * { padding-block: 12px; } }
+.list [aria-current] { font-weight: 700; }
 .list .soon, .list .soon b, .languages .soon { color: rgb(255 255 255 / 0.7); }
 .soon small { font-size: 0.8125rem; }
+
+/* nama bab: Fraunces, seperti navigasi 2025 */
+.chapters { font: 600 1.0625rem/1 var(--figure); letter-spacing: -0.02em; }
+.row { min-width: 250px; font-size: 1rem; }
+.row small { font: 400 0.8125rem/1 var(--sans); letter-spacing: 0; }
 
 /* tempatnya cukup: daftar babnya berjajar di navigasi, bukan popover */
 @media (min-width: 900px) {
   .chapters .open { display: none; }
-  .row { position: static; display: flex; gap: clamp(2px, 1vw, 12px); width: auto; padding: 0; border: 0; background: none; backdrop-filter: none; box-shadow: none; overflow: visible; }
-  .row li + li { border: 0; }
+  .row { position: static; display: flex; gap: clamp(0px, 0.8vw, 10px); min-width: 0; padding: 0; border: 0; background: none; font-size: inherit; backdrop-filter: none; box-shadow: none; overflow: visible; }
   .row li > * { position: relative; display: flex; align-items: center; height: 44px; padding: 0 10px; }
   .row b { display: none; }
+  .row a:hover { background: none; }
   .row [aria-current]::after { content: ""; position: absolute; inset: auto 10px 7px; height: 2px; background: currentColor; }
 }
 

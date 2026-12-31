@@ -3,6 +3,7 @@ import { fonts } from "@/app/fonts";
 import type { Lang } from "@/lib/i18n";
 import { motionScript } from "@/lib/motion";
 import { themeCss } from "@/theme/css";
+import { AutoClose } from "@/ui/AutoClose";
 import { Landing } from "@/ui/Landing";
 import { Ready } from "@/ui/Ready";
 import { Tooltip } from "@/ui/Tooltip";
@@ -20,6 +21,7 @@ export const Document = ({ lang, children }: { lang: Lang; children: ReactNode }
       {children}
       <Tooltip />
       <Landing />
+      <AutoClose />
       <Ready />
     </body>
   </html>
