@@ -1,3 +1,5 @@
+@property --shown { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
 .box { container-type: inline-size; font-size: 0.875rem; line-height: 1.35; }
 
 /* --u = sisi satu kotak, kelipatan 2px supaya pas dengan sel dither */
@@ -48,13 +50,13 @@
 .total b { justify-self: end; font-size: 1.75rem; color: var(--ink); }
 .total > span:not(.name) { padding-right: 12px; color: var(--muted); }
 
-/* ---------- gerak masuk: kolom demi kolom ---------- */
+/* ---------- gerak masuk: kolom demi kolom, ngebut lalu melambat seperti bar. --shown bilangan bulat, jadi kotaknya tidak pernah terpotong ---------- */
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.squares, .change b) { visibility: hidden; }
-  :root[data-motion="flow"] [data-in] .squares { animation: fill calc(260ms + var(--cols) * 34ms) var(--wait, 0ms) steps(var(--cols)) backwards; }
+  :root[data-motion="flow"] [data-in] .squares { --shown: var(--cols); clip-path: inset(0 calc(100% - 100% * var(--shown) / var(--cols)) 0 0); animation: fill calc(0.8s + var(--cols) * 16ms) var(--wait, 0ms) var(--ease-grow) backwards; }
   :root[data-motion="flow"] [data-in] .change b { animation: show 0.3s calc(var(--wait, 0ms) + 300ms) backwards; }
 }
-@keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fill { from { --shown: 0; } }
 @keyframes show { from { opacity: 0; } }
 
 @container (max-width: 340px) {
