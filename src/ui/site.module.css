@@ -37,7 +37,6 @@
   .row li > * { position: relative; display: flex; align-items: center; height: 44px; padding: 0 10px; }
   .row b { display: none; }
   .row a:hover { background: none; }
-  .row [aria-current]::after { content: ""; position: absolute; inset: auto 10px 7px; height: 2px; background: currentColor; }
 }
 
 @media (max-width: 899px) { .row { inset: calc(var(--bar-top) + var(--bar) + 8px) auto auto 50%; translate: -50% 0; } }
