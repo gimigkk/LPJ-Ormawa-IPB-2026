@@ -13,7 +13,7 @@ const Squares = ({ parts, down, cols }: { parts: Piece[]; down: number; cols: nu
   <div className={css.squares} style={{ "--cols": cols, "--down": down }}>
     {parts.map((p) => (
       <div key={p.from} className={css.part}>
-        <Dither tone={p.tone} speed={p.speed} swell={0.12} spread={0.36} shape={{ type: "units", down, from: p.from, to: p.to }} wave={{ base: 0.4, along: 0.44, skew: -0.1, amp: 0 }} />
+        <Dither tone={p.tone} speed={p.speed} swell={0.17} spread={0.36} shape={{ type: "units", down, from: p.from, to: p.to }} wave={{ base: 0.46, along: 0.34, skew: -0.06, amp: 0 }} />
       </div>
     ))}
   </div>

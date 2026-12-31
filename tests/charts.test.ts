@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
 import { layoutDonut, sector } from "@/charts/donut.layout";
 import { layoutRange } from "@/charts/range.layout";
-import { layoutScatter } from "@/charts/scatter.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
 import { formatter } from "@/lib/format";
@@ -83,13 +82,6 @@ test("rentang tahu kalau arahnya terbalik", () => {
   const { rows, ticks } = layoutRange([{ name: "naik", from: 50, to: 100 }, { name: "turun", from: 75, to: 25 }], 4);
   expect(rows.map((r) => [r.from, r.to, r.back])).toEqual([[50, 100, false], [75, 25, true]]);
   expect(ticks).toHaveLength(5);
-});
-
-test("sebaran memakai domainnya sendiri di tiap sumbu", () => {
-  const axis = { label: "", ticks: [20], format: num };
-  const view = layoutScatter([{ name: "a", x: 20, y: 50 }], { ...axis, domain: [10, 30] }, { ...axis, domain: [0, 200] });
-  expect(view.dots[0]).toMatchObject({ x: 50, y: 25 });
-  expect(view.ticksX).toEqual([{ at: 50, text: "20" }]);
 });
 
 test("donut: juring menutup satu putaran, bentuknya berawal dari pusat", () => {

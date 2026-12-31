@@ -81,14 +81,18 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
     case "units": {
       const { down, from, to } = shape;
       const pitch = Math.max(2, Math.floor(rows / down));
+      const left = Math.floor(from / down) * pitch;
+      const wide = Math.ceil(to / down) * pitch - left;
       return (x, y, o) => {
         if (x % pitch === pitch - 1 || y % pitch === pitch - 1) return false; // celah satu sel
         const row = Math.floor(y / pitch);
         const i = Math.floor(x / pitch) * down + row;
         if (row >= down || i < from || i >= to) return false;
-        o.a = (i - from + 0.5) / (to - from);
+        // bidangnya tinggi, jadi muka gelombang yang lurus langsung kelihatan: dibengkokkan, dan bengkoknya berubah sepanjang jalan
+        const bend = 17 * Math.sin(TAU * (y / 88 + x / 260)) + 8 * Math.sin(TAU * (y / 41 - x / 170));
+        o.a = Math.min(1, Math.max(0, (x - left + bend) / wide));
         o.c = (row + 0.5) / down;
-        o.d = x - 0.8 * y;
+        o.d = x - 0.35 * y + 1.5 * bend;
         return true;
       };
     }

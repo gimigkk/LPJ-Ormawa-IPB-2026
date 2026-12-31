@@ -22,6 +22,9 @@
 .main > :not(i, .caption) { margin-top: 16px; }
 .main > .heading { padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
 .main > .heading + * { margin-top: 10px; }
+.main > .group + .group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.group { --names: 112px; } /* kolom nama sama lebar, jadi garis nolnya lurus antar-chart */
+.group > p { margin-bottom: 10px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
 .steps { counter-reset: step; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); }

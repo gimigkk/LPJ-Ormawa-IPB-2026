@@ -5,7 +5,6 @@
 .bar { --pad: min(24px, var(--gutter) - 10px); position: fixed; z-index: 20; inset: var(--bar-top) max(var(--gutter), (100% - var(--page)) / 2) auto; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 16px; height: var(--bar); color: #fff; }
 .bar::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); border-radius: var(--radius); transition: background-color 0.3s ease; }
 .bar[data-over]::before { background-color: color-mix(in srgb, var(--ink) 55%, transparent); }
-.bar > :last-child { grid-column: 3; justify-self: end; margin-right: -10px; }
 .bar :focus-visible, .list :focus-visible { outline-color: #fff; }
 .brand { justify-self: start; display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 0.875rem; line-height: 1.25; text-decoration: none; }
 .brand b { display: block; font-weight: 700; }
@@ -42,10 +41,10 @@
 .footer li > span { display: inline-block; padding-block: 4px; }
 
 @media (max-width: 640px) {
-  .bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
+  .bar { grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
   .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .brand { min-width: 44px; }
-  .sections { justify-self: center; max-width: 100%; }
+  .sections { justify-self: end; max-width: 100%; margin-right: -10px; }
   .footer { grid-template-columns: minmax(0, 1fr); margin-top: 72px; }
 }
 

@@ -35,11 +35,11 @@ src/
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
-                Scatter, Donut   hubungan dua angka, dan bagian dari keseluruhan
+                Donut            bagian dari keseluruhan
   dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         angka bergulir, tooltip, gerak masuk, navigasi
-  lib/        format angka, skala, teks antarmuka, setelan gerak
+  lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat
 ```
 
 Halamannya HTML biasa yang dibuat saat build, jadi teks dan angkanya tetap terbaca tanpa JavaScript.

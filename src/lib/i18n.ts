@@ -10,8 +10,6 @@ const id = {
   sections: "Isi bab ini",
   read: "Baca bab ini",
   soon: "Segera hadir",
-  motionOn: "Matikan animasi",
-  motionOff: "Nyalakan animasi",
   draft: "Pratinjau dari draft. Angka, teks, dan gambar belum final.",
   notFound: "Halaman ini tidak ada",
   goHome: "Ke beranda",

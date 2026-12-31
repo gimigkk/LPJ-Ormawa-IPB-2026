@@ -29,4 +29,6 @@ export const Panel = ({ number, title, note, foot, seed, children }: PanelProps)
 /* ---------- isi panel selain angka dan chart ---------- */
 export const PanelNote = ({ children }: { children: ReactNode }) => <p className={css.note}>{children}</p>;
 export const PanelHeading = ({ children }: { children: ReactNode }) => <p className={css.heading}>{children}</p>;
+/** Satu dari beberapa chart kecil dalam satu panel. */
+export const PanelGroup = ({ title, children }: { title: string; children: ReactNode }) => <div className={css.group}><p>{title}</p>{children}</div>;
 export const Steps = ({ items }: { items: string[] }) => <ol className={css.steps}>{items.map((text) => <li key={text}>{text}</li>)}</ol>;

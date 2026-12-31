@@ -142,10 +142,11 @@ const text = {
     panel: {
       number: "Panel 4",
       title: "Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah",
-      note: "13 dari 13 fakultas dan sekolah, dari pemetaan 151 pelapor (96,8%)",
-      x: "Jumlah Ormawa",
-      y: "Estimasi posisi",
-      names: { fahutan: "FAHUTAN", vokasi: "Sekolah Vokasi", fkg: "FKG" } as Record<string, string>,
+      note: "13 dari 13 fakultas dan sekolah tercakup di 151 Ormawa (96,8%). Tiga di antaranya:",
+      names: { fahutan: "FAHUTAN", vokasi: "Sekolah Vokasi", fkg: "FKG" },
+      groups: { ormawa: "Tersebar di berapa Ormawa", posisi: "Estimasi posisi kepengurusan" },
+      best: { ormawa: "terluas", posisi: "tertinggi" },
+      least: "terendah",
     },
     heading: "FAHUTAN Terluas dalam Sebaran, Vokasi Tertinggi dalam Estimasi",
     body: [

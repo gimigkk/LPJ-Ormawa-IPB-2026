@@ -16,7 +16,7 @@ const t = (ramp: string[], ink: string, solid = ramp[ramp.length - 2], on = "#ff
 
 const amber = t(["#fef3c7", "#fde68a", "#f59e0b", "#b45309", "#78350f"], "#854d0e", "#b45309");
 const yellow = t(["#fef9c3", "#fde047", "#facc15", "#ca8a04", "#a16207"], "#854d0e", "#eab308", "#0f172a");
-const sun = t(["#fef9c3", "#fde047", "#facc15", "#eab308"], "#854d0e", "#facc15", "#0f172a");
+const bronze = t(["#c2620a", "#9a4a0c", "#78350f", "#5a270b"], "#78350f", "#92400e");
 const sky = t(["#e0f0ff", "#a5caf4", "#5ba0e8", "#2b7bd3"], "#0a4ea0", "#5ba0e8", "#0f172a");
 const blue = t(["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"], "#071770", "#0066cc");
 
@@ -32,14 +32,14 @@ export const SHARED = {
 };
 
 /**
- * accent2: sorotan kedua, untuk dua hal yang sama-sama disorot di satu chart.
+ * accent2: sorotan kedua yang sekeluarga dengan accent, untuk dua hal yang sama-sama disorot dan berdampingan.
  * step1..step4: kategori berurut (jarang ke sering).
  * deep: latar tua panel dan banner, selalu aman untuk teks putih.
  * heat: heatmap; ujung mudanya cukup tua supaya angka putih terbaca (minimal 3:1).
  */
 export const THEMES = {
   blue: {
-    ink: "#071770", soft: "#eaf1fd", main: blue, accent: amber, accent2: sun,
+    ink: "#071770", soft: "#eaf1fd", main: blue, accent: amber, accent2: bronze,
     heat: t(["#468cd9", "#2474cc", "#0a56ab", "#0a3a82", "#071a5e"], "#0a3a82"),
     step1: t(["#eaf3fe", "#cfe3fb", "#a5caf4"], "#0a3a82", "#cfe3fb", "#071770"),
     step2: t(["#8bbdf0", "#5ba0e8", "#2b7bd3"], "#0a4ea0", "#1f6fc4"),
@@ -57,7 +57,7 @@ export const THEMES = {
     deep: t(["#064334", "#065040", "#07604a", "#0a7657"], "#ffffff"),
   },
   purple: {
-    ink: "#312e81", soft: "#f0effe", main: t(["#ede9fe", "#a596ec", "#6455d4", "#4338ca", "#312e81"], "#312e81", "#4338ca"), accent: amber, accent2: sun,
+    ink: "#312e81", soft: "#f0effe", main: t(["#ede9fe", "#a596ec", "#6455d4", "#4338ca", "#312e81"], "#312e81", "#4338ca"), accent: amber, accent2: bronze,
     heat: t(["#cb7610", "#ad5673", "#7748bd", "#4338ca", "#2b2875"], "#312e81"),
     step1: t(["#ede9fe", "#ddd6fe", "#c4b5fd"], "#4338ca", "#ddd6fe", "#312e81"),
     step2: t(["#9b8ae0", "#7c6ae6", "#5842bd"], "#5842bd", "#7361d6"),

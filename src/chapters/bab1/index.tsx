@@ -3,7 +3,7 @@ import { karakter } from "@/assets/karakter";
 import { Closer } from "@/blocks/Closer";
 import { Figure } from "@/blocks/Figure";
 import { Opener, Summary } from "@/blocks/Opener";
-import { Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
 import { Column, Columns, Prose, Quote, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
@@ -11,7 +11,6 @@ import { BarTable } from "@/charts/BarTable";
 import { Donut } from "@/charts/Donut";
 import { Legend } from "@/charts/Legend";
 import { Range } from "@/charts/Range";
-import { Scatter } from "@/charts/Scatter";
 import { Changes, Units } from "@/charts/Units";
 import { formatter } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
@@ -25,8 +24,8 @@ const texts: Partial<Record<Lang, Text>> = { id };
 const head = ({ number, title, headline, note }: HeaderProps) => ({ number, title, headline, note });
 const caption = ({ number, title, note }: { number: string; title: string; note?: string }) => ({ number, title, note });
 const find = (name: string) => klaster.find((k) => k.name === name)!;
-/** Klaster prioritas pendampingan (paling banyak separuhnya melapor) selalu keemasan: OMDA tua, Komunitas terang. */
-const gold = (k: { name: string; lapor: number; total: number }) => k.lapor / k.total <= 0.5 && (k.name === "OMDA" ? "accent" : "accent2");
+/** Prioritas pendampingan: paling banyak separuhnya melapor. */
+const priority = (k: { lapor: number; total: number }) => k.lapor / k.total <= 0.5;
 const legend = (names: string[], ...tones: string[]) => names.map((name, i) => ({ name, tone: tones[i] }));
 
 /** Susunan Bab 1, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts. */
@@ -228,15 +227,22 @@ function Bab1({ lang }: { lang: Lang }) {
           <Column>
             <Prose>{t.fakultas.intro}</Prose>
             <Panel {...caption(t.fakultas.panel)}>
-              <Scatter
-                label={t.fakultas.panel.title}
-                data={fakultas.filter((d) => d.ormawa > 4).map((d) => ({ id: d.id, name: t.fakultas.names[d.id], x: d.ormawa, y: d.posisi }))}
-                x={{ label: t.fakultas.panel.x, ticks: [30, 40, 50, 60, 70], domain: [26, 80], format: num }}
-                y={{ label: t.fakultas.panel.y, ticks: [0, 500, 1000, 1500], domain: [0, 1800], format: num }}
-                hot={(d) => d.id === "vokasi"}
-                name={(d) => (d.id in t.fakultas.panel.names ? { text: t.fakultas.panel.names[d.id], side: d.id === "vokasi" ? "left" : "right" } : undefined)}
-                tip={(d) => t.fakultas.figure.tip(d.x, num(d.y))}
-              />
+              {([["ormawa", "fahutan"], ["posisi", "vokasi"]] as const).map(([key, best]) => (
+                <PanelGroup key={key} title={t.fakultas.panel.groups[key]}>
+                  <Bars
+                    label={t.fakultas.panel.groups[key]}
+                    data={(["fahutan", "vokasi", "fkg"] as const).map((id) => ({ ...fakultas.find((d) => d.id === id)!, name: t.fakultas.panel.names[id] }))}
+                    value={key}
+                    thickness={22}
+                    gap={8}
+                    hot={(d) => d.id === best}
+                    gain={(d) => (d.id === best ? { text: t.fakultas.panel.best[key], tone: "accent" } : undefined)}
+                    note={(d) => (d.id === "fkg" ? t.fakultas.panel.least : "")}
+                    format={num}
+                    tip={(d) => [t.fakultas.names[d.id], ...t.fakultas.figure.tip(d.ormawa, num(d.posisi))]}
+                  />
+                </PanelGroup>
+              ))}
             </Panel>
           </Column>
           <Column>
@@ -349,7 +355,7 @@ function Bab1({ lang }: { lang: Lang }) {
         </Columns>
 
         <Subheading>{cakupan.heading1}</Subheading>
-        <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent accent2")}>
+        <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent")}>
           <Bars
             label={cakupan.figure.title}
             data={klaster.map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
@@ -357,7 +363,7 @@ function Bab1({ lang }: { lang: Lang }) {
             trackTo={100}
             axis={4}
             axisLabel={cakupan.figure.axis}
-            hot={gold}
+            hot={priority}
             format={(v) => pct(v)}
             axisFormat={(v) => pct(v, 0)}
             note={(d) => `(${d.lapor}/${d.total})`}
@@ -373,8 +379,8 @@ function Bab1({ lang }: { lang: Lang }) {
               side
               down={4}
               data={[
-                { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent2" },
-                { name: "OMDA", n: omda.total - omda.lapor, tone: "accent" },
+                { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent" },
+                { name: "OMDA", n: omda.total - omda.lapor, tone: "accent2" },
               ].concat({ name: cakupan.panel10.other, n: belum - sum([komunitas, omda].map((k) => k.total - k.lapor)), tone: "mute" })
                 .map(({ name, n, tone }) => ({ name, value: num(n), note: share(n, belum), parts: [{ n, tone }], tip: cakupan.panel10.tip(n, share(n, belum)) }))}
             />
@@ -399,7 +405,7 @@ function Bab1({ lang }: { lang: Lang }) {
               thickness={18}
               gap={14}
               data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
-              hot={gold}
+              hot={priority}
               format={(v) => pct(v)}
               rail={(d) => cakupan.panel11.rail[d.name]}
               tip={(d) => cakupan.figure.tip(d.lapor, d.total)}
