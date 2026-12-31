@@ -33,7 +33,7 @@ src/
   charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
                 Bars, BarTable   besar kecilnya nilai
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
-                Bridge           asal selisih dua jumlah
+                Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Scatter, Donut   hubungan dua angka, dan bagian dari keseluruhan
   dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar)

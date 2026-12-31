@@ -36,7 +36,9 @@ const text = {
     panel: {
       number: "Panel 1",
       title: "Dinamika Jumlah Ormawa Tahun 2025–2026",
-      note: "Asal tambahan 16 Ormawa. Satu kotak = satu Ormawa",
+      note: "Klaster yang bertambah dan berkurang. Satu kotak = satu Ormawa",
+      total: "Total",
+      span: (from: number, to: number) => `${from} jadi ${to} Ormawa`,
       tip: (n: number, diff: string) => [n > 0 ? `Bertambah ${n} Ormawa` : `Berkurang ${-n} Ormawa`, `${diff} dibanding 2025`],
     },
     heading: "Pertambahan Jumlah, Perluasan Ruang Berorganisasi",

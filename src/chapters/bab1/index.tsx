@@ -12,7 +12,7 @@ import { Donut } from "@/charts/Donut";
 import { Legend } from "@/charts/Legend";
 import { Range } from "@/charts/Range";
 import { Scatter } from "@/charts/Scatter";
-import { Bridge, Units } from "@/charts/Units";
+import { Changes, Units } from "@/charts/Units";
 import { formatter } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import { sum } from "@/lib/scale";
@@ -92,12 +92,10 @@ function Bab1({ lang }: { lang: Lang }) {
           <Column>
             <Prose>{jumlah.intro}</Prose>
             <Panel {...caption(jumlah.panel)}>
-              <Bridge
+              <Changes
                 label={jumlah.panel.title}
-                from={{ name: tahun[1].name, value: tahun[1].total }}
-                to={{ name: tahun[2].name, value: tahun[2].total }}
-                steps={perubahan}
-                format={num}
+                data={perubahan}
+                total={{ name: jumlah.panel.total, note: jumlah.panel.span(tahun[1].total, tahun[2].total) }}
                 signed={signed}
                 tip={(d) => jumlah.panel.tip(d.delta, signed(d.delta))}
               />

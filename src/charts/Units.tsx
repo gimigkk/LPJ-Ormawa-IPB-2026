@@ -3,7 +3,7 @@ import { wait } from "@/lib/scale";
 import { mark } from "@/ui/mark";
 import { Num } from "@/ui/Num";
 import { Reveal } from "@/ui/Reveal";
-import { layoutBridge, layoutUnits, type BridgeStep, type UnitItem } from "./units.layout";
+import { layoutChanges, layoutUnits, type Change, type UnitItem } from "./units.layout";
 import css from "./units.module.css";
 
 type Piece = { from: number; to: number; tone: string; speed: number };
@@ -52,36 +52,33 @@ export function Units({ label, data, down, side }: UnitsProps) {
   );
 }
 
-export type BridgeProps = {
+export type ChangesProps = {
   label: string;
-  /** Jumlah awal dan akhir, dengan nama tahunnya. */
-  from: { name: string; value: number };
-  to: { name: string; value: number };
-  steps: BridgeStep[];
-  format: (v: number) => string;
+  data: Change[];
+  /** Baris penjumlahan di bawah. */
+  total: { name: string; note: string };
   signed: (v: number) => string;
-  tip: (s: BridgeStep) => string[];
+  tip: (d: Change) => string[];
 };
 
-/** Tangga: dari mana selisih dua jumlah berasal. Tiap anak tangga mulai di ujung yang sebelumnya. */
-export function Bridge({ label, from, to, steps, format, signed, tip }: BridgeProps) {
-  const view = layoutBridge(from.value, steps);
+/** Siapa bertambah dan siapa berkurang, dijumlah di bawah seperti struk. Yang turun mengarah ke kiri garis nol. */
+export function Changes({ label, data, total, signed, tip }: ChangesProps) {
+  const view = layoutChanges(data);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.bridge} style={{ "--across": view.span + 2, "--n": steps.length }}>
-        <i className={css.guide} style={{ "--at": view.from }} />
-        <i className={css.guide} style={{ "--at": view.to }} />
-        <p className={css.end}><span className={css.name}>{from.name}</span><b style={{ "--at": view.from }}>{format(from.value)}</b></p>
-        {view.steps.map((s, i) => (
-          <div key={s.name} className={css.step} data-down={s.delta < 0 || undefined} style={{ "--wait": `${i * 160}ms` }} {...mark(s.name, tip(s), i === 0)}>
-            <span className={css.name}>{s.name}</span>
-            <div className={css.run} style={{ "--at": s.start }}>
-              <Squares parts={[{ from: 0, to: s.n, tone: s.delta < 0 ? "accent" : "main", speed: s.speed }]} down={1} cols={s.n} />
-              <b>{signed(s.delta)}</b>
+      <div className={css.changes} style={{ "--across": view.left + view.right, "--zero": view.left }}>
+        {view.rows.map((d, i) => (
+          <div key={d.name} className={css.change} data-down={d.delta < 0 || undefined} style={{ "--wait": `${wait(i, data.length)}ms` }} {...mark(d.name, tip(d), i === 0)}>
+            <span className={css.name}>{d.name}</span>
+            <div className={css.run}>
+              <div style={{ marginLeft: `calc(var(--u) * ${d.start})` }}>
+                <Squares parts={[{ from: 0, to: d.n, tone: d.delta < 0 ? "accent" : "main", speed: d.speed }]} down={1} cols={d.n} />
+              </div>
             </div>
+            <b>{signed(d.delta)}</b>
           </div>
         ))}
-        <p className={css.end}><span className={css.name}>{to.name}</span><b style={{ "--at": view.to }}><Num>{format(to.value)}</Num></b></p>
+        <p className={css.total}><span className={css.name}>{total.name}</span><span>{total.note}</span><b><Num>{signed(view.total)}</Num></b></p>
       </div>
     </Reveal>
   );

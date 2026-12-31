@@ -23,18 +23,16 @@ export function layoutUnits(data: UnitItem[], down: number) {
   });
 }
 
-export type BridgeStep = { name: string; delta: number };
+export type Change = { name: string; delta: number };
 
-/** Tangga dari satu jumlah ke jumlah lain. `start` dan `n` dalam satuan, dihitung dari titik terendah. */
-export function layoutBridge(from: number, steps: BridgeStep[]) {
-  const totals = [from];
-  for (const s of steps) totals.push(totals[totals.length - 1] + s.delta);
-  const low = Math.min(...totals);
-  const speed = pacer(steps.map((s) => Math.abs(s.delta)));
+/** Naik dan turun dari satu garis nol. `left` dan `right` = ruang yang dibutuhkan di tiap sisinya, dalam kotak. */
+export function layoutChanges(data: Change[]) {
+  const speed = pacer(data.map((d) => Math.abs(d.delta)));
+  const left = Math.max(0, ...data.map((d) => -d.delta));
   return {
-    span: Math.max(...totals) - low,
-    from: from - low,
-    to: from + sum(steps.map((s) => s.delta)) - low,
-    steps: steps.map((s, i) => ({ ...s, start: Math.min(totals[i], totals[i + 1]) - low, n: Math.abs(s.delta), speed: speed(Math.abs(s.delta)) })),
+    left,
+    right: Math.max(0, ...data.map((d) => d.delta)),
+    total: sum(data.map((d) => d.delta)),
+    rows: data.map((d) => ({ ...d, n: Math.abs(d.delta), start: d.delta < 0 ? left + d.delta : left, speed: speed(Math.abs(d.delta)) })),
   };
 }

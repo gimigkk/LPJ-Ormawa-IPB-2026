@@ -4,7 +4,7 @@ import { layoutDonut, sector } from "@/charts/donut.layout";
 import { layoutRange } from "@/charts/range.layout";
 import { layoutScatter } from "@/charts/scatter.layout";
 import { layoutTable } from "@/charts/table.layout";
-import { layoutBridge, layoutUnits } from "@/charts/units.layout";
+import { layoutChanges, layoutUnits } from "@/charts/units.layout";
 import { formatter } from "@/lib/format";
 import { niceTicks, pacer, wait } from "@/lib/scale";
 
@@ -73,10 +73,10 @@ test("kelompok kotak: bagiannya menyambung, kolom dibulatkan ke atas", () => {
   expect(d.cols).toBe(16);
 });
 
-test("tangga: tiap langkah mulai di ujung yang sebelumnya, juga saat turun", () => {
-  const view = layoutBridge(184, [{ name: "a", delta: 18 }, { name: "b", delta: -1 }, { name: "c", delta: -1 }]);
-  expect(view).toMatchObject({ span: 18, from: 0, to: 16 });
-  expect(view.steps.map((s) => [s.start, s.n])).toEqual([[0, 18], [17, 1], [16, 1]]);
+test("naik ke kanan garis nol, turun ke kirinya, dan totalnya pas", () => {
+  const view = layoutChanges([{ name: "a", delta: 9 }, { name: "b", delta: -2 }, { name: "c", delta: -1 }]);
+  expect(view).toMatchObject({ left: 2, right: 9, total: 6 });
+  expect(view.rows.map((d) => [d.start, d.n])).toEqual([[2, 9], [0, 2], [1, 1]]);
 });
 
 test("rentang tahu kalau arahnya terbalik", () => {
