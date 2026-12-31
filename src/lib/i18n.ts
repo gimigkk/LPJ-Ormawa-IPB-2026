@@ -8,6 +8,8 @@ const id = {
   skip: "Lompat ke isi",
   chapters: "Daftar bab",
   sections: "Isi bab ini",
+  section: "Subbab",
+  language: "Bahasa",
   read: "Baca bab ini",
   soon: "Segera hadir",
   draft: "Pratinjau dari draft. Angka, teks, dan gambar belum final.",
@@ -21,5 +23,7 @@ export type Dict = typeof id;
 const dictionaries: Partial<Record<Lang, Dict>> = { id };
 
 export const dict = (lang: Lang): Dict => dictionaries[lang] ?? id;
+/** Pilihan di navigasi. Yang belum ada isinya tampil redup, dan jadi tautan sendiri begitu kamusnya diisi. */
+export const languages = ([["id", "Indonesia"], ["en", "English"]] as const).map(([code, name]) => ({ code, name, ready: code in dictionaries }));
 /** Alamat dalam bahasa itu: Indonesia di akar, bahasa lain berawalan. */
 export const path = (lang: Lang, slug = "") => `${lang === "id" ? "" : `/${lang}`}/${slug}`;

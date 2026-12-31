@@ -1,20 +1,29 @@
 import Link from "next/link";
+import type { Chapter } from "@/chapters";
 import { dict, path, type Lang } from "@/lib/i18n";
+import { ChapterNav } from "./ChapterNav";
 import { Glass } from "./Glass";
+import { LanguageNav } from "./LanguageNav";
 import { Logo } from "./Logo";
+import { anchor } from "./rich";
 import { SectionNav } from "./SectionNav";
 import css from "./site.module.css";
 
-/** Navigasi kaca yang mengambang di atas halaman. Di halaman bab, tengahnya berisi daftar subbab. */
-export function SiteHeader({ lang, sections }: { lang: Lang; sections?: { id: string; number: string; title: string }[] }) {
+/** Navigasi kaca yang mengambang di atas halaman: bab di tengah, subbab dan bahasa di pojok kanan. */
+export function SiteHeader({ lang, chapter }: { lang: Lang; chapter?: Chapter }) {
   const t = dict(lang);
+  const sections = chapter?.module?.sections(lang).map((s) => ({ ...s, id: anchor(s.number) }));
   return (
     <Glass className={css.bar}>
       <Link href={path(lang)} className={css.brand} title={t.siteName}>
         <Logo className={css.logo} />
         <span>{t.owner[0]} <b>{t.owner[1]}</b></span>
       </Link>
-      {sections && <SectionNav label={t.sections} items={sections} />}
+      <ChapterNav lang={lang} current={chapter?.number} />
+      <div className={css.corner}>
+        {sections && <SectionNav label={t.sections} name={t.section} items={sections} />}
+        <LanguageNav lang={lang} slugs={chapter?.slug} />
+      </div>
     </Glass>
   );
 }

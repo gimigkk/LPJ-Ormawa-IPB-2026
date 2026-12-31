@@ -7,6 +7,8 @@ export type Chapter = {
   number: number;
   slug: Record<Lang, string>;
   title: Record<Lang, string>;
+  /** Nama pendek untuk navigasi atas. */
+  short: Record<Lang, string>;
   theme: ThemeName;
   /** Kosong = belum ada drafnya: halamannya tidak dibuat dan judulnya di footer belum jadi tautan. */
   module?: ChapterModule;
@@ -18,26 +20,31 @@ export const chapters: Chapter[] = [
     number: 1, theme: "blue", module: bab1,
     slug: { id: "lanskap", en: "landscape" },
     title: { id: "Lanskap dan Dinamika Ormawa", en: "Landscape and Dynamics" },
+    short: { id: "Lanskap", en: "Landscape" },
   },
   {
     number: 2, theme: "green",
     slug: { id: "capaian", en: "achievements" },
     title: { id: "Aksi, Capaian, dan Jangkauan", en: "Action, Achievement, and Reach" },
+    short: { id: "Capaian", en: "Achievements" },
   },
   {
     number: 3, theme: "purple",
     slug: { id: "kolaborasi", en: "collaboration" },
     title: { id: "Ruang Kolaborasi", en: "Collaboration" },
+    short: { id: "Kolaborasi", en: "Collaboration" },
   },
   {
     number: 4, theme: "gold",
     slug: { id: "refleksi", en: "reflection" },
     title: { id: "Refleksi Kinerja", en: "Reflection" },
+    short: { id: "Refleksi", en: "Reflection" },
   },
   {
     number: 5, theme: "maroon",
     slug: { id: "prestasi", en: "flagship" },
     title: { id: "Jejak Prestasi dan Program Unggulan", en: "Flagship Programmes" },
+    short: { id: "Prestasi", en: "Flagship" },
   },
 ];
 

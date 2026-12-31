@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Chevron } from "./Chevron";
 import css from "./site.module.css";
 
 type Item = { id: string; number: string; title: string };
 
-/** Subbab yang sedang dibaca, di tengah navigasi atas. Diklik: daftar semua subbab. */
-export function SectionNav({ label, items }: { label: string; items: Item[] }) {
+/** Nomor subbab yang sedang dibaca, di pojok navigasi atas. Diklik: daftar semua subbab. */
+export function SectionNav({ label, name, items }: { label: string; name: string; items: Item[] }) {
   const [at, setAt] = useState(-1);
-  const list = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const ids = items.map((it) => it.id).join();
 
   useEffect(() => {
@@ -30,21 +31,18 @@ export function SectionNav({ label, items }: { label: string; items: Item[] }) {
   const now = items[at];
   return (
     <nav className={css.sections} aria-label={label}>
-      <button type="button" className={css.now} popoverTarget="daftar-subbab">
-        <span key={at}>{now ? <><b>{now.number}</b> {now.title}</> : label}</span>
-        <svg viewBox="0 0 10 6" aria-hidden><path d="M0 0h2v2h2v2h2V2h2V0h2v2H8v2H6v2H4V4H2V2H0z" /></svg>
+      <button type="button" className={css.open} popoverTarget="daftar-subbab" title={now?.title}>
+        <span className={now && css.word}>{name}</span>{now && <b key={at}>{now.number}</b>}<Chevron />
       </button>
-      <div ref={list} id="daftar-subbab" popover="auto" className={css.list}>
-        <ol>
-          {items.map((it, i) => (
-            <li key={it.id}>
-              <a href={`#${it.id}`} aria-current={i === at ? "location" : undefined} onClick={() => list.current?.hidePopover()}>
-                <b>{it.number}</b> <span>{it.title}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol ref={list} id="daftar-subbab" popover="auto" className={css.list}>
+        {items.map((it, i) => (
+          <li key={it.id}>
+            <a href={`#${it.id}`} aria-current={i === at ? "location" : undefined} onClick={() => list.current?.hidePopover()}>
+              <b>{it.number}</b> <span>{it.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </nav>
   );
 }
