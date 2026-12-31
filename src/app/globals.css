@@ -19,6 +19,11 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-top) + var(--bar) + 20px); background: var(--paper); }
 :root[data-motion="flow"] { scroll-behavior: smooth; }
+/* scrollbar aslinya makan tempat; gantinya site/Scrollbar. Tanpa JavaScript, atau kalau skripnya gagal, yang asli tetap ada */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-motion]:not([data-plain]) { scrollbar-width: none; }
+  :root[data-motion]:not([data-plain])::-webkit-scrollbar { display: none; }
+}
 body { margin: 0; font: 400 1rem/1.6 var(--sans); color: var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }

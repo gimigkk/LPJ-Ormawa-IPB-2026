@@ -5,6 +5,8 @@ import { motionScript } from "@/lib/motion";
 import { AutoClose } from "@/site/AutoClose";
 import { Landing } from "@/site/Landing";
 import { Ready } from "@/site/Ready";
+import { Scrollbar } from "@/site/Scrollbar";
+import { SmoothScroll } from "@/site/SmoothScroll";
 import { themeCss } from "@/theme/css";
 import { Tooltip } from "@/ui/Tooltip";
 import "@/app/globals.css";
@@ -22,6 +24,8 @@ export const Document = ({ lang, children }: { lang: Lang; children: ReactNode }
       <Tooltip />
       <Landing />
       <AutoClose />
+      <Scrollbar />
+      <SmoothScroll />
       <Ready />
     </body>
   </html>

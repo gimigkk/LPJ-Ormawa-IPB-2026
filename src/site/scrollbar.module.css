@@ -1,0 +1,7 @@
+/* yang terlihat cuma garisnya; bidang tangkapnya lebih lebar supaya gampang ditarik */
+.thumb { position: fixed; z-index: 40; top: 4px; right: 0; width: 14px; opacity: 0; touch-action: none; transition: opacity 0.35s ease; }
+.thumb::before { content: ""; position: absolute; inset: 0 3px 0 auto; width: 4px; border-radius: 4px; background: color-mix(in srgb, var(--mute-solid) 75%, transparent); transition: width 0.15s ease, background-color 0.15s ease; }
+.thumb[data-on] { opacity: 1; transition-duration: 0.1s; }
+.thumb:is(:hover, [data-held])::before { width: 7px; background: var(--mute-solid); }
+
+@media print, not ((hover: hover) and (pointer: fine)) { .thumb { display: none; } }

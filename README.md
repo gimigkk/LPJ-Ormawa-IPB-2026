@@ -41,7 +41,8 @@ src/
               Backdrop (ilustrasi bab jadi latar abu-abu; diam)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         alat kecil untuk isi: angka bergulir, tooltip, gerak masuk, teks bertanda
-  site/       navigasi, footer, dan perilaku halaman (tempat mendarat tautan, daftar yang menutup sendiri)
+  site/       navigasi, footer, dan perilaku halaman (gulir lembut, scrollbar tipis,
+              tempat mendarat tautan, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh
   assets/     bab (ilustrasi pembuka), foto, karakter, logo, font
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat
