@@ -31,7 +31,7 @@ test("gelombang mengubah gambar, dan kembali sama setelah satu putaran", () => {
 });
 
 test("latar yang memudar menyisakan sel kosong; lipatan mengisi penuh", () => {
-  for (const type of ["mist", "cloud", "crumble"] as const) {
+  for (const type of ["mist", "cloud"] as const) {
     const { tex } = draw({ type });
     expect(tex.index.length, type).toBeGreaterThan(0);
     expect(tex.index.length, type).toBeLessThan(80 * 40);

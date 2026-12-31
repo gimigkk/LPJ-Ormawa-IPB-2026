@@ -17,11 +17,11 @@ export type FigureProps = {
   children: ReactNode;
 };
 
-/** Kartu gambar utama: pita judul, satu chart, lalu legenda dan sumber. */
+/** Kartu gambar utama: judul, satu chart, lalu legenda dan sumber. */
 export const Figure = ({ number, title, note, legend, source, bare, children }: FigureProps) => (
   <figure id={anchor(number)} className={css.figure} data-bare={bare || undefined}>
     <Mist className={css.figureMist} />
-    <Caption ribbon number={number} title={title} note={note} />
+    <Caption as="figcaption" number={number} title={title} note={note} />
     <div className={css.chart}>{children}</div>
     {(legend || source) && (
       <div className={css.foot}>

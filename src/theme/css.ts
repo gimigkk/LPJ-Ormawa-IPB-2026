@@ -16,7 +16,7 @@ export function themeCss() {
       `--mist-ramp:transparent,${step1.ramp[0]},${step1.ramp[1]};`,
       `--sky-ramp:transparent,${main.ramp[1]},${step1.ramp[2]};`,
       `--veil-ramp:${ink},transparent;`,
-      `--soft-ramp:${soft};--edge:color-mix(in srgb,${ink} 14%,#fff);`,
+      `--edge:color-mix(in srgb,${ink} 14%,#fff);`,
     ].join(""));
   });
   return [block(":root", `${shared}`), ...themes].join("\n");

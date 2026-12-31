@@ -4,9 +4,9 @@
 .brand { flex: none; padding-block: 10px; font-weight: 600; font-size: 0.9375rem; color: var(--ink); text-decoration: none; }
 
 .sections { position: relative; display: flex; gap: 2px; min-width: 0; margin-inline: auto; overflow-x: auto; scrollbar-width: none; }
-.sections a { flex: none; display: grid; place-items: center; min-width: 44px; height: 40px; padding-inline: 10px; border-radius: 10px; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); text-decoration: none; }
-.sections a:hover { background: var(--soft); color: var(--ink); }
-.sections [aria-current] { background: var(--soft); color: var(--ink); font-weight: 650; }
+.sections a { flex: none; display: grid; place-items: center; min-width: 44px; height: 40px; padding-inline: 10px; border-block: 2px solid transparent; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); text-decoration: none; }
+.sections a:hover { color: var(--ink); }
+.sections [aria-current] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
 .sections a:focus-visible { outline-offset: -2px; }
 
 .footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 80px); max-width: calc(var(--page) + var(--gutter) * 2); margin: 96px auto 0; padding: 40px var(--gutter) 56px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }

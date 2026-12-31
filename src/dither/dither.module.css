@@ -5,7 +5,6 @@
 .dune { inset: 0; background: linear-gradient(100deg, var(--deep-ramp)); }
 .mist { top: 0; right: 0; width: min(56%, 260px); height: min(70%, 150px); }
 .sky { top: 0; bottom: 0; right: 0; width: 38%; }
-.crumble { top: 0; bottom: 0; left: 100%; width: 72px; }
 .veil, .cloud { inset: 0; }
 
 /* sampai kanvasnya digambar, tirainya tertutup penuh, supaya gambarnya tidak berkedip dulu */

@@ -20,8 +20,7 @@ export type Shape =
   | { type: "bar"; dir?: "right" | "up" | "down"; start?: number }
   | { type: "mist" }
   | { type: "cloud" }
-  | { type: "dune"; seed?: number }
-  | { type: "crumble" };
+  | { type: "dune"; seed?: number };
 
 /** Bentuk = (cols, rows) => (x, y, o) => apakah sel ini diisi. */
 function probe(shape: Shape, cols: number, rows: number): Probe {
@@ -78,14 +77,6 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
         return true;
       };
     }
-
-    /* Pita yang ujung kanannya pecah jadi balok-balok. */
-    case "crumble":
-      return (x, y, o) => {
-        const luck = Math.sin((x >> 1) * 12.9898 + y * 78.233) * 43758.5453;
-        o.a = o.c = o.d = 0;
-        return luck - Math.floor(luck) > ((x >> 1) + 0.6) / (cols / 2);
-      };
   }
 }
 

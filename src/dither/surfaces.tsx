@@ -20,9 +20,6 @@ export const Mist = ({ className }: Extra) => surface("mist", className, { tone:
 /** Balok-balok besar di ujung kanan tab subbab. */
 export const Sky = ({ className }: Extra) => surface("sky", className, { tone: "sky", shape: { type: "mist" }, wave: { ...FLAT, along: 1.25 }, spread: 0.9, cell: 5 });
 
-/** Ujung pita keterangan yang pecah jadi balok. */
-export const Crumble = ({ className }: Extra) => surface("crumble", className, { tone: "soft", shape: { type: "crumble" }, cell: 6 });
-
 /** Bagian bawah gambar yang larut jadi piksel ke warna --ink di bawahnya. Tepinya pasang surut pelan. */
 export const Veil = ({ className }: Extra) =>
   surface("veil", className, {

@@ -9,7 +9,8 @@
 .figure[data-bare] { border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; background: none; }
 .figure > * { position: relative; }
 .figureMist { position: absolute !important; width: min(50%, 420px); height: min(46%, 210px); }
-.ribbon { width: fit-content; max-width: calc(100% - 72px); padding: 9px 12px 10px 14px; border-radius: 10px 0 0 10px; background: var(--soft); font-size: 1.125rem; }
+.figure > .caption { max-width: 34em; font-size: 1.25rem; letter-spacing: -0.01em; }
+.figure > .caption small { margin-top: 4px; font-size: 0.875rem; letter-spacing: 0; }
 .chart { margin-top: 24px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
 .source { margin-left: auto; font-size: 0.75rem; }
@@ -27,8 +28,7 @@
 .steps li::before { content: counter(step, decimal-leading-zero); font-weight: 600; color: var(--main-solid); font-variant-numeric: tabular-nums; }
 
 @container figure (max-width: 460px) {
-  .ribbon { max-width: calc(100% - 36px); font-size: 1rem; }
-  .crumble { width: 40px; }
+  .figure > .caption { font-size: 1.125rem; }
   .source { margin-left: 0; }
 }
 @media (max-width: 520px) {
