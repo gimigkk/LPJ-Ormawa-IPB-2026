@@ -30,6 +30,8 @@
   .title { grid-column: 1 / -1; }
   .draft { max-width: none; margin-top: 6px; }
 }
+/* bertiga tidak muat sebaris: hak ciptanya turun */
+@media (max-width: 899px) { .base p { order: 1; width: 100%; padding-bottom: 12px; font-size: 0.8125rem; } }
 @media (max-width: 760px) {
   .footer { margin-top: 72px; padding-top: 32px; }
   .name { font-size: 2.25rem; }
@@ -37,7 +39,6 @@
   .body address span { display: inline; }
   .body ul { display: flex; flex-wrap: wrap; column-gap: 20px; }
   .base { margin-top: 20px; }
-  .base p { order: 1; width: 100%; padding-bottom: 12px; font-size: 0.8125rem; }
 }
 @media (pointer: coarse) { .body li > * { padding-block: 4px; } }
 @media print { .footer { color: var(--ink); } }
