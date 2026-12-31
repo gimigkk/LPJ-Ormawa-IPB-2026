@@ -421,7 +421,7 @@ function Bab1({ lang }: { lang: Lang }) {
 
       <Gallery
         {...t.potret}
-        photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...t.potret.photos[k], src: foto[k] }))}
+        photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...t.potret.photos[k], ...foto[k] }))}
       />
 
       <Closer
