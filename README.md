@@ -50,8 +50,9 @@ Yang jalan di browser cuma dither, tooltip, penanda gerak masuk, dan navigasi.
 **Mengubah kata atau angka.** Kata di `chapters/bab1/text.id.ts`, angka di `chapters/bab1/data.ts`.
 Di naskah, `**tebal**` jadi tebal, dan "Gambar 1" atau "Panel 2" otomatis jadi tautan.
 
-**Menata teks dan panel.** `Flow` mengalirkan teks ke dua kolom sampai seimbang; taruh panelnya paling akhir.
-`Columns` untuk dua hal berdampingan; panel terbawah meregang supaya rata. Jangan menata kolom dengan tinggi tetap.
+**Menata teks dan panel.** Panel selalu setinggi isinya, jangan pernah diregangkan. `Flow` mengalirkan teks ke dua
+kolom sampai seimbang; taruh panelnya paling akhir. `Pair` cuma untuk dua kartu yang isinya memang sama tinggi.
+Di bawah 1080px semuanya satu kolom.
 
 **Menambah bab.** Salin folder `chapters/bab1`, ganti isinya, lalu isi `module` bab itu di `chapters/index.ts`.
 Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.

@@ -1,8 +1,8 @@
 .box { container-type: inline-size; font-size: 0.875rem; line-height: 1.35; }
 
 /* --u = sisi satu kotak, kelipatan 2px supaya pas dengan sel dither */
-.units { --across: var(--wide); --tail: var(--wide-tail); --u: calc((100cqi - var(--tail)) / var(--across)); }
-@supports (width: round(down, 1px, 1px)) { .units { --u: round(down, (100cqi - var(--tail)) / var(--across), 2px); } }
+.units { --across: var(--wide); --tail: var(--wide-tail); --u: min(28px, (100cqi - var(--tail)) / var(--across)); }
+@supports (width: round(down, 1px, 1px)) { .units { --u: min(28px, round(down, (100cqi - var(--tail)) / var(--across), 2px)); } }
 @container (max-width: 640px) { .units { --across: var(--narrow); --tail: var(--narrow-tail); } }
 
 .squares { position: relative; flex: none; width: calc(var(--u) * var(--cols)); height: calc(var(--u) * var(--down)); }

@@ -187,10 +187,9 @@ const text = {
     panel8: {
       number: "Panel 8",
       title: "Tiga Bidang Minat Terbanyak pada UKM dan Komunitas",
-      note: "Frekuensi bidang dari 55 UKM & Komunitas pelapor",
+      note: "3 teratas dari 12 bidang, pada 55 UKM & Komunitas pelapor",
       names: { olahraga: "Olahraga dan Kesehatan", kerohanian: "Kerohanian dan Keagamaan", seni: "Seni dan Budaya" },
       sub: (ukm: number, komunitas: number) => [`${ukm} UKM`, `${komunitas} Komunitas`],
-      foot: { title: "3 bidang utama mendominasi", note: "Dari 12 kategori bidang UKM/Komunitas" },
     },
   },
 

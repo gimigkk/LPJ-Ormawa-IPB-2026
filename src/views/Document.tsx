@@ -3,6 +3,7 @@ import { fonts } from "@/app/fonts";
 import type { Lang } from "@/lib/i18n";
 import { motionScript } from "@/lib/motion";
 import { themeCss } from "@/theme/css";
+import { Landing } from "@/ui/Landing";
 import { Ready } from "@/ui/Ready";
 import { Tooltip } from "@/ui/Tooltip";
 import "@/app/globals.css";
@@ -18,6 +19,7 @@ export const Document = ({ lang, children }: { lang: Lang; children: ReactNode }
     <body>
       {children}
       <Tooltip />
+      <Landing />
       <Ready />
     </body>
   </html>

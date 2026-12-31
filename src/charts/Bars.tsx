@@ -93,6 +93,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         className={css.bars}
         data-dir={dir}
         data-names={stacked ? "top" : "left"}
+        data-across={p.across || undefined}
         data-axis={ticks.length > 0 || undefined}
         data-axis-label={!!p.axisLabel || undefined}
         data-notes={rows.some((r) => r.label?.note || r.label?.gain) || undefined}

@@ -5,7 +5,7 @@ import { Figure } from "@/blocks/Figure";
 import { Opener, Summary } from "@/blocks/Opener";
 import { Panel, PanelGroup, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
-import { Column, Columns, Flow, Prose, Quote, Subheading } from "@/blocks/Text";
+import { Flow, Pair, Prose, Quote, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
 import { Donut } from "@/charts/Donut";
@@ -39,11 +39,9 @@ function Bab1({ lang }: { lang: Lang }) {
   const { ringkasan, jumlah, komposisi, skala, lintas: antar, cakupan } = t;
   const [omda, komunitas, wilayah] = ["OMDA", "Komunitas", "Wilayah"].map(find);
   const belum = TERDAFTAR - PELAPOR;
-  const tigaBidang = sum(bidang.map((b) => b.ukm + b.komunitas));
   /** Panel 7: dari tiap klaster, berapa yang bergerak di tiga bidang teratas. */
   const minat = [{ name: "UKM", n: sum(bidang.map((b) => b.ukm)) }, { name: "Komunitas", n: sum(bidang.map((b) => b.komunitas)) }]
     .map((d) => ({ ...d, of: kepengurusan.find((k) => k.name === d.name)!.n }));
-  const peminat = sum(minat.map((d) => d.of));
   const lintasTotal = sum(lintas.map((d) => d.n));
   const anggota = (name: string) => lintas.find((d) => d.name === name)!.n;
 
@@ -56,10 +54,7 @@ function Bab1({ lang }: { lang: Lang }) {
         text={ringkasan.text}
         stats={[num(TERDAFTAR), num(POSISI), share(PELAPOR, TERDAFTAR)].map((value, i) => ({ value, note: ringkasan.stats[i] }))}
       />
-      <Columns>
-        <Prose>{ringkasan.left}</Prose>
-        <Prose>{ringkasan.right}</Prose>
-      </Columns>
+      <Flow><Prose>{[ringkasan.left, ringkasan.right].flat()}</Prose></Flow>
       <Quote>{ringkasan.quote}</Quote>
 
       {/* 1.1 */}
@@ -239,7 +234,7 @@ function Bab1({ lang }: { lang: Lang }) {
       {/* 1.5 */}
       <Section {...head(antar)} art={karakter.kelautan} seed={0.9}>
         <Flow><Prose>{antar.intro}</Prose></Flow>
-        <Columns>
+        <Pair>
           <Panel {...caption(antar.panel5)}>
             <Donut
               label={antar.panel5.title}
@@ -273,51 +268,49 @@ function Bab1({ lang }: { lang: Lang }) {
               tip={(d) => antar.panel6.tip(d.n, d.of)}
             />
           </Panel>
-        </Columns>
-        <Subheading>{antar.heading}</Subheading>
-        <Columns>
-          <Column>
-            <Prose>{antar.body}</Prose>
-            <Panel
-              number={antar.panel7.number}
-              title={antar.panel7.title}
-              note={antar.panel7.note}
-              seed={0.4}
-            >
-              <Bars
-                label={antar.panel7.title}
-                data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
-                names="top"
-                track="flat"
-                trackTo={100}
-                thickness={18}
-                gap={14}
-                format={(v) => pct(v)}
-                sub={(d) => antar.panel7.sub(d.n, d.of)}
-                tip={(d) => [antar.panel7.sub(d.n, d.of)]}
-              />
-            </Panel>
-          </Column>
+        </Pair>
+        <Flow>
+          <Subheading>{antar.heading}</Subheading>
+          <Prose>{antar.body}</Prose>
           <Panel
             number={antar.panel8.number}
             title={antar.panel8.title}
             note={antar.panel8.note}
             seed={0.15}
-            foot={{ lead: antar.panel8.foot, items: [{ value: `${tigaBidang} / ${peminat}` }] }}
           >
             <Bars
               label={antar.panel8.title}
               data={bidang.map((b, i) => ({ ...b, name: `${i + 1}. ${antar.panel8.names[b.id]}`, value: b.ukm + b.komunitas }))}
               names="top"
               track="flat"
-              thickness={20}
-              gap={18}
+              thickness={18}
+              gap={14}
               format={num}
               sub={(d) => antar.panel8.sub(d.ukm, d.komunitas).join(" · ")}
               tip={(d) => antar.panel8.sub(d.ukm, d.komunitas)}
             />
           </Panel>
-        </Columns>
+        </Flow>
+        <Panel
+          number={antar.panel7.number}
+          title={antar.panel7.title}
+          note={antar.panel7.note}
+          seed={0.4}
+        >
+          <Bars
+            label={antar.panel7.title}
+            data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
+            names="top"
+            across
+            track="flat"
+            trackTo={100}
+            thickness={18}
+            gap={14}
+            format={(v) => pct(v)}
+            sub={(d) => antar.panel7.sub(d.n, d.of)}
+            tip={(d) => [antar.panel7.sub(d.n, d.of)]}
+          />
+        </Panel>
       </Section>
 
       {/* 1.6 */}
@@ -353,7 +346,7 @@ function Bab1({ lang }: { lang: Lang }) {
             tip={(d) => cakupan.figure.tip(d.lapor, d.total)}
           />
         </Figure>
-        <Columns>
+        <Flow>
           <Prose>{cakupan.body1}</Prose>
           <Panel {...caption(cakupan.panel10)}>
             <Units
@@ -367,10 +360,10 @@ function Bab1({ lang }: { lang: Lang }) {
                 .map(({ name, n, tone }) => ({ name, value: num(n), note: share(n, belum), parts: [{ n, tone }], tip: cakupan.panel10.tip(n, share(n, belum)) }))}
             />
           </Panel>
-        </Columns>
+        </Flow>
 
-        <Subheading>{cakupan.heading2}</Subheading>
-        <Columns>
+        <Flow>
+          <Subheading>{cakupan.heading2}</Subheading>
           <Prose>{cakupan.body2}</Prose>
           <Panel
             number={cakupan.panel11.number}
@@ -396,13 +389,11 @@ function Bab1({ lang }: { lang: Lang }) {
             <PanelHeading>{cakupan.panel11.heading}</PanelHeading>
             <Steps items={cakupan.panel11.steps} />
           </Panel>
-        </Columns>
+        </Flow>
 
-        <Columns>
-          <Column>
-            <Subheading>{cakupan.heading3}</Subheading>
-            <Prose>{cakupan.body3}</Prose>
-          </Column>
+        <Flow>
+          <Subheading>{cakupan.heading3}</Subheading>
+          <Prose>{cakupan.body3}</Prose>
           <Panel
             number={cakupan.panel12.number}
             title={cakupan.panel12.title}
@@ -423,7 +414,7 @@ function Bab1({ lang }: { lang: Lang }) {
               tip={(d) => [d.use]}
             />
           </Panel>
-        </Columns>
+        </Flow>
       </Section>
 
       <Closer

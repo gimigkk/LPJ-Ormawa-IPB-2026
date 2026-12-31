@@ -10,9 +10,8 @@ import css from "./text.module.css";
  */
 export const Flow = ({ children }: { children: ReactNode }) => <div className={css.flow}>{children}</div>;
 
-/** Dua hal berdampingan yang tidak boleh terbagi. Panel paling bawah meregang, jadi kedua kolom rata bawah. */
-export const Columns = ({ children }: { children: ReactNode }) => <div className={css.columns}>{children}</div>;
-export const Column = ({ children }: { children: ReactNode }) => <div className={css.column}>{children}</div>;
+/** Dua kartu berdampingan yang isinya memang kurang lebih sama tinggi. Selain itu pakai Flow. */
+export const Pair = ({ children }: { children: ReactNode }) => <div className={css.pair}>{children}</div>;
 
 /** Paragraf naskah: **tebal** dan rujukan otomatis, lihat ui/rich. */
 export const Prose = ({ children }: { children: string | string[] }) => (

@@ -1,5 +1,5 @@
 /* Gaya bersama semua chart. Posisi datang dari *.layout.ts, warna dari tema. */
-.chart { container: chart / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); font-size: 0.875rem; line-height: 1.35; }
+.chart { container: chart / inline-size; font-size: 0.875rem; line-height: 1.35; }
 
 /* sorotan: yang lain meredup */
 .row { position: relative; transition: opacity 0.2s ease; }
@@ -47,7 +47,7 @@
 [data-dir="h"] > .lines .tick span { top: calc(100% + 6px); translate: -50% 0; }
 
 /* ---------- bar mendatar ---------- */
-.bars { display: grid; align-content: space-between; }
+.bars { display: grid; }
 .bars[data-dir="h"] { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--gap); }
 .bars[data-dir="h"] .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .bars[data-dir="h"] > .lines { grid-column: 2; grid-row: 1 / span var(--n); margin-block: -4px; }
@@ -60,6 +60,10 @@
 /* nama di atas bar */
 .bars[data-names="top"] { grid-template-columns: minmax(0, 1fr); }
 .bars[data-names="top"] .row { grid-template-columns: minmax(0, 1fr) auto; grid-column: 1; row-gap: 6px; align-items: end; }
+@container chart (min-width: 640px) {
+  .bars[data-across] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: clamp(32px, 7cqi, 72px); }
+  .bars[data-across] .row { grid-column: auto; }
+}
 .bars[data-names="top"] .name { order: 1; font-weight: 600; }
 .bars[data-names="top"] .name small { display: block; margin-top: 1px; }
 .bars[data-names="top"] .plot { order: 3; grid-column: 1 / -1; }

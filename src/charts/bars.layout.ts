@@ -14,6 +14,8 @@ export type BarsProps<D extends Row> = {
   dir?: "h" | "v";
   /** Posisi nama baris (khusus h). */
   names?: "left" | "top" | "none";
+  /** Baris berjajar ke samping kalau tempatnya lebar (khusus names "top"). */
+  across?: boolean;
   /** Keterangan kecil di samping atau bawah nama. */
   sub?: (d: D) => string;
   format: (v: number) => string;

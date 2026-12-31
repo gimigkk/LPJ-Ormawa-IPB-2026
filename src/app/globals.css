@@ -16,6 +16,9 @@
   color-scheme: light;
 }
 
+/* dua kolom teks butuh lebar; kalau tidak ada, satu kolom selebar bacaan yang enak */
+@media (max-width: 1079px) { :root { --page: 720px; } }
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-top) + var(--bar) + 20px); background: var(--paper); }
