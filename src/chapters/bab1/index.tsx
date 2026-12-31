@@ -1,7 +1,9 @@
 import art from "@/assets/bab/bab-1.webp";
+import { foto } from "@/assets/foto/bab-1";
 import { karakter } from "@/assets/karakter";
 import { Closer } from "@/blocks/Closer";
 import { Figure } from "@/blocks/Figure";
+import { Gallery } from "@/blocks/Gallery";
 import { Opener, Summary } from "@/blocks/Opener";
 import { Panel, PanelGroup, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
@@ -416,6 +418,11 @@ function Bab1({ lang }: { lang: Lang }) {
           </Panel>
         </Flow>
       </Section>
+
+      <Gallery
+        {...t.potret}
+        photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...t.potret.photos[k], src: foto[k] }))}
+      />
 
       <Closer
         title={t.closer.title}

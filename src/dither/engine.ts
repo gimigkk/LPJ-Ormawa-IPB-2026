@@ -155,11 +155,11 @@ export function compile({ cols, rows, levels, shape = { type: "bar" }, spread = 
   return { cols, rows, top, index: index.subarray(0, n), base: base.subarray(0, n), crest: crest.subarray(0, n) };
 }
 
-/** Hex atau "transparent" -> piksel RGBA 32-bit. */
+/** Hex (juga yang dipendekkan jadi "#fff" oleh peringkas CSS) atau "transparent" -> piksel RGBA 32-bit. */
 export const pack = (ramp: string[]) =>
   Uint32Array.from(ramp, (hex) => {
     if (hex === "transparent") return 0;
-    const n = parseInt(hex.slice(1), 16);
+    const n = parseInt(hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1), 16);
     return (0xff000000 | ((n & 255) << 16) | (n & 0xff00) | (n >> 16)) >>> 0;
   });
 

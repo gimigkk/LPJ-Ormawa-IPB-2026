@@ -56,3 +56,7 @@ test("warna dikemas RGBA dan transparent jadi kosong", () => {
   const bytes = new Uint8Array(pack(["#0066cc", "transparent"]).buffer);
   expect([...bytes]).toEqual([0x00, 0x66, 0xcc, 0xff, 0, 0, 0, 0]);
 });
+
+test("warna yang dipendekkan jadi tiga digit tetap terbaca", () => {
+  expect([...pack(["#fff", "#1af"])]).toEqual([...pack(["#ffffff", "#11aaff"])]);
+});

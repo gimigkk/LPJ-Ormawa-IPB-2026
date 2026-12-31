@@ -254,6 +254,18 @@ const text = {
     },
   },
 
+  potret: {
+    title: "Potret Ruang Berorganisasi Mahasiswa IPB",
+    text: "Dokumentasi aktivitas lintas klaster — dari forum akademik, aksi lingkungan, hingga kolaborasi lintas kampus.",
+    photos: {
+      seminar: { who: "BEM FAHUTAN", kind: "Wilayah", caption: "Seminar publik FACT — ruang diskusi akademik ratusan mahasiswa", alt: "Ratusan mahasiswa memenuhi aula saat seminar" },
+      sidang: { who: "IPB MUN Club", kind: "Komunitas", caption: "Simulasi sidang diplomasi antar-fakultas", alt: "Peserta simulasi sidang mengangkat papan nama negara" },
+      tanam: { who: "Pramuka IPB", kind: "UKM", caption: "Aksi penanaman pohon oleh warga racana", alt: "Empat orang berjongkok menanam bibit pohon" },
+      biofarm: { who: "HIMABIO", kind: "Wilayah", caption: "Praktik lapangan BIOFARM bersama pembina", alt: "Peserta bertopi lapangan berkumpul mengelilingi meja kerja di luar ruangan" },
+      simakrama: { who: "KMHD IPB", kind: "Lintas kampus", caption: "Simakrama & Tirta Yatra bersama KMH Praja Natha IPDN", alt: "Foto bersama puluhan peserta di depan gapura pura" },
+    },
+    end: { over: "Di balik angka Bab I", title: "Organisasi Digerakkan oleh Manusia" },
+  },
   closer: {
     title: "Kinerja dan Kapasitas Berkarya",
     text: "Sebanyak **156 Ormawa pelapor** dengan **10.928 posisi kepengurusan** menjadi basis pembahasan berikutnya. Setelah mengenali variasi ukuran, keragaman, dan cakupan data, Bab II menilai bagaimana kapasitas tersebut tercermin dalam **realisasi program, jangkauan kegiatan, dan pengelolaan sumber daya.**",

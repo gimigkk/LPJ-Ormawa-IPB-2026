@@ -69,6 +69,7 @@ dipangkas atau dikonversi.
 
 - [ ] Hapus `robots: { index: false }` di `app/(id)/layout.tsx` supaya bisa ditemukan di Google.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
+- [ ] Foto di `src/assets/foto/bab-1` masih potongan tangkapan layar: timpa dengan foto aslinya, dan isi `potret.end.text` di naskah.
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.
