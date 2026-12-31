@@ -2,7 +2,7 @@
 .skip:focus { top: 8px; }
 
 /* isi selebar halaman; yang ber-atribut data-full menyentuh tepi layar */
-.chapter { display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [page-start] minmax(0, var(--page)) [page-end] minmax(var(--gutter), 1fr) [full-end]; row-gap: 56px; }
+.chapter { overflow-x: clip; display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [page-start] minmax(0, var(--page)) [page-end] minmax(var(--gutter), 1fr) [full-end]; row-gap: 56px; }
 .chapter > * { grid-column: page; }
 .chapter > [data-full] { grid-column: full; }
 .chapter > section + section { margin-top: 56px; }

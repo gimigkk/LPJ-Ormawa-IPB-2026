@@ -184,3 +184,25 @@ export function render({ index, base, crest, top }: Compiled, out: Uint32Array, 
     out[index[i]] = colors[k < 0 ? 0 : k > top ? top : k];
   }
 }
+
+const smooth = (v: number) => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
+const FADE = 44; // sel, tebal tepi atas dan bawah cetakan yang larut ke kertas
+
+/**
+ * Cetak ulang sebuah gambar dengan dither. dark: gelapnya tiap sel; 0 jadi colors[0], 1 jadi warna terakhir.
+ * end: baris tempat gambarnya habis. clear: tengahnya kosong untuk teks.
+ */
+export function print(out: Uint32Array, colors: Uint32Array, dark: ArrayLike<number>, { cols, end = Infinity, clear = false }: { cols: number; end?: number; clear?: boolean }) {
+  const rows = out.length / cols;
+  const last = Math.min(rows, end);
+  const top = colors.length - 1;
+  for (let y = 0; y < rows; y++) {
+    const edge = smooth(Math.min(y + 0.5, last - y - 0.5) / Math.min(FADE, last / 2));
+    for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      const side = clear ? smooth((Math.abs((2 * x + 1) / cols - 1) - 0.25) / 0.5) : 1;
+      const ink = Math.min(1, Math.max(0, dark[i])) * edge * side;
+      out[i] = colors[Math.min(top, Math.floor(ink * top + BAYER[((y & 3) << 2) | (x & 3)]))];
+    }
+  }
+}

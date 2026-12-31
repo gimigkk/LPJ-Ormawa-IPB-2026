@@ -1,4 +1,4 @@
-import { SHARED, THEMES, underWhite, type Tone } from "./tones";
+import { PRINT, SHARED, THEMES, underWhite, type Tone } from "./tones";
 
 /** --main (teks), --main-solid, --main-ramp (dipakai kanvas dither dan gradien cadangannya). */
 const vars = (name: string, { ramp, ink, solid }: Tone) => `--${name}:${ink};--${name}-solid:${solid};--${name}-ramp:${ramp.join(",")};`;
@@ -19,5 +19,5 @@ export function themeCss() {
       `--edge:color-mix(in srgb,${ink} 14%,#fff);`,
     ].join(""));
   });
-  return [block(":root", `${shared}`), ...themes].join("\n");
+  return [block(":root", `${shared}--print-ramp:${PRINT.join(",")};`), ...themes].join("\n");
 }

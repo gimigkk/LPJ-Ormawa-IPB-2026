@@ -1,3 +1,4 @@
+.end { position: relative; isolation: isolate; }
 .closer { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; padding: clamp(28px, 4.5vw, 52px) clamp(20px, 4vw, 52px); border-radius: 18px; color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); }
 .closer > :not(i) { position: relative; --ink: #fff; --muted: rgb(255 255 255 / 0.86); --line: rgb(255 255 255 / 0.3); }
 .closer h2 { font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }

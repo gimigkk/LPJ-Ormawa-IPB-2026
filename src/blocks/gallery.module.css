@@ -8,9 +8,9 @@
 .photo:is(:nth-child(2), :nth-child(3)) { grid-column: span 3; }
 
 .frame { position: relative; isolation: isolate; overflow: hidden; height: clamp(230px, 32vw, 380px); border-radius: var(--radius) var(--radius) 0 0; }
-/* sedikit lebih pendek dari bingkainya, supaya tidak ada garis tipis di bawah piksel */
-.frame img { width: 100%; height: calc(100% - 2px); object-fit: cover; background: var(--soft); }
-.melt { --ink: var(--paper); --veil-ramp: var(--paper), transparent; inset: auto -1px -1px; height: 45px; }
+/* di bawah piksel yang sudah menutup, fotonya ikut habis; kalau tidak, ia mengintip sebagai garis tipis di tepi bingkai */
+.frame img { width: 100%; height: 100%; object-fit: cover; background: var(--soft); mask: linear-gradient(to top, transparent 2px, #000 20px); }
+.melt { --ink: var(--paper); --veil-ramp: var(--paper), transparent; inset: auto -1px -1px; height: 64px; }
 .who { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); padding: 5px 10px; border-radius: 7px; background: var(--paper); font-size: 0.8125rem; line-height: 1.35; color: var(--ink); }
 .who b { font-weight: 700; }
 .photo figcaption { margin-top: 10px; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }

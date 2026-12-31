@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Backdrop, type BackdropProps } from "@/dither/Backdrop";
 import { Reveal } from "@/ui/Reveal";
 import { rich } from "@/ui/rich";
 import { Words } from "@/ui/Words";
@@ -24,6 +25,6 @@ export const Prose = ({ children }: { children: string | string[] }) => (
 export const Subheading = ({ children }: { children: string }) => <h3 className={css.subheading}>{children}</h3>;
 
 /** Pertanyaan pembuka bab, muncul kata demi kata. */
-export const Quote = ({ children }: { children: string }) => (
-  <Reveal as="blockquote" className={css.quote}><p><Words>{`“${children}”`}</Words></p></Reveal>
+export const Quote = ({ backdrop, children }: { backdrop?: BackdropProps; children: string }) => (
+  <Reveal as="blockquote" className={css.quote}>{backdrop && <Backdrop {...backdrop} clear />}<p><Words>{`“${children}”`}</Words></p></Reveal>
 );

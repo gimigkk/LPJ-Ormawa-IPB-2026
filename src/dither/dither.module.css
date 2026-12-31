@@ -7,5 +7,12 @@
 .sky { top: 0; bottom: 0; right: 0; width: 38%; }
 .veil { inset: 0; }
 
+/* selebar layar, sedikit lebih tinggi dari induknya; di belakang isinya */
+.backdrop { position: absolute; z-index: -1; inset: -112px calc(50% - 50vw) -16px; pointer-events: none; }
+.backdrop[data-clear] { inset-block: -40px; }
+.backdrop canvas { top: 0; bottom: auto; opacity: 0; }
+:root[data-motion="flow"] .backdrop canvas { transition: opacity 0.6s; }
+@media print { .backdrop { display: none; } }
+
 /* sampai kanvasnya digambar, tirainya tertutup penuh, supaya gambarnya tidak berkedip dulu */
 :root[data-motion="flow"] .veil:has([width="0"]) { background: var(--ink); }

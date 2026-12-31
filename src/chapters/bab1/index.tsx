@@ -49,7 +49,7 @@ function Bab1({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <Opener art={art} focus="50% 74%" count={["01", "05"]} title={t.title} aside={t.aside} />
+      <Opener art={art} focus="50% 45%" count={["01", "05"]} title={t.title} aside={t.aside} />
 
       <Summary
         title={ringkasan.title}
@@ -57,12 +57,13 @@ function Bab1({ lang }: { lang: Lang }) {
         stats={[num(TERDAFTAR), num(POSISI), share(PELAPOR, TERDAFTAR)].map((value, i) => ({ value, note: ringkasan.stats[i] }))}
       />
       <Flow><Prose>{[ringkasan.left, ringkasan.right].flat()}</Prose></Flow>
-      <Quote>{ringkasan.quote}</Quote>
+      <Quote backdrop={{ src: art.src }}>{ringkasan.quote}</Quote>
 
       {/* 1.1 */}
       <Section
         {...head(jumlah)}
         art={karakter.atlet}
+        backdrop={{ src: art.src, from: 0.47 }}
         figure={
           <Figure bare {...jumlah.figure} legend={legend(jumlah.figure.legend, "main", "mute")}>
             <Bars
@@ -149,6 +150,7 @@ function Bab1({ lang }: { lang: Lang }) {
       <Section
         {...head(skala)}
         art={karakter.pusat}
+        backdrop={{ src: art.src, from: 0.6 }}
         seed={0.55}
         figure={
           <Figure bare {...skala.figure} legend={legend(skala.figure.legend, "main", "accent")}>
@@ -425,6 +427,7 @@ function Bab1({ lang }: { lang: Lang }) {
       />
 
       <Closer
+        backdrop={{ src: art.src }}
         title={t.closer.title}
         text={t.closer.text}
         stats={[{ value: num(PELAPOR), note: t.closer.stats[0] }, { value: num(POSISI), note: t.closer.stats[1] }, t.closer.next]}

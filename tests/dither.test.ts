@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { compile, pack, render, type Shape } from "@/dither/engine";
+import { compile, pack, print, render, type Shape } from "@/dither/engine";
+import { VEIL } from "@/dither/surfaces";
 
 const colors = ["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"];
 const draw = (shape: Shape, travel = 0, gain = 0, cols = 80, rows = 40) => {
@@ -59,4 +60,28 @@ test("warna dikemas RGBA dan transparent jadi kosong", () => {
 
 test("warna yang dipendekkan jadi tiga digit tetap terbaca", () => {
   expect([...pack(["#fff", "#1af"])]).toEqual([...pack(["#ffffff", "#11aaff"])]);
+});
+
+test("tepi yang larut: baris terbawah selalu tertutup penuh, baris teratas selalu bersih", () => {
+  const [cols, rows] = [230, 21];
+  const tex = compile({ cols, rows, shape: { type: "bar", dir: "up" }, wave: VEIL, spread: 1, levels: 2, wavelength: 50 });
+  const out = new Uint32Array(cols * rows);
+  const veil = pack(["#ffffff", "transparent"]);
+  for (let step = 0; step < 16; step++) {
+    render(tex, out, veil, step / 16, 0.1);
+    expect(out.slice(-cols).every((v) => v === veil[0])).toBe(true);
+    expect(out.slice(0, cols).every((v) => v === 0)).toBe(true);
+  }
+});
+
+test("cetakan latar: larut di tepi dan di ujung gambar, tengahnya kosong untuk teks", () => {
+  const [cols, rows] = [200, 300];
+  const out = new Uint32Array(cols * rows);
+  const inked = (y: number, x = 0, n = cols) => out.slice(y * cols + x, y * cols + x + n).some((v) => v !== 0);
+  const gray = pack(["transparent", "#f5f5f5", "#e0e0e0"]);
+  const dark = new Float32Array(cols * rows).fill(1);
+  print(out, gray, dark, { cols });
+  expect([inked(0), inked(150), inked(rows - 1)]).toEqual([false, true, false]);
+  print(out, gray, dark, { cols, end: 180, clear: true });
+  expect([inked(90, 0, 20), inked(90, 85, 30), inked(181)]).toEqual([true, false, false]);
 });

@@ -36,7 +36,8 @@ src/
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Donut            bagian dari keseluruhan
-  dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar)
+  dither/     mesin tekstur: engine (murni), stage (satu loop untuk semua kanvas), surfaces (latar bergerak),
+              Backdrop (ilustrasi bab jadi latar abu-abu; diam)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         angka bergulir, tooltip, gerak masuk, navigasi
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat
@@ -56,6 +57,10 @@ Di bawah 1080px semuanya satu kolom.
 
 **Menambah bab.** Salin folder `chapters/bab1`, ganti isinya, lalu isi `module` bab itu di `chapters/index.ts`.
 Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.
+
+**Latar ilustrasi.** `Quote`, `Section`, dan `Closer` menerima `backdrop={{ src, from }}`: ilustrasi bab dicetak ulang jadi
+piksel abu-abu di belakangnya. `from` memilih mulai dari bagian mana (0 = paling atas). Pakai di sebagian subbab saja,
+dan cuma yang punya kartu gambar; tanpa kartu latarnya terlalu pendek untuk terbaca.
 
 **Menambah bahasa Inggris.** Isi `en` di `lib/i18n.ts`, buat `text.en.ts` bertipe `Text` di tiap bab dan daftarkan
 di `texts` pada `index.tsx`-nya, lalu salin `app/(id)` ke `app/(en)/en` dan ganti `"id"` jadi `"en"`.

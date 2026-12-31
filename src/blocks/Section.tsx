@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Art } from "@/assets/karakter";
+import { Backdrop, type BackdropProps } from "@/dither/Backdrop";
 import { Dune, Sky } from "@/dither/surfaces";
 import { anchor, glue } from "@/ui/rich";
 import { Reveal } from "@/ui/Reveal";
@@ -42,10 +43,11 @@ export function Header({ number, title, headline, note, art, seed }: HeaderProps
   );
 }
 
-/** Satu subbab utuh. `figure` menempel di bawah banner dalam satu kartu; sisanya mengalir di bawah kartu. */
-export const Section = ({ figure, children, ...head }: HeaderProps & { figure?: ReactNode; children: ReactNode }) => (
+/** Satu subbab utuh. `figure` menempel di bawah banner dalam satu kartu; sisanya mengalir di bawah kartu. `backdrop` tercetak di belakang kartunya. */
+export const Section = ({ figure, backdrop, children, ...head }: HeaderProps & { figure?: ReactNode; backdrop?: BackdropProps; children: ReactNode }) => (
   <section id={anchor(head.number)} className={css.section} data-section>
-    <div className={figure ? css.card : undefined}>
+    <div className={`${css.top} ${figure ? css.card : ""}`}>
+      {backdrop && <Backdrop {...backdrop} />}
       <Header {...head} />
       {figure}
     </div>
