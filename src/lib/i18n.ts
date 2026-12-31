@@ -7,7 +7,7 @@ const id = {
   owner: "Direktorat Kemahasiswaan IPB University",
   skip: "Lompat ke isi",
   chapters: "Daftar bab",
-  sections: "Subbab",
+  sections: "Isi bab ini",
   read: "Baca bab ini",
   soon: "Segera hadir",
   motionOn: "Matikan animasi",

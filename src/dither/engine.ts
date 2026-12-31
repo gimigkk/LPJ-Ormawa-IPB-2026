@@ -19,7 +19,6 @@ export type Shape =
   /** start = bagian awal yang tertutup bar lain (0..1); gradasinya baru mulai di situ. */
   | { type: "bar"; dir?: "right" | "up" | "down"; start?: number }
   | { type: "mist" }
-  | { type: "cloud" }
   | { type: "dune"; seed?: number };
 
 /** Bentuk = (cols, rows) => (x, y, o) => apakah sel ini diisi. */
@@ -45,15 +44,6 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
     case "mist":
       return (x, y, o) => {
         o.a = Math.max(0, 1 - Math.hypot((cols - x) / cols, y / rows));
-        o.c = 0.5;
-        o.d = x + y;
-        return o.a > 0;
-      };
-
-    /* Awan lonjong, paling pekat di tengah. */
-    case "cloud":
-      return (x, y, o) => {
-        o.a = Math.max(0, 1 - Math.hypot((2 * x) / cols - 1, (2 * y) / rows - 1));
         o.c = 0.5;
         o.d = x + y;
         return o.a > 0;

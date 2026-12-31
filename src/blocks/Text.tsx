@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Cloud } from "@/dither/surfaces";
+import { Reveal } from "@/ui/Reveal";
 import { rich } from "@/ui/rich";
+import { Words } from "@/ui/Words";
 import css from "./text.module.css";
 
 /** Dua kolom seperti di buku; di HP jadi satu, kiri dulu. */
@@ -17,10 +18,7 @@ export const Prose = ({ children }: { children: string | string[] }) => (
 /** Judul di dalam subbab: jauh dari bagian sebelumnya, dekat ke isinya. */
 export const Subheading = ({ children }: { children: string }) => <h3 className={css.subheading}>{children}</h3>;
 
-/** Pertanyaan pembuka di atas awan dither. */
+/** Pertanyaan pembuka bab, muncul kata demi kata. */
 export const Quote = ({ children }: { children: string }) => (
-  <blockquote className={css.quote}>
-    <Cloud />
-    <p>{children}</p>
-  </blockquote>
+  <Reveal as="blockquote" className={css.quote}><p><Words>{`“${children}”`}</Words></p></Reveal>
 );

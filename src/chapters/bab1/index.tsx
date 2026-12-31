@@ -20,6 +20,8 @@ const texts: Partial<Record<Lang, Text>> = { id };
 
 const head = ({ number, title, headline, note }: HeaderProps) => ({ number, title, headline, note });
 const find = (name: string) => klaster.find((k) => k.name === name)!;
+/** Klaster prioritas pendampingan: paling banyak separuhnya melapor. Selalu emas. */
+const priority = (k: { lapor: number; total: number }) => k.lapor / k.total <= 0.5;
 const legend = (names: string[], ...tones: string[]) => names.map((name, i) => ({ name, tone: tones[i] }));
 
 /** Susunan Bab 1, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts. */
@@ -341,7 +343,7 @@ function Bab1({ lang }: { lang: Lang }) {
             trackTo={100}
             axis={4}
             axisLabel={cakupan.figure.axis}
-            hot={(d) => d.value <= 50}
+            hot={priority}
             format={(v) => pct(v)}
             axisFormat={(v) => pct(v, 0)}
             note={(d) => `(${d.lapor}/${d.total})`}
@@ -358,13 +360,13 @@ function Bab1({ lang }: { lang: Lang }) {
             seed={0.6}
             foot={{ items: [omda, komunitas].map((k, i) => ({ value: share(k.lapor, k.total), note: cakupan.panel10.foot[i] })) }}
           >
-            <Stats items={[omda, komunitas].map((k, i) => ({ value: share(k.total - k.lapor, belum), note: cakupan.panel10.items[i], tone: i ? undefined : "accent" }))} />
+            <Stats items={[omda, komunitas].map((k, i) => ({ value: share(k.total - k.lapor, belum), note: cakupan.panel10.items[i], tone: priority(k) ? "accent" : undefined }))} />
             <Bars
               label={cakupan.panel10.title}
               names="none"
               thickness={18}
               data={[{ name: cakupan.panel10.title, omda: 18, komunitas: 23, other: 3 }]}
-              series={[{ key: "omda", name: "OMDA", tone: "accent" }, { key: "komunitas", name: "Komunitas", tone: "mute" }, { key: "other", name: cakupan.panel10.other, tone: "mute" }]}
+              series={[{ key: "omda", name: "OMDA", tone: "accent" }, { key: "komunitas", name: "Komunitas", tone: "accent" }, { key: "other", name: cakupan.panel10.other, tone: "mute" }]}
               format={num}
             />
           </Panel>
@@ -388,7 +390,7 @@ function Bab1({ lang }: { lang: Lang }) {
               thickness={18}
               gap={14}
               data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
-              hot={(d) => d.name === "OMDA"}
+              hot={priority}
               format={(v) => pct(v)}
               rail={(d) => cakupan.panel11.rail[d.name]}
               tip={(d) => cakupan.figure.tip(d.lapor, d.total)}

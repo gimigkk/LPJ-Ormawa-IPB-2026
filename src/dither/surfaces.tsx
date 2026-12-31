@@ -26,6 +26,3 @@ export const Veil = ({ className }: Extra) =>
     tone: "veil", cell: 5, spread: 1, speed: 26, swell: 0.12, enter: 1800,
     shape: { type: "bar", dir: "up" }, wave: { base: 0, along: 1.05, skew: 0, amp: 0.13, kc: 1.6, ka: 0.3 },
   });
-
-/** Awan pucat di belakang kutipan. */
-export const Cloud = ({ className }: Extra) => surface("cloud", className, { tone: "mist", shape: { type: "cloud" }, wave: { ...FLAT, along: 1.3 }, spread: 0.9, cell: 3 });

@@ -120,9 +120,20 @@
 @keyframes ride { from { transform: var(--from); } }
 @keyframes fade { from { opacity: 0; } }
 
-/* ---------- layar sempit: catatan kecil disembunyikan, tetap ada di tooltip ---------- */
+/* ---------- layar sempit ---------- */
 @container chart (max-width: 420px) {
-  .value small, .callout { display: none; }
+  /* catatan kecil di tabel dan keterangan kolom disembunyikan, tetap ada di tooltip */
+  .table .value small, .callout { display: none; }
+  /* bar yang punya catatan: nama dan angkanya naik ke atas bar, supaya catatannya muat */
+  .bars[data-dir="h"][data-names="left"][data-notes] { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+  .bars[data-dir="h"][data-names="left"][data-notes] > .lines { display: none; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .row { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .name { padding: 0; font-weight: 600; text-align: left; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .plot { order: 3; grid-column: 1 / -1; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .plot .value { display: none; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .ghost { visibility: visible; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .ghost .value { flex-wrap: wrap; justify-content: flex-end; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .ghost small { font-size: 0.75rem; }
   .bars[data-calls] { padding-right: 0; }
   .name, .rail { font-size: 0.8125rem; }
   .bars[data-names="top"] .rail { font-size: 1.25rem; }

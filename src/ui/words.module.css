@@ -1,4 +1,4 @@
-.word { --wait: calc(var(--i) * 55ms); display: inline-block; overflow: clip; padding-block: 0.14em; margin-block: -0.14em; white-space: pre; vertical-align: top; }
+.word { --wait: calc(var(--i) * 55ms); display: inline-block; overflow: visible clip; /* huruf miring boleh lewat ke samping */ padding-block: 0.14em; margin-block: -0.14em; white-space: pre; vertical-align: top; }
 .rise { display: inline-block; }
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) .word { visibility: hidden; }

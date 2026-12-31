@@ -82,7 +82,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         ? <div className={css.rail} data-text>{r.rail}</div>
         : names === "top"
           ? <div className={css.rail}><Num>{r.label.text}</Num></div>
-          : <div className={css.ghost} aria-hidden><span className={css.value}>{label(r.label, null)}</span></div> /* salinan tak terlihat memesan ruang label */
+          : <div className={css.ghost} aria-hidden><span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})` }}>{label(r.label, null)}</span></div> /* salinan tak terlihat memesan ruang label; di layar sempit justru ini yang tampil */
       )}
     </div>
   ));
@@ -95,6 +95,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-names={stacked ? "top" : "left"}
         data-axis={ticks.length > 0 || undefined}
         data-axis-label={!!p.axisLabel || undefined}
+        data-notes={rows.some((r) => r.label?.note || r.label?.gain) || undefined}
         data-calls={rows.some((r) => r.callouts.length) || undefined}
         style={{ "--n": rows.length, "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
       >
