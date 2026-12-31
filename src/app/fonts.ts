@@ -1,9 +1,17 @@
-import { DM_Sans, Fraunces, Playfair_Display } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 
 /* opsz = bentuk hurufnya menyesuaikan ukuran: angka besar jadi lebih tajam */
 const sans = DM_Sans({ subsets: ["latin"], axes: ["opsz"], variable: "--font-sans" });
-/** Pengganti sementara Beautique Display. Kalau berkasnya sudah ada: taruh di src/assets/font/, pakai next/font/local di sini. */
-const display = Playfair_Display({ subsets: ["latin"], weight: ["600"], style: ["normal", "italic"], variable: "--font-display" });
 const figure = Fraunces({ subsets: ["latin"], axes: ["opsz"], variable: "--font-figure" });
+/** Beautique Display 1.2 dari beautique.vn/showcase/BeautiqueDisplay. Lisensinya melarang berkas yang diubah disebar lagi, jadi pakai aslinya: jangan dipangkas atau dikonversi. */
+const display = localFont({
+  src: [
+    { path: "../assets/font/BeautiqueDisplay-Bold.otf", weight: "700", style: "normal" },
+    { path: "../assets/font/BeautiqueDisplay-BoldItalic.otf", weight: "700", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-display",
+});
 
 export const fonts = `${sans.variable} ${display.variable} ${figure.variable}`;

@@ -7,14 +7,14 @@
 .scrim { position: absolute; z-index: -1; inset: 0; opacity: 0.9; } /* gambarnya masih samar di belakang teks */
 .scrim::after { content: ""; position: absolute; inset: calc(var(--melt) - 1px) 0 0; background: var(--ink); }
 .scrim > .veil { inset: 0 0 auto; height: var(--melt); }
-.title { grid-row: 1 / 3; font: 600 clamp(3rem, 5.4vw, 5rem)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.title { grid-row: 1 / 3; font: 700 clamp(3rem, 5.4vw, 5rem)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 .count { font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 .count span { opacity: 0.65; }
 .aside { font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / 0.86); text-wrap: pretty; }
 .aside > :first-child { font-weight: 600; color: #fff; }
 
 .summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(32px, 6vw, 88px); align-items: end; margin-top: 40px; }
-.summary h2 { font: 600 clamp(2rem, 4vw, 3rem)/1.08 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); text-wrap: balance; }
+.summary h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.08 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .summary h2 + p { margin-top: 12px; max-width: 30em; color: var(--muted); text-wrap: pretty; }
 
 @media screen {

@@ -59,16 +59,16 @@ Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.
 
 **Menambah bahasa Inggris.** Isi `en` di `lib/i18n.ts`, buat `text.en.ts` bertipe `Text` di tiap bab dan daftarkan
 di `texts` pada `index.tsx`-nya, lalu salin `app/(id)` ke `app/(en)/en` dan ganti `"id"` jadi `"en"`.
-Format angka ikut sendiri (10.928 jadi 10,928).
+Format angka ikut sendiri (10.928 jadi 10,928), dan tombol EN di navigasi menyala begitu `en` terisi.
 
-**Mengganti font judul.** Playfair Display cuma pengganti Beautique Display. Taruh berkasnya di `src/assets/font/`,
-lalu ganti `display` di `app/fonts.ts` dengan `next/font/local`.
+**Font judul.** Beautique Display 1.2 dari [pembuatnya](https://beautique.vn/showcase/BeautiqueDisplay), lisensinya ikut di
+`src/assets/font/`. Boleh dipakai di situs, tapi berkas yang diubah tidak boleh disebar lagi: pakai aslinya, jangan
+dipangkas atau dikonversi.
 
 ## Sebelum rilis
 
 - [ ] Hapus `robots: { index: false }` di `app/(id)/layout.tsx` supaya bisa ditemukan di Google.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
-- [ ] Font Beautique Display beserta lisensi webnya.
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.

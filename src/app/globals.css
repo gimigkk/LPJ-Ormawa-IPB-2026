@@ -10,7 +10,7 @@
   --bar-top: 12px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-grow: cubic-bezier(0.08, 0.95, 0.2, 1);
-  --display: var(--font-display), Georgia, serif; /* Beautique Display menyusul, lihat app/fonts.ts */
+  --display: var(--font-display), Georgia, serif;
   --figure: var(--font-figure), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
   color-scheme: light;

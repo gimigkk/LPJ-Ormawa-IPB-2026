@@ -16,7 +16,7 @@
 
 .text { position: relative; z-index: 1; }
 .banner[data-art] .text { padding-right: calc(var(--wide) + 14px); }
-.headline { font: 600 clamp(1.75rem, 3.9cqi, 2.375rem)/1.14 var(--display); letter-spacing: -0.015em; font-variant-numeric: lining-nums; text-wrap: balance; }
+.headline { font: 700 clamp(1.75rem, 3.9cqi, 2.375rem)/1.14 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
 .note { margin-top: 7px; font-size: 1rem; line-height: 1.35; color: rgb(255 255 255 / 0.92); text-wrap: balance; }
 
 /* bagian bawah gambar (--drop) terpotong tepi banner, kepalanya boleh keluar ke atas */

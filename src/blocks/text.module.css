@@ -10,14 +10,14 @@
 .prose { display: grid; gap: 1.1em; max-width: 66ch; font-size: 1.0625rem; line-height: 1.65; text-wrap: pretty; }
 
 /* dekat ke isinya, jauh dari bagian sebelumnya; di dalam kolom lebih kecil dan lebih rapat */
-.subheading { max-width: 24em; margin: 40px 0 -12px; font: 600 clamp(1.625rem, 3.2vw, 2.25rem)/1.14 var(--display); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); text-wrap: balance; }
+.subheading { max-width: 24em; margin: 40px 0 -12px; font: 700 clamp(1.625rem, 3.2vw, 2.25rem)/1.14 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .flow > .subheading { font-size: clamp(1.5rem, 2.4vw, 1.75rem); line-height: 1.18; letter-spacing: -0.015em; }
 .flow > .subheading { margin: 40px 0 0; break-inside: avoid; break-after: avoid; }
 .flow > .subheading:first-child { margin-top: -2px; }
 .flow > .subheading + * { margin-top: 18px; }
 
 .quote { padding-block: clamp(24px, 5vw, 64px); text-align: center; }
-.quote p { max-width: 20em; margin-inline: auto; font: italic 600 clamp(1.75rem, 4.2vw, 3.25rem)/1.18 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.quote p { max-width: 20em; margin-inline: auto; font: italic 700 clamp(1.75rem, 4.2vw, 3.25rem)/1.18 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 
 /* sama dengan --page di globals.css: di bawah ini satu kolom */
 @media (max-width: 1079px) {
