@@ -11,8 +11,8 @@ const surface = (name: string, className = "", props: DitherProps) => (
 );
 
 /** Biru tua berlipat (warna ikut bab) yang berkilau pelan: kaki panel, banner, penutup bab. */
-export const Dune = ({ seed = 0, className }: Extra & { seed?: number }) =>
-  surface("dune", className, { tone: "deep", shape: { type: "dune", seed }, wave: FLAT, spread: 0.6, speed: 14, swell: 0.26 });
+export const Dune = ({ seed = 0, speed = 14, className }: Extra & { seed?: number; /** px per detik */ speed?: number }) =>
+  surface("dune", className, { tone: "deep", shape: { type: "dune", seed }, wave: FLAT, spread: 0.6, speed, swell: 0.26 });
 
 /** Dither pucat di pojok kanan atas kertas. */
 export const Mist = ({ className }: Extra) => surface("mist", className, { tone: "mist", shape: { type: "mist" }, wave: { ...FLAT, along: 1.1 }, spread: 0.8 });

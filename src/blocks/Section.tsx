@@ -5,7 +5,6 @@ import { Dune, Sky } from "@/dither/surfaces";
 import { anchor, glue } from "@/ui/rich";
 import { Reveal } from "@/ui/Reveal";
 import { Words } from "@/ui/Words";
-import { Banner } from "./Banner";
 import css from "./section.module.css";
 
 export type HeaderProps = {
@@ -20,14 +19,14 @@ export type HeaderProps = {
 
 /** Kepala subbab: tab nomor, lalu banner dengan karakter. Judulnya muncul kata demi kata. */
 export function Header({ number, title, headline, note, art, seed }: HeaderProps) {
-  const vars = art && { "--art-w": art.src.width, "--art-h": art.src.height, "--size": art.size ?? 1, "--drop": art.drop ?? 0.06 };
+  const vars = art && { "--art-w": art.src.width, "--art-h": art.src.height, "--size": art.size ?? 1, "--drop": art.drop };
   return (
     <Reveal as="header" className={css.header} style={vars}>
       <h2 className={css.tab}>
         <Sky className={css.sky} />
         <span>{number} {glue(title)}</span>
       </h2>
-      <Banner className={css.banner} data-art={!!art || undefined}>
+      <div className={css.banner} data-art={!!art || undefined}>
         <div className={css.back}>
           <Dune seed={seed} />
           <i className={css.glow} />
@@ -37,12 +36,8 @@ export function Header({ number, title, headline, note, art, seed }: HeaderProps
           <p className={css.headline}><Words>{headline}</Words></p>
           {note && <p className={css.note}>{glue(note)}</p>}
         </div>
-        {art && (
-          <div className={css.art}>
-            <div className={css.move}><Image src={art.src} alt="" /></div>
-          </div>
-        )}
-      </Banner>
+        {art && <div className={css.art}><Image src={art.src} alt="" /></div>}
+      </div>
     </Reveal>
   );
 }
