@@ -2,10 +2,10 @@
  * Mesin dither. Murni, tanpa DOM: compile() menghitung semua yang tetap sekali per ukuran,
  * render() cuma menjumlah dan melihat tabel, jadi aman dipanggil tiap frame.
  */
-const TAU = Math.PI * 2;
+export const TAU = Math.PI * 2;
 
 /** Bayer 4x4, fasenya sama dengan tekstur di Figma. */
-const BAYER = Float32Array.of(15, 7, 13, 5, 3, 11, 1, 9, 12, 4, 14, 6, 0, 8, 2, 10).map((v) => (v + 0.5) / 16);
+export const BAYER = Float32Array.of(15, 7, 13, 5, 3, 11, 1, 9, 12, 4, 14, 6, 0, 8, 2, 10).map((v) => (v + 0.5) / 16);
 
 /** Gradien bar hasil ukur dari Figma: naik searah tumbuh, miring, satu gelombang. */
 const WAVE = { base: 0.18, along: 0.86, skew: -0.22, amp: 0.065, kc: 1.3, ka: -0.6, phase: 0 };
@@ -23,8 +23,7 @@ export type Shape =
   | { type: "disc" }
   /** Kotak ke `from` sampai sebelum `to`, diisi kolom demi kolom setinggi `down`. */
   | { type: "units"; down: number; from: number; to: number }
-  | { type: "mist" }
-  | { type: "dune"; seed?: number };
+  | { type: "mist" };
 
 /** Bentuk = (cols, rows) => (x, y, o) => apakah sel ini diisi. */
 function probe(shape: Shape, cols: number, rows: number): Probe {
@@ -105,25 +104,6 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
         o.d = x + y;
         return o.a > 0;
       };
-
-    /* Lipatan kain gelap: tiap lapis terang di punggungnya, lalu meredup ke bawah. */
-    case "dune": {
-      const { seed = 0 } = shape;
-      // [tinggi, ayunan, rapat, geser, terang], depan ke belakang
-      const folds = [[0.86, 0.2, 0.31, 0.3, 0.7], [0.5, 0.3, 0.23, 0.72, 0.9], [0.1, 0.34, 0.17, 0.1, 1]];
-      const mid = rows / 2;
-      return (x, y, o) => {
-        const u = (x - cols) / mid; // dihitung dari kanan, supaya lipatannya sama di lebar berapa pun
-        const v = y / rows;
-        const ridge = ([h, a, f, p]: number[]) => h + a * Math.sin(TAU * (f * u + p + seed));
-        const at = folds.findIndex((f) => v > ridge(f));
-        const crest = at < 0 ? 0 : ridge(folds[at]);
-        o.a = (at < 0 ? 0.1 : folds[at][4] * Math.exp((crest - v) / 0.5)) * (0.1 + 0.9 * (x / cols) ** 1.3);
-        o.c = v;
-        o.d = 0.6 * x + 1.1 * (y - crest * rows) + 40 * at; // kilaunya mengikuti punggung lipatan, tiap lapis beda giliran
-        return true;
-      };
-    }
   }
 }
 

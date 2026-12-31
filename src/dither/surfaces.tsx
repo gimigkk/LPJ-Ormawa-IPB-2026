@@ -11,9 +11,10 @@ const surface = (name: string, className = "", props: DitherProps) => (
   </i>
 );
 
-/** Biru tua berlipat (warna ikut bab) yang berkilau pelan: kaki panel, banner, penutup bab. */
-export const Dune = ({ seed = 0, speed = 14, className }: Extra & { seed?: number; /** px per detik */ speed?: number }) =>
-  surface("dune", className, { tone: "deep", shape: { type: "dune", seed }, wave: FLAT, spread: 0.6, speed, swell: 0.26 });
+type Rolling = Extra & { seed?: number; /** laju kilau, px per detik */ speed?: number; /** laju bukitnya sendiri; dengan ini bukitnya juga naik saat pertama terlihat */ drift?: number };
+/** Bukit halus di latar tua (warna ikut bab) yang berkilau pelan: kaki panel, banner, penutup bab, footer. */
+export const Dune = ({ seed = 0, speed = 14, drift = 0, className }: Rolling) =>
+  surface("dune", className, { tone: "deep", shape: { type: "hills", seed, drift }, speed, swell: 0.26, enter: drift ? 2200 : 0 });
 
 /** Dither pucat di pojok kanan atas kertas. */
 export const Mist = ({ className }: Extra) => surface("mist", className, { tone: "mist", shape: { type: "mist" }, wave: { ...FLAT, along: 1.1 }, spread: 0.8 });

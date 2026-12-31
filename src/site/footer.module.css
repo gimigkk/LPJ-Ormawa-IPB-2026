@@ -1,0 +1,43 @@
+.footer { position: relative; isolation: isolate; overflow: hidden; margin-top: 96px; padding: 44px max(var(--gutter), (100% - 1120px) / 2) 10px; border-radius: 28px 28px 0 0; font-size: 0.9375rem; line-height: 1.45; color: #fff; }
+.footer > i { z-index: -1; }
+.footer a { color: inherit; text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer :focus-visible { outline-color: #fff; }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, max-content); gap: 28px clamp(28px, 3.2vw, 44px); }
+.report { font-weight: 500; }
+.name { margin-top: 4px; font: 700 2.75rem/1.05 var(--display); letter-spacing: -0.03em; }
+.name span { font-family: var(--figure); font-size: 0.94em; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
+.draft { max-width: 24em; margin-top: 12px; font-size: 0.8125rem; opacity: 0.85; }
+
+.body h2 { font: 700 1rem/1.45 var(--sans); }
+.body address { font-style: normal; }
+.body address p { margin-block: 6px; }
+.body address span { display: block; }
+.body :is(ol, ul) { margin-top: 4px; }
+.body li > * { display: inline-block; padding-block: 2px; }
+.body li > span { opacity: 0.85; } /* di warna bab yang paling muda pun masih 4,5:1 */
+
+.base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; margin-top: 28px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / 0.28); }
+.lemma, .top { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; }
+.lemma img { width: 25px; height: 26px; filter: brightness(0) invert(1); }
+.lemma b { margin-left: -0.1em; }
+.top svg { width: 10px; height: 6px; fill: currentColor; shape-rendering: crispEdges; }
+
+/* judulnya naik ke baris sendiri */
+@media (max-width: 1179px) {
+  .body { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .title { grid-column: 1 / -1; }
+  .draft { max-width: none; margin-top: 6px; }
+}
+@media (max-width: 760px) {
+  .footer { margin-top: 72px; padding-top: 32px; }
+  .name { font-size: 2.25rem; }
+  .body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .body address span { display: inline; }
+  .body ul { display: flex; flex-wrap: wrap; column-gap: 20px; }
+  .base { margin-top: 20px; }
+  .base p { order: 1; width: 100%; padding-bottom: 12px; font-size: 0.8125rem; }
+}
+@media (pointer: coarse) { .body li > * { padding-block: 4px; } }
+@media print { .footer { color: var(--ink); } }

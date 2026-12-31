@@ -55,15 +55,6 @@
 @keyframes slide { from { opacity: 0; transform: translateY(7px); } }
 @keyframes drop { from { transform: translateY(-8px); } }
 
-.footer { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 80px); max-width: calc(var(--page) + var(--gutter) * 2); margin: 96px auto 0; padding: 40px var(--gutter) 56px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
-.owner { max-width: 22em; font: 700 1.25rem/1.25 var(--display); color: var(--ink); }
-.owner + p { margin-top: 8px; }
-.draft { margin-top: 16px; max-width: 36em; }
-.footer ol { display: grid; gap: 4px; }
-.footer a { display: inline-block; padding-block: 4px; color: var(--ink); font-weight: 600; text-decoration: none; }
-.footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.footer li > span { display: inline-block; padding-block: 4px; }
-
 /* di layar sempit nama direktoratnya cukup terdengar pembaca layar; di navigasi berjajar, begitu juga "segera hadir" */
 @media (max-width: 1023px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .languages small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -71,7 +62,6 @@
 @media (max-width: 640px) {
   .bar { gap: 4px; }
   .corner { gap: 2px; }
-  .footer { grid-template-columns: minmax(0, 1fr); margin-top: 72px; }
 }
 @media (max-width: 380px) { .word { display: none; } }
 

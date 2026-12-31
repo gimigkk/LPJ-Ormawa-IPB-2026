@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { compile, pack, print, render, type Shape } from "@/dither/engine";
+import { hills } from "@/dither/hills";
 import { VEIL } from "@/dither/surfaces";
 
 const colors = ["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"];
@@ -31,11 +32,22 @@ test("gelombang mengubah gambar, dan kembali sama setelah satu putaran", () => {
   expect(draw({ type: "bar" }, 1, 0.13).out).toEqual(draw({ type: "bar" }, 0, 0.13).out);
 });
 
-test("latar yang memudar menyisakan sel kosong; lipatan mengisi penuh", () => {
+test("latar yang memudar menyisakan sel kosong", () => {
   const { tex } = draw({ type: "mist" });
   expect(tex.index.length).toBeGreaterThan(0);
   expect(tex.index.length).toBeLessThan(80 * 40);
-  expect(draw({ type: "dune", seed: 0.3 }).tex.index.length).toBe(80 * 40);
+});
+
+test("bukit mengisi penuh, dan cuma berjalan kalau diberi drift", () => {
+  const at = (drift: number, time: number, entered = 1) => {
+    const out = new Uint32Array(80 * 40);
+    hills({ cols: 80, rows: 40, levels: colors.length, wavelength: 75, seed: 0.3, drift })(out, pack(colors), { time, travel: 0, gain: 0, entered });
+    return out;
+  };
+  expect(new Set(at(1, 5)).isSubsetOf(new Set(pack(colors)))).toBe(true); // tidak ada sel kosong
+  expect(at(0, 5)).toEqual(at(0, 0));
+  expect(at(1, 5)).not.toEqual(at(1, 0));
+  expect(at(1, 0, 0)).not.toEqual(at(1, 0));
 });
 
 test("kotak satuan: jumlahnya pas, kolom demi kolom, dan tidak saling menempel", () => {
