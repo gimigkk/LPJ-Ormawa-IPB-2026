@@ -4,10 +4,10 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import { getMotion, onMotion } from "@/lib/motion";
 
-const GRIP = 0.17; // bagian jarak yang dikejar tiap frame; 1 = langsung sampai, bawaan Lenis 0.1
+const GRIP = 0.12; // bagian jarak yang dikejar tiap frame; 1 = langsung sampai, bawaan Lenis 0.1
 
 /**
- * Melembutkan gulir roda mouse, tipis saja. Sentuhan, keyboard, dan tautan di dalam halaman tetap milik browser.
+ * Melembutkan gulir roda mouse, sedikit di bawah bawaan Lenis. Sentuhan, keyboard, dan tautan di dalam halaman tetap milik browser.
  * Mati kalau perangkatnya minta gerak dikurangi, dan tidur sendiri saat halamannya diam.
  */
 export function SmoothScroll() {
