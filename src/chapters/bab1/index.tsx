@@ -3,7 +3,7 @@ import { karakter } from "@/assets/karakter";
 import { Closer } from "@/blocks/Closer";
 import { Figure } from "@/blocks/Figure";
 import { Opener, Summary } from "@/blocks/Opener";
-import { Notes, Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
+import { Panel, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
 import { Stats } from "@/blocks/Stats";
 import { Column, Columns, Prose, Quote, Subheading } from "@/blocks/Text";
@@ -34,6 +34,10 @@ function Bab1({ lang }: { lang: Lang }) {
   const [omda, komunitas, wilayah] = ["OMDA", "Komunitas", "Wilayah"].map(find);
   const belum = TERDAFTAR - PELAPOR;
   const tigaBidang = sum(bidang.map((b) => b.ukm + b.komunitas));
+  /** Panel 7: dari tiap klaster, berapa yang bergerak di tiga bidang teratas. */
+  const minat = [{ name: "UKM", n: sum(bidang.map((b) => b.ukm)) }, { name: "Komunitas", n: sum(bidang.map((b) => b.komunitas)) }]
+    .map((d) => ({ ...d, of: kepengurusan.find((k) => k.name === d.name)!.n }));
+  const peminat = sum(minat.map((d) => d.of));
   const lintasTotal = sum(lintas.map((d) => d.n));
 
   return (
@@ -264,13 +268,24 @@ function Bab1({ lang }: { lang: Lang }) {
           <Column>
             <Prose>{antar.body}</Prose>
             <Panel
-              paper
               number={antar.panel7.number}
               title={antar.panel7.title}
+              note={antar.panel7.note}
               seed={0.4}
-              foot={{ items: [`${tigaBidang} / 55`, "36 & 19"].map((value, i) => ({ value, note: antar.panel7.foot[i] })) }}
+              foot={{ lead: antar.panel7.foot, items: [{ value: `${peminat - tigaBidang} / ${peminat}` }] }}
             >
-              <PanelNote>{antar.panel7.text}</PanelNote>
+              <Bars
+                label={antar.panel7.title}
+                data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
+                names="top"
+                track="flat"
+                trackTo={100}
+                thickness={18}
+                gap={14}
+                format={(v) => pct(v)}
+                sub={(d) => antar.panel7.sub(d.n, d.of)}
+                tip={(d) => [antar.panel7.sub(d.n, d.of)]}
+              />
             </Panel>
           </Column>
           <Panel
@@ -278,7 +293,7 @@ function Bab1({ lang }: { lang: Lang }) {
             title={antar.panel8.title}
             note={antar.panel8.note}
             seed={0.15}
-            foot={{ lead: antar.panel8.foot, items: [{ value: `${tigaBidang} / 55` }] }}
+            foot={{ lead: antar.panel8.foot, items: [{ value: `${tigaBidang} / ${peminat}` }] }}
           >
             <Bars
               label={antar.panel8.title}
@@ -387,8 +402,25 @@ function Bab1({ lang }: { lang: Lang }) {
         <Subheading>{cakupan.heading3}</Subheading>
         <Columns>
           <Prose>{cakupan.body3}</Prose>
-          <Panel paper number={cakupan.panel12.number} title={cakupan.panel12.title} seed={0.8} foot={{ items: cakupan.panel12.foot }}>
-            <Notes items={cakupan.panel12.items} />
+          <Panel
+            number={cakupan.panel12.number}
+            title={cakupan.panel12.title}
+            note={cakupan.panel12.note}
+            seed={0.8}
+            foot={{ lead: cakupan.panel12.foot, items: [{ value: cakupan.panel12.differ }] }}
+          >
+            <Bars
+              label={cakupan.panel12.title}
+              data={[TERDAFTAR, PELAPOR].map((value, i) => ({ ...cakupan.panel12.sources[i], value }))}
+              names="top"
+              track="flat"
+              trackTo={TERDAFTAR}
+              thickness={18}
+              gap={14}
+              format={num}
+              sub={(d) => d.use}
+              tip={(d) => [d.use]}
+            />
           </Panel>
         </Columns>
       </Section>

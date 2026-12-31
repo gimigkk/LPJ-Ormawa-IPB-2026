@@ -19,6 +19,9 @@ test("angka saling cocok antar-gambar", () => {
   expect(sum(D.lintas.map((d) => d.n))).toBe(69);
   expect(sum(D.lintas.map((d) => d.of))).toBe(D.PELAPOR);
   expect(sum(D.bidang.map((d) => d.ukm + d.komunitas))).toBe(27);
+  const n = (name: string) => D.kepengurusan.find((k) => k.name === name)!.n;
+  expect((sum(D.bidang.map((d) => d.ukm)) / n("UKM")) * 100).toBeCloseTo(58.3, 1);
+  expect((sum(D.bidang.map((d) => d.komunitas)) / n("Komunitas")) * 100).toBeCloseTo(31.6, 1);
   for (const d of D.kepengurusan) expect(Math.abs(d.posisi / d.n - d.rata), d.name).toBeLessThan(0.06);
 });
 

@@ -18,7 +18,7 @@
 .stats[data-deep] { padding: 15px 20px 16px; --line: rgb(255 255 255 / 0.32); --muted: rgb(255 255 255 / 0.86); --text: #fff; --c: #fff; color: #fff; }
 .stats[data-lead] { grid-template-columns: minmax(0, 1fr) repeat(var(--n), auto); align-items: center; }
 .stats[data-lead] .cell { padding: 0 0 0 16px; border: 0; }
-.lead { grid-row: span var(--rows); display: grid; gap: 2px; }
+.lead { grid-row: span var(--rows); display: grid; gap: 2px; text-wrap: balance; }
 .lead b { font-size: 0.875rem; font-weight: 600; }
 
 /* di panel sempit */

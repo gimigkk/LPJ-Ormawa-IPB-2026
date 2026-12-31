@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Cloud, Mist } from "@/dither/surfaces";
+import { Cloud } from "@/dither/surfaces";
 import { rich } from "@/ui/rich";
 import css from "./text.module.css";
 
@@ -14,13 +14,8 @@ export const Prose = ({ children }: { children: string | string[] }) => (
   </div>
 );
 
-/** Judul di dalam subbab, dengan dither pucat di kanannya. */
-export const Subheading = ({ children }: { children: string }) => (
-  <h3 className={css.subheading}>
-    <Mist className={css.mist} />
-    <span>{children}</span>
-  </h3>
-);
+/** Judul di dalam subbab: jauh dari bagian sebelumnya, dekat ke isinya. */
+export const Subheading = ({ children }: { children: string }) => <h3 className={css.subheading}>{children}</h3>;
 
 /** Pertanyaan pembuka di atas awan dither. */
 export const Quote = ({ children }: { children: string }) => (

@@ -176,8 +176,9 @@ const text = {
     panel7: {
       number: "Panel 7",
       title: "Konsentrasi Bidang Minat UKM dan Komunitas",
-      text: "28 UKM & Komunitas lainnya tersebar di 9 bidang minat.",
-      foot: ["Porsi 3 bidang teratas (49,1%)", "UKM & Komunitas pelapor"],
+      note: "Porsi yang bergerak di 3 bidang teratas",
+      sub: (n: number, of: number) => `${n} dari ${of} pelapor`,
+      foot: { title: "Lainnya tersebar di 9 bidang minat", note: "Dari 55 UKM & Komunitas pelapor" },
     },
     panel8: {
       number: "Panel 8",
@@ -244,8 +245,10 @@ const text = {
     panel12: {
       number: "Panel 12",
       title: "Sumber Data dan Klasifikasi Ormawa",
-      items: [{ title: "Daftar Ditmawa (200)", text: "Basis perhitungan cakupan pelaporan pada Subbab 1.5." }, { title: "Formulir LPJ (156)", text: "Basis analisis jawaban & indikator kinerja pada Bab II–V." }],
-      foot: [{ value: "6 unit", note: "Klasifikasi berbeda antarsumber" }, { value: "156", note: "Basis pelapor Bab II–V" }],
+      note: "Jumlah Ormawa di tiap sumber",
+      sources: [{ name: "Daftar Ditmawa", use: "Basis perhitungan cakupan pelaporan pada Subbab 1.5" }, { name: "Formulir LPJ", use: "Basis analisis jawaban & indikator kinerja pada Bab II–V" }],
+      differ: "6 unit",
+      foot: { title: "Klasifikasi berbeda antarsumber", note: "Bab II–V memakai basis 156 pelapor" },
     },
   },
 
