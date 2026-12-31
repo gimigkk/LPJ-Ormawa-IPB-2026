@@ -42,13 +42,12 @@ test("bagian dari 100% menyambung tanpa celah, nilai nol dilewat", () => {
   expect(c.to).toBeCloseTo(100);
 });
 
-test("sisa ber-dither: baris mulai setelah bar, kolom berdiri di belakangnya, angka pindah ke ujung sisa", () => {
+test("sisa ber-dither berdiri di belakang bar, gradasinya mulai di ujung bar, dan angka pindah ke ujung sisa", () => {
   const props = { label: "", format: num, track: "dither" as const, trackTo: 100, data: [{ name: "x", value: 40 }, { name: "penuh", value: 100 }] };
   const [row, full] = layoutBars(props).rows;
-  expect(row.track).toMatchObject({ from: 40, to: 100, behind: false });
+  expect(row.track).toEqual({ to: 100, start: 0.4 });
   expect(row.label?.at).toBe(100);
   expect(full.track).toBeUndefined();
-  expect(layoutBars({ ...props, dir: "v" }).rows[0].track).toMatchObject({ from: 0, to: 100, start: 0.4, behind: true });
 });
 
 test("tabel: tiap kolom punya skala dan sorotan sendiri", () => {

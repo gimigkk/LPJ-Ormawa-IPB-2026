@@ -46,7 +46,7 @@ const read = (d: Row, key: string) => Number((d as Record<string, unknown>)[key]
 
 /** Semua posisi dalam persen 0..100 dari plot. Murni: angka masuk, angka keluar. */
 export function layoutBars<D extends Row>(p: BarsProps<D>) {
-  const { data, dir = "h", format } = p;
+  const { data, format } = p;
   const shares = p.series;
   const key = p.value ?? "value";
   const trackOf = (d: D) => (typeof p.trackTo === "function" ? p.trackTo(d) : (p.trackTo ?? 0));
@@ -70,11 +70,10 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
     const segs = parts.filter((s) => s.value > 0).map(({ size, value, ...s }) => ({ ...s, from: pos(x), to: pos((x += size)), speed: speed(value), phase }));
     const end = pos(x);
 
-    /* kolom: sisanya berdiri di belakang bar; baris: mulai setelah ujung bar, terpisah celah */
-    const behind = p.track === "flat" || dir === "v";
+    /* sisanya berdiri di belakang bar; gradasinya baru mulai di ujung bar */
     const limit = pos(trackOf(d) || top);
     const track = p.track && (p.track === "flat" || limit - end > 0.01)
-      ? { from: behind ? 0 : end, to: limit, start: behind ? end / limit : 0, behind }
+      ? { to: limit, start: end / limit }
       : undefined;
 
     return {

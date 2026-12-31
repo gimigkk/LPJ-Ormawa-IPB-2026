@@ -12,13 +12,15 @@ export type PanelProps = {
   /** Kaki biru. */
   foot?: Pick<StatsProps, "items" | "lead">;
   seed?: number;
+  /** Di kartu lebar judulnya sebaris dengan kepala chart, yang harus rata kanan (Units `end`). */
+  inline?: boolean;
   children: ReactNode;
 };
 
 /** Kartu kecil di samping teks: judul, isi bebas, dan kaki biru. */
-export const Panel = ({ number, title, note, foot, seed, children }: PanelProps) => (
+export const Panel = ({ number, title, note, foot, seed, inline, children }: PanelProps) => (
   <article id={anchor(number)} className={css.panel}>
-    <div className={css.main}>
+    <div className={css.main} data-inline={inline || undefined}>
       <Caption number={number} title={title} note={note} />
       {children}
     </div>

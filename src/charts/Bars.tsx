@@ -54,14 +54,14 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
       )}
       <div className={css.plot}>
         {r.track && (
-          <div className={p.track === "flat" ? `${css.seg} ${css.flat}` : css.seg} data-tip-end={r.track.behind || undefined} style={{ ...along(r.track.from, r.track.to, r.track.behind ? undefined : "start"), "--fill": "var(--mute-ramp)" }}>
+          <div className={p.track === "flat" ? `${css.seg} ${css.flat}` : css.seg} data-tip-end style={{ ...along(0, r.track.to), "--fill": "var(--mute-ramp)" }}>
             {p.track === "dither" && <Dither tone="mute" shape={{ type: "bar", dir: v ? "up" : "right", start: +r.track.start.toFixed(4) }} wave={{ base: 0.12, along: 0.7, skew: -0.1, phase: i * 0.13 }} />}
           </div>
         )}
         {r.segs.map((s, k) => {
           const last = k === r.segs.length - 1;
           return (
-            <div key={s.id} className={css.seg} data-tip-end={last || undefined} style={{ ...along(s.from, s.to, last ? undefined : "end"), "--fill": `var(--${s.tone}-ramp)` }}>
+            <div key={s.id} className={css.seg} data-tip-end={last || undefined} data-over={(last && p.track === "dither" && !!r.track) || undefined} style={{ ...along(s.from, s.to, last ? undefined : "end"), "--fill": `var(--${s.tone}-ramp)` }}>
               <Dither tone={s.tone} speed={s.speed} shape={{ type: "bar", dir: v ? "up" : "right" }} wave={{ phase: s.phase }} />
             </div>
           );

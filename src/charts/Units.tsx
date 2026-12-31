@@ -9,8 +9,8 @@ import css from "./units.module.css";
 type Piece = { from: number; to: number; tone: string; speed: number };
 
 /** Sekumpulan kotak, satu kotak = satu satuan. Lebar kotaknya --u, diatur pembungkusnya. */
-const Squares = ({ parts, down, cols }: { parts: Piece[]; down: number; cols: number }) => (
-  <div className={css.squares} style={{ "--cols": cols, "--down": down }}>
+const Squares = ({ parts, down, cols, at }: { parts: Piece[]; down: number; cols: number; at?: "wide" | "narrow" }) => (
+  <div className={css.squares} data-at={at} style={{ "--cols": cols, "--down": down }}>
     {parts.map((p) => (
       <div key={p.from} className={css.part}>
         <Dither tone={p.tone} speed={p.speed} swell={0.17} spread={0.36} shape={{ type: "units", down, from: p.from, to: p.to }} wave={{ base: 0.46, along: 0.34, skew: -0.06, amp: 0 }} />
@@ -23,28 +23,35 @@ export type UnitsProps = {
   /** Judul chart untuk pembaca layar. */
   label: string;
   data: UnitItem[];
-  /** Tinggi tiap kelompok, dalam kotak. */
+  /** Tinggi tiap kelompok, dalam kotak; `narrow` = tingginya di layar sempit. */
   down: number;
+  narrow?: number;
   /** Kelompoknya berjajar ke samping, bukan ke bawah. */
   side?: boolean;
+  /** Di layar lebar, angkanya di kanan atas tiap kelompok (untuk panel `inline`). */
+  end?: boolean;
 };
 
 /** Kelompok kotak satuan: jumlahnya bisa dihitung, bukan cuma dikira-kira dari panjang bar. */
-export function Units({ label, data, down, side }: UnitsProps) {
+export function Units({ label, data, down, narrow = down, side, end }: UnitsProps) {
   const items = layoutUnits(data, down);
-  const cols = items.map((d) => d.cols);
-  const thin = side && cols[cols.length - 1] === 1; // kelompok terakhir selebar satu kotak, namanya butuh ruang lebih
-  const across = side ? cols.reduce((s, c) => s + c + 1, -1) : Math.max(...cols);
+  const slim = layoutUnits(data, narrow);
+  const fit = (cols: number[]) => ({
+    across: side ? cols.reduce((s, c) => s + c + 1, -1) : Math.max(...cols),
+    tail: side && cols[cols.length - 1] === 1 ? "52px" : "0px", // kelompok terakhir selebar satu kotak, namanya butuh ruang lebih
+  });
+  const [wide, small] = [items, slim].map((set) => fit(set.map((d) => d.cols)));
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.units} data-side={side || undefined} style={{ "--across": across, ...(thin && { "--tail": "52px" }) }}>
+      <div className={css.units} data-side={side || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail }}>
         {items.map((d, i) => (
           <div key={d.name} className={css.item} style={{ "--wait": `${wait(i, items.length)}ms` }} {...mark(d.name, d.tip ?? [d.value], i === 0)}>
             <p className={css.head}>
               <span className={css.name}>{d.name}{d.sub && <small>{d.sub}</small>}</span>
               <span className={css.value}><b><Num>{d.value}</Num></b>{d.note && <small>{d.note}</small>}</span>
             </p>
-            <Squares parts={d.parts} down={down} cols={d.cols} />
+            <Squares parts={d.parts} down={down} cols={d.cols} at={narrow === down ? undefined : "wide"} />
+            {narrow !== down && <Squares parts={d.parts} down={narrow} cols={slim[i].cols} at="narrow" />}
           </div>
         ))}
       </div>

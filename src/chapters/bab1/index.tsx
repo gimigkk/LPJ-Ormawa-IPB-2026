@@ -5,7 +5,7 @@ import { Figure } from "@/blocks/Figure";
 import { Opener, Summary } from "@/blocks/Opener";
 import { Panel, PanelGroup, PanelHeading, PanelNote, Steps } from "@/blocks/Panel";
 import { Section, type HeaderProps } from "@/blocks/Section";
-import { Column, Columns, Prose, Quote, Subheading } from "@/blocks/Text";
+import { Column, Columns, Flow, Prose, Quote, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
 import { Donut } from "@/charts/Donut";
@@ -87,24 +87,20 @@ function Bab1({ lang }: { lang: Lang }) {
           </Figure>
         }
       >
-        <Columns>
-          <Column>
-            <Prose>{jumlah.intro}</Prose>
-            <Panel {...caption(jumlah.panel)}>
-              <Changes
-                label={jumlah.panel.title}
-                data={perubahan}
-                total={{ name: jumlah.panel.total, note: jumlah.panel.span(tahun[1].total, tahun[2].total) }}
-                signed={signed}
-                tip={(d) => jumlah.panel.tip(d.delta, signed(d.delta))}
-              />
-            </Panel>
-          </Column>
-          <Column>
-            <Subheading>{jumlah.heading}</Subheading>
-            <Prose>{jumlah.body}</Prose>
-          </Column>
-        </Columns>
+        <Flow>
+          <Prose>{jumlah.intro}</Prose>
+          <Subheading>{jumlah.heading}</Subheading>
+          <Prose>{jumlah.body}</Prose>
+          <Panel {...caption(jumlah.panel)}>
+            <Changes
+              label={jumlah.panel.title}
+              data={perubahan}
+              total={{ name: jumlah.panel.total, note: jumlah.panel.span(tahun[1].total, tahun[2].total) }}
+              signed={signed}
+              tip={(d) => jumlah.panel.tip(d.delta, signed(d.delta))}
+            />
+          </Panel>
+        </Flow>
       </Section>
 
       {/* 1.2 */}
@@ -128,32 +124,28 @@ function Bab1({ lang }: { lang: Lang }) {
           </Figure>
         }
       >
-        <Columns>
-          <Column>
-            <Prose>{komposisi.intro}</Prose>
-            <Panel {...caption(komposisi.panel)}>
-              <Units
-                label={komposisi.panel.title}
-                down={3}
-                data={[komunitas, omda, wilayah].map((k) => ({
-                  name: k.name,
-                  sub: komposisi.panel.sub(k.prev!, k.total),
-                  value: growth(k),
-                  note: komposisi.panel.gain(k.name, growthPct(k)),
-                  parts: [{ n: k.prev!, tone: "main" }, { n: k.total - k.prev!, tone: "accent" }],
-                  tip: komposisi.figure.tip(k.total, k.prev, growth(k)),
-                }))}
-              />
-              <Legend items={legend(komposisi.panel.legend, "main", "accent")} />
-            </Panel>
-          </Column>
-          <Column>
-            <Subheading>{komposisi.heading1}</Subheading>
-            <Prose>{komposisi.body1}</Prose>
-            <Subheading>{komposisi.heading2}</Subheading>
-            <Prose>{komposisi.body2}</Prose>
-          </Column>
-        </Columns>
+        <Flow>
+          <Prose>{komposisi.intro}</Prose>
+          <Subheading>{komposisi.heading1}</Subheading>
+          <Prose>{komposisi.body1}</Prose>
+          <Subheading>{komposisi.heading2}</Subheading>
+          <Prose>{komposisi.body2}</Prose>
+          <Panel {...caption(komposisi.panel)}>
+            <Units
+              label={komposisi.panel.title}
+              down={3}
+              data={[komunitas, omda, wilayah].map((k) => ({
+                name: k.name,
+                sub: komposisi.panel.sub(k.prev!, k.total),
+                value: growth(k),
+                note: komposisi.panel.gain(k.name, growthPct(k)),
+                parts: [{ n: k.prev!, tone: "main" }, { n: k.total - k.prev!, tone: "accent" }],
+                tip: komposisi.figure.tip(k.total, k.prev, growth(k)),
+              }))}
+            />
+            <Legend items={legend(komposisi.panel.legend, "main", "accent")} />
+          </Panel>
+        </Flow>
       </Section>
 
       {/* 1.3 */}
@@ -179,26 +171,22 @@ function Bab1({ lang }: { lang: Lang }) {
           </Figure>
         }
       >
-        <Columns>
-          <Column>
-            <Prose>{skala.intro}</Prose>
-            <Subheading>{skala.heading1}</Subheading>
-            <Prose>{skala.body1}</Prose>
-          </Column>
-          <Column>
-            <Subheading>{skala.heading2}</Subheading>
-            <Prose>{skala.body2}</Prose>
-            <Panel {...caption(skala.panel)}>
-              <Range
-                label={skala.panel.title}
-                ends={[{ name: skala.panel.ends[0], tone: "main" }, { name: skala.panel.ends[1], tone: "accent" }]}
-                data={[{ name: skala.panel.all, ...semua }, ...kepengurusan].map((d, i) => ({ name: d.name, from: d.median, to: d.rata, lead: !i }))}
-                format={(v) => num(v, 1)}
-                axisFormat={num}
-              />
-            </Panel>
-          </Column>
-        </Columns>
+        <Flow>
+          <Prose>{skala.intro}</Prose>
+          <Subheading>{skala.heading1}</Subheading>
+          <Prose>{skala.body1}</Prose>
+          <Subheading>{skala.heading2}</Subheading>
+          <Prose>{skala.body2}</Prose>
+          <Panel {...caption(skala.panel)}>
+            <Range
+              label={skala.panel.title}
+              ends={[{ name: skala.panel.ends[0], tone: "main" }, { name: skala.panel.ends[1], tone: "accent" }]}
+              data={[{ name: skala.panel.all, ...semua }, ...kepengurusan].map((d, i) => ({ name: d.name, from: d.median, to: d.rata, lead: !i }))}
+              format={(v) => num(v, 1)}
+              axisFormat={num}
+            />
+          </Panel>
+        </Flow>
       </Section>
 
       {/* 1.4 */}
@@ -223,55 +211,49 @@ function Bab1({ lang }: { lang: Lang }) {
           </Figure>
         }
       >
-        <Columns>
-          <Column>
-            <Prose>{t.fakultas.intro}</Prose>
-            <Panel {...caption(t.fakultas.panel)}>
-              {([["ormawa", "fahutan"], ["posisi", "vokasi"]] as const).map(([key, best]) => (
-                <PanelGroup key={key} title={t.fakultas.panel.groups[key]}>
-                  <Bars
-                    label={t.fakultas.panel.groups[key]}
-                    data={(["fahutan", "vokasi", "fkg"] as const).map((id) => ({ ...fakultas.find((d) => d.id === id)!, name: t.fakultas.panel.names[id] }))}
-                    value={key}
-                    thickness={22}
-                    gap={8}
-                    hot={(d) => d.id === best}
-                    gain={(d) => (d.id === best ? { text: t.fakultas.panel.best[key], tone: "accent" } : undefined)}
-                    note={(d) => (d.id === "fkg" ? t.fakultas.panel.least : "")}
-                    format={num}
-                    tip={(d) => [t.fakultas.names[d.id], ...t.fakultas.figure.tip(d.ormawa, num(d.posisi))]}
-                  />
-                </PanelGroup>
-              ))}
-            </Panel>
-          </Column>
-          <Column>
-            <Subheading>{t.fakultas.heading}</Subheading>
-            <Prose>{t.fakultas.body}</Prose>
-          </Column>
-        </Columns>
+        <Flow>
+          <Prose>{t.fakultas.intro}</Prose>
+          <Subheading>{t.fakultas.heading}</Subheading>
+          <Prose>{t.fakultas.body}</Prose>
+          <Panel {...caption(t.fakultas.panel)}>
+            {([["ormawa", "fahutan"], ["posisi", "vokasi"]] as const).map(([key, best]) => (
+              <PanelGroup key={key} title={t.fakultas.panel.groups[key]}>
+                <Bars
+                  label={t.fakultas.panel.groups[key]}
+                  data={(["fahutan", "vokasi", "fkg"] as const).map((id) => ({ ...fakultas.find((d) => d.id === id)!, name: t.fakultas.panel.names[id] }))}
+                  value={key}
+                  thickness={22}
+                  gap={8}
+                  hot={(d) => d.id === best}
+                  gain={(d) => (d.id === best ? { text: t.fakultas.panel.best[key], tone: "accent" } : undefined)}
+                  note={(d) => (d.id === "fkg" ? t.fakultas.panel.least : "")}
+                  format={num}
+                  tip={(d) => [t.fakultas.names[d.id], ...t.fakultas.figure.tip(d.ormawa, num(d.posisi))]}
+                />
+              </PanelGroup>
+            ))}
+          </Panel>
+        </Flow>
       </Section>
 
       {/* 1.5 */}
       <Section {...head(antar)} art={karakter.kelautan} seed={0.9}>
+        <Flow><Prose>{antar.intro}</Prose></Flow>
         <Columns>
-          <Column>
-            <Prose>{antar.intro}</Prose>
-            <Panel {...caption(antar.panel5)}>
-              <Donut
-                label={antar.panel5.title}
-                center={{ value: share(lintasTotal, PELAPOR), label: antar.panel5.center }}
-                data={[
-                  { name: "UKM", value: anggota("UKM"), tone: "step4" },
-                  { name: "OMDA", value: anggota("OMDA"), tone: "step2" },
-                  { name: antar.panel5.other, value: lintasTotal - anggota("UKM") - anggota("OMDA"), tone: "step1" },
-                  { name: antar.panel5.none, value: PELAPOR - lintasTotal, tone: "mute" },
-                ]}
-                format={num}
-                tip={(d, part) => [antar.panel5.tip(d.value, PELAPOR), pct(part * 100)]}
-              />
-            </Panel>
-          </Column>
+          <Panel {...caption(antar.panel5)}>
+            <Donut
+              label={antar.panel5.title}
+              center={{ value: share(lintasTotal, PELAPOR), label: antar.panel5.center }}
+              data={[
+                { name: "UKM", value: anggota("UKM"), tone: "step4" },
+                { name: "OMDA", value: anggota("OMDA"), tone: "step2" },
+                { name: antar.panel5.other, value: lintasTotal - anggota("UKM") - anggota("OMDA"), tone: "step1" },
+                { name: antar.panel5.none, value: PELAPOR - lintasTotal, tone: "mute" },
+              ]}
+              format={num}
+              tip={(d, part) => [antar.panel5.tip(d.value, PELAPOR), pct(part * 100)]}
+            />
+          </Panel>
           <Panel
             number={antar.panel6.number}
             title={antar.panel6.title}
@@ -340,19 +322,19 @@ function Bab1({ lang }: { lang: Lang }) {
 
       {/* 1.6 */}
       <Section {...head(cakupan)} art={karakter.media} seed={0.15}>
-        <Columns>
-          <Prose>{cakupan.intro}</Prose>
-          <Panel {...caption(cakupan.panel9)}>
-            <Units
-              label={cakupan.panel9.title}
-              side
-              down={10}
-              data={[{ name: cakupan.panel9.yes, n: PELAPOR, tone: "main" }, { name: cakupan.panel9.no, n: belum, tone: "mute" }].map(({ name, n, tone }) => ({
-                name, value: num(n), note: share(n, TERDAFTAR), parts: [{ n, tone }], tip: [cakupan.panel9.tip(share(n, TERDAFTAR))],
-              }))}
-            />
-          </Panel>
-        </Columns>
+        <Flow><Prose>{cakupan.intro}</Prose></Flow>
+        <Panel inline {...caption(cakupan.panel9)}>
+          <Units
+            label={cakupan.panel9.title}
+            side
+            end
+            down={5}
+            narrow={10}
+            data={[{ name: cakupan.panel9.yes, n: PELAPOR, tone: "main" }, { name: cakupan.panel9.no, n: belum, tone: "mute" }].map(({ name, n, tone }) => ({
+              name, value: num(n), note: share(n, TERDAFTAR), parts: [{ n, tone }], tip: [cakupan.panel9.tip(share(n, TERDAFTAR))],
+            }))}
+          />
+        </Panel>
 
         <Subheading>{cakupan.heading1}</Subheading>
         <Figure {...cakupan.figure} legend={legend(cakupan.figure.legend, "main", "mute", "accent")}>
@@ -377,7 +359,7 @@ function Bab1({ lang }: { lang: Lang }) {
             <Units
               label={cakupan.panel10.title}
               side
-              down={4}
+              down={3}
               data={[
                 { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent" },
                 { name: "OMDA", n: omda.total - omda.lapor, tone: "accent2" },
@@ -416,9 +398,11 @@ function Bab1({ lang }: { lang: Lang }) {
           </Panel>
         </Columns>
 
-        <Subheading>{cakupan.heading3}</Subheading>
         <Columns>
-          <Prose>{cakupan.body3}</Prose>
+          <Column>
+            <Subheading>{cakupan.heading3}</Subheading>
+            <Prose>{cakupan.body3}</Prose>
+          </Column>
           <Panel
             number={cakupan.panel12.number}
             title={cakupan.panel12.title}

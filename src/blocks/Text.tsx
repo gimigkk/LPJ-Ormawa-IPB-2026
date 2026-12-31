@@ -4,7 +4,13 @@ import { rich } from "@/ui/rich";
 import { Words } from "@/ui/Words";
 import css from "./text.module.css";
 
-/** Dua kolom seperti di buku; di HP jadi satu, kiri dulu. */
+/**
+ * Teks yang mengalir ke dua kolom sampai tingginya seimbang, seperti di majalah; di HP jadi satu.
+ * Taruh panelnya paling akhir: teks di atasnya bebas terbagi, jadi tidak ada ruang kosong di lebar berapa pun.
+ */
+export const Flow = ({ children }: { children: ReactNode }) => <div className={css.flow}>{children}</div>;
+
+/** Dua hal berdampingan yang tidak boleh terbagi. Panel paling bawah meregang, jadi kedua kolom rata bawah. */
 export const Columns = ({ children }: { children: ReactNode }) => <div className={css.columns}>{children}</div>;
 export const Column = ({ children }: { children: ReactNode }) => <div className={css.column}>{children}</div>;
 

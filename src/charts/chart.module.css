@@ -1,5 +1,5 @@
 /* Gaya bersama semua chart. Posisi datang dari *.layout.ts, warna dari tema. */
-.chart { container: chart / inline-size; font-size: 0.875rem; line-height: 1.35; }
+.chart { container: chart / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); font-size: 0.875rem; line-height: 1.35; }
 
 /* sorotan: yang lain meredup */
 .row { position: relative; transition: opacity 0.2s ease; }
@@ -22,6 +22,9 @@
 [data-dir="h"] .seg[data-tip-end] { --corner: 0 var(--round) var(--round) 0; }
 [data-dir="v"] .seg[data-tip-end] { --corner: 8px 8px 0 0; }
 .seg.flat { background: var(--soft); }
+/* celah tipis ke sisa di belakangnya, mengikuti lengkung ujung bar */
+[data-dir="h"] .seg[data-over] { box-shadow: 2px 0 0 var(--paper); }
+[data-dir="v"] .seg[data-over] { box-shadow: 0 -2px 0 var(--paper); }
 
 .value { position: absolute; top: 50%; display: flex; align-items: baseline; gap: 6px; padding-left: 9px; translate: 0 -50%; white-space: nowrap; line-height: 1; }
 .value b { font: 700 1.125rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; font-kerning: none; } /* sama lebar dengan angka bergulir */
@@ -44,7 +47,7 @@
 [data-dir="h"] > .lines .tick span { top: calc(100% + 6px); translate: -50% 0; }
 
 /* ---------- bar mendatar ---------- */
-.bars { display: grid; }
+.bars { display: grid; align-content: space-between; }
 .bars[data-dir="h"] { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--gap); }
 .bars[data-dir="h"] .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .bars[data-dir="h"] > .lines { grid-column: 2; grid-row: 1 / span var(--n); margin-block: -4px; }
