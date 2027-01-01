@@ -8,12 +8,14 @@
 .figure { container: figure / inline-size; padding: 18px 22px 16px; }
 .figure[data-bare] { border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; background: none; }
 .figure > * { position: relative; }
-.figureMist { position: absolute !important; width: min(50%, 420px); height: min(46%, 210px); }
-.figure > .caption { max-width: 34em; font-size: 1.25rem; letter-spacing: -0.01em; }
+.figureMist { position: absolute !important; width: min(50%, 440px); height: 112px; } /* cuma setinggi kepala kartu, tidak ke belakang data */
+.figure > .caption { max-width: 42em; font-size: 1.25rem; letter-spacing: -0.01em; }
 .figure > .caption small { margin-top: 4px; font-size: 0.875rem; letter-spacing: 0; }
 .chart { margin-top: 24px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
 .source { margin-left: auto; font-size: 0.75rem; }
+.foot:has(> .source:only-child) { margin-top: 18px; padding-top: 0; border: 0; } /* sumber saja: sambungan kartunya, bukan baris sendiri */
+.source:only-child { margin-left: 0; }
 
 /* ---------- panel ---------- */
 .panel { container-type: inline-size; }
@@ -29,6 +31,9 @@
 .main > .group + .group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .group { --names: 112px; } /* kolom nama sama lebar, jadi garis nolnya lurus antar-chart */
 .group > p { margin-bottom: 10px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.halves { --names: 156px; display: grid; gap: 6px; }
+@container (min-width: 520px) { .halves { --names: 190px; } }
+@container (min-width: 800px) { .halves { --names: 0px; --names-max: 200px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
 .note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
 .points { display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
 .points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); }

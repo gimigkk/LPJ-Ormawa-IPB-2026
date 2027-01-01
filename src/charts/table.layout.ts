@@ -13,6 +13,8 @@ export type Column<D extends Row> = {
   /** Kata tebal setelah angkanya ("tertinggi"). */
   tag?: (d: D) => string | undefined;
   hot?: (d: D) => boolean;
+  /** Nilainya persen: barnya selalu penuh, dan sisanya sampai 100% diisi tone ini. */
+  rest?: string;
   /** Jumlah garis bantu. */
   axis?: number;
   /** Porsi lebar kolom bar. */
@@ -40,7 +42,7 @@ export function layoutTable<D extends Row>(p: BarTableProps<D>) {
     const at = track;
     track += c.bar ? 2 : 1; // bar + ruang labelnya
     const values = p.data.map((d) => Number(d[c.key]));
-    const top = Math.max(...values);
+    const top = c.rest ? 100 : Math.max(...values);
     const pos = (v: number) => (v / top) * 100;
     const ticks = c.axis ? niceTicks(top, c.axis).filter((t) => t <= top).map((t) => ({ at: pos(t), text: c.format(t) })) : [];
     return { ...c, at, pos, ticks, speed: pacer(values) };

@@ -14,6 +14,7 @@
 .aside > :first-child { font-weight: 600; color: #fff; }
 
 .summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(32px, 6vw, 88px); align-items: end; margin-top: 40px; }
+.stats { container-type: inline-size; }
 .summary h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.08 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .summary h2 + p { margin-top: 12px; max-width: 30em; color: var(--muted); text-wrap: pretty; }
 
@@ -30,6 +31,8 @@
 }
 
 @media (max-width: 760px) {
+  /* gambarnya selebar layar di atas, bukan di-zoom setinggi layar: isinya kelihatan utuh di atas judul */
+  .art { height: min(100%, 140vw); mask-image: linear-gradient(#000 70%, transparent); }
   .text { --melt: clamp(100px, 14svh, 150px); grid-template-columns: minmax(0, 1fr); padding-bottom: 32px; }
   .title { grid-row: auto; font-size: clamp(2.75rem, 12.5vw, 4.5rem); }
   .count { order: -1; }

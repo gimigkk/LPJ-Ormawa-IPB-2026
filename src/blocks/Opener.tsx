@@ -38,6 +38,6 @@ export const Summary = ({ title, text, stats }: { title: string; text: string; s
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
-    <Stats size="l" items={stats} />
+    <div className={css.stats}><Stats size="l" items={stats} /></div>
   </section>
 );

@@ -8,10 +8,11 @@
 .small { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .cell[data-tone] .small { color: var(--c, var(--muted)); }
 
-.stats[data-size="l"] { row-gap: 8px; }
-.stats[data-size="l"] .big { font-size: clamp(1.75rem, 5vw, 3.25rem); }
+.stats[data-size="l"] { --gutter: clamp(12px, 2.4vw, 28px); row-gap: 8px; }
+/* angkanya mengecil sendiri kalau jumlah hurufnya tidak muat sebaris; 0.57em = lebar rata-rata satu huruf */
+.stats[data-size="l"] .big { font-size: min(clamp(1.75rem, 5vw, 3.25rem), (100cqi - var(--n) * 13px - (var(--n) - 1) * var(--gutter)) / (var(--chars) * 0.57)); }
 .stats[data-size="l"] .small { font-size: clamp(0.8125rem, 1.6vw, 1rem); color: var(--text); }
-.stats[data-size="l"] .cell + .cell { padding-left: clamp(12px, 2.4vw, 28px); }
+.stats[data-size="l"] .cell + .cell { padding-left: var(--gutter); }
 
 .stats[data-deep] { padding: 15px 20px 16px; --line: rgb(255 255 255 / 0.32); --muted: rgb(255 255 255 / 0.86); --text: #fff; --c: #fff; color: #fff; }
 .stats[data-lead] { grid-template-columns: minmax(0, 1fr) repeat(var(--n), auto); align-items: center; }
@@ -21,7 +22,7 @@
 
 /* di panel sempit */
 @container (max-width: 340px) {
-  .stats:not([data-deep]) .big { font-size: 1.625rem; }
-  .cell { padding-right: 9px; }
-  .cell + .cell { padding-left: 9px; }
+  .stats[data-size="s"]:not([data-deep]) .big { font-size: 1.625rem; }
+  .stats[data-size="s"] .cell { padding-right: 9px; }
+  .stats[data-size="s"] .cell + .cell { padding-left: 9px; }
 }

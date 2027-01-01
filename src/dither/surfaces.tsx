@@ -16,8 +16,8 @@ type Rolling = Extra & { seed?: number; /** laju kilau, px per detik */ speed?: 
 export const Dune = ({ seed = 0, speed = 14, drift = 0, className }: Rolling) =>
   surface("dune", className, { tone: "deep", shape: { type: "hills", seed, drift }, speed, swell: 0.26, enter: drift ? 2200 : 0 });
 
-/** Dither pucat di pojok kanan atas kertas. */
-export const Mist = ({ className }: Extra) => surface("mist", className, { tone: "mist", shape: { type: "mist" }, wave: { ...FLAT, along: 1.1 }, spread: 0.8 });
+/** Dither pucat di pojok kanan atas kertas. base negatif supaya piksel terakhirnya habis sebelum tepi, tanpa garis potong. */
+export const Mist = ({ className }: Extra) => surface("mist", className, { tone: "mist", shape: { type: "mist" }, wave: { ...FLAT, base: -0.12, along: 1.22 }, spread: 0.8 });
 
 /** Balok-balok besar di ujung kanan tab subbab. */
 export const Sky = ({ className }: Extra) => surface("sky", className, { tone: "sky", shape: { type: "mist" }, wave: { ...FLAT, along: 1.25 }, spread: 0.9, cell: 5 });

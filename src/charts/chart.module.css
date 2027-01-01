@@ -5,7 +5,7 @@
 .row { position: relative; transition: opacity 0.2s ease; }
 [data-hot] .row:not([data-on]) { opacity: 0.35; }
 
-.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 8px; }
 .legend i { flex: none; width: 10px; height: 10px; border-radius: 2px; }
 
@@ -32,6 +32,24 @@
 .value .gain { color: var(--ink); font-weight: 600; }
 .value .tag { color: inherit; font-weight: 600; }
 
+.row[data-mute] .name { color: var(--muted); }
+
+/* ujungnya titik: batangnya tinggal garis, nilainya ada di titik */
+[data-dot] .seg { --corner: 0px !important; top: calc(50% - 3px); height: 6px; }
+.dot { position: absolute; z-index: 3; top: 50%; width: var(--t); height: var(--t); translate: -50% -50%; border-radius: 50%; overflow: hidden; }
+[data-dot] .value { padding-left: calc(var(--t) / 2 + 8px); }
+
+/* pembanding: bar tipis di baris yang sama */
+.past { position: relative; z-index: 1; height: 12px; margin-top: 4px; container-type: size; }
+.past .value { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* garis acuan: garis tipis bertepi putih supaya tetap terbaca di atas bar. Labelnya sekali di atas chart */
+.ref { position: absolute; z-index: 2; top: calc(var(--gap) / -2); bottom: calc(var(--gap) / -2); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1.5px var(--paper); pointer-events: none; }
+/* angkanya duduk di jalur garis itu: garisnya putus di belakang angka */
+.row[data-under] .plot .value { z-index: 3; margin-left: 5px; padding: 3px 6px 3px 4px; background: var(--paper); }
+[data-dot] .row[data-under] .plot .value { margin-left: calc(var(--t) / 2 + 4px); }
+.lines .refText { bottom: calc(100% + 6px); left: var(--at); translate: -50% 0; font-size: 0.8125rem; font-weight: 600; color: var(--text); }
+
 .ghost { visibility: hidden; }
 .ghost .value { position: static; translate: none; }
 
@@ -54,7 +72,10 @@
 .bars[data-dir="h"] .axisLabel { top: calc(100% + 26px); left: 50%; translate: -50% 0; }
 .bars[data-dir="h"][data-axis] { padding-bottom: 28px; }
 .bars[data-dir="h"][data-axis][data-axis-label] { padding-bottom: 48px; }
-.bars[data-names="left"][data-dir="h"] .name { min-width: var(--names, 0); padding-right: 12px; max-width: max(34cqi, min(46cqi, 140px)); text-align: right; }
+.bars[data-dir="h"][data-refs] { padding-top: 28px; }
+.bars[data-dir="h"][data-past] .name { grid-row: 1 / span 2; }
+.bars[data-dir="h"] .past { grid-column: 2; }
+.bars[data-names="left"][data-dir="h"] .name { min-width: var(--names, 0); padding-right: 12px; max-width: var(--names-max, max(34cqi, min(46cqi, 140px))); text-align: right; }
 .bars[data-names="left"][data-dir="h"] .name small { margin-left: 7px; }
 
 /* nama di atas bar */
@@ -69,6 +90,9 @@
 .bars[data-names="top"] .plot { order: 3; grid-column: 1 / -1; }
 .bars[data-names="top"] .rail { order: 2; font: 700 1.375rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .bars[data-names="top"] .row[data-hi] .rail { color: var(--accent); }
+.bars[data-names="top"] .row[data-mute] .rail { color: var(--mute); }
+.bars[data-names="top"][data-past] .name { grid-row: auto; }
+.bars[data-names="top"] .past { order: 4; grid-column: 1 / -1; margin-top: -2px; }
 
 /* ---------- kolom ---------- */
 .bars[data-dir="v"] { grid-template-columns: auto repeat(var(--n), minmax(0, 1fr)); grid-template-rows: var(--h) auto; padding-top: 42px; }
@@ -115,9 +139,10 @@
 
 /* ---------- animasi masuk ---------- */
 @media screen {
-  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.seg:not(.flat), .value, .rail, .callout) { visibility: hidden; }
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.seg:not(.flat), .value, .rail, .callout, .dot) { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .value { transform: translate(calc(var(--from-x, 0px) * var(--away)), calc(var(--from-y, 0px) * var(--away))); opacity: var(--seen); }
   :root[data-motion="flow"] [data-in] .seg:not(.flat) { animation: grow 0.85s var(--wait, 0ms) var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .dot { animation: glide 0.85s var(--wait, 0ms) var(--ease-grow) backwards; }
   :root[data-motion="flow"] [data-in] .value { animation: ride 0.85s var(--wait, 0ms) var(--ease-grow) backwards, appear 0.12s var(--wait, 0ms) backwards; }
   :root[data-motion="flow"] [data-in] .callout, :root[data-motion="flow"] [data-in] .rail[data-text] { animation: fade 0.4s calc(0.55s + var(--wait, 0ms)) backwards; }
 }
@@ -125,6 +150,7 @@
   from { transform: translate(var(--from-x, 0px), var(--from-y, 0px)); clip-path: inset(var(--hide) round var(--corner)); }
   to { clip-path: inset(0 round var(--corner)); }
 }
+@keyframes glide { from { transform: translateX(var(--from-x)); } }
 @keyframes ride { from { --away: 1; } }
 @keyframes appear { from { --seen: 0; } }
 @keyframes fade { from { opacity: 0; } }
@@ -135,9 +161,17 @@
   .table .value small, .callout { display: none; }
   /* bar yang punya catatan: nama dan angkanya naik ke atas bar, supaya catatannya muat */
   .bars[data-dir="h"][data-names="left"][data-notes] { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
-  .bars[data-dir="h"][data-names="left"][data-notes] > .lines { display: none; }
+  .bars[data-dir="h"][data-names="left"][data-notes] > .lines { grid-column: 1; }
+  .bars[data-dir="h"][data-names="left"][data-notes] > .lines > :not(.refText) { display: none; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .refText { left: min(var(--at), 100% - 48px); }
+  .bars[data-dir="h"][data-names="left"][data-notes] .ref { top: -3px; bottom: -3px; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .name { grid-row: auto; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .past { order: 4; grid-column: 1 / -1; margin-top: -2px; }
+  /* angka pembandingnya tetap di ujung bar: kedua barnya dipendekkan sama rata supaya muat */
+  .bars[data-dir="h"][data-names="left"][data-notes][data-past] :is(.plot, .past) { margin-right: calc(var(--room) * 7px + 10px); }
   .bars[data-dir="h"][data-names="left"][data-notes] .row { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .name { padding: 0; font-weight: 600; text-align: left; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .name { max-width: 62cqi; padding: 0; font-weight: 600; text-align: left; }
+  .bars[data-dir="h"][data-names="left"][data-notes] .name small { display: block; margin: 0; }
   .bars[data-dir="h"][data-names="left"][data-notes] .plot { order: 3; grid-column: 1 / -1; }
   .bars[data-dir="h"][data-names="left"][data-notes] .plot .value { display: none; }
   .bars[data-dir="h"][data-names="left"][data-notes] .ghost { visibility: visible; }

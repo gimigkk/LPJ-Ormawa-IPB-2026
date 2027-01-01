@@ -19,7 +19,8 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
   const v = dir === "v";
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
-  const { rows, ticks } = layoutBars(p);
+  const { rows, ticks, refs } = layoutBars(p);
+  const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : "main"})`;
 
   /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
   const along = (from: number, to: number, cut?: "start" | "end"): CSSProperties => {
@@ -44,6 +45,8 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
       className={css.row}
       style={{ "--wait": `${wait(i, rows.length)}ms`, ...(stacked ? {} : v ? { gridColumn: i + 2 } : { gridRow: i + 1 }) }}
       data-hi={r.hot || undefined}
+      data-mute={r.mute || undefined}
+      data-under={refs.some((f) => r.label && r.label.at < f.at) || undefined}
       {...mark(r.d.name, r.lines, i === 0)}
     >
       {names !== "none" && (
@@ -66,8 +69,14 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
             </div>
           );
         })}
+        {p.dot && r.label && (
+          <div className={css.dot} style={{ left: `${r.label.at}%`, "--from-x": `${-r.label.at}cqw` }}>
+            <Dither tone={r.segs[0].tone} speed={r.segs[0].speed} shape={{ type: "disc" }} wave={{ base: 0.32, along: 0.5, skew: 0, amp: 0 }} />
+          </div>
+        )}
+        {refs.map((f) => <i key={f.text} className={css.ref} style={{ left: `${f.at}%` }} />)}
         {r.label && !stacked && !r.rail && (
-          <span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})`, ...(v ? { bottom: `${r.label.at}%`, "--from-y": `${r.label.at}cqh` } : { left: `${r.label.at}%`, "--from-x": `${-r.label.at}cqw` }) }}>
+          <span className={css.value} style={{ color: ink(r), ...(v ? { bottom: `${r.label.at}%`, "--from-y": `${r.label.at}cqh` } : { left: `${r.label.at}%`, "--from-x": `${-r.label.at}cqw` }) }}>
             {label(r.label, <Num>{r.label.text}</Num>)}
           </span>
         )}
@@ -82,7 +91,15 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         ? <div className={css.rail} data-text>{r.rail}</div>
         : names === "top"
           ? <div className={css.rail}><Num>{r.label.text}</Num></div>
-          : <div className={css.ghost} aria-hidden><span className={css.value} style={{ color: `var(--${r.hot ? "accent" : "main"})` }}>{label(r.label, null)}</span></div> /* salinan tak terlihat memesan ruang label; di layar sempit justru ini yang tampil */
+          : <div className={css.ghost} aria-hidden><span className={css.value} style={{ color: ink(r) }}>{label(r.label, null)}</span></div> /* salinan tak terlihat memesan ruang label; di layar sempit justru ini yang tampil */
+      )}
+      {r.past && (
+        <div className={css.past}>
+          <div className={css.seg} data-tip-end style={{ ...along(0, r.past.to), "--fill": "var(--mute-ramp)" }}>
+            <Dither tone="mute" shape={{ type: "bar" }} wave={{ phase: i * 0.13 }} />
+          </div>
+          <span className={css.value} style={{ left: `${r.past.to}%`, "--from-x": `${-r.past.to}cqw` }}>{r.past.text}</span>
+        </div>
       )}
     </div>
   ));
@@ -97,14 +114,18 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-axis={ticks.length > 0 || undefined}
         data-axis-label={!!p.axisLabel || undefined}
         data-notes={rows.some((r) => r.label?.note || r.label?.gain) || undefined}
+        data-past={!!p.past || undefined}
+        data-dot={p.dot || undefined}
+        data-refs={refs.length > 0 || undefined}
         data-calls={rows.some((r) => r.callouts.length) || undefined}
-        style={{ "--n": rows.length, "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
+        style={{ "--n": rows.length, "--room": Math.max(0, ...rows.map((r) => r.past?.text.length ?? 0)), "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
       >
         {!stacked && (
           <div className={css.lines}>
             {ticks.map((t) => <i key={t.text} className={css.tick} style={v ? { bottom: `${t.at}%` } : { left: `${t.at}%` }}><span>{t.text}</span></i>)}
             <i className={css.zero} style={v ? { bottom: 0 } : { left: 0 }} />
             {p.axisLabel && <span className={css.axisLabel}>{p.axisLabel}</span>}
+            {refs.map((f) => <span key={f.text} className={css.refText} style={{ "--at": `${f.at}%` }}>{f.text}</span>)}
           </div>
         )}
         {body}

@@ -33,5 +33,7 @@ export const PanelNote = ({ children }: { children: ReactNode }) => <p className
 export const PanelHeading = ({ children }: { children: ReactNode }) => <p className={css.heading}>{children}</p>;
 /** Satu dari beberapa chart kecil dalam satu panel. */
 export const PanelGroup = ({ title, children }: { title: string; children: ReactNode }) => <div className={css.group}><p>{title}</p>{children}</div>;
+/** Satu daftar panjang dibagi dua: berdampingan di panel selebar halaman, menyambung ke bawah kalau sempit. */
+export const PanelHalves = ({ children }: { children: ReactNode }) => <div className={css.halves}>{children}</div>;
 /** Daftar tanpa urutan, jadi tanpa nomor. */
 export const Points = ({ items }: { items: string[] }) => <ul className={css.points}>{items.map((text) => <li key={text}>{text}</li>)}</ul>;

@@ -20,7 +20,8 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 | Bab | Status |
 | --- | --- |
 | 1. Lanskap dan Dinamika Ormawa | Lengkap dari draft 1 Januari 2027 |
-| 2–5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
+| 2. Kinerja dan Kapasitas Berkarya | Lengkap dari draft 1 Januari 2027, baru bahasa Indonesia |
+| 3–5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
 | Beranda | Paling akhir, setelah semua bab jadi. Sekarang `/` menampilkan Bab 1 |
 
 ## Peta kode
@@ -32,7 +33,9 @@ src/
               sections/ satu berkas per subbab, index.tsx urutannya. klaster.ts dan tools.ts dipakai semua bab
   blocks/     bagian halaman: Opener, Section, Figure, Panel, Stats, Gallery, Closer, teks
   charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
-                Bars, BarTable   besar kecilnya nilai
+                Bars, BarTable   besar kecilnya nilai. Bars juga bisa memuat angka tahun lalu (past), garis acuan (refs),
+                                 dan tumpukan menurut nilai (absolute)
+                Leaders          tiga teratas di tiap kelompok
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
@@ -44,7 +47,7 @@ src/
   site/       navigasi, footer, dan perilaku halaman (gulir lembut, scrollbar tipis,
               tempat mendarat tautan, ganti bahasa tanpa kehilangan posisi baca, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh
-  assets/     bab (ilustrasi pembuka), foto, karakter, logo, font
+  assets/     bab (ilustrasi pembuka), foto, karakter, ormawa (logo tiap Ormawa), logo, font
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat, kerja di waktu santai
 ```
 
@@ -55,6 +58,7 @@ Yang jalan di browser cuma dither, tooltip, penanda gerak masuk, dan navigasi.
 
 **Mengubah kata atau angka.** Kata di `chapters/bab1/text.id.ts`, angka di `chapters/bab1/data.ts`.
 Di naskah, `**tebal**` jadi tebal, dan "Gambar 1" atau "Panel 2" otomatis jadi tautan.
+Kalau gambarnya di bab lain, tulis tujuannya: `[Gambar 3](/lanskap#gambar-3)`. Nama teks tidak boleh `ref`, itu milik React.
 
 **Menata teks dan panel.** Panel selalu setinggi isinya, jangan pernah diregangkan. `Flow` mengalirkan teks ke dua
 kolom sampai seimbang; taruh panelnya paling akhir. `Pair` cuma untuk dua kartu yang isinya memang sama tinggi.
@@ -86,5 +90,9 @@ dipangkas atau dikonversi.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Isi `potret.end.text` di naskah Bab 1 (teks kecil di bawah "Organisasi Digerakkan oleh Manusia").
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
+- [ ] Angka bertanda `[riset]` di `chapters/bab2/data.ts` dihitung sendiri dari data riset, tidak ada di draft: minta tim riset mencocokkannya.
+- [ ] Logo di Gambar 10 (`src/assets/ormawa/`) diambil dari akun resmi tiap Ormawa: minta Ditmawa memastikan, terutama BEM SV IPB yang ganti logo tiap kabinet. Logo BP KM IPB belum ada, sementara tampil sebagai inisial.
+- [ ] Jumlah pelapor per klaster di Gambar 5 (UKM 33, Komunitas 23, Wilayah 75) beda dari Gambar 3 dan seluruh Bab 2 (36, 19, 76), walau totalnya sama-sama 156. Tanyakan tim riset mana yang dipakai.
+- [ ] Naskah 2.3 cuma menyebut BEM FAPET di kategori Kompetisi, padahal BEM SV IPB jumlahnya sama (8).
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.

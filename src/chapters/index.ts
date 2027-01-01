@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import type { ThemeName } from "@/theme/tones";
 import bab1 from "./bab1";
+import bab2 from "./bab2";
 import type { ChapterModule } from "./types";
 
 export type Chapter = {
@@ -14,7 +15,7 @@ export type Chapter = {
   module?: ChapterModule;
 };
 
-/** Kelima bab. Judul Bab 2–5 dari repo riset, belum tentu sama dengan naskah akhirnya. */
+/** Kelima bab. Judul Bab 3–5 dari repo riset, belum tentu sama dengan naskah akhirnya. */
 export const chapters: Chapter[] = [
   {
     number: 1, theme: "blue", module: bab1,
@@ -23,10 +24,10 @@ export const chapters: Chapter[] = [
     short: { id: "Lanskap", en: "Landscape" },
   },
   {
-    number: 2, theme: "green",
-    slug: { id: "capaian", en: "achievements" },
-    title: { id: "Aksi, Capaian, dan Jangkauan", en: "Actions, Achievements, and Reach" },
-    short: { id: "Capaian", en: "Achievements" },
+    number: 2, theme: "green", module: bab2,
+    slug: { id: "kinerja", en: "performance" },
+    title: { id: "Kinerja dan Kapasitas Berkarya", en: "Performance and the Capacity to Create" },
+    short: { id: "Kinerja", en: "Performance" },
   },
   {
     number: 3, theme: "purple",

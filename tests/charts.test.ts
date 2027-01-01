@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
 import { layoutDonut, sector } from "@/charts/donut.layout";
+import { layoutLeaders, spanOf } from "@/charts/leaders.layout";
 import { layoutRange } from "@/charts/range.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
@@ -12,6 +13,12 @@ const { num, pct, signed } = formatter("id");
 test("format angka ikut bahasa", () => {
   expect([num(10928), pct(78), signed(16), signed(-2), signed(24.32, 1)]).toEqual(["10.928", "78,0%", "+16", "−2", "+24,3"]);
   expect([formatter("en").num(10928), formatter("en").pct(78)]).toEqual(["10,928", "78.0%"]);
+});
+
+test("rupiah memakai satuan yang pas, dan satuannya ikut bahasa", () => {
+  const { rupiah } = formatter("id");
+  expect([rupiah(11936232037), rupiah(848691500), rupiah(806202), rupiah(0), rupiah(2001903, 2)].map((t) => t.replace("\u00a0", " "))).toEqual(["Rp11,94 M", "Rp848,7 jt", "Rp806 rb", "Rp0", "Rp2,00 jt"]);
+  expect(formatter("en").rupiah(11936232037)).toBe("Rp11.94\u00a0bn");
 });
 
 test("garis bantu bulat dan mencakup nilai terbesar", () => {
@@ -32,6 +39,30 @@ test("bar tunggal: panjang sebanding nilai, angka di ujungnya", () => {
   expect(rows.map((r) => r.segs[0].to)).toEqual([100, 25]);
   expect(rows[1].label).toMatchObject({ at: 25, text: "20" });
   expect(ticks.at(-1)).toEqual({ at: 100, text: "80" });
+});
+
+test("bar pembanding dan garis acuan memakai skala yang sama dengan barnya", () => {
+  const { rows, refs } = layoutBars({ label: "", format: num, data: [{ name: "x", value: 50, lalu: 100 }, { name: "y", value: 10, lalu: 20 }], past: (d) => d.lalu, refs: [{ at: 25, text: "median" }], mute: (d) => d.name === "y" });
+  expect(rows.map((r) => [r.segs[0].to, r.past?.to, r.past?.text])).toEqual([[50, 100, "100"], [10, 20, "20"]]);
+  expect(rows.map((r) => r.segs[0].tone)).toEqual(["main", "mute"]);
+  expect(refs).toEqual([{ at: 25, text: "median" }]);
+});
+
+test("bar tumpuk menurut nilai: panjangnya mengikuti jumlahnya, angkanya di ujung", () => {
+  const { rows } = layoutBars({ label: "", format: num, absolute: true, data: [{ name: "x", a: 60, b: 40 }, { name: "y", a: 0, b: 50 }], series: [{ key: "a", name: "A", tone: "main" }, { key: "b", name: "B", tone: "mute" }] });
+  expect(rows[0].segs.map((s) => [s.from, s.to])).toEqual([[0, 60], [60, 100]]);
+  expect(rows[1].segs.map((s) => [s.from, s.to])).toEqual([[0, 50]]);
+  expect(rows.map((r) => [r.label?.at, r.label?.text])).toEqual([[100, "100"], [50, "50"]]);
+});
+
+test("tiga teratas: satu skala untuk semua kelompok", () => {
+  const [a, b] = layoutLeaders([{ name: "a", top: [{ name: "x", value: 40 }] }, { name: "b", top: [{ name: "y", value: 10 }] }]);
+  expect([a.top[0].to, b.top[0].to]).toEqual([100, 25]);
+  expect(a.top[0].speed).toBeGreaterThan(b.top[0].speed);
+  const spans = (n: number, per: number) => Array.from({ length: n }, (_, i) => spanOf(i, n, per));
+  expect(spans(7, 4)).toEqual([3, 3, 3, 3, 4, 4, 4]);
+  expect(spans(7, 2)).toEqual([6, 6, 6, 6, 4, 4, 4]);
+  expect(spans(8, 4)).toEqual(Array(8).fill(3));
 });
 
 test("bagian dari 100% menyambung tanpa celah, nilai nol dilewat", () => {
@@ -58,6 +89,11 @@ test("tabel: tiap kolom punya skala dan sorotan sendiri", () => {
   expect(rows[1].cells.map((c) => Math.round(c.to))).toEqual([50, 33]);
   expect(rows[0].cells.map((c) => c.tone)).toEqual(["main", "accent"]);
   expect(columns.map((c) => c.at)).toEqual([2, 4]);
+});
+
+test("kolom tabel bersisa: nilainya persen, jadi skalanya selalu 0 sampai 100", () => {
+  const { rows } = layoutTable({ label: "", data: [{ name: "x", a: 55 }, { name: "y", a: 80 }], columns: [{ key: "a", title: "A", bar: true, format: num, rest: "accent" }] });
+  expect(rows.map((r) => Math.round(r.cells[0].to))).toEqual([55, 80]);
 });
 
 test("sorotan bisa memakai tone lain", () => {

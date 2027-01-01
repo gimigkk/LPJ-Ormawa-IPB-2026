@@ -54,7 +54,7 @@ export const THEMES = {
     deep: t(["#0f2690", "#122c9c", "#1637ab", "#1f47c4"], "#ffffff"),
   },
   green: {
-    ink: "#064e3b", soft: "#e7f6ee", main: t(["#d1fae5", "#52b788", "#027a48", "#065f46", "#064e3b"], "#064e3b", "#027a48"), accent: yellow, accent2: amber,
+    ink: "#064e3b", soft: "#e7f6ee", main: t(["#d1fae5", "#52b788", "#027a48", "#065f46", "#064e3b"], "#064e3b", "#027a48"), accent: amber, accent2: bronze,
     heat: t(["#2f9d6b", "#1a8557", "#046a41", "#065038", "#04342a"], "#065038"),
     step1: t(["#e3fbef", "#c3f3da", "#9ae3bf"], "#065f46", "#c3f3da", "#064e3b"),
     step2: t(["#86d3ae", "#52b788", "#2c9566"], "#03683e", "#1f8457"),

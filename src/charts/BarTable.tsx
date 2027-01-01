@@ -59,14 +59,20 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
             {r.cells.map((cell, k) => {
               const c = columns[k];
               const end = `max(3px, ${cell.to}%)`;
+              const rest = c.rest && cell.to < 100 && c.rest;
               return c.bar && (
                 <Fragment key={c.key}>
                   <span className={css.cellTitle}>{c.short ?? c.title}</span>
                   <div className={css.plot}>
-                    <div className={css.seg} data-tip-end style={{ left: 0, width: end, "--fill": `var(--${cell.tone}-ramp)` }}>
+                    <div className={css.seg} data-tip-end={!rest || undefined} style={{ left: 0, width: rest ? `calc(${cell.to}% - 2px)` : end, "--fill": `var(--${cell.tone}-ramp)` }}>
                       <Dither tone={cell.tone} speed={cell.speed} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
                     </div>
-                    {value(cell, <Num>{cell.text}</Num>, { left: end, "--from-x": `${-cell.to}cqw`, color: `var(--${cell.tone})` })}
+                    {rest && (
+                      <div className={css.seg} data-tip-end style={{ left: `${cell.to}%`, width: `${100 - cell.to}%`, "--from-x": `${-cell.to}cqw`, "--fill": `var(--${rest}-ramp)` }}>
+                        <Dither tone={rest} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
+                      </div>
+                    )}
+                    {value(cell, <Num>{cell.text}</Num>, { left: c.rest ? "100%" : end, "--from-x": `${c.rest ? -100 : -cell.to}cqw`, color: `var(--${cell.tone})` })}
                   </div>
                   <div className={css.ghost} aria-hidden>{value(cell, cell.text)}</div>
                 </Fragment>

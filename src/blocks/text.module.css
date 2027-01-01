@@ -1,4 +1,7 @@
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 5vw, 64px); }
+/* judulnya bisa dua baris di salah satunya; kakinya tetap rata bawah */
+.pair > article { display: flex; flex-direction: column; }
+.pair > article > :first-child { flex: 1; }
 
 .flow { columns: 2; column-gap: clamp(32px, 5vw, 64px); }
 .flow:has(> .subheading:first-child) { margin-top: 24px; } /* pokok bahasan baru */
