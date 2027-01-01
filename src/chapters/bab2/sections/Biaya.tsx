@@ -1,7 +1,9 @@
 import { karakter } from "@/assets/karakter";
+import buku from "@/assets/perangko/buku.svg";
 import { Figure } from "@/blocks/Figure";
 import { Panel } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
+import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { sum } from "@/lib/scale";
@@ -55,6 +57,7 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
       </Figure>
       <Flow>
         <Prose>{t.body1}</Prose>
+        <Stamp {...t.stamp} seed={0.15} art={{ src: buku, tall: 0.8, right: 5 }} />
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: `ρ = ${num(0.11, 2)}` }] }}>

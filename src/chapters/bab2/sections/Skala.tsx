@@ -3,20 +3,23 @@ import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
 import { Panel } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
+import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
 import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
+import type { Klaster } from "@/chapters/klaster";
 import type { SectionProps } from "@/chapters/types";
-import { jangkauan, PARTISIPASI, PELAPOR, peserta, programOf, skala } from "../data";
+import { jangkauan, PARTISIPASI, PELAPOR, peserta, programOf, REALISASI, skala } from "../data";
 import type { Text } from "../text.id";
 
 /** 2.2 Seberapa jauh kegiatannya menjangkau, dan berapa orang yang ikut. */
 export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["skala"]>) {
   const catatan = sum(skala.map((d) => d.n));
   const luar = catatan - skala[0].n;
+  const rasio = (id: Klaster) => peserta.find((d) => d.id === id)!.n / programOf(id).realisasi;
   const tones = { internasional: "accent", nasional: "main", ipb: "step2", kosong: "mute" };
 
   return (
@@ -62,7 +65,7 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
       <Figure {...t.figure8} legend={legend(t.figure8.legend, "accent")}>
         <BarTable
           label={t.figure8.title}
-          data={named(peserta, names).map((d) => ({ ...d, program: programOf(d.id).realisasi, rasio: d.n / programOf(d.id).realisasi }))}
+          data={named(peserta, names).map((d) => ({ ...d, program: programOf(d.id).realisasi, rasio: rasio(d.id) }))}
           head={t.figure8.head}
           sub={(d) => t.figure8.sub(programOf(d.id).n)}
           columns={[
@@ -75,7 +78,10 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
       </Figure>
       <Flow><Prose>{t.body2}</Prose></Flow>
       <Subheading>{t.heading3}</Subheading>
-      <Flow><Prose>{t.body3}</Prose></Flow>
+      <Flow>
+        <Prose>{t.body3}</Prose>
+        <Stamp {...t.stamp} seed={0.3} figure={{ value: num(rasio("OMDA") / (PARTISIPASI / REALISASI), 1), unit: t.stamp.unit }} />
+      </Flow>
     </Section>
   );
 }

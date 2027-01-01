@@ -116,6 +116,11 @@ const text = {
     body2: "Total partisipasi kegiatan mencapai **288.260**, dengan rasio keseluruhan sebesar 82 peserta per program terealisasi (Gambar 8). Ormawa Wilayah menyumbang 70,2% dari total partisipasi, sejalan dengan besarnya volume program kerja pada klaster tersebut. Sementara itu, lima Ormawa dengan partisipasi tertinggi mencakup 36,4% dari keseluruhan partisipasi.",
     heading3: "OMDA Menjangkau 186 Peserta per Program",
     body3: "OMDA mencatat rasio sebesar **186 peserta per program**, sekitar 2,3 kali rasio keseluruhan (Gambar 8). Meskipun memiliki rata-rata kepengurusan terendah ([Gambar 3](/lanskap#gambar-3)), OMDA mencatat jangkauan peserta per program yang relatif besar. Namun, dengan cakupan pelaporan sebesar 47,1% ([Gambar 5](/lanskap#gambar-5)), temuan ini belum dapat menggambarkan kondisi seluruh OMDA. Jumlah partisipasi juga tidak mencerminkan jumlah individu unik maupun dampak kegiatan.",
+    stamp: {
+      text: "Pengurus kecil bukan batas jangkauan peserta.",
+      note: "OMDA menjangkau 186 peserta per program, rasio keseluruhannya 82",
+      unit: "kali",
+    },
   },
 
   ragam: {
@@ -145,6 +150,16 @@ const text = {
       series: ["Kompetensi", "Kepemimpinan", "Kategori lain"],
       tip: (n: string) => `Dari ${n} catatan kegiatan`,
     },
+    stamps: [
+      {
+        text: "Kompetensi dan kepemimpinan menyerap lebih dari separuh orientasi kegiatan.",
+        note: "2.064 dari 3.839 catatan kegiatan. Tujuh kategori ini berbeda dari enam pilar kurasi di Bab V",
+      },
+      {
+        text: "Bentuk menunjukkan cara dijalankan; pilar menunjukkan arahnya.",
+        note: "564 kegiatan publikasi, 413 pengembangan kapasitas, dan 41 ekspedisi",
+      },
+    ],
     heading1: "Kontribusi Lintas Pilar Menunjukkan Keragaman",
     figure10: {
       number: "Gambar 10",
@@ -159,8 +174,8 @@ const text = {
     panel19: {
       number: "Panel 19",
       title: "Dua Ormawa yang Masuk Tiga Besar di Empat Kategori",
-      note: "Jumlah kegiatan dan peringkatnya di kategori itu",
-      rank: (n: number) => `ke-${n}`,
+      note: "Tiap kotak mewakili satu dari tujuh kategori orientasi",
+      tip: (group: string, n: string, rank: number) => `Peringkat ${rank} di ${group} (${n} kegiatan)`,
     },
     heading2: "Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama",
     body2: "Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).",
@@ -305,6 +320,10 @@ const text = {
       source: "Sumber: LPJ Ormawa 2026 (154 pelapor dengan program terealisasi)",
     },
     body1: "Median biaya per program terealisasi mencapai **Rp1,5 juta**, dengan Ormawa Pusat mencatat median tertinggi sebesar Rp2,7 juta dan OMDA terendah sebesar Rp688.819 (Gambar 14). Selisih sekitar **3,9 kali** tersebut dapat berkaitan dengan perbedaan karakter dan skala kegiatan. Selain itu, empat dari lima Ormawa yang mencatat dana nol tetap merealisasikan program, sehingga sumber daya nonfinansial dan kualitas pencatatan juga perlu diperhatikan.",
+    stamp: {
+      text: "Dana nol tidak otomatis berarti tanpa program.",
+      note: "4 dari 5 Ormawa berdana nol tetap berkegiatan",
+    },
     heading2: "Persepsi Efisiensi Tidak Selalu Sejalan dengan Biaya",
     body2: "Hubungan antara persepsi efisiensi dan biaya per program tergolong sangat lemah, dengan **korelasi Spearman sebesar 0,11** dan tidak signifikan pada taraf 5% (Panel 27). Temuan ini belum menunjukkan bahwa biaya program yang lebih rendah berkaitan dengan penilaian efisiensi yang lebih tinggi. Evaluasi efisiensi perlu mempertimbangkan hasil kegiatan, bukan besarnya biaya semata.",
     panel27: {

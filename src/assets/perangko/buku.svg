@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="228 196 1222 839" width="1222" height="839">
+  <defs>
+    <linearGradient id="k" gradientUnits="userSpaceOnUse" x1="620" y1="0" x2="760" y2="0"><stop stop-color="#dcdbbd"/><stop offset="1" stop-color="#b5b495"/></linearGradient>
+    <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="1030" y1="780" x2="1120" y2="1080"><stop stop-color="#7fc7e0"/><stop offset=".55" stop-color="#8fbcc4"/><stop offset=".8" stop-color="#b3ad8b"/></linearGradient>
+    <g id="buku">
+      <path fill="url(#k)" d="M325 588 918 467 930 515z"/>
+      <path fill="#ff8663" d="M1005 637 1051 629 1060 682 1016 690z"/>
+      <path fill="#f4d762" d="M1122 1186 1175 1176 1217 1210 1190 1244 1136 1250z"/>
+      <path fill="#d5d4b5" d="M1095 1140 1152 1320 1110 1320z"/>
+      <path fill="#9ab4de" d="M920 506 980 498 1146 1320 1110 1320z"/>
+      <path fill="#a8b3a9" d="M920 506 980 498 985 522 940 530z"/>
+      <path fill="url(#l)" d="M1005 730 1048 799 1165 1002 1105 1149 1075 1060z"/>
+      <path fill="#2f62a6" d="M228 602 960 510 1125 1320H359z"/>
+      <path fill="#1d4273" d="M228 602 253 598 384 1320H359z"/>
+      <path fill="#3d70b8" fill-opacity=".7" d="M285 628 345 618 474 1320H410z"/>
+      <path fill="#396db9" d="M432 624 918 545 1094 1320H580z"/>
+      <path fill="#4874ad" d="M592 598 918 545 1008 942C900 860 770 890 706 980 722 880 690 770 604 735 590 690 586 640 592 598z"/>
+    </g>
+  </defs>
+  <use href="#buku" x="230" y="-269"/>
+  <use href="#buku"/>
+</svg>

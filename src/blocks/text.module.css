@@ -6,7 +6,7 @@
 .flow { columns: 2; column-gap: clamp(32px, 5vw, 64px); }
 .flow:has(> .subheading:first-child) { margin-top: 24px; } /* pokok bahasan baru */
 .flow > * + * { margin-top: 32px; }
-.flow > article { break-inside: avoid; }
+.flow > :is(article, aside) { break-inside: avoid; }
 .flow > .prose { display: block; orphans: 2; widows: 2; }
 .flow > .prose > p + p { margin-top: 1.1em; }
 
