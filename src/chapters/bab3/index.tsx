@@ -14,9 +14,10 @@ import { Kaitan } from "./sections/Kaitan";
 import { Manfaat } from "./sections/Manfaat";
 import { Medsos } from "./sections/Medsos";
 import { Mitra } from "./sections/Mitra";
+import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id };
+const texts: Partial<Record<Lang, Text>> = { id, en };
 
 /** Urutan isi Bab 3, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab3: ChapterModule["Page"] = ({ lang, next }) => {

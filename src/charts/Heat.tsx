@@ -25,7 +25,7 @@ export function Heat({ label, data, columns, head, domain, format, tip }: HeatPr
   const unit = format(domain[1]).endsWith("%") && "%"; // di layar sempit disembunyikan
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.heat} style={{ "--cols": columns.length }}>
+      <div className={css.heat} style={{ "--cols": columns.length, "--longest": Math.max(...columns.map((c) => c.name.length)) }}>
         <span className={css.head}>{head}</span>
         {columns.map((c) => <span key={c.name} className={css.col}>{c.name}{c.note && <small>{c.note}</small>}</span>)}
         {layoutHeat(data, domain).map((row, i) => (
@@ -39,14 +39,14 @@ export function Heat({ label, data, columns, head, domain, format, tip }: HeatPr
             ))}
           </Fragment>
         ))}
+        <p className={css.scale} aria-hidden>
+          {format(domain[0])}
+          <i><Dither tone="heat" shades={PALE} spread={0.2} wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
+          {format((domain[0] + domain[1]) / 2)}
+          <i><Dither tone="heat" shades={DEEP} spread={0.2} wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
+          {format(domain[1])}
+        </p>
       </div>
-      <p className={css.scale} aria-hidden>
-        {format(domain[0])}
-        <i><Dither tone="heat" shades={PALE} spread={0.2} wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
-        {format((domain[0] + domain[1]) / 2)}
-        <i><Dither tone="heat" shades={DEEP} spread={0.2} wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
-        {format(domain[1])}
-      </p>
     </Reveal>
   );
 }

@@ -16,32 +16,32 @@
 .cell[data-deep] b { color: var(--paper); }
 .cell small { font-size: inherit; }
 
-.scale { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .scale i { position: relative; width: 64px; height: 10px; overflow: hidden; border-radius: 2px; }
 
 /* sempit: tetap satu tabel supaya kolomnya bisa diikuti; namanya dua baris, dan persennya cukup disebut di skala */
 @container (max-width: 620px) {
-  .heat { grid-template-columns: 84px repeat(var(--cols), minmax(0, 1fr)); gap: 3px; }
+  .heat { grid-template-columns: minmax(84px, min-content) repeat(var(--cols), minmax(0, 1fr)); gap: 3px; }
   .col, .name { font-size: 0.8125rem; }
   .name { padding-right: 6px; line-height: 1.2; text-wrap: balance; }
   .head, .col small, .cell small { display: none; }
   .head + .col { grid-column: 2; }
   .cell { height: 40px; }
   .cell b { font-size: 1rem; }
-  .scale { justify-content: flex-start; margin-left: 87px; }
+  .scale { grid-column: 2 / -1; justify-content: flex-start; }
 }
-/* nama kolomnya lebih lebar dari selnya: miring, berpangkal di tengah kolomnya */
+/* nama kolomnya lebih lebar dari selnya: miring, berpangkal di tengah kolomnya, dan ruang di atasnya mengikuti nama terpanjang */
 @container (max-width: 480px) {
-  .col { display: block; justify-self: start; margin: 32px 0 0 50%; padding: 0 0 4px; line-height: 1; white-space: nowrap; transform-origin: 0 100%; rotate: -45deg; }
+  .col { display: block; justify-self: start; margin: calc(var(--longest) * 0.33em) 0 0 50%; padding: 0 0 4px; line-height: 1; white-space: nowrap; transform-origin: 0 100%; rotate: -45deg; }
   .cell b { font-size: 0.9375rem; }
   .scale i { width: 44px; }
 }
 @container (max-width: 290px) {
-  .heat { grid-template-columns: 74px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
+  .heat { grid-template-columns: minmax(74px, min-content) repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
   .col, .name { font-size: 0.75rem; }
   .name { padding-right: 2px; }
   .cell b { font-size: 0.75rem; }
-  .scale { margin-left: 0; }
+  .scale { grid-column: 1 / -1; }
 }
 
 @media screen {

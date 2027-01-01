@@ -36,7 +36,7 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Sekolah Sains Data, Matematika, dan Informatika | School of Data Science, Mathematics and Informatics | Belum ketemu versi resminya |
 | Sekolah Kedokteran Hewan & Biomedis | School of Veterinary & Biomedical Sciences | Dipendekkan untuk grafik |
 | Program Kompetensi Umum | General Competency Programme | |
-| Judul Bab 3–5 | lihat `chapters/index.ts` | Naskahnya belum ada |
+| Judul Bab 4–5 | lihat `chapters/index.ts` | Naskahnya belum ada |
 | Realisasi program | programme delivery; tingkatnya "delivery rate" | |
 | BPPTN | BPPTN; dijelaskan sekali sebagai "government funding for state universities" | Singkatan dan penjelasannya perlu dipastikan |
 | Non-BPPTN | Non-BPPTN | |
@@ -49,6 +49,15 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Persepsi efisiensi | perceived efficiency | Penilaian pengurus sendiri |
 | Ormawa Eksekutif PKU | Executive Student Organization, General Competency Programme (PKU) | Di grafik sempit: "Executive Org." |
 | BEM Fakultas | Student Executive Board, Faculty of … | Singkatannya tetap (BEM FEM) |
+| Jejaring; intensitas kolaborasi | network; how often organizations collaborate, "collaboration frequency" di grafik | |
+| Mitra; keragaman mitra | partner; partner variety | |
+| Perusahaan dan Swasta; Industri dan swasta | Private Companies; industry and the private sector | |
+| LSM dan NGO | NGOs | Keduanya sama artinya dalam bahasa Inggris |
+| Indeks (persepsi) manfaat kolaborasi | index of perceived collaboration benefits | |
+| Paling berdampak; paling mudah diajak | partner with the greatest impact; easiest partner | |
+| Jumlah prestasi | number of awards | Kalau termasuk pencapaian selain penghargaan, ganti "achievements" |
+| Tingkat interaksi | engagement rate | |
+| Pencilan | outlier | |
 | GSB | Statistics and Data Science Student Association (Gamma Sigma Beta) | |
 | Fakultas Ekonomi dan Manajemen; Fakultas Kehutanan dan Lingkungan | Faculty of Economics and Management; Faculty of Forestry and Environment | |
 

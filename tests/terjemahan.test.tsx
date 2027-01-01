@@ -5,12 +5,14 @@ import bab1en from "@/chapters/bab1/text.en";
 import bab1id from "@/chapters/bab1/text.id";
 import bab2en from "@/chapters/bab2/text.en";
 import bab2id from "@/chapters/bab2/text.id";
+import bab3en from "@/chapters/bab3/text.en";
+import bab3id from "@/chapters/bab3/text.id";
 import { ChapterView } from "@/views/ChapterView";
 
 vi.mock("next/image", () => ({ default: ({ alt }: { alt: string }) => <span data-img={alt} /> }));
 
 /** Tambahkan bab lain di sini begitu punya text.en.ts. */
-const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }];
+const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }, { bab: "bab3", id: bab3id, en: bab3en }];
 
 /** Semua kalimat satu naskah: "jumlah.body.0" -> isinya. Teks yang berupa fungsi diambil kodenya. */
 function lines(node: unknown, at = ""): [string, string][] {
@@ -55,7 +57,7 @@ test("tidak ada panah, titik pemisah, atau tanda pisah panjang: tulis sebagai ka
 test("tidak ada sisa bahasa Indonesia di halaman Inggris", () => {
   for (const chapter of chapters.filter((c) => published(c, "en"))) {
     const html = renderToStaticMarkup(<ChapterView lang="en" chapter={chapter} />);
-    const text = html.replace(/\(Ormawa Wilayah\)/g, "").replace(/ (?:id|class|href|popoverTarget|aria-labelledby|data-[a-z]+(?<!data-tip|data-mark))="[^"]*"/gi, "");
+    const text = html.replace(/\(Ormawa Wilayah\)|ORNITHOLOGI DAN UNGGAS/g, "").replace(/ (?:id|class|href|popoverTarget|aria-labelledby|data-[a-z]+(?<!data-tip|data-mark))="[^"]*"/gi, "");
     const left = text.match(/\b(?:yang|dan|dari|pada|dengan|untuk|belum|tidak|atau|klaster|gambar|bab|subbab|sumber|jumlah|rata-rata|posisi|fakultas|sekolah|melapor|wilayah|komunitas|pusat|tahun)\b/gi);
     expect(left).toBeNull();
   }
