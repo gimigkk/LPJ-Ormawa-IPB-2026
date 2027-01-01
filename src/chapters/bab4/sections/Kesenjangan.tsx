@@ -6,8 +6,8 @@ import { Stamp } from "@/blocks/Stamp";
 import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
-import { BarTable } from "@/charts/BarTable";
 import { Facets } from "@/charts/Facets";
+import { Heat } from "@/charts/Heat";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { aspek, BATAS, faktor, indikator, KLASTER, PEMBANDING, pendanaan, skorKomunikasi } from "../data";
@@ -18,9 +18,6 @@ const pelapor = (id: string) => pendanaan.find((d) => d.id === id)!.n;
 /** 4.4 Klaster mana yang paling tertinggal, di ukuran apa saja. */
 export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: SectionProps<Text["kesenjangan"]> & { faktor: Text["faktor"] }) {
   const terendah = indikator.filter((d) => Math.min(...d.nilai) === d.nilai[PEMBANDING.indexOf("OMDA")]).length;
-  const dibawah = named(faktor, nama)
-    .flatMap((d) => d.klaster.flatMap((value, k) => (value < BATAS ? [{ id: KLASTER[k], name: names[KLASTER[k]], faktor: d.name, value }] : [])))
-    .sort((a, b) => a.value - b.value);
   return (
     <Section {...head(t)} art={karakter.media} seed={0.7}>
       <Flow><Prose>{t.intro}</Prose></Flow>
@@ -35,14 +32,15 @@ export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: Section
 
       <Subheading>{t.heading1}</Subheading>
       <Figure {...t.figure} legend={legend(t.figure.legend, "main", "mute")}>
-        <BarTable
+        <Heat
           label={t.figure.title}
-          data={dibawah}
           head={t.figure.head}
-          lead={{ title: t.figure.lead, text: (d) => d.faktor }}
-          columns={[{ key: "value", title: t.figure.column, bar: true, top: 5, format: (v) => num(v, 2) }]}
-          mute={(d) => d.id !== "OMDA"}
-          tip={(d) => [d.faktor, num(d.value, 2)]}
+          data={named(faktor, nama).map((d) => ({ name: d.name, cells: [...d.klaster] }))}
+          columns={KLASTER.map((id) => ({ name: names[id], note: t.figure.sub(pelapor(id)) }))}
+          domain={[1, 5]}
+          pick={(v, k) => (v >= BATAS ? undefined : KLASTER[k] === "OMDA" ? "main" : "mute")}
+          format={(v) => num(v, 2)}
+          tip={(_, k, v) => [num(v, 2), t.figure.sub(pelapor(KLASTER[k]))]}
         />
       </Figure>
       <Flow><Prose>{t.body1}</Prose></Flow>

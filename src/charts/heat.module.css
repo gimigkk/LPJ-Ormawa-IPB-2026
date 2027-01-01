@@ -15,6 +15,8 @@
 .cell b { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .cell[data-deep] b { color: var(--paper); }
 .cell small { font-size: inherit; }
+/* cuma sel tertentu yang disorot: angka lainnya dikecilkan perannya, tetap bisa dibaca */
+.heat[data-pick] .cell[data-none] b { font: 500 0.9375rem/1 var(--sans); letter-spacing: 0; }
 
 .scale { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .scale i { position: relative; width: 64px; height: 10px; overflow: hidden; border-radius: 2px; }
@@ -34,6 +36,10 @@
 @container (max-width: 480px) {
   .col { display: block; justify-self: start; margin: calc(var(--longest) * 0.33em) 0 0 50%; padding: 0 0 4px; line-height: 1; white-space: nowrap; transform-origin: 0 100%; rotate: -45deg; }
   .cell b { font-size: 0.9375rem; }
+  .heat[data-pick] { grid-template-columns: 92px repeat(var(--cols), minmax(0, 1fr)); }
+  .heat[data-pick] .name { font-size: 0.75rem; line-height: 1.15; }
+  .heat[data-pick] .cell b { font-size: 0.8125rem; }
+  .heat[data-pick] .cell[data-none] b { font-size: 0.75rem; }
   .scale i { width: 44px; }
 }
 @container (max-width: 290px) {
@@ -41,6 +47,8 @@
   .col, .name { font-size: 0.75rem; }
   .name { padding-right: 2px; }
   .cell b { font-size: 0.75rem; }
+  .heat[data-pick] { grid-template-columns: 76px repeat(var(--cols), minmax(0, 1fr)); }
+  .heat[data-pick] .cell b, .heat[data-pick] .cell[data-none] b { font-size: 0.6875rem; letter-spacing: -0.03em; }
   .scale { grid-column: 1 / -1; }
 }
 

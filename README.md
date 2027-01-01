@@ -47,7 +47,7 @@ src/
                 Ruler            penggaris 0 sampai 1 untuk korelasi dan indeks Gini
                 Shift            satu panah perubahan dengan angka besar di kedua ujungnya
                 Shifts           tabel panah: dari angka awal ke angka setelah sesuatu diperhitungkan
-                Heat             satu angka di tiap pertemuan baris dan kolom, warnanya mengikuti besar nilainya
+                Heat             satu angka di tiap pertemuan baris dan kolom, warnanya mengikuti besar nilainya; `pick` = cuma sel tertentu yang disorot
                 Slots            siapa ada di kategori mana, satu kotak satu kategori
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
                                  Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)
