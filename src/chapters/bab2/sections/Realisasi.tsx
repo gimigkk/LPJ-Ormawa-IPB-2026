@@ -1,9 +1,10 @@
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelGroup } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
+import { Range } from "@/charts/Range";
 import { Units } from "@/charts/Units";
 import { kepengurusan } from "@/chapters/bab1/data";
 import { caption, head, legend, named } from "@/chapters/tools";
@@ -19,39 +20,33 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
   const isPusat = (d: { id: string }) => d.id === "Pusat";
 
   return (
-    <Section {...head(t)} art={karakter.atlet} seed={0.35}>
+    <Section {...head(t)} art={karakter.evaluator} seed={0.35}>
       <Flow>
         <Prose>{t.intro}</Prose>
         <Subheading>{t.heading1}</Subheading>
         <Prose>{t.body1}</Prose>
         <Panel {...caption(t.panel13)}>
-          <Bars
+          <Range
             label={t.panel13.title}
-            data={[{ name: "2026", value: total }, { name: "2025", value: REALISASI_2025 }]}
-            names="top"
-            track="flat"
-            trackTo={100}
-            thickness={18}
-            gap={14}
-            sub={(d) => (d.name === "2026" ? t.panel13.tip(num(REALISASI), num(RENCANA)) : t.panel13.then)}
-            mute={(d) => d.name === "2025"}
+            direct
+            span={[85, 100]}
+            axis={3}
+            ends={[{ name: "2025", tone: "mute" }, { name: "2026", tone: "main" }]}
+            data={[{ name: t.panel13.row, from: REALISASI_2025, to: total }]}
             format={(v) => pct(v)}
-            tip={(d) => [pct(d.value), ...(d.name === "2026" ? [t.panel13.tip(num(REALISASI), num(RENCANA))] : [])]}
+            axisFormat={(v) => pct(v, 0)}
           />
         </Panel>
-        <Panel
-          {...caption(t.panel14)}
-          seed={0.6}
-          foot={{ lead: t.panel14.foot, items: [{ value: share(tanpaLebih.realisasi, tanpaLebih.rencana) }] }}
-        >
+        <Panel {...caption(t.panel14)}>
           <Units
             label={t.panel14.title}
             side
             down={6}
-            data={([["kurang", "mute"], ["pas", "main"], ["lebih", "accent"]] as const).map(([id, tone]) => ({
+            data={([["kurang", "step1"], ["pas", "step2"], ["lebih", "step4"]] as const).map(([id, tone]) => ({
               name: t.panel14.names[id], value: num(capaian[id]), parts: [{ n: capaian[id], tone }], tip: [t.panel14.tip(share(capaian[id], PELAPOR))],
             }))}
           />
+          <PanelNote>{t.panel14.without(share(tanpaLebih.realisasi, tanpaLebih.rencana))}</PanelNote>
         </Panel>
       </Flow>
 
@@ -82,15 +77,13 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
           <Bars
             label={t.panel15.title}
             data={[ukm, pusat]}
-            value="realisasi"
             names="top"
             track="dither"
-            trackTo={(d) => d.rencana}
+            trackTo={100}
             thickness={20}
             gap={16}
             hot={isPusat}
-            format={num}
-            show={(d) => pct(d.value)}
+            format={(v) => pct(v)}
             sub={(d) => t.panel15.sub(num(d.realisasi), num(d.rencana))}
             tip={(d) => t.figure.tip(num(d.realisasi), num(d.rencana), num(d.rencana - d.realisasi))}
           />

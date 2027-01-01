@@ -1,11 +1,12 @@
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel } from "@/blocks/Panel";
+import { Panel, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
 import { Legend } from "@/charts/Legend";
+import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
@@ -51,30 +52,27 @@ export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }:
           data={klaster}
           head={t.figure12.head}
           columns={[
-            { key: "total", title: t.figure12.total[0], short: t.figure12.total[1], bar: true, format: (v) => rupiah(v), note: (d) => `(${share(d.total, TOTAL_DANA)})` },
-            { key: "porsi", title: t.figure12.share[0], short: t.figure12.share[1], bar: true, rest: "accent", weight: 1.2, format: (v) => pct(v) },
+            { key: "total", title: t.figure12.total, bar: true, format: (v) => rupiah(v), note: (d) => `(${share(d.total, TOTAL_DANA)})` },
+            { key: "porsi", title: t.figure12.share, bar: true, rest: "accent", weight: 1.2, format: (v) => pct(v) },
           ]}
           tip={split}
         />
       </Figure>
-      <Flow>
-        <Prose>{t.body1}</Prose>
-        <Panel {...caption(t.panel24)} seed={0.25} foot={{ lead: t.panel24.foot, items: [{ value: num(tanpa) }] }}>
-          <Bars
-            label={t.panel24.title}
-            data={klaster.map((d) => ({ ...d, n: programOf(d.id).n, menerima: programOf(d.id).n - d.tanpa })).sort((a, b) => b.tanpa - a.tanpa)}
-            series={[{ key: "tanpa", name: t.panel24.legend[0], tone: "main" }, { key: "menerima", name: t.panel24.legend[1], tone: "mute" }]}
-            absolute
-            thickness={20}
-            gap={10}
-            format={num}
-            show={(d) => num(d.tanpa)}
-            note={(d) => t.panel24.of(d.n)}
-            tip={(d) => t.panel24.tip(d.tanpa, d.n)}
-          />
-          <Legend items={legend(t.panel24.legend, "main", "mute")} />
-        </Panel>
-      </Flow>
+      <Flow><Prose>{t.body1}</Prose></Flow>
+      <Panel {...caption(t.panel24)}>
+        <Units
+          label={t.panel24.title}
+          rows
+          down={2}
+          narrow={3}
+          data={klaster.map((d) => ({ ...d, n: programOf(d.id).n })).sort((a, b) => b.tanpa - a.tanpa).map((d) => ({
+            name: d.name, value: num(d.tanpa), note: t.panel24.of(d.n),
+            parts: [{ n: d.tanpa, tone: "main" }, { n: d.n - d.tanpa, tone: "accent" }], tip: t.panel24.tip(d.tanpa, d.n),
+          }))}
+        />
+        <Legend items={legend(t.panel24.legend, "main", "accent")} />
+        <PanelNote>{t.panel24.all(num(tanpa))}</PanelNote>
+      </Panel>
 
       <Subheading>{t.heading2}</Subheading>
       <Figure {...t.figure13} legend={sumber}>
@@ -97,19 +95,25 @@ export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }:
         <Panel
           {...caption(t.panel25)}
           seed={0.95}
-          foot={{ items: [{ value: num(GINI, 2), note: t.panel25.foot[0] }, { value: rupiah(MEDIAN_DANA), note: t.panel25.foot[1] }] }}
+          foot={{ lead: t.panel25.foot(rupiah(MEDIAN_DANA)), items: [{ value: num(GINI, 2) }] }}
         >
           <Bars
             label={t.panel25.title}
-            data={konsentrasi.map((d, i) => ({ ...d, name: t.panel25.names[i] }))}
-            value="porsi"
-            past={(d) => (d.n / PELAPOR) * 100}
-            thickness={22}
-            gap={14}
+            data={(["n", "porsi"] as const).map((key, i) => {
+              const [atas, tengah, bawah] = konsentrasi.map((d) => (key === "n" ? (d.n / PELAPOR) * 100 : d.porsi));
+              return { name: t.panel25.rows[i], atas, tengah, bawah };
+            })}
+            series={[
+              { key: "atas", name: t.panel25.names[0], tone: "step4" },
+              { key: "tengah", name: t.panel25.names[1], tone: "step2" },
+              { key: "bawah", name: t.panel25.names[2], tone: "step1" },
+            ]}
+            names="top"
+            thickness={26}
             format={(v) => pct(v)}
-            tip={(d) => t.panel25.tip(pct(d.porsi), share(d.n, PELAPOR))}
+            parts={(d, key) => pct(d[key as "atas"])}
           />
-          <Legend items={legend(t.panel25.legend, "main", "mute")} />
+          <Legend items={legend(t.panel25.names, "step4", "step2", "step1")} />
         </Panel>
       </Flow>
     </Section>

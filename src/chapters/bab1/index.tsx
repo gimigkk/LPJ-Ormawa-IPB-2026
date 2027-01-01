@@ -29,7 +29,7 @@ const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
 
   return (
     <>
-      <Opener art={art} focus="50% 45%" count={["01", "05"]} title={t.title} aside={t.aside} />
+      <Opener art={art} focus="50% 45%" count={[1, 5]} title={t.title} aside={t.aside} />
       <Summary
         title={ringkasan.title}
         text={ringkasan.text}
@@ -49,7 +49,7 @@ const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
         {...potret}
         photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...potret.photos[k], ...foto[k] }))}
       />
-      <Closer {...closer} lang={lang} href={next} backdrop={{ src: art.src }} />
+      <Closer {...closer} lang={lang} to={next} backdrop={{ src: art.src }} />
     </>
   );
 };

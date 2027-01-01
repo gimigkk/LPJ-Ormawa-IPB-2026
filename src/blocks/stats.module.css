@@ -10,9 +10,17 @@
 
 .stats[data-size="l"] { --gutter: clamp(12px, 2.4vw, 28px); row-gap: 8px; }
 /* angkanya mengecil sendiri kalau jumlah hurufnya tidak muat sebaris; 0.57em = lebar rata-rata satu huruf */
-.stats[data-size="l"] .big { font-size: min(clamp(1.75rem, 5vw, 3.25rem), (100cqi - var(--n) * 13px - (var(--n) - 1) * var(--gutter)) / (var(--chars) * 0.57)); }
+.stats[data-size="l"] .big { font-size: min(2.5rem, (100cqi - var(--n) * 13px - (var(--n) - 1) * 2 * var(--gutter)) / (var(--chars) * 0.57)); }
 .stats[data-size="l"] .small { font-size: clamp(0.8125rem, 1.6vw, 1rem); color: var(--text); }
 .stats[data-size="l"] .cell + .cell { padding-left: var(--gutter); }
+.stats[data-size="l"] .cell:not(:last-child) { padding-right: var(--gutter); }
+/* satu kolom halaman: satu angka satu baris, keterangannya di kanan */
+@media (max-width: 1079px) {
+  .stats[data-size="l"] { grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(16px, 4vw, 32px); }
+  .stats[data-size="l"] .cell { grid-column: 1 / -1; grid-row: auto; grid-template: auto / subgrid; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .stats[data-size="l"] .cell:nth-child(n) { padding-inline: 0; border-left: 0; }
+  .stats[data-size="l"] .big { grid-row: auto; font-size: clamp(1.75rem, 6vw, 2.5rem); }
+}
 
 .stats[data-deep] { padding: 15px 20px 16px; --line: rgb(255 255 255 / 0.32); --muted: rgb(255 255 255 / 0.86); --text: #fff; --c: #fff; color: #fff; }
 .stats[data-lead] { grid-template-columns: minmax(0, 1fr) repeat(var(--n), auto); align-items: center; }

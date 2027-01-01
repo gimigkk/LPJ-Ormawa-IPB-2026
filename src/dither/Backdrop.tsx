@@ -17,11 +17,12 @@ const load = (src: string) => {
 const LOCAL = 14; // sel, jarak pembanding untuk kontras setempat
 
 /**
- * Seberapa gelap tiap sel (0..1) saat gambarnya selebar latar, mulai dari baris ke-`skip` gambar itu.
+ * Seberapa gelap tiap sel (0..1) saat gambarnya selebar `wide` sel dan di tengah, mulai dari baris ke-`skip` gambar itu.
  * Dibandingkan juga dengan sekitarnya, supaya bentuk di daerah yang sama gelap tetap terbaca.
  * Dicicil, karena seluruhnya makan beberapa frame.
  */
-async function darkness(image: HTMLImageElement, cols: number, rows: number, height: number, skip: number) {
+async function darkness(image: HTMLImageElement, cols: number, rows: number, wide: number, height: number, skip: number) {
+  const left = (wide - cols) / 2;
   const light = (draw: (g: CanvasRenderingContext2D) => void) => {
     const g = Object.assign(document.createElement("canvas"), { width: cols, height: rows }).getContext("2d", { willReadFrequently: true })!;
     draw(g);
@@ -30,11 +31,11 @@ async function darkness(image: HTMLImageElement, cols: number, rows: number, hei
     for (let i = 0; i < out.length; i++) out[i] = (0.3 * data[i * 4] + 0.59 * data[i * 4 + 1] + 0.11 * data[i * 4 + 2]) / 255;
     return out;
   };
-  const sharp = light((g) => g.drawImage(image, 0, -skip, cols, height));
+  const sharp = light((g) => g.drawImage(image, -left, -skip, wide, height));
   await breathe();
   const blurred = light((g) => {
     const [c, r] = [Math.ceil(cols / LOCAL), Math.ceil(rows / LOCAL)];
-    g.drawImage(image, 0, -skip / LOCAL, cols / LOCAL, height / LOCAL);
+    g.drawImage(image, -left / LOCAL, -skip / LOCAL, wide / LOCAL, height / LOCAL);
     g.globalCompositeOperation = "copy";
     g.drawImage(g.canvas, 0, 0, c, r, 0, 0, c * LOCAL, r * LOCAL);
   });
@@ -69,9 +70,10 @@ export function Backdrop({ src, from = 0, clear = false }: BackdropProps) {
       const [cols, rows] = [Math.ceil(host.offsetWidth / CELL), Math.ceil(host.offsetHeight / CELL)];
       if (gone || !image || !cols || !rows) return;
       const colors = pack(getComputedStyle(canvas).getPropertyValue("--print-ramp").split(",").map((c) => c.trim()));
-      const height = (cols / image.width) * image.height;
+      const wide = Math.max(cols, rows * 1.6); // di HP digedein, supaya garis cakrawala di tengah gambarnya tidak memotong layar
+      const height = (wide / image.width) * image.height;
       const skip = from * height;
-      const dark = await darkness(image, cols, rows, height, skip);
+      const dark = await darkness(image, cols, rows, wide, height, skip);
       const out = new ImageData(cols, rows);
       print(new Uint32Array(out.data.buffer), colors, dark, { cols, end: height - skip, clear });
       await breathe();

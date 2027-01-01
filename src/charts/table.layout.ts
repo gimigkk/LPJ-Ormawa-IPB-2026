@@ -4,8 +4,6 @@ import type { Row } from "./bars.layout";
 export type Column<D extends Row> = {
   key: keyof D & string;
   title: string;
-  /** Judul versi layar sempit. */
-  short?: string;
   /** true = tampil sebagai bar dengan skalanya sendiri, selain itu angka biasa di kanan. */
   bar?: boolean;
   format: (v: number) => string;

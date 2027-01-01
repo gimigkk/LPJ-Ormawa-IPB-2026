@@ -33,6 +33,17 @@
 .units[data-side] .value b { font-size: 2.125rem; letter-spacing: -0.03em; }
 .units[data-side] .name { font-weight: 500; line-height: 1.25; }
 
+/* ---------- satu kelompok satu baris; di layar sempit kembali ke bawah ---------- */
+@container (min-width: 641px) {
+  .units[data-rows] { --label: calc(var(--longest) * 8px + 14px); --tail: calc(var(--label) + 76px); gap: 12px; }
+  .units[data-rows] .item { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 76px; align-items: center; }
+  .units[data-rows] .head { display: contents; }
+  .units[data-rows] .squares { order: 1; }
+  .units[data-rows] .name { font-weight: 500; }
+  .units[data-rows] .value { order: 2; justify-content: flex-end; }
+  .units[data-rows] .value b { font-size: 1.125rem; }
+}
+
 @container (min-width: 760px) {
   .units[data-end] .head { align-items: end; margin-left: auto; text-align: right; }
   .units[data-end] .value b { font-size: 1.875rem; }
@@ -45,7 +56,7 @@
 .run { position: relative; padding-block: 7px; }
 .run::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--u) * var(--zero) - 2px); border-left: 1px solid var(--mute-solid); }
 .change b, .total b { text-align: right; font: 700 1.25rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--main); }
-.change[data-down] b { color: var(--accent); }
+.change[data-down] b { color: var(--muted); }
 .total { grid-template-columns: var(--label) minmax(0, 1fr) auto; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .total b { justify-self: end; font-size: 1.75rem; color: var(--ink); }
 .total > span:not(.name) { padding-right: 12px; color: var(--muted); }

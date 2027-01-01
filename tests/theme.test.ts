@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import { themeCss } from "@/theme/css";
-import { contrast, SHARED, THEMES } from "@/theme/tones";
+import { contrast, THEMES } from "@/theme/tones";
 
 const all = Object.entries(THEMES);
 
 test("teks terbaca di kertas, di pita, dan di atas latar tua (4,5:1)", () => {
   for (const [name, t] of all) {
-    for (const tone of [t.main, t.accent, SHARED.mute]) expect(contrast(tone.ink, "#ffffff"), name).toBeGreaterThanOrEqual(4.5);
+    for (const tone of [t.main, t.accent, t.mute]) expect(contrast(tone.ink, "#ffffff"), name).toBeGreaterThanOrEqual(4.5);
     expect(contrast(t.ink, t.soft), name).toBeGreaterThanOrEqual(4.5);
     for (const hex of t.deep.ramp) expect(contrast("#ffffff", hex), `${name} deep ${hex}`).toBeGreaterThanOrEqual(4.5);
   }

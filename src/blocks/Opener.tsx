@@ -9,8 +9,8 @@ export type OpenerProps = {
   art: StaticImageData;
   /** Bagian gambar yang harus kelihatan (object-position). */
   focus?: string;
-  /** "01" dan jumlah babnya "05" */
-  count: [string, string];
+  /** Bab ke berapa, dari berapa. */
+  count: [number, number];
   title: string;
   aside: { title: string; text: string };
 };

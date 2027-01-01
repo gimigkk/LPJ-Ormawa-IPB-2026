@@ -27,7 +27,7 @@ const Bab2: ChapterModule["Page"] = ({ lang, next }) => {
 
   return (
     <>
-      <Opener art={art} focus="50% 74%" count={["02", "05"]} title={t.title} aside={t.aside} />
+      <Opener art={art} focus="50% 74%" count={[2, 5]} title={t.title} aside={t.aside} />
       <Summary
         title={ringkasan.title}
         text={ringkasan.text}
@@ -44,7 +44,7 @@ const Bab2: ChapterModule["Page"] = ({ lang, next }) => {
       <Biaya t={t.biaya} {...shared} />
       <Kaitan t={t.kaitan} {...shared} />
 
-      <Closer {...closer} lang={lang} href={next} backdrop={{ src: art.src }} />
+      <Closer {...closer} lang={lang} to={next} backdrop={{ src: art.src }} />
     </>
   );
 };

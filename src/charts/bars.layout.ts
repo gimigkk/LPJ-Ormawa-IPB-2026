@@ -4,7 +4,8 @@ export type Row = { name: string };
 export type Series = { key: string; name: string; tone: string };
 /** Garis acuan tegak lurus bar, misalnya rata-rata semua. */
 export type Reference = { at: number; text: string };
-export type Callout = { at: number; title: string; text?: string; tone?: string };
+/** Keterangan untuk sebagian kolom, `from` sampai `to`, ditandai kurung di sampingnya. */
+export type Callout = { from: number; to: number; title: string; text?: string; tone?: string };
 
 export type BarsProps<D extends Row> = {
   /** Judul chart untuk pembaca layar. */
@@ -20,6 +21,10 @@ export type BarsProps<D extends Row> = {
   /** Batangnya tipis dengan titik di ujung: untuk nilai tengah seperti median, yang bukan jumlah (khusus h). */
   dot?: boolean;
   refs?: Reference[];
+  /** Angkanya di kolom sendiri, rata kanan, dan catatannya di bawah nama: untuk chart bergaris acuan, supaya garisnya tidak terpotong angka (khusus names "left"). */
+  column?: boolean;
+  /** Di layar sempit namanya selalu di atas bar. Bawaannya cuma kalau angkanya punya catatan. */
+  above?: boolean;
   dir?: "h" | "v";
   /** Posisi nama baris (khusus h). */
   names?: "left" | "top" | "none";
@@ -35,6 +40,10 @@ export type BarsProps<D extends Row> = {
   gain?: (d: D) => { text: string; tone?: string } | undefined;
   /** Teks di kolom kanan sebagai ganti angka di ujung bar. */
   rail?: (d: D) => string;
+  /** Keterangan di bawah tiap bagian bar bertumpuk (khusus names "top"). */
+  parts?: (d: D, key: string) => string;
+  /** Warna barnya, kalau bukan warna utama bab. */
+  tone?: string;
   /** Baris yang disorot: true = warna aksen, atau nama tone lain. */
   hot?: (d: D) => boolean | string;
   /** Baris abu-abu, di luar yang dibahas. */
@@ -81,7 +90,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
     const unit = shares ? 100 / (total(d) || 1) : 1;
     const parts = p.series
       ? p.series.map((s) => ({ id: s.key, tone: s.tone, value: read(d, s.key), size: read(d, s.key) * unit }))
-      : [{ id: key, tone: typeof lit === "string" ? lit : lit ? "accent" : mute ? "mute" : "main", value: read(d, key), size: read(d, key) }];
+      : [{ id: key, tone: typeof lit === "string" ? lit : lit ? "accent" : mute ? "mute" : (p.tone ?? "main"), value: read(d, key), size: read(d, key) }];
     let x = 0;
     const segs = parts.filter((s) => s.value > 0).map(({ size, value, ...s }) => ({ ...s, from: pos(x), to: pos((x += size)), speed: speed(value), phase }));
     const end = pos(x);
@@ -98,7 +107,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
       /* angkanya duduk di ujung bar, atau di ujung sisa ber-dither supaya tidak menimpanya */
       label: shares ? undefined : { at: p.track === "dither" ? limit : end, text: p.show?.(d) ?? format(total(d)), note: p.note?.(d), gain: p.gain?.(d) },
       rail: p.rail?.(d),
-      callouts: (p.callouts?.(d) ?? []).map((c) => ({ ...c, at: pos(c.at) })),
+      callouts: (p.callouts?.(d) ?? []).map((c) => ({ ...c, from: pos(c.from), to: pos(c.to) })),
       lines: p.tip?.(d) ?? (p.series ? p.series.map((s) => `${s.name}: ${format(read(d, s.key))}`) : [format(read(d, key))]),
     };
   });

@@ -1,7 +1,7 @@
 import { karakter } from "@/assets/karakter";
 import buku from "@/assets/perangko/buku.svg";
 import { Figure } from "@/blocks/Figure";
-import { Panel } from "@/blocks/Panel";
+import { Panel, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
@@ -16,14 +16,10 @@ import type { Text } from "../text.id";
 export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps<Text["biaya"]>) {
   const rerata = sum(skor.map((n, i) => n * (i + 1))) / PELAPOR;
   return (
-    <Section {...head(t)} art={karakter.evaluator} seed={0.05}>
+    <Section {...head(t)} art={karakter.atlet} seed={0.05}>
       <Flow>
         <Prose>{t.intro}</Prose>
-        <Panel
-          {...caption(t.panel26)}
-          seed={0.4}
-          foot={{ items: [{ value: pct(((skor[3] + skor[4]) / PELAPOR) * 100), note: t.panel26.foot[0] }, { value: num(rerata, 2), note: t.panel26.foot[1] }] }}
-        >
+        <Panel {...caption(t.panel26)}>
           <Bars
             label={t.panel26.title}
             dir="v"
@@ -33,6 +29,7 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
             format={num}
             tip={(d) => t.panel26.tip(d.value, share(d.value, PELAPOR))}
           />
+          <PanelNote>{t.panel26.mean(num(rerata, 2), pct(((skor[3] + skor[4]) / PELAPOR) * 100))}</PanelNote>
         </Panel>
       </Flow>
 
@@ -43,6 +40,7 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
           data={named(biaya, names)}
           value="median"
           dot
+          column
           thickness={22}
           axis={3}
           axisLabel={t.figure.axis}

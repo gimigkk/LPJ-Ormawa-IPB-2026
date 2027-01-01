@@ -1,7 +1,7 @@
 import art from "@/assets/bab/bab-2.webp";
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel } from "@/blocks/Panel";
+import { Panel, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
@@ -20,12 +20,12 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
   const catatan = sum(skala.map((d) => d.n));
   const luar = catatan - skala[0].n;
   const rasio = (id: Klaster) => peserta.find((d) => d.id === id)!.n / programOf(id).realisasi;
-  const tones = { internasional: "accent", nasional: "main", ipb: "step2", kosong: "mute" };
+  const tones = { internasional: "step4", nasional: "step2", ipb: "step1", kosong: "mute" };
 
   return (
     <Section
       {...head(t)}
-      art={karakter.kelautan}
+      art={karakter.media}
       seed={0.8}
       backdrop={{ src: art.src, from: 0.1 }}
       figure={
@@ -49,7 +49,7 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
         <Prose>{t.intro}</Prose>
         <Subheading>{t.heading1}</Subheading>
         <Prose>{t.body1}</Prose>
-        <Panel {...caption(t.panel17)} seed={0.45} foot={{ lead: t.panel17.foot, items: [{ value: num(luar) }] }}>
+        <Panel {...caption(t.panel17)} seed={0.45}>
           <Units
             label={t.panel17.title}
             down={2}
@@ -58,6 +58,7 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
               name: d.name, value: num(d.n), note: share(d.n, PELAPOR), parts: [{ n: d.n, tone: tones[d.id] }], tip: [t.panel17.tip(share(d.n, PELAPOR))],
             }))}
           />
+          <PanelNote>{t.panel17.outside(num(luar))}</PanelNote>
         </Panel>
       </Flow>
 
@@ -69,8 +70,8 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
           head={t.figure8.head}
           sub={(d) => t.figure8.sub(programOf(d.id).n)}
           columns={[
-            { key: "n", title: t.figure8.total[0], short: t.figure8.total[1], bar: true, format: num, note: (d) => `(${share(d.n, PARTISIPASI)})`, hot: (d) => d.id === "Wilayah" },
-            { key: "rasio", title: t.figure8.ratio[0], short: t.figure8.ratio[1], bar: true, weight: 1.35, format: (v) => num(v), tag: (d) => (d.id === "OMDA" ? t.figure8.highest : undefined), hot: (d) => d.id === "OMDA" },
+            { key: "n", title: t.figure8.total, bar: true, format: num, note: (d) => `(${share(d.n, PARTISIPASI)})` },
+            { key: "rasio", title: t.figure8.ratio, bar: true, weight: 1.35, format: (v) => num(v), tag: (d) => (d.id === "OMDA" ? t.figure8.highest : undefined), hot: (d) => d.id === "OMDA" },
             { key: "program", title: t.figure8.program, format: num },
           ]}
           tip={(d) => t.figure8.tip(num(d.n), num(d.program), num(d.rasio))}

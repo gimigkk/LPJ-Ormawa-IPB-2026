@@ -1,4 +1,4 @@
-.footer { position: relative; isolation: isolate; overflow: hidden; margin-top: 96px; padding: 44px max(var(--gutter), (100% - 1120px) / 2) 10px; border-radius: 28px 28px 0 0; font-size: 0.9375rem; line-height: 1.45; color: #fff; }
+.footer { position: relative; isolation: isolate; overflow: hidden; margin-top: 96px; padding: 44px max(var(--gutter), (100% - var(--page)) / 2) 10px; border-radius: 28px 28px 0 0; font-size: 0.9375rem; line-height: 1.45; color: #fff; }
 .footer > i { z-index: -1; }
 .footer a { color: inherit; text-decoration: none; }
 .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -8,7 +8,7 @@
 .report { font-weight: 500; }
 .name { margin-top: 4px; font: 700 2.75rem/1.05 var(--display); letter-spacing: -0.03em; }
 .name span { font-family: var(--figure); font-size: 0.94em; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
-.draft { max-width: 24em; margin-top: 12px; font-size: 0.8125rem; opacity: 0.85; }
+.draft { max-width: 26em; margin-top: 12px; text-wrap: balance; font-size: 0.8125rem; opacity: 0.85; }
 
 .body h2 { font: 700 1rem/1.45 var(--sans); }
 .body address { font-style: normal; }
@@ -26,12 +26,12 @@
 
 /* judulnya naik ke baris sendiri */
 @media (max-width: 1179px) {
-  .body { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .body { grid-template-columns: minmax(0, 1fr) repeat(2, max-content); }
   .title { grid-column: 1 / -1; }
   .draft { max-width: none; margin-top: 6px; }
 }
 /* bertiga tidak muat sebaris: hak ciptanya turun */
-@media (max-width: 899px) { .base p { order: 1; width: 100%; padding-bottom: 12px; font-size: 0.8125rem; } }
+@media (max-width: 1079px) { .base p { order: 1; width: 100%; padding-bottom: 12px; font-size: 0.8125rem; } }
 @media (max-width: 760px) {
   .footer { margin-top: 72px; padding-top: 32px; }
   .name { font-size: 2.25rem; }

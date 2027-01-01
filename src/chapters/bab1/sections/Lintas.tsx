@@ -55,33 +55,33 @@ export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["
       <Flow>
         <Subheading>{t.heading}</Subheading>
         <Prose>{t.body}</Prose>
-        <Panel {...caption(t.panel8)} seed={0.15}>
+        <Panel {...caption(t.panel7)} seed={0.4}>
           <Bars
-            label={t.panel8.title}
-            data={named(bidang, t.panel8.names).map((b, i) => ({ ...b, name: `${i + 1}. ${b.name}`, value: b.ukm + b.komunitas }))}
+            label={t.panel7.title}
+            data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
             names="top"
             track="flat"
+            trackTo={100}
             thickness={18}
             gap={14}
-            format={num}
-            sub={(d) => t.panel8.sub(d.ukm, d.komunitas)}
-            tip={(d) => [t.panel8.sub(d.ukm, d.komunitas)]}
+            format={(v) => pct(v)}
+            sub={(d) => t.panel7.sub(d.n, d.of)}
+            tip={(d) => [t.panel7.sub(d.n, d.of)]}
           />
         </Panel>
       </Flow>
-      <Panel {...caption(t.panel7)} seed={0.4}>
+      <Panel {...caption(t.panel8)} seed={0.15}>
         <Bars
-          label={t.panel7.title}
-          data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
+          label={t.panel8.title}
+          data={named(bidang, t.panel8.names).map((b, i) => ({ ...b, name: `${i + 1}. ${b.name}`, value: b.ukm + b.komunitas }))}
           names="top"
           across
           track="flat"
-          trackTo={100}
           thickness={18}
           gap={14}
-          format={(v) => pct(v)}
-          sub={(d) => t.panel7.sub(d.n, d.of)}
-          tip={(d) => [t.panel7.sub(d.n, d.of)]}
+          format={num}
+          sub={(d) => t.panel8.sub(d.ukm, d.komunitas)}
+          tip={(d) => [t.panel8.sub(d.ukm, d.komunitas)]}
         />
       </Panel>
     </Section>

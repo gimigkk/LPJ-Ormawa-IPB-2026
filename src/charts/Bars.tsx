@@ -20,7 +20,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
   const { rows, ticks, refs, reach } = layoutBars(p);
-  const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : "main"})`;
+  const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : (p.tone ?? "main")})`;
 
   /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
   const along = (from: number, to: number, cut?: "start" | "end"): CSSProperties => {
@@ -83,8 +83,11 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
             {label(r.label, <Num>{r.label.text}</Num>)}
           </span>
         )}
+        {p.parts && r.segs.map((s, k) => (
+          <small key={s.id} className={css.part} style={{ width: `${s.to - s.from}%`, ...(k && k === r.segs.length - 1 ? { right: 0 } : { left: `${s.from}%` }) }}>{p.parts!(r.d, s.id)}</small>
+        ))}
         {r.callouts.map((c) => (
-          <span key={c.title} className={css.callout} style={{ bottom: `${c.at}%`, "--c": `var(--${c.tone ?? "main"})` }}>
+          <span key={c.title} className={css.callout} style={{ bottom: `${c.from}%`, height: `calc(${c.to - c.from}% - 3px)`, "--c": `var(--${c.tone ?? "main"})` }}>
             <b>{c.title}</b>
             {c.text}
           </span>
@@ -116,12 +119,15 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-across={p.across || undefined}
         data-axis={ticks.length > 0 || undefined}
         data-axis-label={!!p.axisLabel || undefined}
-        data-notes={rows.some((r) => r.label?.note || r.label?.gain) || undefined}
+        data-notes={p.above || rows.some((r) => r.label?.note || r.label?.gain) || undefined}
+        data-column={p.column || undefined}
+        data-parts={!!p.parts || undefined}
         data-past={!!p.past || undefined}
         data-dot={p.dot || undefined}
+        data-long={rows.length > 10 || undefined}
         data-refs={refs.length > 0 || undefined}
         data-calls={rows.some((r) => r.callouts.length) || undefined}
-        style={{ "--n": rows.length, "--fit": +(100 / reach).toFixed(4), "--room": Math.max(0, ...rows.map((r) => r.past?.text.length ?? 0)), "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
+        style={{ "--n": rows.length, "--calls": Math.max(0, ...rows.flatMap((r) => r.callouts.flatMap((c) => [c.title.length, c.text?.length ?? 0]))), "--fit": +(100 / reach).toFixed(4), "--room": Math.max(0, ...rows.map((r) => r.past?.text.length ?? 0)), "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
       >
         {!stacked && (
           <div className={css.lines}>

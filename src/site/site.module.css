@@ -1,10 +1,13 @@
 /* Kaca: warna bab yang memburamkan isi di belakangnya. Bening di atas ilustrasi, pekat di atas kertas, dan teks putihnya selalu terbaca. */
-.bar::before, .list { border: 1px solid rgb(255 255 255 / 0.2); background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(18px) saturate(1.7); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(7 23 112 / 0.16), 0 10px 28px -10px rgb(7 23 112 / 0.42); }
+.bar::before, .list { border: 1px solid rgb(255 255 255 / 0.2); background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(18px) saturate(1.7); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px color-mix(in srgb, var(--ink) 16%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--ink) 42%, transparent); }
 
 /* logonya sejajar dengan tepi isi halaman; barnya lebih lebar sebesar --pad */
-.bar { --pad: min(24px, var(--gutter) - 10px); --edge: max(var(--gutter), (100% - 1120px) / 2); position: fixed; z-index: 20; inset: var(--bar-top) var(--edge) auto; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 16px; height: var(--bar); font-size: 0.9375rem; color: #fff; }
+.bar { --pad: min(24px, var(--gutter) - 10px); --edge: max(var(--gutter), (100% - var(--page)) / 2); position: fixed; z-index: 20; inset: var(--bar-top) var(--edge) auto; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 16px; height: var(--bar); font-size: 0.9375rem; color: #fff; }
 .bar::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); border-radius: var(--radius); transition: background-color 0.3s ease; }
-.bar[data-over]::before { background-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.bar[data-over]::before { background-color: color-mix(in srgb, var(--ink) 70%, transparent); }
+/* teks yang lewat di atas barnya memudar, tidak mengintip di celahnya */
+.bar::after { content: ""; position: absolute; z-index: -2; inset: calc(var(--bar-top) * -1) -50vw 30%; background: linear-gradient(var(--paper) 30%, transparent); pointer-events: none; transition: opacity 0.3s ease; }
+.bar[data-over]::after { opacity: 0; }
 .bar :focus-visible { outline-color: #fff; }
 .brand { justify-self: start; display: flex; align-items: center; gap: 12px; min-width: 44px; min-height: 44px; font-size: 0.875rem; line-height: 1.25; text-decoration: none; }
 .brand b { display: block; font-weight: 700; }
@@ -31,8 +34,8 @@
 .row { min-width: 250px; font-size: 1rem; }
 .row small { font: 400 0.8125rem/1 var(--sans); letter-spacing: 0; }
 
-/* tempatnya cukup: daftar babnya berjajar di navigasi, bukan popover */
-@media (min-width: 900px) {
+/* tempatnya cukup (sama dengan --page di globals.css): daftar babnya berjajar di navigasi, bukan popover */
+@media (min-width: 1080px) {
   .chapters .open { display: none; }
   .row { position: static; display: flex; gap: clamp(0px, 0.8vw, 10px); min-width: 0; padding: 0; border: 0; background: none; font-size: inherit; backdrop-filter: none; box-shadow: none; overflow: visible; }
   .row li > :not(ol) { position: relative; display: flex; align-items: center; height: 44px; padding: 0 10px; }
@@ -40,7 +43,7 @@
   .row a:hover { background: none; }
 }
 
-@media (max-width: 899px) { .row { inset: calc(var(--bar-top) + var(--bar) + 8px) auto auto 50%; translate: -50% 0; } }
+@media (max-width: 1079px) { .row { inset: calc(var(--bar-top) + var(--bar) + 8px) auto auto 50%; translate: -50% 0; } }
 
 .languages { display: flex; }
 .languages li + li { border-left: 1px solid rgb(255 255 255 / 0.3); }
@@ -57,10 +60,10 @@
 @keyframes drop { from { transform: translateY(-8px); } }
 
 /* di layar sempit nama direktoratnya cukup terdengar pembaca layar; di navigasi berjajar, begitu juga "segera hadir" */
-@media (max-width: 1023px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1079px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 1119px) { .brand:lang(en) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .languages small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (min-width: 900px) { .row small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 1080px) { .row small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 /* HP: logo, satu tombol di tengah, bahasa. Daftarnya selebar navigasi, subbabnya menjorok di bawah bab yang sedang dibuka. */
 @media (max-width: 640px) {

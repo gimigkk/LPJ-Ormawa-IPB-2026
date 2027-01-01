@@ -26,8 +26,8 @@ export function Fakultas({ t, f: { num, pct } }: SectionProps<Text["fakultas"]>)
             strong={(d) => ["fahutan", "vokasi", "fkg"].includes(d.id)}
             mute={(d) => ["sps", "pku"].includes(d.id)}
             columns={[
-              { key: "ormawa", title: t.figure.count[0], short: t.figure.count[1], bar: true, axis: 4, format: num, tag: (d) => (d.id === "fahutan" ? t.figure.highest : d.id === "fkg" ? t.figure.lowest : undefined), hot: (d) => d.id === "fkg" },
-              { key: "posisi", title: t.figure.seats[0], short: t.figure.seats[1], bar: true, axis: 4, format: num, tag: (d) => (d.id === "vokasi" ? `(${pct(15.5)})` : undefined), hot: (d) => d.id === "vokasi" },
+              { key: "ormawa", title: t.figure.count, bar: true, axis: 4, format: num, tag: (d) => (d.id === "fahutan" ? t.figure.highest : d.id === "fkg" ? t.figure.lowest : undefined), hot: (d) => d.id === "fahutan" },
+              { key: "posisi", title: t.figure.seats, bar: true, axis: 4, format: num, tag: (d) => (d.id === "vokasi" ? `(${pct(15.5)})` : undefined), hot: (d) => d.id === "vokasi" },
             ]}
             tip={(d) => t.figure.tip(d.ormawa, num(d.posisi))}
           />

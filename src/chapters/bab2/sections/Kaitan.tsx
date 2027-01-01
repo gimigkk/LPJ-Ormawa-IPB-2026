@@ -13,7 +13,7 @@ export function Kaitan({ t, f: { num, pct } }: SectionProps<Text["kaitan"]>) {
   const rows = kelompokDana.map((d, i) => ({ ...d, name: t.groups[i] }));
   const shared = { data: rows, thickness: 20, gap: 12 };
   return (
-    <Section {...head(t)} art={karakter.media} seed={0.7}>
+    <Section {...head(t)} art={karakter.agro} seed={0.7}>
       <Flow>
         <Prose>{t.intro}</Prose>
         <Subheading>{t.heading1}</Subheading>
@@ -24,7 +24,7 @@ export function Kaitan({ t, f: { num, pct } }: SectionProps<Text["kaitan"]>) {
           <Bars {...shared} label={t.panel28.title} value="program" format={(v) => num(v, 1)} tip={(d) => [num(d.program, 1), t.tip(d.n)]} />
         </Panel>
         <Panel {...caption(t.panel29)} seed={0.55} foot={{ lead: t.panel29.foot, items: [{ value: `ρ = ${num(0.13, 2)}` }] }}>
-          <Bars {...shared} label={t.panel29.title} value="realisasi" format={(v) => pct(v)} tip={(d) => [pct(d.realisasi), t.tip(d.nPersen)]} />
+          <Bars {...shared} label={t.panel29.title} value="realisasi" dot tone="step2" axis={4} axisFormat={(v) => pct(v, 0)} format={(v) => pct(v)} tip={(d) => [pct(d.realisasi), t.tip(d.nPersen)]} />
         </Panel>
       </Pair>
       <Subheading>{t.heading2}</Subheading>

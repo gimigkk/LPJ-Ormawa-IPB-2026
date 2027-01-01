@@ -1,7 +1,7 @@
 import art from "@/assets/bab/bab-2.webp";
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel } from "@/blocks/Panel";
+import { Panel, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
@@ -22,7 +22,7 @@ export function Sdg({ t, f: { num, pct, share } }: SectionProps<Text["sdg"]>) {
   return (
     <Section
       {...head(t)}
-      art={karakter.agro}
+      art={karakter.kelautan}
       seed={0.65}
       backdrop={{ src: art.src, from: 0.4 }}
       figure={
@@ -61,18 +61,19 @@ export function Sdg({ t, f: { num, pct, share } }: SectionProps<Text["sdg"]>) {
       <Flow>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
-        <Panel {...caption(t.panel22)} seed={0.3} foot={{ lead: t.panel22.foot, items: [{ value: share(sum(lingkungan.map((d) => d.n)), total) }] }}>
+        <Panel {...caption(t.panel22)} seed={0.3}>
           <Bars
             label={t.panel22.title}
             data={named(lingkungan, t.names)}
             value="n"
             thickness={20}
             gap={10}
-            hot={(d) => d.id === "s6" || d.id === "s7"}
+            tone="accent"
             format={num}
             note={note}
             tip={tip}
           />
+          <PanelNote>{t.panel22.all(share(sum(lingkungan.map((d) => d.n)), total))}</PanelNote>
         </Panel>
       </Flow>
     </Section>

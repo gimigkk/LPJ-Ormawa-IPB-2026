@@ -50,10 +50,6 @@ jumlah.figure.tipRoster.1
   156 mengisi LPJ, 44 belum
 jumlah.figure.tipSk
   (n) => `${n} Ormawa di SK Rektor`
-jumlah.figure.legend.0
-  SK Rektor dan yang mengisi LPJ
-jumlah.figure.legend.1
-  Belum mengisi LPJ
 jumlah.figure.source
   Sumber: Evaluasi Ormawa IPB 2026 (156/200 roster)
 jumlah.intro
@@ -132,14 +128,10 @@ skala.figure.title
   Distribusi dan Skala Kepengurusan Berdasarkan Klaster Ormawa
 skala.figure.head
   Klaster (pelapor)
-skala.figure.total.0
+skala.figure.total
   Total posisi (porsi)
-skala.figure.total.1
-  Total posisi
-skala.figure.mean.0
+skala.figure.mean
   Rata-rata per Ormawa
-skala.figure.mean.1
-  Rata-rata
 skala.figure.median
   Median
 skala.figure.max
@@ -151,7 +143,7 @@ skala.figure.lowest
 skala.figure.tip
   (total, n, mean, median, max) => [ `${total} posisi dari ${n} Ormawa`, `Rata-rata ${mean}`, `Median ${median}`, `Maksimum ${max}` ]
 skala.figure.legend.0
-  Dibahas di teks
+  Rata-rata terendah
 skala.figure.source
   Sumber: Evaluasi Ormawa IPB 2026 (156 pelapor)
 skala.intro.0
@@ -220,14 +212,10 @@ fakultas.figure.title
   Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah
 fakultas.figure.note
   Pembobotan merata jumlah pengurus antar-fakultas teridentifikasi
-fakultas.figure.count.0
+fakultas.figure.count
   Jumlah Ormawa per Fakultas dan Sekolah
-fakultas.figure.count.1
-  Ormawa
-fakultas.figure.seats.0
+fakultas.figure.seats
   Estimasi Posisi Kepengurusan per Fakultas dan Sekolah
-fakultas.figure.seats.1
-  Estimasi posisi
 fakultas.figure.highest
   tertinggi
 fakultas.figure.lowest
@@ -237,7 +225,7 @@ fakultas.figure.tip
 fakultas.figure.legend.0
   13 fakultas dan sekolah
 fakultas.figure.legend.1
-  Dibahas di teks
+  Tertinggi di kolomnya
 fakultas.figure.legend.2
   Unit non-fakultas
 fakultas.figure.source
@@ -408,12 +396,8 @@ cakupan.panel11.steps.2
   Templat laporan lebih sederhana
 cakupan.panel11.steps.3
   Verifikasi status keaktifan organisasi
-cakupan.panel11.foot.title
-  Indikator tindak lanjut
-cakupan.panel11.foot.note
-  Evaluasi cakupan bertahap, per jenis
 cakupan.panel11.next
-  LPJ 2027
+  Cakupannya dievaluasi bertahap, per jenis Ormawa, di **LPJ 2027**
 cakupan.heading3
   Mengenali Cakupan dan Keterbatasan Data
 cakupan.body3
@@ -433,11 +417,7 @@ cakupan.panel12.sources.1.name
 cakupan.panel12.sources.1.use
   Basis analisis jawaban dan indikator kinerja pada Bab II–V
 cakupan.panel12.differ
-  6 unit
-cakupan.panel12.foot.title
-  Klasifikasi berbeda antarsumber
-cakupan.panel12.foot.note
-  Bab II–V memakai basis 156 pelapor
+  **6 Ormawa** punya klasifikasi berbeda di kedua sumber
 potret.title
   Potret Ruang Berorganisasi Mahasiswa IPB
 potret.text

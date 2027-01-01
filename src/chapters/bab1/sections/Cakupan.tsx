@@ -70,7 +70,7 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
       <Flow>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
-        <Panel {...caption(t.panel11)} seed={0.35} foot={{ lead: t.panel11.foot, items: [{ value: t.panel11.next }] }}>
+        <Panel {...caption(t.panel11)} seed={0.35}>
           <Bars
             label={t.panel11.title}
             names="top"
@@ -87,13 +87,14 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
           <PanelNote>{t.panel11.text}</PanelNote>
           <PanelHeading>{t.panel11.heading}</PanelHeading>
           <Points items={t.panel11.steps} />
+          <PanelNote>{t.panel11.next}</PanelNote>
         </Panel>
       </Flow>
 
       <Flow>
         <Subheading>{t.heading3}</Subheading>
         <Prose>{t.body3}</Prose>
-        <Panel {...caption(t.panel12)} seed={0.8} foot={{ lead: t.panel12.foot, items: [{ value: t.panel12.differ }] }}>
+        <Panel {...caption(t.panel12)} seed={0.8}>
           <Bars
             label={t.panel12.title}
             data={[TERDAFTAR, PELAPOR].map((value, i) => ({ ...t.panel12.sources[i], value }))}
@@ -106,6 +107,7 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
             sub={(d) => d.use}
             tip={(d) => [d.use]}
           />
+          <PanelNote>{t.panel12.differ}</PanelNote>
         </Panel>
       </Flow>
     </Section>

@@ -5,18 +5,32 @@ import { mark } from "@/ui/mark";
 import { Num } from "@/ui/Num";
 import { Reveal } from "@/ui/Reveal";
 import type { Row } from "./bars.layout";
-import { breakable } from "./Bars";
-import { layoutTable, type BarTableProps } from "./table.layout";
+import { Bars, breakable } from "./Bars";
+import { layoutTable, type BarTableProps, type Column } from "./table.layout";
 import css from "./chart.module.css";
+
+/** Versi layar sempit: tiap kolom berbar jadi daftar sendiri dengan judul, urutan, dan skalanya sendiri. */
+function List<D extends Row>({ column: c, table: p }: { column: Column<D>; table: BarTableProps<D> }) {
+  const value = (d: D) => Number(d[c.key]);
+  const shared = { label: c.title, thickness: 18, gap: 12, format: c.format, tip: p.tip };
+  const data = p.data.toSorted((a, b) => value(b) - value(a));
+  return (
+    <div>
+      <p>{c.title}</p>
+      {c.rest
+        ? <Bars {...shared} data={data.map((d) => ({ ...d, isi: value(d), sisa: 100 - value(d) }))} series={[{ key: "isi", name: c.title, tone: "main" }, { key: "sisa", name: "", tone: c.rest }]} rail={(d) => c.format(value(d))} />
+        : <Bars {...shared} above data={data} value={c.key} hot={c.hot} mute={p.mute} note={c.note ?? p.sub} gain={(d) => { const text = !p.dense && c.tag?.(d); return text ? { text, tone: c.hot?.(d) ? "accent" : undefined } : undefined; }} />}
+    </div>
+  );
+}
 
 /**
  * Tabel yang kolomnya boleh berisi bar. Satu baris satu nama, tiap kolom punya skala sendiri.
- * Di layar sempit tiap baris jadi blok sendiri: nama di atas, bar bersusun di bawahnya, lalu kolom tanpa bar sebaris.
- * Kolom tanpa bar ditulis setelah kolom berbar.
+ * Di lebar tablet kolom tanpa bar disembunyikan (tetap ada di tooltip); di HP jadi satu daftar untuk tiap kolom berbar.
  */
 export function BarTable<D extends Row>(p: BarTableProps<D>) {
   const { columns, rows } = layoutTable(p);
-  const cols = columns.map((c) => (c.bar ? `minmax(0, ${c.weight ?? 1}fr) auto` : "auto")).join(" ");
+  const tracks = (set: typeof columns) => ["auto", ...set.map((c) => (c.bar ? `minmax(0, ${c.weight ?? 1}fr) auto` : "auto"))].join(" ");
   const value = (cell: (typeof rows)[number]["cells"][number], number: ReactNode, style?: CSSProperties) => (
     <span className={css.value} data-hi={cell.hot || !!cell.tag || undefined} style={style}>
       <b>{number}</b>
@@ -26,13 +40,16 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
   );
 
   return (
-    <Reveal className={css.chart} role="group" aria-label={p.label} data-marks="">
-      <div
+    <div className={css.chart}>
+      <Reveal
+        role="group"
+        aria-label={p.label}
+        data-marks=""
         className={css.table}
         data-dir="h"
         data-dense={p.dense || undefined}
         data-axis={columns.some((c) => c.ticks.length) || undefined}
-        style={{ "--n": rows.length, "--t": p.dense ? "16px" : "22px", "--cols": `auto ${cols}` }}
+        style={{ "--n": rows.length, "--t": p.dense ? "16px" : "22px", "--cols": tracks(columns), "--bars": tracks(columns.filter((c) => c.bar)) }}
       >
         <div className={css.head}>
           <span>{p.head}</span>
@@ -60,9 +77,9 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
               const c = columns[k];
               const end = `max(3px, ${cell.to}%)`;
               const rest = c.rest && cell.to < 100 && c.rest;
-              return c.bar && (
+              if (!c.bar) return <span key={c.key} className={css.right}>{cell.text}</span>;
+              return (
                 <Fragment key={c.key}>
-                  <span className={css.cellTitle}>{c.short ?? c.title}</span>
                   <div className={css.plot}>
                     <div className={css.seg} data-tip-end={!rest || undefined} style={{ left: 0, width: rest ? `calc(${cell.to}% - 2px)` : end, "--fill": `var(--${cell.tone}-ramp)` }}>
                       <Dither tone={cell.tone} speed={cell.speed} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
@@ -78,19 +95,10 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
                 </Fragment>
               );
             })}
-            {columns.some((c) => !c.bar) && (
-              <div className={css.plain}>
-                {columns.map((c, k) => !c.bar && (
-                  <div key={c.key}>
-                    <span className={css.cellTitle}>{c.short ?? c.title}</span>
-                    <span className={css.right} data-hi={r.cells[k].hot || undefined}>{r.cells[k].text}</span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         ))}
-      </div>
-    </Reveal>
+      </Reveal>
+      <div className={css.lists}>{p.columns.filter((c) => c.bar).map((c) => <List key={c.key} column={c} table={p} />)}</div>
+    </div>
   );
 }

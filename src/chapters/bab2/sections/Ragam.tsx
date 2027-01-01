@@ -2,7 +2,7 @@ import { karakter } from "@/assets/karakter";
 import { logo } from "@/assets/ormawa";
 import pesawat from "@/assets/perangko/pesawat.svg";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelHalves } from "@/blocks/Panel";
+import { Panel, PanelHalves, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
@@ -107,7 +107,7 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
         <Prose>{t.body2}</Prose>
         <Stamp {...t.stamps[1]} seed={0.8} art={{ src: pesawat, tall: 0.84, right: 4 }} />
       </Flow>
-      <Panel {...caption(t.panel20)} seed={0.7} foot={{ lead: t.panel20.foot, items: [{ value: share(wilayah, kegiatan) }] }}>
+      <Panel {...caption(t.panel20)} seed={0.7}>
         <PanelHalves>
           {[bentuk.slice(0, 8), bentuk.slice(8)].map((half, k) => (
             <Bars
@@ -126,6 +126,7 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
             />
           ))}
         </PanelHalves>
+        <PanelNote>{t.panel20.wilayah(share(wilayah, kegiatan))}</PanelNote>
       </Panel>
     </Section>
   );

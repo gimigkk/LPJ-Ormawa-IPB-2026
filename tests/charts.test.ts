@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
 import { layoutDonut, sector } from "@/charts/donut.layout";
-import { layoutLeaders, spanOf } from "@/charts/leaders.layout";
+import { layoutLeaders } from "@/charts/leaders.layout";
 import { layoutRange } from "@/charts/range.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
@@ -59,10 +59,6 @@ test("tiga teratas: satu skala untuk semua kelompok", () => {
   const [a, b] = layoutLeaders([{ name: "a", top: [{ name: "x", value: 40 }] }, { name: "b", top: [{ name: "y", value: 10 }] }]);
   expect([a.top[0].to, b.top[0].to]).toEqual([100, 25]);
   expect(a.top[0].speed).toBeGreaterThan(b.top[0].speed);
-  const spans = (n: number, per: number) => Array.from({ length: n }, (_, i) => spanOf(i, n, per));
-  expect(spans(7, 4)).toEqual([3, 3, 3, 3, 4, 4, 4]);
-  expect(spans(7, 2)).toEqual([6, 6, 6, 6, 4, 4, 4]);
-  expect(spans(8, 4)).toEqual(Array(8).fill(3));
 });
 
 test("bagian dari 100% menyambung tanpa celah, nilai nol dilewat", () => {

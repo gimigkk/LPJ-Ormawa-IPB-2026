@@ -20,14 +20,14 @@ export type LeadersProps = {
 const Badge = ({ name, logo }: Leader) =>
   logo ? <Image src={logo} alt="" className={css.logo} /> : <span className={css.initials} aria-hidden>{name.split(" ").slice(0, 2).join("\n")}</span>;
 
-/** Papan peringkat kecil untuk tiap kelompok: yang teratas paling pekat, dan semua barnya satu skala. */
+/** Satu kelompok satu baris, peringkatnya menyamping: yang teratas paling pekat. Semua bar sama lebar dan satu skala, jadi boleh dibandingkan. */
 export function Leaders({ label, data, format, tip }: LeadersProps) {
   const groups = layoutLeaders(data);
   return (
     <Reveal className={`${chart.chart} ${css.leaders}`} role="group" aria-label={label} data-marks="">
-      <div className={css.grid}>
+      <div className={css.table}>
         {groups.map((g, i) => (
-          <div key={g.name} className={css.group} style={{ "--wide": g.wide, "--mid": g.mid }}>
+          <div key={g.name} className={css.group}>
             <p className={css.title}>{g.name}{g.note && <small>{g.note}</small>}</p>
             {g.top.map((d, k) => {
               const tone = k ? "step2" : "main";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { anchor } from "@/ui/rich";
+import { anchor, rich } from "@/ui/rich";
 import { Caption } from "./Caption";
 import { Stats, type StatsProps } from "./Stats";
 import css from "./card.module.css";
@@ -29,7 +29,8 @@ export const Panel = ({ number, title, note, foot, seed, inline, children }: Pan
 );
 
 /* ---------- isi panel selain angka dan chart ---------- */
-export const PanelNote = ({ children }: { children: ReactNode }) => <p className={css.note}>{children}</p>;
+/** Satu kalimat pelengkap di bawah chart, boleh ada **tebal**-nya. Angka yang jadi simpulan panelnya pakai `foot`. */
+export const PanelNote = ({ children }: { children: string }) => <p className={css.note}>{rich(children)}</p>;
 export const PanelHeading = ({ children }: { children: ReactNode }) => <p className={css.heading}>{children}</p>;
 /** Satu dari beberapa chart kecil dalam satu panel. */
 export const PanelGroup = ({ title, children }: { title: string; children: ReactNode }) => <div className={css.group}><p>{title}</p>{children}</div>;

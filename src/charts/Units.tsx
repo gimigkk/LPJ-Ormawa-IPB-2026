@@ -13,7 +13,7 @@ const Squares = ({ parts, down, cols, at }: { parts: Piece[]; down: number; cols
   <div className={css.squares} data-at={at} style={{ "--cols": cols, "--down": down }}>
     {parts.map((p) => (
       <div key={p.from} className={css.part}>
-        <Dither tone={p.tone} speed={p.speed} swell={0.17} spread={0.36} shape={{ type: "units", down, from: p.from, to: p.to }} wave={{ base: 0.46, along: 0.34, skew: -0.06, amp: 0 }} />
+        <Dither tone={p.tone} speed={p.speed} swell={0.17} spread={0.3} shape={{ type: "units", down, from: p.from, to: p.to }} wave={{ base: 0.52, along: 0.14, skew: -0.04, amp: 0 }} />
       </div>
     ))}
   </div>
@@ -28,12 +28,14 @@ export type UnitsProps = {
   narrow?: number;
   /** Kelompoknya berjajar ke samping, bukan ke bawah. */
   side?: boolean;
+  /** Tiap kelompok satu baris: nama, kotak, angka. */
+  rows?: boolean;
   /** Di layar lebar, angkanya di kanan atas tiap kelompok (untuk panel `inline`). */
   end?: boolean;
 };
 
 /** Kelompok kotak satuan: jumlahnya bisa dihitung, bukan cuma dikira-kira dari panjang bar. */
-export function Units({ label, data, down, narrow = down, side, end }: UnitsProps) {
+export function Units({ label, data, down, narrow = down, side, rows, end }: UnitsProps) {
   const items = layoutUnits(data, down);
   const slim = layoutUnits(data, narrow);
   const fit = (cols: number[]) => ({
@@ -43,7 +45,7 @@ export function Units({ label, data, down, narrow = down, side, end }: UnitsProp
   const [wide, small] = [items, slim].map((set) => fit(set.map((d) => d.cols)));
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.units} data-side={side || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail }}>
+      <div className={css.units} data-side={side || undefined} data-rows={rows || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail, "--longest": Math.max(...items.map((d) => d.name.length)) }}>
         {items.map((d, i) => (
           <div key={d.name} className={css.item} style={{ "--wait": `${wait(i, items.length)}ms` }} {...mark(d.name, d.tip ?? [d.value], i === 0)}>
             <p className={css.head}>
@@ -79,7 +81,7 @@ export function Changes({ label, data, total, signed, tip }: ChangesProps) {
             <span className={css.name}>{d.name}</span>
             <div className={css.run}>
               <div style={{ marginLeft: `calc(var(--u) * ${d.start})` }}>
-                <Squares parts={[{ from: 0, to: d.n, tone: d.delta < 0 ? "accent" : "main", speed: d.speed }]} down={1} cols={d.n} />
+                <Squares parts={[{ from: 0, to: d.n, tone: d.delta < 0 ? "mute" : "main", speed: d.speed }]} down={1} cols={d.n} />
               </div>
             </div>
             <b>{signed(d.delta)}</b>

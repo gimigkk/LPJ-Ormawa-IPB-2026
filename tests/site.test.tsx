@@ -37,7 +37,7 @@ test("tombol bahasa menuju bab yang sama, dan redup kalau babnya belum diterjema
 });
 
 test("kartu penutup: tombolnya baru ada kalau bab berikutnya sudah terbit", () => {
-  const html = (href?: string) => renderToStaticMarkup(<Closer lang="id" title="" text="" next="Bab II" href={href} />);
+  const html = (href?: string) => renderToStaticMarkup(<Closer lang="id" title="" text="" next="Bab II" to={{ theme: "green", href }} />);
   expect(html("/capaian")).toMatch(/<a [^>]*href="\/capaian"[^>]*>Lanjut ke Bab II<\/a>/);
   expect(html()).toContain("Bab II segera hadir");
   expect(html()).not.toContain("<a ");

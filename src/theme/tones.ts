@@ -14,9 +14,12 @@ export type Tone = {
 };
 const t = (ramp: string[], ink: string, solid = ramp[ramp.length - 2], on = "#ffffff"): Tone => ({ ramp, ink, solid, on });
 
-const amber = t(["#fef3c7", "#fde68a", "#f59e0b", "#b45309", "#78350f"], "#854d0e", "#b45309");
+/* ujungnya berhenti di oranye tua, tidak sampai cokelat, supaya batang dan titik legendanya satu warna */
+const amber = t(["#fdeecb", "#f8cd82", "#eea136", "#d97706", "#c2620a"], "#854d0e", "#d97706");
 const yellow = t(["#fef9c3", "#fde047", "#facc15", "#ca8a04", "#a16207"], "#854d0e", "#eab308", "#0f172a");
 const bronze = t(["#c2620a", "#9a4a0c", "#78350f", "#5a270b"], "#78350f", "#92400e");
+/** Abu-abu yang sedikit condong ke warna babnya; abu kebiruan di sebelah hijau kelihatan ungu. */
+const grey = (ramp: string[], ink: string) => t(ramp, ink, ramp[2], "#0f172a");
 const sky = t(["#e0f0ff", "#a5caf4", "#5ba0e8", "#2b7bd3"], "#0a4ea0", "#5ba0e8", "#0f172a");
 const blue = t(["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"], "#071770", "#0066cc");
 
@@ -27,7 +30,6 @@ export const NEUTRAL = { text: "#0f172a", muted: "#5b6b82", line: "#dfe2e7", pap
 export const PRINT = ["transparent", "#f5f5f5", "#ebebeb", "#e0e0e0"];
 
 export const SHARED = {
-  mute: t(["#e2e8f0", "#cbd5e1", "#94a3b8"], "#64748b", "#94a3b8", "#0f172a"),
   /* identitas klaster, tetap sama di chart mana pun */
   Wilayah: t(["#8b80ea", "#5b4fd6", "#4338ca", "#312e81"], "#312e81", "#4338ca"),
   UKM: t(["#fbbf77", "#d97706", "#b45309", "#7c2d12"], "#7c2d12", "#b45309"),
@@ -39,13 +41,14 @@ export const SHARED = {
 
 /**
  * accent2: sorotan kedua yang sekeluarga dengan accent, untuk dua hal yang sama-sama disorot dan berdampingan.
+ * mute: yang di luar sorotan.
  * step1..step4: kategori berurut (jarang ke sering).
  * deep: latar tua panel dan banner, selalu aman untuk teks putih.
  * heat: heatmap; ujung mudanya cukup tua supaya angka putih terbaca (minimal 3:1).
  */
 export const THEMES = {
   blue: {
-    ink: "#071770", soft: "#eaf1fd", main: blue, accent: amber, accent2: bronze,
+    ink: "#071770", soft: "#eaf1fd", main: blue, accent: amber, accent2: bronze, mute: grey(["#e2e8f0", "#cbd5e1", "#94a3b8"], "#64748b"),
     heat: t(["#468cd9", "#2474cc", "#0a56ab", "#0a3a82", "#071a5e"], "#0a3a82"),
     step1: t(["#eaf3fe", "#cfe3fb", "#a5caf4"], "#0a3a82", "#cfe3fb", "#071770"),
     step2: t(["#8bbdf0", "#5ba0e8", "#2b7bd3"], "#0a4ea0", "#1f6fc4"),
@@ -54,7 +57,7 @@ export const THEMES = {
     deep: t(["#0f2690", "#122c9c", "#1637ab", "#1f47c4"], "#ffffff"),
   },
   green: {
-    ink: "#064e3b", soft: "#e7f6ee", main: t(["#d1fae5", "#52b788", "#027a48", "#065f46", "#064e3b"], "#064e3b", "#027a48"), accent: amber, accent2: bronze,
+    ink: "#064e3b", soft: "#e7f6ee", main: t(["#d1fae5", "#52b788", "#027a48", "#065f46", "#064e3b"], "#064e3b", "#027a48"), accent: amber, accent2: bronze, mute: grey(["#e1e8e4", "#c2ccc6", "#8a9a91"], "#5a6a62"),
     heat: t(["#2f9d6b", "#1a8557", "#046a41", "#065038", "#04342a"], "#065038"),
     step1: t(["#e3fbef", "#c3f3da", "#9ae3bf"], "#065f46", "#c3f3da", "#064e3b"),
     step2: t(["#86d3ae", "#52b788", "#2c9566"], "#03683e", "#1f8457"),
@@ -63,7 +66,7 @@ export const THEMES = {
     deep: t(["#064334", "#065040", "#07604a", "#0a7657"], "#ffffff"),
   },
   purple: {
-    ink: "#312e81", soft: "#f0effe", main: t(["#ede9fe", "#a596ec", "#6455d4", "#4338ca", "#312e81"], "#312e81", "#4338ca"), accent: amber, accent2: bronze,
+    ink: "#312e81", soft: "#f0effe", main: t(["#ede9fe", "#a596ec", "#6455d4", "#4338ca", "#312e81"], "#312e81", "#4338ca"), accent: amber, accent2: bronze, mute: grey(["#e7e5ef", "#cdc9dc", "#9993ad"], "#635d78"),
     heat: t(["#cb7610", "#ad5673", "#7748bd", "#4338ca", "#2b2875"], "#312e81"),
     step1: t(["#ede9fe", "#ddd6fe", "#c4b5fd"], "#4338ca", "#ddd6fe", "#312e81"),
     step2: t(["#9b8ae0", "#7c6ae6", "#5842bd"], "#5842bd", "#7361d6"),
@@ -72,7 +75,7 @@ export const THEMES = {
     deep: t(["#26216f", "#2e2885", "#38319d", "#4a41bd"], "#ffffff"),
   },
   gold: {
-    ink: "#78350f", soft: "#fdf4df", main: amber, accent: blue, accent2: sky,
+    ink: "#78350f", soft: "#fdf4df", main: amber, accent: blue, accent2: sky, mute: grey(["#ebe6dd", "#d3cbbd", "#a1978a"], "#6d6457"),
     heat: t(["#cb7610", "#b45f0b", "#93480d", "#74350f", "#4a1d06"], "#74350f"),
     step1: t(["#fffbeb", "#fef3c7", "#fde68a"], "#854d0e", "#fef3c7", "#78350f"),
     step2: t(["#fcd34d", "#fbbf24", "#f59e0b"], "#854d0e", "#fbbf24", "#451a03"),
@@ -81,7 +84,7 @@ export const THEMES = {
     deep: t(["#66300c", "#78390d", "#8a420d", "#9c4e0e"], "#ffffff"),
   },
   maroon: {
-    ink: "#6b0f2a", soft: "#fcedf0", main: t(["#ffe4e6", "#f08a98", "#c92a4b", "#8f1239", "#5a0c26"], "#6b0f2a", "#c92a4b"), accent: yellow, accent2: amber,
+    ink: "#6b0f2a", soft: "#fcedf0", main: t(["#ffe4e6", "#f08a98", "#c92a4b", "#8f1239", "#5a0c26"], "#6b0f2a", "#c92a4b"), accent: yellow, accent2: amber, mute: grey(["#ece4e6", "#d5c9cc", "#a49498"], "#6e5f63"),
     heat: t(["#e0607a", "#d13f5b", "#ab2145", "#7d1035", "#4a0a20"], "#7d1035"),
     step1: t(["#fff1f2", "#fecdd3", "#fda4af"], "#8f1239", "#fecdd3", "#5a0c26"),
     step2: t(["#f08a98", "#e0576b", "#c43352"], "#a51c40", "#b92a49"),

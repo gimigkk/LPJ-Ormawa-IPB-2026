@@ -17,7 +17,7 @@
 
 .end { grid-column: span 3; align-self: center; }
 .end > :first-child { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
-.end h3 { margin-top: 10px; font: italic 700 clamp(2.25rem, 4.4vw, 3.5rem)/1.06 var(--display); letter-spacing: -0.025em; color: var(--ink); }
+.end h3 { margin-top: 10px; font: italic 700 clamp(1.75rem, 4.2vw, 3.25rem)/1.1 var(--display); letter-spacing: -0.025em; color: var(--ink); }
 .end h3 + p { margin-top: 16px; color: var(--muted); text-wrap: pretty; }
 
 @media screen {
