@@ -61,7 +61,7 @@ src/
   site/       navigasi, footer, dan perilaku halaman (gulir lembut, scrollbar tipis,
               tempat mendarat tautan, ganti bahasa tanpa kehilangan posisi baca, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh
-  assets/     bab (ilustrasi pembuka), foto, karakter, ormawa (logo tiap Ormawa), logo, font
+  assets/     bab (ilustrasi pembuka), foto, sdg (ikon resmi), karakter, ormawa (logo tiap Ormawa), logo, font
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat, kerja di waktu santai
 ```
 

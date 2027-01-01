@@ -20,10 +20,10 @@
 .who b { margin-right: 6px; font-weight: 600; color: var(--main); }
 .story h3 { max-width: 20em; margin-top: 6px; font: 700 clamp(1.5rem, 2.6vw, 1.875rem)/1.14 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 .text { margin: 14px 0 22px; line-height: 1.62; text-wrap: pretty; }
-.sdg { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
-.sdg ul { display: flex; flex: none; gap: 5px; }
-.sdg li { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: var(--goal); font: 700 1.25rem/1 var(--figure); font-variant-numeric: lining-nums; letter-spacing: -0.02em; color: #fff; }
-.sdg p { font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.sdg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.sdg ul { display: flex; flex: none; gap: 6px; }
+.sdg img { display: block; width: 64px; height: 64px; border-radius: 4px; }
+.sdg p { flex: 1 1 200px; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 .sdg b { display: block; font-weight: 600; color: var(--ink); }
 
 @media (min-width: 1080px) {
@@ -34,6 +34,7 @@
   .side dl { padding-inline: 14px; }
   .side dl > div { column-gap: 14px; padding-block: 11px; }
   .side dt { font-size: 1.875rem; }
+  .sdg p { flex-basis: 100%; }
 }
 
 /* ---------- daftar isinya ---------- */

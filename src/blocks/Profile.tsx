@@ -1,14 +1,10 @@
 import Image, { type StaticImageData } from "next/image";
+import { type Goal, sdg as icon } from "@/assets/sdg";
 import { Dune, Mist, Veil } from "@/dither/surfaces";
 import { Num } from "@/ui/Num";
 import { glue } from "@/ui/rich";
 import { Reveal } from "@/ui/Reveal";
 import css from "./profile.module.css";
-
-/** Warna resmi tiap tujuan SDG. */
-const SDG: Record<number, string> = {
-  3: "#4c9f38", 4: "#c5192d", 8: "#a21942", 11: "#fd9d24", 12: "#bf8b2e", 13: "#3f7e44", 14: "#0a97d9", 15: "#56c02b", 16: "#00689d", 17: "#19486a",
-};
 
 /** Ikon garis di samping angkanya, digambar di kotak 24 x 24. */
 const ICONS = {
@@ -34,7 +30,7 @@ export type ProfileProps = {
   name: string;
   text: string;
   facts: { value: string; text: string; icon: IconName }[];
-  sdg: { goals: readonly number[]; title: string; text: string };
+  sdg: { goals: readonly Goal[]; title: string; text: string };
   /** Dokumentasinya. Selama belum ada, tempatnya diisi bukit dither. */
   photo?: { src: StaticImageData; alt: string; credit: string; focus?: string };
   seed?: number;
@@ -65,7 +61,7 @@ export const Profile = ({ id, kind, who, name, text, facts, sdg, photo, seed }: 
       <h3>{name}</h3>
       <p className={css.text}>{glue(text)}</p>
       <div className={css.sdg}>
-        <ul aria-label="SDG">{sdg.goals.map((n) => <li key={n} style={{ "--goal": SDG[n] }}>{n}</li>)}</ul>
+        <ul>{sdg.goals.map((n) => <li key={n}><Image src={icon[n]} alt={`SDG ${n}`} width={64} height={64} /></li>)}</ul>
         <p><b>{sdg.title}</b>{sdg.text}</p>
       </div>
     </div>
