@@ -78,7 +78,7 @@ const text: Text = {
     heading1: "Community Added Nine Organizations",
     body1: "Among the clusters with comparison data, Community added the most, from **37 to 46 organizations (+9)** (Panel 2). OMDA grew from **27 to 34 (+7)**, and Faculty-based from **74 to 76 (+2)** (Panel 2). The cluster with the most organizations is therefore not the one that grew the most.",
     heading2: "OMDA Grew by 25.9% in Relative Terms",
-    body2: "In percentage terms, OMDA grew the most of the three clusters. Seven more organizations on top of 27 the year before is an increase of **25.9%**. This matters when planning support and outreach, because OMDA still has the lowest reporting coverage, as discussed in **Section 1.5**. A higher recorded number **does not by itself mean the organizations are more active**.",
+    body2: "In percentage terms, OMDA grew the most of the three clusters. Seven more organizations on top of 27 the year before is an increase of **25.9%**. This matters when planning support and outreach, because OMDA still has the lowest reporting coverage, as discussed in **Section 1.6**. A higher recorded number **does not by itself mean the organizations are more active**.",
   },
 
   skala: {

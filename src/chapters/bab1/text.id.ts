@@ -73,7 +73,7 @@ const text = {
     heading1: "Komunitas Bertambah Sembilan Organisasi",
     body1: "Komunitas mencatat pertambahan jumlah terbesar di antara jenis organisasi yang memiliki data pembanding, dari **37 menjadi 46 organisasi (+9)** (Panel 2). OMDA bertambah dari **27 menjadi 34 (+7)**, sedangkan Wilayah bertambah dari **74 menjadi 76 (+2)** (Panel 2). Dengan demikian, kelompok dengan jumlah organisasi terbesar bukanlah kelompok dengan pertambahan terbesar.",
     heading2: "OMDA Mencatat Kenaikan Relatif 25,9%",
-    body2: "Secara persentase, OMDA mencatat kenaikan tertinggi di antara ketiga jenis organisasi tersebut. Tambahan tujuh organisasi dari 27 pada tahun sebelumnya setara dengan kenaikan **25,9%**. Perkembangan ini penting diperhatikan dalam perencanaan pembinaan dan jangkauan layanan, mengingat cakupan pelaporan OMDA masih menjadi yang terendah sebagaimana dibahas pada **Subbab 1.5**. Kenaikan jumlah tercatat **belum menunjukkan peningkatan keaktifan**.",
+    body2: "Secara persentase, OMDA mencatat kenaikan tertinggi di antara ketiga jenis organisasi tersebut. Tambahan tujuh organisasi dari 27 pada tahun sebelumnya setara dengan kenaikan **25,9%**. Perkembangan ini penting diperhatikan dalam perencanaan pembinaan dan jangkauan layanan, mengingat cakupan pelaporan OMDA masih menjadi yang terendah sebagaimana dibahas pada **Subbab 1.6**. Kenaikan jumlah tercatat **belum menunjukkan peningkatan keaktifan**.",
   },
 
   skala: {
