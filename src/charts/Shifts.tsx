@@ -10,16 +10,20 @@ export type ShiftsProps = {
   data: ShiftRow[];
   /** Judul kolom nama, tiap kolom panah, dan kolom simpulannya. */
   head: { name: string; columns: string[]; status: string };
-  /** Arti pangkal dan ujung panahnya, lalu arti panah yang abu-abu. */
-  legend: { from: string; to: string; faded: string };
+  /** Arti pangkal dan ujung panahnya, lalu arti panah yang abu-abu kalau belum dijelaskan di catatan gambarnya. `ahead` = panahnya mengarah ke kanan. */
+  legend: { from: string; to: string; faded?: string; ahead?: boolean };
+  /** Batas sumbunya kalau tidak mulai dari nol. Boleh, karena yang dibaca letak ujung panahnya; angka sumbunya tetap tampil. */
+  span?: [number, number];
+  /** Jumlah garis bantu. */
+  axis?: number;
   format: (v: number) => string;
   axisFormat: (v: number) => string;
   tip: (column: string, cell: ShiftRow["cells"][number]) => string;
 };
 
 /** Tabel panah perubahan: pangkalnya angka awal, ujungnya angka setelah sesuatu diperhitungkan. */
-export function Shifts({ label, data, head, legend, format, axisFormat, tip }: ShiftsProps) {
-  const { rows, ticks } = layoutShifts(data, 3);
+export function Shifts({ label, data, head, legend, span, axis = 3, format, axisFormat, tip }: ShiftsProps) {
+  const { rows, ticks } = layoutShifts(data, axis, span);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
       <div className={css.grid} style={{ "--cols": head.columns.length }}>
@@ -44,7 +48,7 @@ export function Shifts({ label, data, head, legend, format, axisFormat, tip }: S
             <span className={css.name}>{d.name}</span>
             {cells.map(({ d: c, ...at }, k) => (
               <div key={head.columns[k]} className={css.cell}>
-                <small>{head.columns[k]}</small>
+                {cells.length > 1 && <small>{head.columns[k]}</small>}
                 <div className={css.plot}>
                   <Arrow {...at} still={format(c.from) === format(c.to)} tone={d.strong ? "main" : "mute"} start={format(c.from)} end={format(c.to)} />
                 </div>
@@ -55,8 +59,8 @@ export function Shifts({ label, data, head, legend, format, axisFormat, tip }: S
         ))}
       </div>
       <ul className={css.legend}>
-        <li>{legend.to}<ArrowKey tone="main" />{legend.from}</li>
-        <li><ArrowKey tone="mute" />{legend.faded}</li>
+        <li>{legend.ahead ? legend.from : legend.to}<ArrowKey tone="main" ahead={legend.ahead} />{legend.ahead ? legend.to : legend.from}</li>
+        {legend.faded && <li><ArrowKey tone="mute" ahead={legend.ahead} />{legend.faded}</li>}
       </ul>
     </Reveal>
   );

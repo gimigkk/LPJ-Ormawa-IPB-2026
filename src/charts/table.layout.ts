@@ -13,6 +13,8 @@ export type Column<D extends Row> = {
   hot?: (d: D) => boolean;
   /** Nilainya persen: barnya selalu penuh, dan sisanya sampai 100% diisi tone ini. */
   rest?: string;
+  /** Ujung skalanya kalau bukan nilai terbesarnya, misalnya 5 untuk skor 1 sampai 5. */
+  top?: number;
   /** Jumlah garis bantu. */
   axis?: number;
   /** Porsi lebar kolom bar. */
@@ -26,6 +28,8 @@ export type BarTableProps<D extends Row> = {
   /** Judul kolom nama. */
   head?: string;
   sub?: (d: D) => string;
+  /** Kolom teks di sebelah nama. */
+  lead?: { title: string; text: (d: D) => string };
   strong?: (d: D) => boolean;
   /** Baris abu-abu, di luar perbandingan utama. */
   mute?: (d: D) => boolean;
@@ -35,12 +39,12 @@ export type BarTableProps<D extends Row> = {
 };
 
 export function layoutTable<D extends Row>(p: BarTableProps<D>) {
-  let track = 2; // kolom grid; 1 = nama
+  let track = p.lead ? 3 : 2; // kolom grid; 1 = nama, lalu kolom teksnya kalau ada
   const columns = p.columns.map((c) => {
     const at = track;
     track += c.bar ? 2 : 1; // bar + ruang labelnya
     const values = p.data.map((d) => Number(d[c.key]));
-    const top = c.rest ? 100 : Math.max(...values);
+    const top = c.top ?? (c.rest ? 100 : Math.max(...values));
     const pos = (v: number) => (v / top) * 100;
     const ticks = c.axis ? niceTicks(top, c.axis).filter((t) => t <= top).map((t) => ({ at: pos(t), text: c.format(t) })) : [];
     return { ...c, at, pos, ticks, speed: pacer(values) };

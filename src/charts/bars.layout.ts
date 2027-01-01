@@ -45,7 +45,7 @@ export type BarsProps<D extends Row> = {
   /** Keterangan di bawah tiap bagian bar bertumpuk (khusus names "top"). */
   parts?: (d: D, key: string) => string;
   /** Warna barnya, kalau bukan warna utama bab. */
-  tone?: string;
+  tone?: string | ((d: D) => string);
   /** Baris yang disorot: true = warna aksen, atau nama tone lain. */
   hot?: (d: D) => boolean | string;
   /** Baris abu-abu, di luar yang dibahas. */
@@ -93,7 +93,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
     const unit = shares ? 100 / (total(d) || 1) : 1;
     const parts = p.series
       ? p.series.map((s) => ({ id: s.key, tone: s.tone, value: read(d, s.key), size: read(d, s.key) * unit }))
-      : [{ id: key, tone: typeof lit === "string" ? lit : lit ? "accent" : mute ? "mute" : (p.tone ?? "main"), value: read(d, key), size: read(d, key) }];
+      : [{ id: key, tone: typeof lit === "string" ? lit : lit ? "accent" : mute ? "mute" : typeof p.tone === "function" ? p.tone(d) : (p.tone ?? "main"), value: read(d, key), size: read(d, key) }];
     let x = 0;
     const segs = parts.filter((s) => s.value > 0).map(({ size, value, ...s }) => ({ ...s, from: pos(x), to: pos((x += size)), speed: speed(value), phase }));
     const end = pos(x);

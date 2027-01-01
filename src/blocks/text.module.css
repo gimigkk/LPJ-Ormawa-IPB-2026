@@ -18,12 +18,26 @@
 .flow > .subheading:first-child { margin-top: -2px; }
 .flow > .subheading + * { margin-top: 18px; }
 
+/* usulan: judul, pihaknya, usulannya, lalu keterangan berlabel */
+.plans { --gap: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px var(--gap); }
+.plans > * + * { position: relative; }
+.plans > * + *::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: calc(var(--gap) / -2); border-left: 1px solid var(--line); }
+.plan { break-inside: avoid; }
+.plan h4 { margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.plan small { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+.plan p { margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.plan dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; }
+.plan dl > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.plan dt { color: var(--muted); }
+.plan dd { margin: 0; text-wrap: pretty; }
+
 .quote { position: relative; padding-block: clamp(24px, 5vw, 64px); text-align: center; }
 .quote p { max-width: 20em; margin-inline: auto; font: italic 700 clamp(1.75rem, 4.2vw, 3.25rem)/1.18 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 
 /* sama dengan --page di globals.css: di bawah ini satu kolom */
 @media (max-width: 1079px) {
-  .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair, .plans { grid-template-columns: minmax(0, 1fr); }
+  .plans > * + *::before { display: none; }
   .flow { columns: auto; }
 }
 @media (max-width: 760px) {

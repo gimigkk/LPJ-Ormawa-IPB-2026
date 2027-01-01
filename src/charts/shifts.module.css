@@ -31,7 +31,7 @@
   .grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: 20px; padding-bottom: 0; }
   .grid > :is(.head, .guide) { display: none; }
   .line { row-gap: 10px; }
-  .line .name { grid-column: 1; padding: 0; }
+  .line .name { grid-row: 1; grid-column: 1; padding: 0; }
   .line .status { grid-row: 1; grid-column: -2; min-width: 0; padding: 0; }
   .line .cell { grid-row: 2; }
   .cell > small { display: block; margin-bottom: 2px; font-size: 0.8125rem; color: var(--muted); }

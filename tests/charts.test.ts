@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
+import { layoutDiverging } from "@/charts/diverging.layout";
 import { layoutDonut, sector } from "@/charts/donut.layout";
 import { layoutHeat } from "@/charts/heat.layout";
 import { layoutLeaders } from "@/charts/leaders.layout";
@@ -49,6 +50,17 @@ test("bar pembanding dan garis acuan memakai skala yang sama dengan barnya", () 
   expect(rows.map((r) => [r.segs[0].to, r.past?.to, r.past?.text])).toEqual([[50, 100, "100"], [10, 20, "20"]]);
   expect(rows.map((r) => r.segs[0].tone)).toEqual(["main", "mute"]);
   expect(refs).toEqual([{ at: 25, text: "median" }]);
+});
+
+test("bar dua arah: tengah netralnya selalu di satu garis, dan satu skala untuk semua baris", () => {
+  const { rows, zero } = layoutDiverging([{ name: "a", parts: [10, 20, 70] }, { name: "b", parts: [2, 6, 2] }]);
+  for (const r of rows) {
+    expect((r.mid[0] + r.mid[1]) / 2).toBeCloseTo(zero);
+    expect(r.from + ((r.to - r.from) * r.heart) / 100).toBeCloseTo(zero);
+  }
+  expect(rows[1].size).toEqual([20, 60, 20]);
+  expect(rows[0].to - rows[0].from).toBeCloseTo(rows[1].to - rows[1].from);
+  expect([Math.min(...rows.map((r) => r.from)), Math.max(...rows.map((r) => r.to))]).toEqual([0, 100]);
 });
 
 test("bar tumpuk menurut nilai: panjangnya mengikuti jumlahnya, angkanya di ujung", () => {

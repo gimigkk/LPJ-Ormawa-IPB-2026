@@ -1,0 +1,29 @@
+/* HP: satu grafik satu baris dan pendek, supaya semua nama dan angkanya muat */
+.facets { --h: 60px; display: grid; gap: 22px; }
+.facet > p { font-size: 0.875rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 5px; margin-top: 30px; }
+.col { transition: opacity 0.2s ease; }
+.plot { position: relative; height: var(--h); border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, #fff); }
+.fill { position: absolute; inset: auto 0 0; overflow: hidden; border-radius: 6px 6px 0 0; }
+.plot b { position: absolute; left: 50%; translate: -50% 0; padding-bottom: 6px; font-size: 0.8125rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--mute); }
+.col small { display: block; margin-top: 6px; text-align: center; font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
+.col[data-hot-col] b { padding-bottom: 5px; font: 700 1.0625rem/1 var(--figure); letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; color: var(--main); }
+.col[data-hot-col] small { font-weight: 600; color: var(--main); }
+
+@container (min-width: 520px) { .facets { --h: 88px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; } }
+@container (min-width: 960px) { .facets { --h: 104px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* yang ditunjuk menyala bersama pasangannya di grafik lain */
+[data-hot] .col { opacity: 0.35; }
+.facets:has([data-col="0"][data-on]) [data-col="0"],
+.facets:has([data-col="1"][data-on]) [data-col="1"],
+.facets:has([data-col="2"][data-on]) [data-col="2"],
+.facets:has([data-col="3"][data-on]) [data-col="3"] { opacity: 1; }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.fill, .plot b) { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .fill { animation: rise 0.8s var(--wait) var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .plot b { animation: show 0.4s calc(0.35s + var(--wait)) backwards; }
+}
+@keyframes rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes show { from { opacity: 0; } }

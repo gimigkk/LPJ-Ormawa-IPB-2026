@@ -3,6 +3,7 @@ import type { ThemeName } from "@/theme/tones";
 import bab1 from "./bab1";
 import bab2 from "./bab2";
 import bab3 from "./bab3";
+import bab4 from "./bab4";
 import type { ChapterModule } from "./types";
 
 export type Chapter = {
@@ -16,7 +17,7 @@ export type Chapter = {
   module?: ChapterModule;
 };
 
-/** Kelima bab. Judul Bab 4 dari kartu penutup Bab 3, Bab 5 masih dari repo riset. */
+/** Kelima bab. Judul Bab 5 masih dari repo riset. */
 export const chapters: Chapter[] = [
   {
     number: 1, theme: "blue", module: bab1,
@@ -37,7 +38,7 @@ export const chapters: Chapter[] = [
     short: { id: "Jejaring", en: "Networks" },
   },
   {
-    number: 4, theme: "gold",
+    number: 4, theme: "gold", module: bab4,
     slug: { id: "refleksi", en: "reflection" },
     title: { id: "Refleksi Kinerja dan Arah Penguatan", en: "Reflection and the Way Forward" },
     short: { id: "Refleksi", en: "Reflection" },

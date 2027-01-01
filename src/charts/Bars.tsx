@@ -21,7 +21,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
   const { rows, ticks, refs, reach } = layoutBars(p);
-  const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : (p.tone ?? "main")})`;
+  const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : typeof p.tone === "string" ? p.tone : "main"})`;
 
   /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
   const along = (from: number, to: number, cut?: "start" | "end"): CSSProperties => {
@@ -42,7 +42,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
 
   const body = rows.map((r, i) => (
     <div
-      key={r.d.name}
+      key={i}
       className={css.row}
       style={{ "--wait": `${wait(i, rows.length)}ms`, ...(stacked ? {} : v ? { gridColumn: i + 2 } : { gridRow: i + 1 }) }}
       data-hi={r.hot || undefined}

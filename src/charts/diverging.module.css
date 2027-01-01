@@ -1,0 +1,52 @@
+.box { container-type: inline-size; font-size: 0.875rem; line-height: 1.3; }
+.grid { --t: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 16px; }
+.row { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; transition: opacity 0.2s ease; }
+[data-hot] .row:not([data-on]) { opacity: 0.35; }
+.name { padding-right: 20px; font-weight: 500; }
+
+/* ruang kiri-kanan untuk angka di kedua ujung bar */
+:is(.plot, .sides, .axis) { position: relative; margin-inline: 58px 104px; }
+.plot { height: var(--t); container-type: size; } /* cqw = lebar plot, dipakai gerak masuk */
+.sides { grid-column: 2; grid-row: 1; height: 1.3em; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.sides span { position: absolute; white-space: nowrap; }
+.sides span:last-child { color: var(--main); }
+/* garis tengahnya kelihatan di sela bar, dan putus di belakang angka */
+.axis { grid-column: 2; grid-row: 2 / span var(--n); pointer-events: none; }
+.axis i { position: absolute; top: -8px; bottom: -8px; left: var(--zero); border-left: 1px solid var(--mute-solid); }
+
+.bar { position: absolute; inset-block: 0; display: flex; gap: 2px; overflow: hidden; border-radius: 8px; background: var(--paper); }
+.bar > div { position: relative; flex-basis: 0; min-width: 0; overflow: hidden; }
+.low > canvas { scale: -1 1; } /* bayangan cermin sisi kanan: makin ke luar makin pekat */
+.mid { display: grid; place-items: center; background: color-mix(in srgb, var(--mute-solid) 20%, var(--paper)); }
+.mid b { font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
+.end { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 9px; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; font-kerning: none; white-space: nowrap; color: var(--main); }
+.end[data-low] { color: var(--mute); }
+.rail { text-align: right; font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+
+/* layar sempit: nama dan skornya sebaris di atas barnya */
+@container (max-width: 760px) {
+  .grid { --t: 24px; grid-template-columns: minmax(0, 1fr) auto; }
+  .row { row-gap: 6px; }
+  .name { padding: 0; }
+  .rail { grid-row: 1; grid-column: 2; }
+  .plot, .sides { grid-column: 1 / -1; margin-right: 64px; }
+  .axis { display: none; } /* garisnya menembus nama; angka netral yang berjajar sudah menandai tengahnya */
+}
+@container (max-width: 480px) {
+  .grid { --t: 20px; }
+  :is(.plot, .sides) { margin-inline: 50px 52px; }
+  .sides { font-size: 0.75rem; }
+  .mid b { font-size: 0.75rem; }
+  .end { padding-inline: 6px; font-size: 1rem; }
+}
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.bar, .end, .rail) { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .bar { animation: open 0.85s var(--wait) var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .end { transform: translateX(calc(var(--from-x) * var(--away))); opacity: var(--seen); animation: ride 0.85s var(--wait) var(--ease-grow) backwards, appear 0.12s var(--wait) backwards; }
+  :root[data-motion="flow"] [data-in] .rail { opacity: var(--seen); animation: appear 0.3s calc(0.4s + var(--wait)) backwards; }
+}
+/* kedua sisinya tumbuh dari garis tengah */
+@keyframes open { from { clip-path: inset(0 calc(100% - var(--heart)) 0 var(--heart)); } to { clip-path: inset(0); } }
+@keyframes ride { from { --away: 1; } }
+@keyframes appear { from { --seen: 0; } }

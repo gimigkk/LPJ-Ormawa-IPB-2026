@@ -14,8 +14,10 @@ export type Tone = {
 };
 const t = (ramp: string[], ink: string, solid = ramp[ramp.length - 2], on = "#ffffff"): Tone => ({ ramp, ink, solid, on });
 
-/* ujungnya berhenti di oranye tua, tidak sampai cokelat, supaya batang dan titik legendanya satu warna */
+/* sorotan di bab biru, hijau, dan ungu: berhenti di oranye tua, karena ujung cokelat kelihatan kusam di sebelah warna itu */
 const amber = t(["#fdeecb", "#f8cd82", "#eea136", "#d97706", "#c2620a"], "#854d0e", "#d97706");
+/** Warna utama bab emas, sama dengan batang di buku: kuning pucat sampai cokelat tua. */
+const rust = t(["#fef3c7", "#fbc14a", "#f59e0b", "#d97706", "#b45309", "#78350f"], "#78350f", "#c2620a");
 const yellow = t(["#fef9c3", "#fde047", "#facc15", "#ca8a04", "#a16207"], "#854d0e", "#eab308", "#0f172a");
 const bronze = t(["#c2620a", "#9a4a0c", "#78350f", "#5a270b"], "#78350f", "#92400e");
 /** Abu-abu yang sedikit condong ke warna babnya; abu kebiruan di sebelah hijau kelihatan ungu. */
@@ -75,13 +77,13 @@ export const THEMES = {
     deep: t(["#26216f", "#2e2885", "#38319d", "#4a41bd"], "#ffffff"),
   },
   gold: {
-    ink: "#78350f", soft: "#fdf4df", main: amber, accent: blue, accent2: sky, mute: grey(["#ebe6dd", "#d3cbbd", "#a1978a"], "#6d6457"),
+    ink: "#78350f", soft: "#fdf4df", main: rust, accent: blue, accent2: sky, mute: t(["#f0efed", "#d6d3d0", "#a8a29e", "#78716c", "#57524e"], "#625c57", "#8b857f"),
     heat: t(["#fef6df", "#fce8b6", "#fad486", "#f5ba52", "#a8590c", "#8a450d", "#6b310e", "#451a03"], "#74350f"),
     step1: t(["#fffbeb", "#fef3c7", "#fde68a"], "#854d0e", "#fef3c7", "#78350f"),
     step2: t(["#fcd34d", "#fbbf24", "#f59e0b"], "#854d0e", "#fbbf24", "#451a03"),
     step3: t(["#e58a0a", "#c2620a", "#9a4a0c"], "#92400e", "#a34f0b"),
     step4: t(["#92400e", "#78350f", "#451a03"], "#78350f"),
-    deep: t(["#66300c", "#78390d", "#8a420d", "#9c4e0e"], "#ffffff"),
+    deep: t(["#5f2307", "#6c2a08", "#7e340b", "#953f0d"], "#ffffff"),
   },
   maroon: {
     ink: "#6b0f2a", soft: "#fcedf0", main: t(["#ffe4e6", "#f08a98", "#c92a4b", "#8f1239", "#5a0c26"], "#6b0f2a", "#c92a4b"), accent: yellow, accent2: amber, mute: grey(["#ece4e6", "#d5c9cc", "#a49498"], "#6e5f63"),

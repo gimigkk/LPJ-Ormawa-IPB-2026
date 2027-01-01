@@ -14,6 +14,12 @@ function List<D extends Row>({ column: c, table: p }: { column: Column<D>; table
   const value = (d: D) => Number(d[c.key]);
   const shared = { label: c.title, thickness: 18, gap: 12, format: c.format, tip: p.tip };
   const data = p.data.toSorted((a, b) => value(b) - value(a));
+  if (p.lead) return ( // teks kolomnya ikut di bawah nama
+    <div>
+      <p>{c.title}</p>
+      <Bars {...shared} names="top" data={p.data} value={c.key} trackTo={c.top} sub={p.lead.text} mute={p.mute} />
+    </div>
+  );
   return (
     <div>
       <p>{c.title}</p>
@@ -30,7 +36,7 @@ function List<D extends Row>({ column: c, table: p }: { column: Column<D>; table
  */
 export function BarTable<D extends Row>(p: BarTableProps<D>) {
   const { columns, rows } = layoutTable(p);
-  const tracks = (set: typeof columns) => ["auto", ...set.map((c) => (c.bar ? `minmax(0, ${c.weight ?? 1}fr) auto` : "auto"))].join(" ");
+  const tracks = (set: typeof columns) => [p.lead ? "auto auto" : "auto", ...set.map((c) => (c.bar ? `minmax(0, ${c.weight ?? 1}fr) auto` : "auto"))].join(" ");
   const value = (cell: (typeof rows)[number]["cells"][number], number: ReactNode, style?: CSSProperties) => (
     <span className={css.value} data-hi={cell.hot || !!cell.tag || undefined} style={style}>
       <b>{number}</b>
@@ -53,6 +59,7 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
       >
         <div className={css.head}>
           <span>{p.head}</span>
+          {p.lead && <span>{p.lead.title}</span>}
           {columns.map((c) => <span key={c.key} className={c.bar ? undefined : css.right} style={{ gridColumn: `${c.at} / span ${c.bar ? 2 : 1}` }}>{c.title}</span>)}
         </div>
         {columns.filter((c) => c.ticks.length).map((c) => (
@@ -62,7 +69,7 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
         ))}
         {rows.map((r, i) => (
           <div
-            key={r.d.name}
+            key={i}
             className={css.row}
             style={{ gridRow: i + 2, "--wait": `${wait(i, rows.length)}ms` }}
             data-mute={r.mute || undefined}
@@ -73,6 +80,7 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
               <span>{breakable(r.d.name)}</span>
               {p.sub && <small>{p.sub(r.d)}</small>}
             </div>
+            {p.lead && <span className={css.lead}>{p.lead.text(r.d)}</span>}
             {r.cells.map((cell, k) => {
               const c = columns[k];
               const end = `max(3px, ${cell.to}%)`;

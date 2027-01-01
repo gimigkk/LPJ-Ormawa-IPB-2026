@@ -37,5 +37,5 @@ export const BeforeAfter = ({ from, to, label }: { from: string; to: string; lab
   <span className={css.pair} role="img" aria-label={label}>{from}<i className={css.shape} /><b>{to}</b></span>
 );
 
-/** Panah kecil untuk legenda. */
-export const ArrowKey = ({ tone }: { tone: string }) => <i className={`${css.key} ${css.shape}`} style={{ background: `var(--${tone}-solid)` }} aria-hidden />;
+/** Panah kecil untuk legenda, mengarah ke kiri kecuali `ahead`. */
+export const ArrowKey = ({ tone, ahead }: { tone: string; ahead?: boolean }) => <i className={`${css.key} ${css.shape}`} data-ahead={ahead || undefined} style={{ background: `var(--${tone}-solid)` }} aria-hidden />;
