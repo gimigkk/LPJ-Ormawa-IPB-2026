@@ -21,7 +21,7 @@ export function Skala({ t, f: { num, share }, names }: SectionProps<Text["skala"
       backdrop={{ src: art.src, from: 0.6 }}
       seed={0.55}
       figure={
-        <Figure bare {...t.figure} legend={legend(t.figure.legend, "main", "accent")}>
+        <Figure bare {...t.figure} legend={legend(t.figure.legend, "accent")}>
           <BarTable
             label={t.figure.title}
             data={rows}

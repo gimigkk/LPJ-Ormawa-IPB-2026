@@ -11,7 +11,8 @@ import css from "./chart.module.css";
 
 /**
  * Tabel yang kolomnya boleh berisi bar. Satu baris satu nama, tiap kolom punya skala sendiri.
- * Di layar sempit tiap baris jadi blok sendiri: nama di atas, kolomnya bersusun di bawah.
+ * Di layar sempit tiap baris jadi blok sendiri: nama di atas, bar bersusun di bawahnya, lalu kolom tanpa bar sebaris.
+ * Kolom tanpa bar ditulis setelah kolom berbar.
  */
 export function BarTable<D extends Row>(p: BarTableProps<D>) {
   const { columns, rows } = layoutTable(p);
@@ -58,25 +59,29 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
             {r.cells.map((cell, k) => {
               const c = columns[k];
               const end = `max(3px, ${cell.to}%)`;
-              return (
+              return c.bar && (
                 <Fragment key={c.key}>
                   <span className={css.cellTitle}>{c.short ?? c.title}</span>
-                  {c.bar ? (
-                    <>
-                      <div className={css.plot}>
-                        <div className={css.seg} data-tip-end style={{ left: 0, width: end, "--fill": `var(--${cell.tone}-ramp)` }}>
-                          <Dither tone={cell.tone} speed={cell.speed} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
-                        </div>
-                        {value(cell, <Num>{cell.text}</Num>, { left: end, "--from-x": `${-cell.to}cqw`, color: `var(--${cell.tone})` })}
-                      </div>
-                      <div className={css.ghost} aria-hidden>{value(cell, cell.text)}</div>
-                    </>
-                  ) : (
-                    <span className={css.right} data-hi={cell.hot || undefined}>{cell.text}</span>
-                  )}
+                  <div className={css.plot}>
+                    <div className={css.seg} data-tip-end style={{ left: 0, width: end, "--fill": `var(--${cell.tone}-ramp)` }}>
+                      <Dither tone={cell.tone} speed={cell.speed} shape={{ type: "bar" }} wave={{ phase: cell.phase }} />
+                    </div>
+                    {value(cell, <Num>{cell.text}</Num>, { left: end, "--from-x": `${-cell.to}cqw`, color: `var(--${cell.tone})` })}
+                  </div>
+                  <div className={css.ghost} aria-hidden>{value(cell, cell.text)}</div>
                 </Fragment>
               );
             })}
+            {columns.some((c) => !c.bar) && (
+              <div className={css.plain}>
+                {columns.map((c, k) => !c.bar && (
+                  <div key={c.key}>
+                    <span className={css.cellTitle}>{c.short ?? c.title}</span>
+                    <span className={css.right} data-hi={r.cells[k].hot || undefined}>{r.cells[k].text}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>

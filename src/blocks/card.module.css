@@ -30,9 +30,9 @@
 .group { --names: 112px; } /* kolom nama sama lebar, jadi garis nolnya lurus antar-chart */
 .group > p { margin-bottom: 10px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
-.steps { counter-reset: step; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0, 1fr); }
-.steps li::before { content: counter(step, decimal-leading-zero); font-weight: 600; color: var(--main-solid); font-variant-numeric: tabular-nums; }
+.points { display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
+.points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); }
+.points li::before { content: ""; width: 6px; height: 6px; margin-top: 0.5em; background: var(--main-solid); }
 
 @container figure (max-width: 460px) {
   .figure > .caption { font-size: 1.125rem; }

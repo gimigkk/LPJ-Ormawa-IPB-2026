@@ -33,4 +33,5 @@ export const PanelNote = ({ children }: { children: ReactNode }) => <p className
 export const PanelHeading = ({ children }: { children: ReactNode }) => <p className={css.heading}>{children}</p>;
 /** Satu dari beberapa chart kecil dalam satu panel. */
 export const PanelGroup = ({ title, children }: { title: string; children: ReactNode }) => <div className={css.group}><p>{title}</p>{children}</div>;
-export const Steps = ({ items }: { items: string[] }) => <ol className={css.steps}>{items.map((text) => <li key={text}>{text}</li>)}</ol>;
+/** Daftar tanpa urutan, jadi tanpa nomor. */
+export const Points = ({ items }: { items: string[] }) => <ul className={css.points}>{items.map((text) => <li key={text}>{text}</li>)}</ul>;

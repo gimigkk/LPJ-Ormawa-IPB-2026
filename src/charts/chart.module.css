@@ -68,7 +68,6 @@
 .bars[data-names="top"] .name small { display: block; margin-top: 1px; }
 .bars[data-names="top"] .plot { order: 3; grid-column: 1 / -1; }
 .bars[data-names="top"] .rail { order: 2; font: 700 1.375rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
-.bars[data-names="top"] .rail[data-text] { font: 600 0.8125rem/1.3 var(--sans); letter-spacing: 0; }
 .bars[data-names="top"] .row[data-hi] .rail { color: var(--accent); }
 
 /* ---------- kolom ---------- */
@@ -104,6 +103,7 @@
 .right { padding-left: 14px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 .right[data-hi] { color: var(--accent); font-weight: 700; }
 .cellTitle { display: none; }
+.plain, .plain > div { display: contents; }
 .table[data-dense] .head { border: 0; color: var(--ink); }
 .table[data-dense] .row { padding-block: 3px; border: 0; }
 .table[data-dense] .name { padding-right: 12px; text-align: right; font-size: 0.8125rem; font-weight: 400; }
@@ -159,5 +159,8 @@
   .table .name, .table[data-dense] .name { grid-column: 1 / -1; padding: 0; text-align: left; font-size: 0.875rem; font-weight: 600; }
   .cellTitle { display: block; max-width: 124px; padding-right: 12px; font-size: 0.75rem; line-height: 1.2; color: var(--muted); }
   .table .ghost { padding-right: 0; }
-  .right { grid-column: 2 / -1; padding: 0; text-align: left; font-size: 0.8125rem; }
+  .plain { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 20px; }
+  .plain > div { display: flex; align-items: baseline; gap: 6px; min-width: 84px; }
+  .plain .cellTitle { padding: 0; }
+  .right { padding: 0; font-size: 0.8125rem; }
 }

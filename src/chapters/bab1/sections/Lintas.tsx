@@ -64,8 +64,8 @@ export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["
             thickness={18}
             gap={14}
             format={num}
-            sub={(d) => t.panel8.sub(d.ukm, d.komunitas).join(" · ")}
-            tip={(d) => t.panel8.sub(d.ukm, d.komunitas)}
+            sub={(d) => t.panel8.sub(d.ukm, d.komunitas)}
+            tip={(d) => [t.panel8.sub(d.ukm, d.komunitas)]}
           />
         </Panel>
       </Flow>

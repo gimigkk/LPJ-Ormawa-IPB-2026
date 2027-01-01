@@ -7,7 +7,6 @@
 .big { display: flex; align-items: center; gap: 0.24em; font: 700 2.125rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--c, var(--ink)); white-space: nowrap; }
 .small { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .cell[data-tone] .small { color: var(--c, var(--muted)); }
-.up { flex: none; width: 14px; height: 8px; fill: currentColor; shape-rendering: crispEdges; }
 
 .stats[data-size="s"] .big { font-size: 1.625rem; }
 .stats[data-size="l"] { row-gap: 8px; }

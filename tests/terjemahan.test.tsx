@@ -44,6 +44,12 @@ describe.each(pairs)("terjemahan $bab", ({ bab, id, en }) => {
   });
 });
 
+test("tidak ada panah, titik pemisah, atau tanda pisah panjang: tulis sebagai kalimat", () => {
+  for (const lang of ["id", "en"] as const)
+    for (const chapter of chapters.filter((c) => published(c, lang)))
+      expect(renderToStaticMarkup(<ChapterView lang={lang} chapter={chapter} />).match(/.{0,30}[→←·•—].{0,30}/g), `${chapter.slug[lang]}`).toBeNull();
+});
+
 test("tidak ada sisa bahasa Indonesia di halaman Inggris", () => {
   for (const chapter of chapters.filter((c) => published(c, "en"))) {
     const html = renderToStaticMarkup(<ChapterView lang="en" chapter={chapter} />);

@@ -22,7 +22,7 @@ export function Komposisi({ t, f: { num, share, signed }, names }: SectionProps<
       art={karakter.budaya}
       seed={0.3}
       figure={
-        <Figure bare {...t.figure} legend={legend(t.figure.legend, "main", "step4")}>
+        <Figure bare {...t.figure}>
           <Bars
             label={t.figure.title}
             data={named(klaster, names)}

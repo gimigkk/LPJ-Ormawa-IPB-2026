@@ -37,9 +37,9 @@
 @container header (max-width: 520px) {
   .tab { padding: 10px 24% 24px 15px; font-size: 0.9375rem; background: linear-gradient(90deg, var(--soft) 66%, var(--mid) 92%, var(--pale)); }
   .sky { width: 26%; }
-  .banner { --right: 2px; --show: calc(clamp(120px, 39.5cqi, 179px) * var(--size, 1)); padding: 18px 16px; }
-  .banner[data-art] .text { padding-right: calc(var(--wide) * 0.8); }
-  .headline { font-size: 1.3125rem; }
+  .banner { --right: 2px; --show: calc(clamp(112px, 37cqi, 179px) * var(--size, 1)); padding: 18px 16px; }
+  .banner[data-art] .text { padding-right: calc(var(--wide) * 0.88); }
+  .headline { font-size: 1.25rem; }
   .note { font-size: 0.875rem; }
   .echo { opacity: 0.26; }
 }

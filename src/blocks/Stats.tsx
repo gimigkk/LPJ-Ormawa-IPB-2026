@@ -4,7 +4,7 @@ import { glue } from "@/ui/rich";
 import { Reveal } from "@/ui/Reveal";
 import css from "./stats.module.css";
 
-export type Stat = { value: string; label?: string; note?: string; tone?: string; up?: boolean };
+export type Stat = { value: string; label?: string; note?: string; tone?: string };
 
 export type StatsProps = {
   items: Stat[];
@@ -34,7 +34,6 @@ export function Stats({ items, size = "m", deep, seed, lead }: StatsProps) {
         <p key={i} className={css.cell} data-tone={!!it.tone || undefined} style={{ "--wait": `${i * 90}ms`, ...(it.tone && !deep && { "--c": `var(--${it.tone})` }) }}>
           {it.label && <span className={css.small}>{it.label}</span>}
           <b className={css.big}>
-            {it.up && <svg className={css.up} viewBox="0 0 7 4" aria-hidden><path d="M3 0h1v1h1v1h1v1h1v1h-7v-1h1v-1h1v-1h1z" /></svg>}
             <Num>{it.value}</Num>
           </b>
           {it.note && <span className={css.small}>{glue(it.note)}</span>}
