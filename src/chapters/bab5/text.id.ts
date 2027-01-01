@@ -213,7 +213,7 @@ const text = {
       },
       kompetensi: {
         who: "COMA",
-        photo: { alt: "Pembicara di panggung dengan layar besar bertuliskan Building Financial Intelligence", credit: "Foto: Dokumentasi LPK COMA 2026" },
+        photo: { alt: "Sebelas orang berdiri di panggung, sebagian memegang hadiah, di depan layar bertuliskan The 11th Management Euphoria", credit: "Foto: Dokumentasi LPK COMA 2026" },
         name: "The 11th Management Euphoria",
         short: "The 11th Management Euphoria",
         facts: ["tim peserta", "panitia pelaksana", "bidang manajemen"],

@@ -182,7 +182,7 @@ const text: Text = {
     },
     intro: [
       "In total, **2,993 unique programmes from 152 organizations** were mapped from the activity reports, with **64.0% listed as linked to the SDGs** (Panel 51). Competence is the main pillar with the most activities (965 programmes), while Competitions cover 152 programmes (Figure 33). In addition, 431 programmes with Publicity as their main pillar show the part communication plays in organizations.",
-      "This variety shows that students develop not only by winning awards, but also through learning experiences, creating works, and making a real contribution. The six programmes below (Panel 52) illustrate **how each was run, who took part, its outputs in the LPK, and its links to the SDGs** in each pillar.",
+      "This variety shows that students develop not only by winning awards, but also through learning experiences, creating works, and making a real contribution. The six programmes below (Panel 52) illustrate **how each was run, who took part, its outputs in the flagship programme report (LPK), and its links to the SDGs** in each pillar.",
     ],
     panel51: {
       number: "Panel 51",
@@ -212,7 +212,7 @@ const text: Text = {
       },
       kompetensi: {
         who: "COMA",
-        photo: { alt: "A speaker on stage with a large screen that reads Building Financial Intelligence", credit: "Photo: COMA 2026 LPK documentation" },
+        photo: { alt: "Eleven people stand on stage, some holding prizes, in front of a screen that reads The 11th Management Euphoria", credit: "Photo: COMA 2026 LPK documentation" },
         name: "The 11th Management Euphoria",
         short: "The 11th Management Euphoria",
         facts: ["participating teams", "committee members", "fields of management"],

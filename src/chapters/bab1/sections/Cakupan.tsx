@@ -67,8 +67,8 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
         </Panel>
       </Flow>
 
+      <Subheading>{t.heading2}</Subheading>
       <Flow>
-        <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Panel {...caption(t.panel11)} seed={0.35}>
           <PanelGroup title={t.panel11.text}>

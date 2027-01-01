@@ -117,4 +117,4 @@ dipangkas atau dikonversi.
 - [ ] Naskah 4.3 menyebut dana dan fasilitas punya porsi kurang puas terbesar (13,5%), padahal kemudahan komunikasi sama persis (21 Ormawa).
 - [ ] Cap di 4.4 menulis "indikator pemeringkatan", sementara naskahnya bilang "bukan pemeringkatan kualitas organisasi".
 - [ ] Panel 48 menulis 5,2% untuk kelompok yang rincian skalanya terisi, padahal dari tabel entri prestasi riset hasilnya 19 dari 218 deskripsi (8,7%). Yang 70,0% cocok (35 dari 50). Minta tim riset memastikan.
-- [ ] Dua foto profil di 5.4 perlu berkas yang lebih besar: COMA (asli di Drive cuma 391 px) dan Kongres I FMEI (di Drive berupa tangkapan layar, aslinya IMG_1592.JPG).
+- [ ] Dua foto profil di 5.4 perlu berkas yang lebih besar: COMA (asli di Drive cuma 455 px) dan Kongres I FMEI (di Drive berupa tangkapan layar, aslinya IMG_1592.JPG).

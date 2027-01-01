@@ -48,7 +48,7 @@ const en: Dict = {
   draft: "Preview from a draft. Figures, text, and images are not final.",
   footer: {
     report: "Accountability Report",
-    name: ["Ormawa IPB", "2026"],
+    name: ["IPB Student Organizations", "2026"],
     address: ["Andi Hakim Nasoetion Building, 1st Floor,", "IPB Dramaga Campus,", "Bogor 16680, West Java, Indonesia"],
     contents: "Contents",
     related: "Related links",

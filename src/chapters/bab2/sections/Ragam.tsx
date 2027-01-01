@@ -105,8 +105,8 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
           <Legend items={legend(t.panel19.legend, ...PERINGKAT)} />
         </Panel>
       </Flow>
+      <Subheading>{t.heading2}</Subheading>
       <Flow>
-        <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Stamp {...t.stamps[1]} seed={0.8} art={{ src: pesawat, tall: 0.84, right: 4 }} />
       </Flow>

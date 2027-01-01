@@ -26,7 +26,7 @@ export function Skala({ t, f: { num, share }, names }: SectionProps<Text["skala"
             label={t.figure.title}
             data={rows}
             head={t.figure.head}
-            sub={(d) => `(n=${d.n})`}
+            sub={(d) => t.figure.sub(d.n)}
             columns={[
               { key: "posisi", title: t.figure.total, bar: true, format: num, note: (d) => `(${share(d.posisi, POSISI)})` },
               { key: "rata", title: t.figure.mean, bar: true, weight: 1.35, format: (v) => num(v, 1), tag: (d) => (d.id === "Pusat" ? t.figure.highest : d.id === "OMDA" ? t.figure.lowest : undefined), hot: (d) => d.id === "Pusat" },

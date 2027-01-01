@@ -298,7 +298,7 @@ const text: Text = {
         "Social media indicators and the engagement rate, so far valid for only 83 of 156 organizations",
         "Records of repeat collaborations and sources of sponsorship",
         "Award categories by campus level, unit, and event",
-        "Complete evidence and documentation for the LPK",
+        "Complete evidence and documentation for the flagship programme report (LPK)",
         "A proposed risk assessment and priority matrix for the Directorate",
       ],
     },

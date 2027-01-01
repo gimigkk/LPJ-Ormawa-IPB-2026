@@ -7,6 +7,7 @@
 .body { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, max-content); gap: 28px clamp(28px, 3.2vw, 44px); }
 .report { font-weight: 500; }
 .name { margin-top: 4px; font: 700 2.75rem/1.05 var(--display); letter-spacing: -0.03em; }
+.name:lang(en) { font-size: 2.25rem; } /* "Organizations" lebih panjang dari kolomnya */
 .name span { font-family: var(--figure); font-size: 0.94em; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
 .draft { max-width: 26em; margin-top: 12px; text-wrap: balance; font-size: 0.8125rem; opacity: 0.85; }
 

@@ -19,7 +19,7 @@ const HOLE = 0.6; // bagian jari-jari yang kosong
 export function Donut({ label, data, center, format, tip }: DonutProps) {
   const slices = layoutDonut(data);
   return (
-    <Reveal className={css.box} role="group" aria-label={label} data-marks="">
+    <Reveal className={css.box} role="group" aria-label={label} data-marks="" data-donut="">
       <div className={css.face}>
         <p className={css.center}><b><Num>{center.value}</Num></b><span>{center.label}</span></p>
         <div className={css.pie} style={{ "--hole": HOLE }}>

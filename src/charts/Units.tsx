@@ -39,14 +39,16 @@ export type UnitsProps = {
 export function Units({ label, data, down, narrow = down, side, rows, end }: UnitsProps) {
   const items = layoutUnits(data, down);
   const slim = layoutUnits(data, narrow);
+  const slimLast = side && items[items.length - 1].cols === 1; // kelompok terakhir selebar satu kotak: namanya butuh ruang lebih, minimal selebar kata terpanjangnya
+  const word = Math.max(...data[data.length - 1].name.split(" ").map((w) => w.length));
   const fit = (cols: number[]) => ({
     across: side ? cols.reduce((s, c) => s + c + 1, -1) : Math.max(...cols),
-    tail: side && cols[cols.length - 1] === 1 ? "52px" : "0px", // kelompok terakhir selebar satu kotak, namanya butuh ruang lebih
+    tail: slimLast ? `${Math.max(52, Math.round(word * 7.5) - 12)}px` : "0px",
   });
   const [wide, small] = [items, slim].map((set) => fit(set.map((d) => d.cols)));
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.units} data-side={side || undefined} data-rows={rows || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail, "--longest": Math.max(...items.map((d) => d.name.length)) }}>
+      <div className={css.units} data-side={side || undefined} data-rows={rows || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail, "--last": slimLast ? "calc(var(--u) + var(--tail))" : undefined, "--longest": Math.max(...items.map((d) => d.name.length)) }}>
         {items.map((d, i) => (
           <div key={d.name} className={css.item} style={{ "--wait": `${wait(i, items.length)}ms` }} {...mark(d.name, d.tip ?? [d.value], i === 0)}>
             <p className={css.head}>

@@ -67,7 +67,7 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Dukungan proporsional | proportionate support | |
 | Pencairan; hibah; narahubung | disbursement; grants; contact person | |
 | Saran dan kritik | suggestions and criticisms | |
-| LPK | LPK | Kepanjangannya tidak ada di naskah, jadi tidak diterjemahkan |
+| LPK | LPK; sebutan pertama di tiap bab "flagship programme report (LPK)" | Kepanjangannya dari repo riset, Laporan Program Kegiatan Unggulan. Perlu dicek Ditmawa |
 | Prestasi, capaian | awards; "achievements" hanya untuk capaian secara umum | |
 | Skala prestasi (provinsi, nasional, internasional) | level (provincial, national, international) | |
 | Ajang; satuan pencatatan | event; unit of recording | |

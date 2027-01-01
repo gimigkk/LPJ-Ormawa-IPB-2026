@@ -39,6 +39,15 @@
 .units[data-side] .head { flex-direction: column-reverse; align-items: start; gap: 3px; width: max-content; max-width: 9.5em; margin-bottom: 9px; }
 .units[data-side] .value b { font-size: var(--num-lead); letter-spacing: -0.03em; }
 .units[data-side] .name { line-height: 1.25; }
+/* nama yang turun jadi dua baris tidak menggeser angka dan kotak di sebelahnya: ketiganya punya baris sendiri */
+.units[data-side]:not([data-end]) {
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); gap: 0 var(--u); align-items: start;
+  .item { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .head { display: contents; }
+  .value { grid-row: 1; }
+  .name { grid-row: 2; width: max-content; max-width: 9.5em; margin: 3px 0 9px; text-wrap: balance; }
+  .item:last-child .name { max-width: var(--last, 9.5em); }
+}
 
 /* ---------- satu kelompok satu baris; di layar sempit kembali ke bawah ---------- */
 @container (min-width: 641px) {

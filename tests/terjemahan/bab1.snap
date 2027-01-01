@@ -131,7 +131,9 @@ skala.figure.title
 skala.figure.note
   Menunjukkan besarnya organisasi, bukan baik buruknya kinerja. Median adalah Ormawa yang ukurannya di tengah
 skala.figure.head
-  Klaster (pelapor)
+  Klaster
+skala.figure.sub
+  (n) => `${n} pelapor`
 skala.figure.total
   Total posisi (porsi)
 skala.figure.mean
@@ -223,7 +225,7 @@ fakultas.figure.seats
 fakultas.figure.highest
   tertinggi
 fakultas.figure.lowest
-  terendah fak.
+  fakultas terendah
 fakultas.figure.tip
   (n, seats) => [`Ada di ${n} Ormawa`, `Estimasi ${seats} posisi kepengurusan`]
 fakultas.figure.legend.0
@@ -371,7 +373,7 @@ cakupan.panel10.title
 cakupan.panel10.note
   Dua klaster menyumbang 93,2% (41 dari 44) belum melapor
 cakupan.panel10.other
-  Klaster lain
+  UKM dan Wilayah
 cakupan.panel10.tip
   (n, share) => [`${n} dari 44 yang belum melapor`, share]
 cakupan.heading2
@@ -415,7 +417,7 @@ cakupan.panel12.note
 cakupan.panel12.sources.0.name
   Daftar Ditmawa
 cakupan.panel12.sources.0.use
-  Basis perhitungan cakupan pelaporan pada Subbab 1.5
+  Basis perhitungan cakupan pelaporan pada Subbab 1.6
 cakupan.panel12.sources.1.name
   Formulir LPJ
 cakupan.panel12.sources.1.use

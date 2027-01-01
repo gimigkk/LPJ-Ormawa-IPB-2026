@@ -5,6 +5,7 @@ import { seek } from "./seek";
 import css from "./tooltip.module.css";
 
 const GRACE = 120; // ms, supaya pindah antar-mark tidak berkedip
+const TOP = 76; // px, di bawah navigasi atas
 const STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 
 const markAt = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>("[data-mark]") : null);
@@ -49,7 +50,7 @@ export function Tooltip() {
       const { offsetWidth: w, offsetHeight: h } = box;
       const above = y - h - 14;
       const left = Math.min(innerWidth - w - 8, Math.max(8, x - w / 2));
-      box.style.transform = `translate(${Math.round(left)}px, ${Math.round(above < 8 ? y + 20 : above)}px)`;
+      box.style.transform = `translate(${Math.round(left)}px, ${Math.round(above < TOP ? y + 20 : above)}px)`;
     }
     function showAt(mark: HTMLElement) {
       pointing = false;
