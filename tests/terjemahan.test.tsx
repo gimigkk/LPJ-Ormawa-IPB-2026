@@ -7,12 +7,14 @@ import bab2en from "@/chapters/bab2/text.en";
 import bab2id from "@/chapters/bab2/text.id";
 import bab3en from "@/chapters/bab3/text.en";
 import bab3id from "@/chapters/bab3/text.id";
+import bab4en from "@/chapters/bab4/text.en";
+import bab4id from "@/chapters/bab4/text.id";
 import { ChapterView } from "@/views/ChapterView";
 
 vi.mock("next/image", () => ({ default: ({ alt }: { alt: string }) => <span data-img={alt} /> }));
 
 /** Tambahkan bab lain di sini begitu punya text.en.ts. */
-const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }, { bab: "bab3", id: bab3id, en: bab3en }];
+const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }, { bab: "bab3", id: bab3id, en: bab3en }, { bab: "bab4", id: bab4id, en: bab4en }];
 
 /** Semua kalimat satu naskah: "jumlah.body.0" -> isinya. Teks yang berupa fungsi diambil kodenya. */
 function lines(node: unknown, at = ""): [string, string][] {
@@ -39,7 +41,7 @@ describe.each(pairs)("terjemahan $bab", ({ bab, id, en }) => {
   });
 
   test("angka dan tebalnya sama dengan naskah Indonesia", () => {
-    for (const [at, text] of from) {
+    for (const [at, text] of from.filter(([, text]) => text)) { // yang sengaja kosong tidak perlu diterjemahkan
       const translated = to.get(at);
       expect(translated, at).toBeTruthy();
       expect(numbers(translated!, "en"), at).toEqual(numbers(text, "id"));

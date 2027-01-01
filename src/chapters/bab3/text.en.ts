@@ -278,7 +278,7 @@ const text: Text = {
   },
 
   closer: {
-    title: "Reflecting on Performance and the Way Forward",
+    title: "Reflection and the Way Forward",
     text: "Partnership networks and digital communication open opportunities to develop capacity and widen the reach of student organizations. However, differences in benefits, ease of partnership, and the quality of measurement show that there is still room to improve. These findings are the basis for examining the challenges organizations face and setting the direction of support in Chapter IV.",
     next: "Chapter IV",
   },

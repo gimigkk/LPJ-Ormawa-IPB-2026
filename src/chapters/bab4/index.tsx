@@ -13,9 +13,10 @@ import { Kesenjangan } from "./sections/Kesenjangan";
 import { Layanan } from "./sections/Layanan";
 import { Pendanaan } from "./sections/Pendanaan";
 import { Tantangan } from "./sections/Tantangan";
+import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id };
+const texts: Partial<Record<Lang, Text>> = { id, en };
 
 /** Urutan isi Bab 4, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab4: ChapterModule["Page"] = ({ lang, next }) => {

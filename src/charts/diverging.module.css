@@ -9,6 +9,7 @@
 .plot { height: var(--t); container-type: size; } /* cqw = lebar plot, dipakai gerak masuk */
 .sides { grid-column: 2; grid-row: 1; height: 1.3em; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
 .sides span { position: absolute; white-space: nowrap; }
+.sides span:nth-child(2) { translate: -50% 0; }
 .sides span:last-child { color: var(--main); }
 /* garis tengahnya kelihatan di sela bar, dan putus di belakang angka */
 .axis { grid-column: 2; grid-row: 2 / span var(--n); pointer-events: none; }
@@ -29,7 +30,7 @@
 @container (max-width: 760px) {
   .grid { --t: 24px; grid-template-columns: minmax(0, 1fr) auto; }
   .row { row-gap: 6px; }
-  .name { padding: 0; }
+  .name { padding-right: 8px; }
   .railHead { display: none; }
   .rail { grid-row: 1; grid-column: 2; }
   .rail small { display: inline; margin-right: 7px; font: 400 0.8125rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
@@ -38,8 +39,10 @@
 }
 @container (max-width: 480px) {
   .grid { --t: 20px; }
-  :is(.plot, .sides) { margin-inline: 50px 52px; }
-  .sides { font-size: 0.75rem; }
+  .plot { margin-inline: 50px 52px; }
+  .sides { display: flex; justify-content: space-between; margin-inline: 0; font-size: 0.75rem; } /* dibagi rata, kalau di atas barnya saling tindih */
+  .sides span { position: static; }
+  .sides span:nth-child(2) { translate: none; }
   .mid b { font-size: 0.75rem; }
   .end { padding-inline: 6px; font-size: 1rem; }
 }

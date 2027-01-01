@@ -1,0 +1,552 @@
+title
+  Refleksi Kinerja dan Arah Penguatan
+aside.title
+  Agenda Penguatan
+aside.text
+  Mencakup masalah internal, akses pendanaan, kepuasan layanan Ditmawa, rapor antarklaster, dan lima agenda 2027.
+ringkasan.title
+  Refleksi & Penguatan 2026
+ringkasan.text
+  Pemetaan tantangan organisasi, kualitas layanan, kesenjangan dukungan, dan agenda penguatan Ormawa.
+ringkasan.stats.0
+  Jawaban kendala memuat masalah internal
+ringkasan.stats.1
+  Skor persepsi pengaruh dukungan dana
+ringkasan.stats.2
+  Indeks kepuasan layanan Ditmawa
+ringkasan.left
+  Di tengah tingkat realisasi program yang mencapai 92,4%, sebanyak **74,8% jawaban mengenai kendala memuat permasalahan internal organisasi**, terutama komitmen pengurus, partisipasi anggota, koordinasi, dan regenerasi SDM. Dukungan dana memperoleh skor persepsi pengaruh tertinggi (4,57), disusul kualitas dan jumlah SDM (4,44) serta koordinasi internal (4,41). Temuan ini menunjukkan bahwa penguatan kinerja membutuhkan perhatian terhadap **kapasitas internal sekaligus akses terhadap sumber daya.**
+ringkasan.right
+  Indeks kepuasan layanan Ditmawa mencapai **3,62 dari 5**, dengan pendampingan memperoleh penilaian tertinggi, sedangkan kecepatan respons masih memerlukan penguatan. OMDA mencatat nilai terendah pada tujuh dari delapan indikator pembanding antarklaster. Keragaman kebutuhan tersebut menjadi dasar penyusunan **lima agenda penguatan**, meliputi keberlanjutan jejaring, dukungan proporsional, transparansi pendanaan, regenerasi dan koordinasi, serta kepastian informasi dan administrasi.
+ringkasan.quote
+  Bagaimana penguatan kapasitas internal dan dukungan kelembagaan dapat menjawab keragaman kebutuhan Ormawa secara berkelanjutan?
+faktor.dana
+  Dukungan dana
+faktor.sdm
+  Kualitas dan jumlah SDM
+faktor.koordinasi
+  Koordinasi internal
+faktor.partisipasi
+  Partisipasi mahasiswa umum
+faktor.regulasi
+  Regulasi dan kebijakan IPB
+faktor.fakultas
+  Dukungan fakultas atau departemen
+tantangan.number
+  4.1
+tantangan.title
+  Tantangan Internal Kepengurusan dan Dinamika Antarklaster
+tantangan.headline
+  Tiga dari Empat Jawaban Memuat Masalah Internal
+tantangan.names.komitmen
+  Komitmen dan keaktifan pengurus
+tantangan.names.partisipasi
+  Partisipasi dan minat anggota
+tantangan.names.koordinasi
+  Koordinasi dan komunikasi internal
+tantangan.names.sdm
+  SDM dan regenerasi
+tantangan.names.dana
+  Dana dan pendanaan
+tantangan.names.waktu
+  Waktu dan beban akademik
+tantangan.names.regulasi
+  Regulasi, administrasi, dan perizinan
+tantangan.names.mitra
+  Eksternal dan mitra
+tantangan.names.dukungan
+  Dukungan fakultas atau Ditmawa
+tantangan.names.fasilitas
+  Fasilitas dan sarana
+tantangan.figure.number
+  Gambar 22
+tantangan.figure.title
+  Distribusi Tema Kendala Pengelolaan Ormawa
+tantangan.figure.note
+  Porsi jawaban yang menyebut tema itu, boleh lebih dari satu
+tantangan.figure.legend.0
+  Masalah internal organisasi
+tantangan.figure.legend.1
+  Kendala lain
+tantangan.figure.tip
+  (n) => `${n} dari 143 jawaban`
+tantangan.figure.source
+  Sumber: LPJ Ormawa 2026 (143 jawaban)
+tantangan.intro
+  Meskipun tingkat realisasi program mencapai 92,4% ([Gambar 6](/kinerja#gambar-6)), Ormawa masih menghadapi berbagai tantangan pengelolaan organisasi. Dari 156 Ormawa pelapor, sebanyak **143 organisasi menyampaikan jawaban mengenai kendala**, sementara 13 lainnya tidak mengisi. Sebanyak 74,8% jawaban memuat setidaknya satu masalah internal organisasi, dengan rata-rata 3,2 tema kendala per jawaban (Panel 40).
+tantangan.panel40.number
+  Panel 40
+tantangan.panel40.title
+  Proporsi Kendala Internal Pengelolaan Ormawa
+tantangan.panel40.internal
+  jawaban menyebut masalah internal
+tantangan.panel40.counted
+  Komitmen, koordinasi, atau SDM pengurus
+tantangan.panel40.parts.internal
+  (n) => `${n} jawaban`
+tantangan.panel40.parts.lain
+  (n) => `${n} lainnya`
+tantangan.panel40.tip
+  (internal, other) => [`${internal} jawaban menyebut masalah internal`, `${other} jawaban hanya menyebut kendala lain`]
+tantangan.panel40.themes
+  (n) => `${n} tema`
+tantangan.panel40.average
+  rata⁠-⁠rata per jawaban
+tantangan.panel40.note
+  (academic, empty) => `${academic} jawaban menyebut beban jadwal akademik. ${empty}\u00a0pelapor tidak mengisi.`
+tantangan.body1
+  **Komitmen dan keaktifan pengurus (51,0%)** menjadi kendala terbanyak, diikuti partisipasi dan minat anggota (48,3%), koordinasi internal (42,7%), serta SDM dan regenerasi (40,6%). Waktu dan beban akademik juga muncul pada 35,7% jawaban (Gambar 22). Kondisi ini menunjukkan pentingnya penguatan kaderisasi, pembagian kerja, serta penyelarasan agenda organisasi dengan aktivitas akademik mahasiswa.
+tantangan.stamp.text
+  Komitmen pengurus dan partisipasi anggota menjadi simpul utama kendala internal.
+tantangan.stamp.note
+  (first, second, all) => `Disebut ${first} dan ${second} kali dalam ${all} jawaban`
+tantangan.heading1
+  Tantangan Internal Berbeda Antarklaster
+tantangan.figure23.number
+  Gambar 23
+tantangan.figure23.title
+  Tema Kendala Utama Berdasarkan Klaster Ormawa
+tantangan.figure23.note
+  Tema yang paling banyak disebut di tiap klaster
+tantangan.figure23.head
+  Klaster
+tantangan.figure23.lead
+  Tema teratas
+tantangan.figure23.column
+  Porsi jawaban yang menyebutnya
+tantangan.figure23.regulation
+  Menyebut regulasi
+tantangan.figure23.tie
+   serta 
+tantangan.figure23.tip
+  (n, of) => `${n} dari ${of} jawaban`
+tantangan.figure23.source
+  Sumber: LPJ Ormawa 2026 (143 jawaban)
+tantangan.figure23.legend.0
+  Klaster dengan minimal sepuluh jawaban
+tantangan.figure23.legend.1
+  Pusat dan IOMS, jawabannya cuma 6 dan 3
+tantangan.body2
+  Partisipasi anggota menjadi kendala utama Wilayah (52,2%) dan OMDA (57,1%), sementara UKM didominasi persoalan komitmen pengurus (64,7%) dan Komunitas menghadapi kendala koordinasi internal (64,7%) (Gambar 23). **Keragaman kendala antarklaster** menunjukkan pentingnya pendekatan pendampingan yang disesuaikan dengan karakteristik dan kebutuhan pengelolaan masing-masing organisasi.
+tantangan.heading2
+  Dana, SDM, dan Koordinasi Dinilai Paling Berpengaruh
+tantangan.figure24.number
+  Gambar 24
+tantangan.figure24.title
+  Persepsi Pengaruh Faktor Pendukung terhadap Kinerja Ormawa
+tantangan.figure24.note
+  Skala 1 sampai 5, makin tinggi makin terasa pengaruhnya
+tantangan.figure24.colors.0
+  Tiga faktor teratas
+tantangan.figure24.colors.1
+  Faktor lain
+tantangan.figure24.head.name
+  Faktor
+tantangan.figure24.head.columns.0
+  Skor pengaruh
+tantangan.figure24.head.status
+  Dibanding 2025
+tantangan.figure24.legend.from
+  2025
+tantangan.figure24.legend.to
+  2026
+tantangan.figure24.change
+  (up, n) => `${up ? "naik" : "turun"} ${n}`
+tantangan.figure24.tip
+  (from, to) => `${from} pada 2025, ${to} pada 2026`
+tantangan.figure24.source
+  Sumber: LPJ Ormawa 2025 dan 2026 (156 pelapor, 149 untuk dukungan fakultas). Skor 2025 indikatif
+tantangan.body3
+  Di tengah keragaman kendala internal, **dukungan dana dinilai paling berpengaruh terhadap kinerja (4,57)**, diikuti kualitas dan jumlah SDM (4,44) serta koordinasi internal (4,41) (Gambar 24). Dibandingkan 2025 secara indikatif, skor pengaruh dana meningkat 0,11 poin. Temuan ini menempatkan dukungan finansial dan penguatan kapasitas internal sebagai dua aspek penting dalam pendampingan organisasi.
+pendanaan.number
+  4.2
+pendanaan.title
+  Kesenjangan Realisasi dan Akses Pendanaan
+pendanaan.headline
+  Dukungan Dana Berpengaruh, tetapi Aksesnya Beragam
+pendanaan.intro
+  Dana dan pendanaan disebut dalam **38,5% jawaban mengenai kendala** (Gambar 22) dan 40,9% saran untuk Ditmawa. Sebanyak 88,0% total pendanaan bersumber dari Non-BPPTN, dengan median proporsi 78,5% pada Ormawa yang memiliki pendanaan positif. Selain itu, **37 Ormawa tidak mencatat pendanaan BPPTN dan lima Ormawa melaporkan total dana nol** (Panel 41). Keragaman kondisi pendanaan tersebut menjadi pertimbangan dalam memahami kebutuhan dukungan finansial organisasi.
+pendanaan.panel41.number
+  Panel 41
+pendanaan.panel41.title
+  Komposisi dan Cakupan Pendanaan Ormawa
+pendanaan.panel41.note
+  Porsi dana yang bukan dari BPPTN
+pendanaan.panel41.names.0
+  Seluruh dana Ormawa digabung
+pendanaan.panel41.names.1
+  Ormawa yang di tengah (median)
+pendanaan.panel41.tips.0
+  Dari total dana semua pelapor
+pendanaan.panel41.tips.1
+  Dari Ormawa yang dananya tidak nol
+pendanaan.panel41.foot.0
+  Ormawa tanpa dana BPPTN
+pendanaan.panel41.foot.1
+  di antaranya tanpa dana sama sekali
+pendanaan.heading1
+  Perbedaan Pendanaan Tidak Selalu Sejalan dengan Realisasi
+pendanaan.figure.number
+  Gambar 25
+pendanaan.figure.title
+  Perbandingan Pendanaan BPPTN dan Tingkat Realisasi Antarklaster
+pendanaan.figure.note
+  Porsi Ormawa di tiap klaster yang tidak mencatat dana BPPTN, dan porsi programnya yang terlaksana
+pendanaan.figure.legend.0
+  OMDA dan Pusat, dua ujungnya
+pendanaan.figure.legend.1
+  Klaster lain
+pendanaan.figure.head
+  Klaster
+pendanaan.figure.columns.0
+  Tanpa dana BPPTN
+pendanaan.figure.columns.1
+  Program terlaksana
+pendanaan.figure.columns.2
+  Belum terlaksana
+pendanaan.figure.tip
+  (without, of, done, plan) => [`${without} dari ${of} Ormawa tanpa BPPTN`, `${done} dari ${plan} program terlaksana`]
+pendanaan.figure.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor). Pusat dan IOMS di bawah sepuluh pelapor
+pendanaan.body1.0
+  Seluruh OMDA pelapor tidak mencatat pendanaan BPPTN, tetapi mencapai realisasi 88,8%. Sebaliknya, seluruh Ormawa Pusat mencatat pendanaan BPPTN dengan tingkat realisasi 79,2% (Gambar 25). Perbedaan ini menunjukkan bahwa keberadaan pendanaan BPPTN tidak selalu sejalan dengan tingginya ketercapaian program.
+pendanaan.body1.1
+  Total pendanaan berkorelasi kuat dengan jumlah program (0,68), tetapi jauh lebih lemah dengan persentase realisasi (0,13) berdasarkan analisis sementara ([Panel 29](/kinerja#panel-29)). Temuan ini menunjukkan bahwa **pendanaan lebih erat berkaitan dengan volume kegiatan daripada ketercapaian rencana**. Dukungan finansial perlu disertai penguatan perencanaan dan pengelolaan program kerja.
+layanan.number
+  4.3
+layanan.title
+  Kualitas Layanan dan Komunikasi Ditmawa
+layanan.headline
+  Kepuasan Layanan 3,62 dari 5
+layanan.intro
+  Indeks kepuasan terhadap layanan Ditmawa mencapai **3,62 dari 5**, dengan median 3,67 berdasarkan penilaian 156 Ormawa pelapor. Nilai tersebut turun 0,11 poin dibandingkan 2025 secara indikatif. Sebanyak 14,7% Ormawa menyatakan sangat puas dan 46,2% puas, sehingga **60,9% Ormawa memberikan penilaian positif** (Panel 42). Meskipun penilaian positif mendominasi, masih terdapat ruang peningkatan kualitas layanan.
+layanan.panel42.number
+  Panel 42
+layanan.panel42.title
+  Indeks Kepuasan Layanan Ditmawa
+layanan.panel42.note
+  Skala 1 sampai 5. Skor 2025 indikatif
+layanan.panel42.row
+  Indeks kepuasan
+layanan.panel42.group
+  Ormawa menurut rata-rata skornya
+layanan.panel42.names.sangat
+  Sangat puas
+layanan.panel42.names.puas
+  Puas
+layanan.panel42.names.kurang
+  Kurang puas
+layanan.panel42.center
+  puas
+layanan.panel42.sub.sangat
+  Skor 4,5 ke atas
+layanan.panel42.sub.puas
+  Skor 3,5 sampai 4,5
+layanan.panel42.sub.kurang
+  Skor di bawah 3,5
+layanan.panel42.tip
+  (n) => `${n} dari 156 Ormawa`
+layanan.heading1
+  Pendampingan Positif, Respons dan Fasilitas Perlu Perhatian
+layanan.figure.number
+  Gambar 26
+layanan.figure.title
+  Distribusi Kepuasan terhadap Enam Dimensi Layanan Ditmawa
+layanan.figure.note
+  Porsi Ormawa menurut jawabannya, lalu skor rata-ratanya dari 1 sampai 5
+layanan.figure.rail
+  Skor
+layanan.figure.names.pendampingan
+  Pendampingan dan bimbingan
+layanan.figure.names.pengembangan
+  Dukungan pengembangan
+layanan.figure.names.pembinaan
+  Layanan pembinaan
+layanan.figure.names.dana
+  Dana dan fasilitas
+layanan.figure.names.kemudahan
+  Kemudahan komunikasi
+layanan.figure.names.respons
+  Kecepatan respons
+layanan.figure.sides.0
+  Kurang puas
+layanan.figure.sides.1
+  Netral
+layanan.figure.sides.2
+  Puas atau sangat puas
+layanan.figure.tip
+  (name, n, share) => `${name}: ${n} Ormawa (${share})`
+layanan.figure.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor)
+layanan.body1.0
+  **Pendampingan dan bimbingan memperoleh skor tertinggi (3,76)**, dengan 66,7% Ormawa menyatakan puas atau sangat puas. Dukungan pengembangan dan pembinaan masing-masing memperoleh skor 3,69, menunjukkan penilaian relatif positif terhadap layanan penguatan kapasitas organisasi (Gambar 26).
+layanan.body1.1
+  **Kecepatan respons memperoleh skor terendah (3,45)**, sementara dana dan fasilitas mencatat proporsi kurang puas terbesar (13,5%) (Gambar 26). Temuan ini menempatkan peningkatan kecepatan respons dan peninjauan dukungan fasilitas sebagai prioritas penguatan layanan Ditmawa pada periode berikutnya.
+layanan.heading2
+  Ketepatan Informasi dan Administrasi Mendominasi Masukan
+layanan.body2
+  Fasilitasi Ormawa menjadi area perbaikan yang paling banyak dipilih (37,2%), diikuti pelayanan dan administrasi (28,8%), pembinaan dan pendampingan (21,2%), serta informasi dan komunikasi (20,5%) (Panel 43). Dari 115 saran dan 96 kritik substantif, **ketepatan dan kejelasan informasi menjadi tema terbanyak**, muncul pada 47,8% saran dan 50,0% kritik, disusul persoalan administrasi (43,5% dan 47,9%) (Gambar 27). Sebanyak 20 Ormawa juga menyoroti penyampaian agenda atau informasi secara mendadak.
+layanan.panel43.number
+  Panel 43
+layanan.panel43.title
+  Prioritas Perbaikan Layanan Ditmawa
+layanan.panel43.note
+  Dari 156 Ormawa pelapor, boleh memilih lebih dari satu
+layanan.panel43.names.fasilitasi
+  Fasilitasi Ormawa
+layanan.panel43.names.administrasi
+  Pelayanan dan administrasi
+layanan.panel43.names.pembinaan
+  Pembinaan dan pendampingan
+layanan.panel43.names.informasi
+  Informasi dan komunikasi
+layanan.panel43.tip
+  (n) => `${n} dari 156 Ormawa`
+layanan.figure27.number
+  Gambar 27
+layanan.figure27.title
+  Distribusi Tema Saran dan Kritik Ormawa terhadap Ditmawa
+layanan.figure27.note
+  Porsi saran dan kritik yang menyebut tema itu. Satu jawaban bisa menyebut beberapa tema
+layanan.figure27.names.informasi
+  Informasi tepat waktu dan jelas
+layanan.figure27.names.administrasi
+  Administrasi, birokrasi, dan perizinan
+layanan.figure27.names.pendanaan
+  Pendanaan dan pencairan
+layanan.figure27.names.respons
+  Responsivitas dan komunikasi
+layanan.figure27.names.pembinaan
+  Pembinaan, pendampingan, dan pelatihan
+layanan.figure27.names.pemerataan
+  Pemerataan dan kelompok tertentu
+layanan.figure27.sides.0
+  Saran
+layanan.figure27.sides.1
+  Kritik
+layanan.figure27.legend.0
+  Dua tema teratas
+layanan.figure27.legend.1
+  Tema lain
+layanan.figure27.tip
+  (suggestions, critiques) => `${suggestions} saran dan ${critiques} kritik`
+layanan.figure27.source
+  Sumber: LPJ Ormawa 2026 (115 saran dan 96 kritik)
+layanan.heading3
+  Komunikasi Berkaitan Positif dengan Kepuasan Layanan
+layanan.body3
+  Sebanyak **26,3% Ormawa pelapor memiliki frekuensi komunikasi yang rendah** dengan Ditmawa. Frekuensi komunikasi berkorelasi positif dengan indeks kepuasan sebesar 0,58 dan signifikan secara statistik (Panel 44). Meskipun tidak membuktikan hubungan sebab-akibat, temuan ini mendukung perlunya penguatan komunikasi melalui **penyampaian informasi terjadwal, kejelasan alur administrasi, dan target waktu respons layanan**.
+layanan.panel44.number
+  Panel 44
+layanan.panel44.title
+  Frekuensi Komunikasi dan Korelasinya dengan Kepuasan Layanan
+layanan.panel44.note
+  Seberapa sering berkomunikasi dengan Ditmawa. Satu kotak satu Ormawa
+layanan.panel44.names.rendah
+  Rendah
+layanan.panel44.names.lain
+  Sedang atau tinggi
+layanan.panel44.tip
+  (n) => `${n} dari 156 Ormawa`
+layanan.panel44.foot.title
+  Korelasi moderat dan signifikan
+layanan.panel44.foot.note
+  Yang lebih sering berkomunikasi cenderung lebih puas
+layanan.panel44.ends.0
+  0 tidak berkaitan
+layanan.panel44.ends.1
+  1 selalu beriringan
+kesenjangan.number
+  4.4
+kesenjangan.title
+  Pemetaan Kesenjangan Dukungan Antarklaster
+kesenjangan.headline
+  OMDA Terendah pada Tujuh dari Delapan Indikator
+kesenjangan.intro
+  **OMDA mencatat nilai terendah pada tujuh dari delapan indikator**, meliputi pelaporan, realisasi, manfaat dan frekuensi kolaborasi, dukungan fakultas, kepuasan layanan, serta penggunaan BPPTN. Sementara itu, Wilayah mencatat proporsi Ormawa berprestasi terendah (34,2%) (Panel 45). Perbandingan pada klaster dengan minimal sepuluh pelapor ini menjadi dasar pendampingan, bukan pemeringkatan kualitas organisasi.
+kesenjangan.panel45.number
+  Panel 45
+kesenjangan.panel45.title
+  Ringkasan Delapan Indikator Pembanding Antarklaster
+kesenjangan.panel45.note
+  Nilai tiap klaster di delapan indikator. Angka tanpa persen itu skor 1 sampai 5
+kesenjangan.panel45.names.cakupan
+  Cakupan pelaporan LPJ
+kesenjangan.panel45.names.realisasi
+  Realisasi program
+kesenjangan.panel45.names.dampak
+  Manfaat kolaborasi
+kesenjangan.panel45.names.kolaborasi
+  Kolaborasi lebih dari lima kali
+kesenjangan.panel45.names.fakultas
+  Dukungan fakultas
+kesenjangan.panel45.names.kepuasan
+  Kepuasan layanan Ditmawa
+kesenjangan.panel45.names.bpptn
+  Memakai dana BPPTN
+kesenjangan.panel45.names.prestasi
+  Ormawa berprestasi
+kesenjangan.panel45.source
+  Yang dibandingkan Wilayah, UKM, Komunitas, dan OMDA, klaster dengan minimal sepuluh pelapor
+kesenjangan.heading1
+  Lima dari Sembilan Skor di Bawah 4,0 Berasal dari OMDA
+kesenjangan.figure.number
+  Gambar 28
+kesenjangan.figure.title
+  Distribusi Skor Persepsi Faktor Pengaruh Kinerja di Bawah 4,0
+kesenjangan.figure.note
+  Makin panjang, makin jauh skornya di bawah 4,0 dari skala 1 sampai 5. Semua skor Wilayah 4,0 ke atas
+kesenjangan.figure.short.dana
+  Dukungan dana
+kesenjangan.figure.short.sdm
+  Mutu dan jumlah SDM
+kesenjangan.figure.short.koordinasi
+  Koordi­nasi internal
+kesenjangan.figure.short.partisipasi
+  Partisi­pasi maha­siswa
+kesenjangan.figure.short.regulasi
+  Regulasi IPB
+kesenjangan.figure.short.fakultas
+  Dukungan fakultas
+kesenjangan.figure.tip
+  (n) => `Dihitung dari ${n} pelapor`
+kesenjangan.figure.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor). Pusat dan IOMS di bawah sepuluh pelapor
+kesenjangan.body1
+  Dari sembilan skor faktor pengaruh kinerja di bawah 4,0, **lima berasal dari OMDA**, meliputi dukungan fakultas (2,87), regulasi IPB (3,38), partisipasi mahasiswa (3,69), serta SDM dan koordinasi internal (3,94) (Gambar 28). Skor tersebut menggambarkan besarnya pengaruh yang dirasakan, bukan kualitas dukungan yang diterima.
+kesenjangan.stamp.text
+  OMDA mencatat skor terendah pada tujuh dari delapan indikator pemeringkatan.
+kesenjangan.stamp.note
+  Menjadi dasar pendampingan, bukan ukuran kualitas organisasi
+kesenjangan.stamp.unit
+  indikator
+kesenjangan.heading2
+  Pengalaman Layanan Berbeda Antarklaster
+kesenjangan.body2
+  Rata-rata tujuh aspek layanan Ditmawa mencapai 3,56. OMDA mencatat rata-rata 2,88, sementara Pusat mencapai 4,00 berdasarkan enam pelapor (Panel 46). Aspek komunikasi memperoleh skor antara 3,19 hingga 3,53. **Perbedaan penilaian ini memberikan dasar bagi penguatan layanan yang lebih sesuai dengan kebutuhan masing-masing klaster.**
+kesenjangan.panel46.number
+  Panel 46
+kesenjangan.panel46.title
+  Perbandingan Rata-⁠Rata Tujuh Aspek Layanan Ditmawa
+kesenjangan.panel46.note
+  Skala 1 sampai 5. Ditambah frekuensi komunikasi, jadi berbeda dari indeks enam dimensi
+kesenjangan.panel46.all
+  Semua Ormawa
+kesenjangan.panel46.few
+  (cluster, n) => `${cluster}, cuma ${n}\u00a0pelapor`
+kesenjangan.panel46.group
+  Aspek komunikasi
+kesenjangan.panel46.names.kemudahan
+  Kemudahan
+kesenjangan.panel46.names.respons
+  Kecepatan respons
+kesenjangan.panel46.names.frekuensi
+  Frekuensi
+kesenjangan.heading3
+  Kesenjangan Dukungan Tidak Menghapus Potensi Jangkauan
+kesenjangan.body3
+  Meskipun mencatat nilai terendah pada sejumlah indikator, **OMDA memiliki rasio partisipasi tertinggi sebesar 186 peserta per program** ([Gambar 8](/kinerja#gambar-8)). Potensi tersebut membuka ruang pengembangan melalui fasilitasi jejaring, pendanaan, dan dukungan kelembagaan. Namun, cakupan pelaporan OMDA sebesar 47,1% ([Gambar 5](/lanskap#gambar-5)) tetap perlu diperhatikan dalam menarik kesimpulan.
+agenda.number
+  4.5
+agenda.title
+  Agenda Penguatan dan Tindak Lanjut
+agenda.headline
+  Lima Agenda Penguatan untuk Melanjutkan Capaian
+agenda.intro.0
+  Temuan Bab I hingga Bab IV menunjukkan bahwa peningkatan jumlah organisasi dan realisasi kegiatan perlu disertai **penguatan kapasitas internal, pendanaan, jejaring, serta kualitas layanan**.
+agenda.intro.1
+  Lima agenda penguatan dirumuskan berdasarkan temuan evaluasi sebagai usulan tindak lanjut lintas pemangku kepentingan, dengan indikator awal yang dapat dikembangkan untuk evaluasi berikutnya.
+agenda.headings.0
+  Jejaring Berkelanjutan dan Dukungan yang Proporsional
+agenda.headings.1
+  Transparansi Pendanaan, Regenerasi dan Koordinasi
+agenda.headings.2
+  Informasi dan Administrasi yang Lebih Terprediksi
+agenda.labels.why
+  Temuan
+agenda.labels.watch
+  Indikator
+agenda.items.jejaring.title
+  Jejaring Berkelanjutan
+agenda.items.jejaring.who
+  Untuk Ditmawa, mitra, alumni, dan Ormawa
+agenda.items.jejaring.act
+  Bangun basis data mitra dan alumni serta fasilitasi kerja sama berulang.
+agenda.items.jejaring.why
+  (n) => `Mitra swasta dinilai paling berdampak oleh **${n.dampak}** Ormawa, tetapi hanya **${n.mudah}** menilainya paling mudah diajak. Kendala mitra muncul di **${n.mitra}** jawaban.`
+agenda.items.jejaring.watch
+  () => "Jumlah kerja sama berulang, yang butuh isian baru di formulir"
+agenda.items.dukungan.title
+  Dukungan Proporsional
+agenda.items.dukungan.who
+  Untuk Ditmawa, fakultas, dan Ormawa
+agenda.items.dukungan.act
+  Sesuaikan skema dukungan bagi OMDA dan Ormawa non-BPPTN, termasuk narahubung fakultas.
+agenda.items.dukungan.why
+  (n) => `**Seluruh OMDA** pelapor tidak mencatat dana BPPTN. Skor layanannya **${n.omda}**, di bawah rata⁠-⁠rata semua Ormawa **${n.semua}**. Transisi struktur disebut di **${n.transisi} jawaban**.`
+agenda.items.dukungan.watch
+  () => "Kepuasan layanan OMDA dan porsi Ormawa yang memakai BPPTN"
+agenda.items.dana.title
+  Transparansi Pendanaan
+agenda.items.dana.who
+  Untuk Ditmawa dan fakultas
+agenda.items.dana.act
+  Publikasikan kriteria alokasi BPPTN dan hibah, alur pengajuan, serta jadwal pencairan.
+agenda.items.dana.why
+  (n) => `**${n.non}** dana Ormawa bukan dari BPPTN, dan **${n.tanpa} Ormawa** tidak mencatat dana BPPTN sama sekali.`
+agenda.items.dana.watch
+  (n) => `Skor layanan dana dan fasilitas, kini **${n.fasilitas}** dari 5`
+agenda.items.regenerasi.title
+  Regenerasi dan Koordinasi
+agenda.items.regenerasi.who
+  Untuk Ormawa dan fakultas
+agenda.items.regenerasi.act
+  Kaderisasi berjenjang, pembagian kerja, evaluasi kegiatan, dan penyesuaian kalender akademik.
+agenda.items.regenerasi.why
+  (n) => `Jawaban soal kendala menyebut komitmen pengurus (**${n.komitmen}**), partisipasi anggota (**${n.partisipasi}**), SDM dan regenerasi (**${n.sdm}**), serta beban akademik (**${n.akademik}**).`
+agenda.items.regenerasi.watch
+  (n) => `Tema kendala dan realisasi program, kini **${n.realisasi}**`
+agenda.items.informasi.title
+  
+agenda.items.informasi.who
+  Untuk Ditmawa
+agenda.items.informasi.act
+  Kalender satu periode, kanal informasi terpusat, prosedur izin dan pencairan, serta target waktu layanan.
+agenda.items.informasi.why
+  (n) => `Kritik Ormawa menyoroti informasi (**${n.informasi}**) dan administrasi (**${n.administrasi}**). **${n.mendadak} Ormawa** menyebut agenda yang mendadak, dan **${n.pilihan}** memilih administrasi untuk diperbaiki.`
+agenda.items.informasi.watch
+  () => "Skor layanan komunikasi"
+agenda.score.title
+  Skor layanan komunikasi Ditmawa
+agenda.score.note
+  Skala 1 sampai 5
+agenda.score.names.kemudahan
+  Kemudahan
+agenda.score.names.respons
+  Kecepatan respons
+agenda.score.names.frekuensi
+  Frekuensi
+agenda.heading4
+  Menyempurnakan Instrumen Pelaporan 2027
+agenda.body4
+  Penyempurnaan instrumen pelaporan 2027 perlu diarahkan pada **penyeragaman definisi indikator, metode pengukuran, dan kelengkapan dokumentasi kegiatan**. Prioritasnya mencakup pencatatan peserta, metrik media sosial, kerja sama berulang, sumber pendanaan, serta kategori prestasi. Standardisasi ini diharapkan dapat meningkatkan konsistensi data antarorganisasi dan antartahun, sekaligus memperkuat dasar evaluasi dan kebijakan pendampingan Ormawa.
+agenda.focus.title
+  6 Fokus Standardisasi 2027
+agenda.focus.items.0
+  Definisi peserta terdaftar dan hadir, beserta periode ukurnya
+agenda.focus.items.1
+  Indikator media sosial dan tingkat interaksi, yang baru valid di 83 dari 156 Ormawa
+agenda.focus.items.2
+  Pencatatan kerja sama berulang dan sumber sponsor
+agenda.focus.items.3
+  Kategori prestasi tingkat kampus, satuan, dan ajang
+agenda.focus.items.4
+  Kelengkapan bukti dan dokumentasi LPK
+agenda.focus.items.5
+  Usulan penilaian risiko dan matriks prioritas Ditmawa
+closer.title
+  Prestasi dan Praktik Baik Ormawa
+closer.text
+  Di tengah berbagai tantangan pengelolaan dan kebutuhan penguatan, Ormawa tetap menghasilkan prestasi serta praktik baik yang dapat menjadi referensi pengembangan organisasi. Bab V menyoroti capaian tersebut sebagai bentuk apresiasi sekaligus ruang pembelajaran antarklaster.
+closer.next
+  Bab V

@@ -30,13 +30,13 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Roster / daftar Ditmawa | Directorate roster | |
 | Cakupan pelaporan | reporting coverage | |
 | Belum melapor | yet to report | |
-| Pendampingan | support | |
+| Pendampingan | support; sebagai jenis layanan Ditmawa "mentoring" | Supaya beda dari dukungan (support) di Gambar 26 dan 27 |
 | Lintas fakultas | cross-faculty | |
 | Fakultas Ilmu Sosial dan Ekologi Manusia | Faculty of Social Sciences and Human Ecology | Nama baru, belum ketemu versi resminya |
 | Sekolah Sains Data, Matematika, dan Informatika | School of Data Science, Mathematics and Informatics | Belum ketemu versi resminya |
 | Sekolah Kedokteran Hewan & Biomedis | School of Veterinary & Biomedical Sciences | Dipendekkan untuk grafik |
 | Program Kompetensi Umum | General Competency Programme | |
-| Judul Bab 4–5 | lihat `chapters/index.ts` | Naskahnya belum ada |
+| Judul Bab 5 | lihat `chapters/index.ts` | Naskahnya belum ada |
 | Realisasi program | programme delivery; tingkatnya "delivery rate" | |
 | BPPTN | BPPTN; dijelaskan sekali sebagai "government funding for state universities" | Singkatan dan penjelasannya perlu dipastikan |
 | Non-BPPTN | Non-BPPTN | |
@@ -59,6 +59,15 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Tingkat interaksi | engagement rate | |
 | Pencilan | outlier | |
 | GSB | Statistics and Data Science Student Association (Gamma Sigma Beta) | |
+| Kendala | challenges | |
+| Pengurus; keaktifan pengurus | officers; officer engagement | |
+| SDM dan regenerasi; kaderisasi | people and succession; preparing future officers | |
+| Pembinaan (layanan) | coaching | |
+| Fasilitasi Ormawa | facilitation for organizations | |
+| Dukungan proporsional | proportionate support | |
+| Pencairan; hibah; narahubung | disbursement; grants; contact person | |
+| Saran dan kritik | suggestions and criticisms | |
+| LPK | LPK | Kepanjangannya tidak ada di naskah, jadi tidak diterjemahkan |
 | Fakultas Ekonomi dan Manajemen; Fakultas Kehutanan dan Lingkungan | Faculty of Economics and Management; Faculty of Forestry and Environment | |
 
 Nama SDG mengikuti versi PBB, dipendekkan untuk grafik (SDG 16 Strong Institutions).

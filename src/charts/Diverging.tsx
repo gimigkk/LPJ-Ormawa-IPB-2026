@@ -27,7 +27,7 @@ export function Diverging<D extends DivergingRow>({ label, data, sides, format, 
       <div className={css.grid} style={{ "--n": rows.length, "--zero": `${zero}%` }}>
         <div className={css.sides} aria-hidden>
           <span style={{ right: `${100 - low}%` }}>{sides[0]}</span>
-          <span style={{ left: `${zero}%`, translate: "-50% 0" }}>{sides[1]}</span>
+          <span style={{ left: `${zero}%` }}>{sides[1]}</span>
           <span style={{ left: `${high}%` }}>{sides[2]}</span>
         </div>
         <span className={css.railHead} aria-hidden>{rail.title}</span>
