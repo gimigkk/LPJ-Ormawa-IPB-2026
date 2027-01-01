@@ -103,9 +103,12 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
     };
   });
 
+  const refs = (p.refs ?? []).map((r) => ({ ...r, at: pos(r.at) }));
   return {
     rows,
-    refs: (p.refs ?? []).map((r) => ({ ...r, at: pos(r.at) })),
+    refs,
+    /** Ujung terjauh yang terpakai, dalam persen. Di HP sumbunya tidak tampil, jadi chart dilebarkan sampai titik ini penuh. */
+    reach: shares ? 100 : Math.max(...rows.flatMap((r) => [r.label?.at ?? 0, r.track?.to ?? 0, r.past?.to ?? 0]), ...refs.map((r) => r.at)),
     ticks: ticks.map((v) => ({ at: pos(v), text: (p.axisFormat ?? format)(v) })),
   };
 }

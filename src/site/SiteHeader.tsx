@@ -19,7 +19,7 @@ export function SiteHeader({ lang, chapter }: { lang: Lang; chapter?: Chapter })
         <Logo className={css.logo} />
         <span>{t.owner[0]} <b>{t.owner[1]}</b></span>
       </Link>
-      <ChapterNav lang={lang} current={chapter?.number} />
+      <ChapterNav lang={lang} current={chapter?.number} sections={sections} />
       <div className={css.corner}>
         {sections && <SectionNav label={t.sections} name={t.section} items={sections} />}
         <LanguageNav lang={lang} chapter={chapter} />

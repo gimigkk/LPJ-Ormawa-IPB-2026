@@ -35,7 +35,7 @@
 .row[data-mute] .name { color: var(--muted); }
 
 /* ujungnya titik: batangnya tinggal garis, nilainya ada di titik */
-[data-dot] .seg { --corner: 0px !important; top: calc(50% - 3px); height: 6px; }
+[data-dot] .seg { --corner: 0px !important; top: calc(50% - 4px); height: 8px; } /* empat sel dither */
 .dot { position: absolute; z-index: 3; top: 50%; width: var(--t); height: var(--t); translate: -50% -50%; border-radius: 50%; overflow: hidden; }
 [data-dot] .value { padding-left: calc(var(--t) / 2 + 8px); }
 
@@ -44,10 +44,11 @@
 .past .value { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* garis acuan: garis tipis bertepi putih supaya tetap terbaca di atas bar. Labelnya sekali di atas chart */
-.ref { position: absolute; z-index: 2; top: calc(var(--gap) / -2); bottom: calc(var(--gap) / -2); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1.5px var(--paper); pointer-events: none; }
+.ref { position: absolute; z-index: 2; top: calc(var(--gap) / -2); bottom: calc(var(--gap) / -2); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 1.5px 0 var(--paper), -1.5px 0 var(--paper); pointer-events: none; }
 /* angkanya duduk di jalur garis itu: garisnya putus di belakang angka */
 .row[data-under] .plot .value { z-index: 3; margin-left: 5px; padding: 3px 6px 3px 4px; background: var(--paper); }
 [data-dot] .row[data-under] .plot .value { margin-left: calc(var(--t) / 2 + 4px); }
+.lines .refLine, .aside { display: none; } /* cuma di layar sempit */
 .lines .refText { bottom: calc(100% + 6px); left: var(--at); translate: -50% 0; font-size: 0.8125rem; font-weight: 600; color: var(--text); }
 
 .ghost { visibility: hidden; }
@@ -159,24 +160,35 @@
 @container chart (max-width: 420px) {
   /* catatan kecil di tabel dan keterangan kolom disembunyikan, tetap ada di tooltip */
   .table .value small, .callout { display: none; }
-  /* bar yang punya catatan: nama dan angkanya naik ke atas bar, supaya catatannya muat */
-  .bars[data-dir="h"][data-names="left"][data-notes] { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
-  .bars[data-dir="h"][data-names="left"][data-notes] > .lines { grid-column: 1; }
-  .bars[data-dir="h"][data-names="left"][data-notes] > .lines > :not(.refText) { display: none; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .refText { left: min(var(--at), 100% - 48px); }
-  .bars[data-dir="h"][data-names="left"][data-notes] .ref { top: -3px; bottom: -3px; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .name { grid-row: auto; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .past { order: 4; grid-column: 1 / -1; margin-top: -2px; }
-  /* angka pembandingnya tetap di ujung bar: kedua barnya dipendekkan sama rata supaya muat */
-  .bars[data-dir="h"][data-names="left"][data-notes][data-past] :is(.plot, .past) { margin-right: calc(var(--room) * 7px + 10px); }
-  .bars[data-dir="h"][data-names="left"][data-notes] .row { grid-column: 1; grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .name { max-width: 62cqi; padding: 0; font-weight: 600; text-align: left; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .name small { display: block; margin: 0; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .plot { order: 3; grid-column: 1 / -1; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .plot .value { display: none; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .ghost { visibility: visible; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .ghost .value { flex-wrap: wrap; justify-content: flex-end; }
-  .bars[data-dir="h"][data-names="left"][data-notes] .ghost small { font-size: 0.75rem; }
+  /* bar yang punya catatan: nama dan catatannya di kiri, angkanya rata kanan, lalu barnya selebar kartu */
+  .bars[data-dir="h"][data-names="left"][data-notes] {
+    --t: 12px !important;
+    --gap: 18px !important;
+    --wide: calc(100% * var(--fit)); /* tanpa sumbu: yang terpanjang memenuhi lebarnya */
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
+    &[data-dot] { --t: 16px !important; --wide: calc((100% - var(--t) / 2) * var(--fit)); }
+    &[data-past] { --wide: calc((100% - var(--room) * 7px - 10px) * var(--fit)); } /* angka pembandingnya tetap di ujung bar */
+    .row { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 12px; }
+    .name { grid-row: auto; justify-self: start; max-width: none; padding: 0; font-size: 0.875rem; font-weight: 600; text-align: left; }
+    .name small { margin-left: 5px; }
+    .aside { display: inline; }
+    .aside span { font-weight: 600; color: var(--ink); }
+    .ghost { visibility: visible; }
+    .ghost .value { padding: 0; }
+    .ghost small, .plot .value { display: none; }
+    .plot, .past { order: 3; grid-column: 1 / -1; width: var(--wide); }
+    .past { order: 4; height: 8px; margin-top: -2px; }
+    > .lines { grid-column: 1; width: var(--wide); margin: 0; }
+    > .lines > :not(.refText, .refLine) { display: none; }
+    /* garis acuannya utuh dari atas ke bawah, dan putus di belakang tulisan */
+    .refLine { display: block; top: 0; bottom: -3px; width: 2px; margin-left: -1px; border: 0; background: var(--text); }
+    .ref { top: -3px; bottom: -3px; }
+    .refText { left: min(var(--at), 100cqi - 46px); }
+    &[data-refs] :is(.name, .ghost) { z-index: 1; background: var(--paper); }
+    &[data-refs] .name { padding-right: 6px; }
+    &[data-refs] .ghost { position: relative; padding-left: 6px; }
+  }
   .bars[data-calls] { padding-right: 0; }
   .name, .rail { font-size: 0.8125rem; }
   .bars[data-names="top"] .rail { font-size: 1.25rem; }

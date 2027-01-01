@@ -19,7 +19,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
   const v = dir === "v";
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
-  const { rows, ticks, refs } = layoutBars(p);
+  const { rows, ticks, refs, reach } = layoutBars(p);
   const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : "main"})`;
 
   /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
@@ -53,6 +53,9 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         <div className={css.name}>
           <span>{breakable(r.d.name)}</span>
           {p.sub && <small>{p.sub(r.d)}</small>}
+          {!v && !stacked && r.label && (r.label.note || r.label.gain) && ( // di layar sempit catatannya pindah ke samping nama
+            <small className={css.aside} aria-hidden>{r.label.note} {r.label.gain && <span style={r.label.gain.tone ? { color: `var(--${r.label.gain.tone})` } : undefined}>{r.label.gain.text}</span>}</small>
+          )}
         </div>
       )}
       <div className={css.plot}>
@@ -118,13 +121,14 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-dot={p.dot || undefined}
         data-refs={refs.length > 0 || undefined}
         data-calls={rows.some((r) => r.callouts.length) || undefined}
-        style={{ "--n": rows.length, "--room": Math.max(0, ...rows.map((r) => r.past?.text.length ?? 0)), "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
+        style={{ "--n": rows.length, "--fit": +(100 / reach).toFixed(4), "--room": Math.max(0, ...rows.map((r) => r.past?.text.length ?? 0)), "--t": `${thickness}px`, "--gap": `${gap}px`, "--h": `${height}px` }}
       >
         {!stacked && (
           <div className={css.lines}>
             {ticks.map((t) => <i key={t.text} className={css.tick} style={v ? { bottom: `${t.at}%` } : { left: `${t.at}%` }}><span>{t.text}</span></i>)}
             <i className={css.zero} style={v ? { bottom: 0 } : { left: 0 }} />
             {p.axisLabel && <span className={css.axisLabel}>{p.axisLabel}</span>}
+            {refs.map((f) => <i key={f.text} className={css.refLine} style={{ left: `${f.at}%` }} />)}
             {refs.map((f) => <span key={f.text} className={css.refText} style={{ "--at": `${f.at}%` }}>{f.text}</span>)}
           </div>
         )}
