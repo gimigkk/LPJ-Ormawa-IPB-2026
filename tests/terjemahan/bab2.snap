@@ -290,6 +290,12 @@ ragam.panel19.tip
   (n, rank) => `Peringkat ${rank}, ${n} kegiatan`
 ragam.panel19.none
   Di luar tiga besar
+ragam.panel19.legend.0
+  Peringkat 1
+ragam.panel19.legend.1
+  Peringkat 2
+ragam.panel19.legend.2
+  Peringkat 3
 ragam.heading2
   Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama
 ragam.body2

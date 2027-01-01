@@ -182,6 +182,7 @@ const text = {
       note: "Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil",
       tip: (n: string, rank: number) => `Peringkat ${rank}, ${n} kegiatan`,
       none: "Di luar tiga besar",
+      legend: ["Peringkat 1", "Peringkat 2", "Peringkat 3"],
     },
     heading2: "Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama",
     body2: "Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).",

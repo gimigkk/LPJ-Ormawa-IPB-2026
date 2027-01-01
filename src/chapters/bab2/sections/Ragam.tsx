@@ -19,6 +19,8 @@ import type { Text } from "../text.id";
 const KEDUA = ["kompetensi", "kepemimpinan"];
 /** Panel 19. */
 const DUA = ["fisema", "fapet"] as const;
+/** Warna peringkat 1, 2, dan 3: makin tinggi makin tua. */
+const PERINGKAT = ["step4", "step2", "step1"];
 
 /** 2.3 Arah kegiatannya, siapa penyumbang terbanyak, dan bentuknya. */
 export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<Text["ragam"]> & { orgs: Text["orgs"] }) {
@@ -94,12 +96,13 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
             data={DUA.map((id) => {
               const slots = kategori.map((k) => {
                 const at = k.top.findIndex(([org]) => org === id);
-                return { name: k.name, on: at >= 0, tip: at < 0 ? t.panel19.none : t.panel19.tip(num(k.top[at][1]), at + 1) };
+                return { name: k.name, tone: PERINGKAT[at], tip: at < 0 ? t.panel19.none : t.panel19.tip(num(k.top[at][1]), at + 1) };
               });
-              const masuk = slots.filter((s) => s.on);
+              const masuk = slots.filter((s) => s.tone);
               return { name: ormawa[id], logo: logo[id], sub: masuk.map((s) => s.name).join(", "), value: `${masuk.length}/${slots.length}`, slots };
             })}
           />
+          <Legend items={legend(t.panel19.legend, ...PERINGKAT)} />
         </Panel>
       </Flow>
       <Flow>
