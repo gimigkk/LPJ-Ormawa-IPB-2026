@@ -42,12 +42,13 @@ src/
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Diverging        jawaban yang punya lawan: kurang puas ke kiri, puas ke kanan, netral di tengah
+                Below            nilai yang jatuh di bawah satu batas, menggantung dari garis batasnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Facets           beberapa ukuran yang satuannya beda-beda: satu grafik kolom kecil untuk tiap ukuran
                 Ruler            penggaris 0 sampai 1 untuk korelasi dan indeks Gini
                 Shift            satu panah perubahan dengan angka besar di kedua ujungnya
                 Shifts           tabel panah: dari angka awal ke angka setelah sesuatu diperhitungkan
-                Heat             satu angka di tiap pertemuan baris dan kolom, warnanya mengikuti besar nilainya; `pick` = cuma sel tertentu yang disorot
+                Heat             satu angka di tiap pertemuan baris dan kolom, warnanya mengikuti besar nilainya
                 Slots            siapa ada di kategori mana, satu kotak satu kategori
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
                                  Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)

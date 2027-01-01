@@ -212,10 +212,8 @@ const text = {
     figure: {
       number: "Gambar 28",
       title: "Distribusi Skor Persepsi Faktor Pengaruh Kinerja di Bawah 4,0",
-      note: "Skor rata-rata tiap klaster dari 1 sampai 5, makin tinggi makin terasa pengaruhnya",
-      legend: ["OMDA, di bawah 4,0", "Klaster lain, di bawah 4,0"],
-      head: "Faktor pengaruh",
-      sub: (n: number) => `${n} pelapor`,
+      note: "Makin panjang, makin jauh skornya di bawah 4,0 dari skala 1 sampai 5. Semua skor Wilayah 4,0 ke atas",
+      tip: (n: number) => `Dihitung dari ${n} pelapor`,
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor). Pusat dan IOMS di bawah sepuluh pelapor",
     },
     body1: "Dari sembilan skor faktor pengaruh kinerja di bawah 4,0, **lima berasal dari OMDA**, meliputi dukungan fakultas (2,87), regulasi IPB (3,38), partisipasi mahasiswa (3,69), serta SDM dan koordinasi internal (3,94) (Gambar 28). Skor tersebut menggambarkan besarnya pengaruh yang dirasakan, bukan kualitas dukungan yang diterima.",

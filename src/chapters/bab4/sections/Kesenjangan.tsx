@@ -6,9 +6,9 @@ import { Stamp } from "@/blocks/Stamp";
 import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
+import { Below } from "@/charts/Below";
 import { Facets } from "@/charts/Facets";
-import { Heat } from "@/charts/Heat";
-import { caption, head, legend, named } from "@/chapters/tools";
+import { caption, head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { aspek, BATAS, faktor, indikator, KLASTER, PEMBANDING, pendanaan, skorKomunikasi } from "../data";
 import type { Text } from "../text.id";
@@ -18,6 +18,10 @@ const pelapor = (id: string) => pendanaan.find((d) => d.id === id)!.n;
 /** 4.4 Klaster mana yang paling tertinggal, di ukuran apa saja. */
 export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: SectionProps<Text["kesenjangan"]> & { faktor: Text["faktor"] }) {
   const terendah = indikator.filter((d) => Math.min(...d.nilai) === d.nilai[PEMBANDING.indexOf("OMDA")]).length;
+  // klaster yang punya skor di bawah batas, mulai dari yang terbanyak lalu yang terendah
+  const rendah = KLASTER.map((id, k) => ({ id, rows: named(faktor, nama).map((d) => ({ name: d.name, value: d.klaster[k] as number })).filter((d) => d.value < BATAS).toSorted((a, b) => a.value - b.value) }))
+    .filter((d) => d.rows.length)
+    .toSorted((a, b) => b.rows.length - a.rows.length || a.rows[0].value - b.rows[0].value);
   return (
     <Section {...head(t)} art={karakter.media} seed={0.7}>
       <Flow><Prose>{t.intro}</Prose></Flow>
@@ -31,16 +35,13 @@ export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: Section
       </Panel>
 
       <Subheading>{t.heading1}</Subheading>
-      <Figure {...t.figure} legend={legend(t.figure.legend, "main", "mute")}>
-        <Heat
+      <Figure {...t.figure}>
+        <Below
           label={t.figure.title}
-          head={t.figure.head}
-          data={named(faktor, nama).map((d) => ({ name: d.name, cells: [...d.klaster] }))}
-          columns={KLASTER.map((id) => ({ name: names[id], note: t.figure.sub(pelapor(id)) }))}
-          domain={[1, 5]}
-          pick={(v, k) => (v >= BATAS ? undefined : KLASTER[k] === "OMDA" ? "main" : "mute")}
+          limit={{ value: BATAS, text: num(BATAS, 1) }}
+          groups={rendah.map(({ id, rows }) => ({ name: names[id], hot: id === "OMDA", rows }))}
           format={(v) => num(v, 2)}
-          tip={(_, k, v) => [num(v, 2), t.figure.sub(pelapor(KLASTER[k]))]}
+          tip={(k) => t.figure.tip(pelapor(rendah[k].id))}
         />
       </Figure>
       <Flow><Prose>{t.body1}</Prose></Flow>

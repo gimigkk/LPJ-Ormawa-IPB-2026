@@ -1,0 +1,46 @@
+/* HP: garis batasnya berdiri di kiri, barnya ke kanan */
+.below { position: relative; display: grid; gap: 18px; padding-top: 26px; }
+.below::before { content: ""; position: absolute; top: 20px; bottom: 0; left: 0; z-index: 1; border-left: 2px solid var(--text); }
+.limit { position: absolute; top: 0; left: 0; font: 700 0.9375rem/1 var(--figure); font-variant-numeric: lining-nums tabular-nums; color: var(--text); }
+.group { display: grid; gap: 12px; }
+.group > p { padding-left: 12px; font-size: 0.875rem; line-height: 1.3; font-weight: 600; color: var(--text); }
+.group[data-hot-group] > p { color: var(--main); }
+.item { display: grid; gap: 5px; transition: opacity 0.2s ease; }
+/* cuma satu skor: nama kelompok dan nama barisnya sebaris */
+.group[data-one] { grid-template-columns: auto 1fr; column-gap: 8px; align-items: start; }
+.group[data-one] > p { grid-area: 1 / 1; line-height: 1.2; }
+.group[data-one] .item { grid-area: 1 / 1 / auto / -1; grid-template-columns: subgrid; }
+.group[data-one] .item > span { grid-column: 2; padding: 0; }
+.group[data-one] .bar { grid-column: 1 / -1; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.item > span { padding-left: 12px; font-size: 0.8125rem; line-height: 1.3; color: var(--muted); }
+.fill { position: relative; overflow: hidden; width: calc((100cqi - 88px) * var(--size)); height: 20px; border-radius: 0 6px 6px 0; }
+.fill i { position: absolute; inset: 0; }
+.fill i[data-dir="down"] { display: none; }
+.bar > b { font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--mute); }
+.group[data-hot-group] .bar > b { color: var(--main); }
+
+@container (min-width: 900px) {
+  .below { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 14px; padding: 0 0 0 40px; }
+  .below::before { inset: 28px 0 auto 40px; border: 0; border-top: 2px solid var(--text); }
+  .limit { top: 21px; }
+  .group, .group[data-one] { grid-column: span var(--span); grid-template-columns: subgrid; grid-template-rows: 30px auto; gap: 0 14px; }
+  .group > p, .group[data-one] > p { grid-area: 1 / 1 / auto / -1; padding: 0; line-height: 1.3; }
+  .item, .group[data-one] .item { grid-area: auto; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; }
+  .item > span, .group[data-one] .item > span { grid-column: 1; order: 2; padding: 0; }
+  .bar { display: grid; gap: 9px; }
+  .fill { width: auto; height: calc(210px * var(--size)); border-radius: 0 0 8px 8px; }
+  .fill i[data-dir="down"] { display: block; }
+  .fill i[data-dir="right"] { display: none; }
+}
+
+[data-hot] .item { opacity: 0.35; }
+[data-hot] .item[data-on] { opacity: 1; }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) .fill { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .fill { animation: reach 0.8s var(--wait) var(--ease-grow) backwards; }
+  @container (min-width: 900px) { :root[data-motion="flow"] [data-in] .fill { animation-name: drop; } }
+}
+@keyframes reach { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes drop { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }

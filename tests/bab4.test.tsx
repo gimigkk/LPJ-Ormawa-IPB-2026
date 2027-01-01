@@ -99,7 +99,7 @@ test("tiap rujukan di teks menuju bagian yang ada, termasuk yang ke Bab 1 dan 2"
 });
 
 test("angka dan naskah ada di HTML tanpa JavaScript, tanpa sisa tanda tebal atau tautan", () => {
-  for (const text of ["74,8%", "4,57/5", "3,62/5", "73 dari 143 jawaban", "Disebut 73 dan 69 kali dalam 143 jawaban", "3,2 tema", "naik 0,11", "78,5%", "100,0%", "66,7%", "37,2%", "48 kritik", "ρ = 0,58", "26,3%", "73,7%", "60,9%", "3,56", "3,19", "5 jawaban", "28,8%", "47,1%", "7/8", "2,87", "3,94", "5,00", "76 pelapor", "4,00", "2,88", "3,59", "35,3%", "9,0%", "50,0%", "47,9%", "92,4%", "83 dari 156 Ormawa"])
+  for (const text of ["74,8%", "4,57/5", "3,62/5", "73 dari 143 jawaban", "Disebut 73 dan 69 kali dalam 143 jawaban", "3,2 tema", "naik 0,11", "78,5%", "100,0%", "66,7%", "37,2%", "48 kritik", "ρ = 0,58", "26,3%", "73,7%", "60,9%", "3,56", "3,19", "5 jawaban", "28,8%", "47,1%", "7/8", "2,87", "3,94", "4,00", "2,88", "3,59", "35,3%", "9,0%", "50,0%", "47,9%", "92,4%", "83 dari 156 Ormawa"])
     expect(html.replaceAll("\u00a0", " "), text).toContain(text);
   expect(html).not.toMatch(/\*\*|\]\(|undefined|NaN/);
 });
