@@ -14,10 +14,10 @@ function List<D extends Row>({ column: c, table: p }: { column: Column<D>; table
   const value = (d: D) => Number(d[c.key]);
   const shared = { label: c.title, thickness: 18, gap: 12, format: c.format, tip: p.tip };
   const data = p.data.toSorted((a, b) => value(b) - value(a));
-  if (p.lead) return ( // teks kolomnya ikut di bawah nama
+  if (p.lead || c.top) return ( // teks kolomnya ikut di bawah nama, dan skalanya sampai `top`
     <div>
       <p>{c.title}</p>
-      <Bars {...shared} names="top" data={p.data} value={c.key} trackTo={c.top} sub={p.lead.text} mute={p.mute} />
+      <Bars {...shared} names="top" data={p.lead ? p.data : data} value={c.key} trackTo={c.top} sub={p.lead?.text} mute={p.mute} />
     </div>
   );
   return (
@@ -32,7 +32,7 @@ function List<D extends Row>({ column: c, table: p }: { column: Column<D>; table
 
 /**
  * Tabel yang kolomnya boleh berisi bar. Satu baris satu nama, tiap kolom punya skala sendiri.
- * Di lebar tablet kolom tanpa bar disembunyikan (tetap ada di tooltip); di HP jadi satu daftar untuk tiap kolom berbar.
+ * Di lebar tablet kolom tanpa bar disembunyikan (tetap ada di tooltip) kecuali yang `keep`; di HP jadi satu daftar untuk tiap kolom berbar.
  */
 export function BarTable<D extends Row>(p: BarTableProps<D>) {
   const { columns, rows } = layoutTable(p);
@@ -55,12 +55,12 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
         data-dir="h"
         data-dense={p.dense || undefined}
         data-axis={columns.some((c) => c.ticks.length) || undefined}
-        style={{ "--n": rows.length, "--t": p.dense ? "16px" : "22px", "--cols": tracks(columns), "--bars": tracks(columns.filter((c) => c.bar)) }}
+        style={{ "--n": rows.length, "--t": p.dense ? "16px" : "22px", "--cols": tracks(columns), "--bars": tracks(columns.filter((c) => c.bar || c.keep)) }}
       >
         <div className={css.head}>
           <span>{p.head}</span>
           {p.lead && <span>{p.lead.title}</span>}
-          {columns.map((c) => <span key={c.key} className={c.bar ? undefined : css.right} style={{ gridColumn: `${c.at} / span ${c.bar ? 2 : 1}` }}>{c.title}</span>)}
+          {columns.map((c) => <span key={c.key} className={c.bar ? undefined : css.right} data-keep={c.keep || undefined} style={{ gridColumn: `${c.at} / span ${c.bar ? 2 : 1}` }}>{c.title}</span>)}
         </div>
         {columns.filter((c) => c.ticks.length).map((c) => (
           <div key={c.key} className={css.lines} style={{ gridColumn: c.at, gridRow: `2 / span ${rows.length}` }}>
@@ -85,7 +85,7 @@ export function BarTable<D extends Row>(p: BarTableProps<D>) {
               const c = columns[k];
               const end = `max(3px, ${cell.to}%)`;
               const rest = c.rest && cell.to < 100 && c.rest;
-              if (!c.bar) return <span key={c.key} className={css.right}>{cell.text}</span>;
+              if (!c.bar) return <span key={c.key} className={css.right} data-keep={c.keep || undefined}>{cell.text}</span>;
               return (
                 <Fragment key={c.key}>
                   <div className={css.plot}>

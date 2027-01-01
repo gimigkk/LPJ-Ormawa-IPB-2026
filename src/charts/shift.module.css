@@ -8,3 +8,10 @@
 .plot :is(span, b) { display: flex; flex-direction: column; gap: 5px; translate: 0 calc(var(--num-group) / -2); padding-inline: 11px; background: #fff content-box; font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; }
 .plot > [data-back] > b, .plot > :not([data-back]) > span { align-items: flex-end; }
 .plot small { font: 500 0.875rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
+
+.box[data-big] {
+  container-type: inline-size; margin-block: auto;
+  .plot { --num-group: min(2.5rem, 12cqi); --arrow: 6px; height: 56px; margin-bottom: 30px; }
+  .plot :is(span, b) { gap: 8px; }
+  @container (max-width: 380px) { .plot { --arrow: 5px; } }
+}

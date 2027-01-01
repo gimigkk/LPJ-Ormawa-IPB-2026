@@ -226,7 +226,7 @@
 /* tabel di lebar tablet: barnya butuh tempat, jadi kolom tanpa bar mengalah, catatannya turun ke bawah angka, dan sumbunya tinggal kedua ujung */
 @container chart (max-width: 860px) {
   .table { grid-template-columns: var(--bars); }
-  .table .right, .table[data-dense] .tag { display: none; }
+  .table .right:not([data-keep]), .table[data-dense] .tag { display: none; }
   .lead { max-width: 34cqi; }
   .table .value { flex-direction: column; align-items: flex-start; gap: 4px; }
   .table:not([data-dense]) .row { min-height: 54px; }

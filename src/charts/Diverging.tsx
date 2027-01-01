@@ -13,8 +13,8 @@ export type DivergingProps<D extends DivergingRow> = {
   sides: [string, string, string];
   /** Teks tiap bagian: kiri dan kanan di luar bar, tengah di dalamnya. */
   format: (v: number) => string;
-  /** Angka di kolom paling kanan. */
-  rail: (d: D) => string;
+  /** Kolom angka paling kanan. Judulnya di atas kolom, atau di depan tiap angkanya kalau sempit. */
+  rail: { title: string; text: (d: D) => string };
   tip: (d: D) => string[];
 };
 
@@ -30,6 +30,7 @@ export function Diverging<D extends DivergingRow>({ label, data, sides, format, 
           <span style={{ left: `${zero}%`, translate: "-50% 0" }}>{sides[1]}</span>
           <span style={{ left: `${high}%` }}>{sides[2]}</span>
         </div>
+        <span className={css.railHead} aria-hidden>{rail.title}</span>
         <div className={css.axis} aria-hidden><i /></div>
         {rows.map((r, i) => (
           <div key={r.d.name} className={css.row} style={{ gridRow: i + 2, "--wait": `${wait(i, rows.length)}ms` }} {...mark(r.d.name, tip(r.d), i === 0)}>
@@ -43,7 +44,7 @@ export function Diverging<D extends DivergingRow>({ label, data, sides, format, 
               <b className={css.end} data-low="" style={{ right: `${100 - r.from}%`, "--from-x": `${zero - r.from}cqw` }}><Num>{format(r.d.parts[0])}</Num></b>
               <b className={css.end} style={{ left: `${r.to}%`, "--from-x": `${zero - r.to}cqw` }}><Num>{format(r.d.parts[2])}</Num></b>
             </div>
-            <b className={css.rail}><Num>{rail(r.d)}</Num></b>
+            <b className={css.rail}><small>{rail.title}</small><Num>{rail.text(r.d)}</Num></b>
           </div>
         ))}
       </div>

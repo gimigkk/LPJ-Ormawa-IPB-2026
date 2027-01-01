@@ -1,16 +1,16 @@
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelNote } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
+import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
-import { Legend } from "@/charts/Legend";
 import { Facets } from "@/charts/Facets";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
-import { aspek, ASPEK_SEMUA, BATAS, faktor, indikator, KLASTER, PEMBANDING, pendanaan } from "../data";
+import { aspek, BATAS, faktor, indikator, KLASTER, PEMBANDING, pendanaan, skorKomunikasi } from "../data";
 import type { Text } from "../text.id";
 
 const pelapor = (id: string) => pendanaan.find((d) => d.id === id)!.n;
@@ -52,20 +52,24 @@ export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: Section
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Panel {...caption(t.panel46)}>
-          <Bars
-            label={t.panel46.title}
-            data={named(aspek, names).map((d) => ({ ...d, value: d.skor }))}
-            column
-            thickness={18}
-            gap={10}
-            trackTo={5}
-            refs={[{ at: ASPEK_SEMUA, text: t.panel46.reference(num(ASPEK_SEMUA, 2)) }]}
-            mute={(d) => d.id !== "OMDA"}
-            format={(v) => num(v, 2)}
-            sub={(d) => t.panel46.sub(pelapor(d.id))}
-            tip={(d) => [num(d.skor, 2), t.panel46.sub(pelapor(d.id))]}
+          <Stats
+            size="s"
+            items={[
+              { value: num(aspek.semua, 2), note: t.panel46.all, tone: "mute" },
+              { value: num(aspek.OMDA, 2), note: names.OMDA, tone: "main" },
+              { value: num(aspek.Pusat, 2), note: t.panel46.few(names.Pusat, pelapor("Pusat")), tone: "mute" },
+            ]}
           />
-          <Legend items={legend(t.panel46.legend, "main", "mute")} />
+          <PanelGroup title={t.panel46.group}>
+            <Bars
+              label={t.panel46.group}
+              data={named(skorKomunikasi, t.panel46.names).map((d) => ({ ...d, value: d.skor }))}
+              thickness={18}
+              gap={10}
+              trackTo={5}
+              format={(v) => num(v, 2)}
+            />
+          </PanelGroup>
         </Panel>
       </Flow>
       <Subheading>{t.heading3}</Subheading>

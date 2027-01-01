@@ -57,20 +57,19 @@ test("klaim di judul cocok dengan datanya", () => {
 });
 
 test("layanan dan komunikasi dihitung dari semua pelapor", () => {
-  for (const rows of [D.kepuasan, D.komunikasi]) expect(sum(rows.map((d) => d.n))).toBe(D.PELAPOR);
+  expect(sum(D.kepuasan.map((d) => d.n))).toBe(D.PELAPOR);
+  expect(D.komunikasi.rendah + D.komunikasi.lain).toBe(D.PELAPOR);
   for (const d of D.layanan) expect(d.puas + d.netral + d.kurang, d.id).toBe(D.PELAPOR);
-  const rata = sum(D.komunikasi.map((d) => d.n * d.skor)) / D.PELAPOR;
-  expect(Math.abs(rata - D.indeks.skor)).toBeLessThan(0.02);
 });
 
 test("angka agenda yang dari bab lain sama dengan gambar asalnya", () => {
   const { dampak, mudah } = Bab3.pilihan.find((d) => d.id === "swasta")!;
   expect(D.SWASTA).toEqual({ dampak: persen(dampak, D.PELAPOR), mudah: persen(mudah, D.PELAPOR) });
   expect(D.REALISASI).toBe(persen(sum(D.pendanaan.map((d) => d.realisasi)), sum(D.pendanaan.map((d) => d.rencana))));
-  /* yang dikutip kalimatnya: seluruh OMDA tanpa BPPTN, dan skor layanannya yang terendah */
+  /* yang dikutip kalimatnya: seluruh OMDA tanpa BPPTN, dan skor layanannya di bawah rata-rata */
   const omda = D.pendanaan.find((d) => d.id === "OMDA")!;
   expect(omda.tanpa).toBe(omda.n);
-  expect(Math.min(...D.aspek.map((d) => d.skor))).toBe(D.aspek.find((d) => d.id === "OMDA")!.skor);
+  expect(D.aspek.OMDA).toBeLessThan(D.aspek.semua);
 });
 
 const html = renderToStaticMarkup(<bab4.Page lang="id" />);
@@ -100,7 +99,7 @@ test("tiap rujukan di teks menuju bagian yang ada, termasuk yang ke Bab 1 dan 2"
 });
 
 test("angka dan naskah ada di HTML tanpa JavaScript, tanpa sisa tanda tebal atau tautan", () => {
-  for (const text of ["74,8%", "4,57/5", "3,62/5", "73 dari 143 jawaban", "Disebut 73 dan 69 kali dalam 143 jawaban", "3,2 tema", "naik 0,11", "78,5%", "100,0%", "66,7%", "37,2%", "48 kritik", "ρ = 0,58", "47,1%", "7/8", "2,87", "4,00", "2,88", "3,59", "35,3%", "9,0%", "50,0%", "47,9%", "92,4%", "83 dari 156 Ormawa"])
+  for (const text of ["74,8%", "4,57/5", "3,62/5", "73 dari 143 jawaban", "Disebut 73 dan 69 kali dalam 143 jawaban", "3,2 tema", "naik 0,11", "78,5%", "100,0%", "66,7%", "37,2%", "48 kritik", "ρ = 0,58", "26,3%", "73,7%", "60,9%", "3,56", "3,19", "5 jawaban", "28,8%", "47,1%", "7/8", "2,87", "4,00", "2,88", "3,59", "35,3%", "9,0%", "50,0%", "47,9%", "92,4%", "83 dari 156 Ormawa"])
     expect(html.replaceAll("\u00a0", " "), text).toContain(text);
   expect(html).not.toMatch(/\*\*|\]\(|undefined|NaN/);
 });

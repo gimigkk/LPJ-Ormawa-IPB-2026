@@ -26,7 +26,7 @@ export function Tantangan({ t, faktor: nama, f: { num, pct, share }, names }: Se
     const n = Math.max(...rows.map((d) => d.klaster[k]));
     return { name: names[id], tema: rows.filter((d) => d.klaster[k] === n).map((d) => d.name).join(t.figure23.tie), n, of: JAWABAN[k], value: (n / JAWABAN[k]) * 100, regulasi: (regulasi.klaster[k] / JAWABAN[k]) * 100 };
   });
-  const { change, ...figure24 } = t.figure24;
+  const { change, colors, legend: years, ...figure24 } = t.figure24;
 
   return (
     <Section
@@ -89,7 +89,7 @@ export function Tantangan({ t, faktor: nama, f: { num, pct, share }, names }: Se
           lead={{ title: t.figure23.lead, text: (d) => d.tema }}
           columns={[
             { key: "value", title: t.figure23.column, bar: true, format: (v) => pct(v) },
-            { key: "regulasi", title: t.figure23.regulation, format: (v) => pct(v) },
+            { key: "regulasi", title: t.figure23.regulation, keep: true, format: (v) => pct(v) },
           ]}
           mute={(d) => d.of < SEDIKIT}
           tip={(d) => [d.tema, t.figure23.tip(d.n, d.of), `${t.figure23.regulation}: ${pct(d.regulasi)}`]}
@@ -98,12 +98,14 @@ export function Tantangan({ t, faktor: nama, f: { num, pct, share }, names }: Se
       <Flow><Prose>{t.body2}</Prose></Flow>
 
       <Subheading>{t.heading2}</Subheading>
-      <Figure {...figure24} legend={legend(figure24.colors, "main", "mute")}>
+      <Figure {...figure24} legend={legend(colors, "main", "mute")}>
         <Shifts
           label={figure24.title}
           data={named(faktor, nama).map((d) => ({ name: d.name, status: change(d.skor > d.lalu, num(Math.abs(d.skor - d.lalu), 2)), strong: TERATAS.includes(d.id), cells: [{ from: d.lalu, to: d.skor }] }))}
           head={figure24.head}
-          legend={{ ...figure24.legend, ahead: true }}
+          legend={years}
+          direct
+          least={48}
           span={[3.8, 4.6]}
           axis={4}
           format={(v) => num(v, 2)}

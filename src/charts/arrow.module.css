@@ -1,5 +1,5 @@
 /* --step = satu anak tangga kepala panahnya; tingginya tujuh anak tangga */
-.shift { --step: var(--arrow, 3px); position: absolute; top: 50%; min-width: calc(4 * var(--step)); height: calc(7 * var(--step)); translate: 0 -50%; }
+.shift { --step: var(--arrow, 3px); position: absolute; top: 50%; min-width: max(var(--least, 0px), 4 * var(--step)); height: calc(7 * var(--step)); translate: 0 -50%; }
 .shift[data-back] .sweep { scale: -1 1; } /* digambar mengarah ke kanan, lalu dicerminkan */
 .sweep, .arrow { position: absolute; inset: 0; }
 .shape {
@@ -24,7 +24,6 @@
 [data-back] > .to { left: auto; right: 100%; }
 
 .key { --step: 3px; flex: none; width: 40px; height: 21px; scale: -1 1; }
-.key[data-ahead] { scale: 1; }
 
 .pair { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--muted); }
 .pair i { --step: 2px; width: 18px; height: 14px; background: var(--mute-solid); }

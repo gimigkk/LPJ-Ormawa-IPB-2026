@@ -23,6 +23,11 @@
 .line { --to: var(--mute); }
 .line[data-strong] { --to: var(--main); }
 
+/* tahunnya sekali saja, di bawah kedua angka baris pertama */
+.grid[data-direct] { margin-bottom: 0; }
+.grid[data-direct] .head + .guide + .line { padding-bottom: 31px; }
+.plot small { position: absolute; top: calc(50% + 15px); right: 9px; font: 400 0.8125rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
+.plot [data-back] > span small, .plot :not([data-back]) > b small { right: auto; left: 9px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 0.8125rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 10px; }
 

@@ -42,9 +42,9 @@ export function Pendanaan({ t, f: { num, pct }, names }: SectionProps<Text["pend
           data={named(pendanaan, names).map((d) => ({ ...d, akses: (d.tanpa / d.n) * 100, tercapai: (d.realisasi / d.rencana) * 100, sisa: d.rencana - d.realisasi }))}
           head={t.figure.head}
           columns={[
-            { key: "akses", title: without, bar: true, format: (v) => pct(v) },
-            { key: "tercapai", title: done, bar: true, format: (v) => pct(v) },
-            { key: "sisa", title: left, format: (v) => num(v) },
+            { key: "akses", title: without, bar: true, top: 100, format: (v) => pct(v) },
+            { key: "tercapai", title: done, bar: true, top: 100, format: (v) => pct(v) },
+            { key: "sisa", title: left, keep: true, format: (v) => num(v) },
           ]}
           mute={(d) => d.id !== "OMDA" && d.id !== "Pusat"}
           tip={(d) => t.figure.tip(d.tanpa, d.n, num(d.realisasi), num(d.rencana))}

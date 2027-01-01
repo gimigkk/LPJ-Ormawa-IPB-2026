@@ -33,7 +33,7 @@ export function Donut({ label, data, center, format, tip }: DonutProps) {
       <ul className={css.key}>
         {slices.map((s) => (
           <li key={s.name} style={{ "--wait": `${Math.round(450 + ((s.from + s.to) / 2) * 350)}ms` }}>
-            <i style={{ background: `var(--${s.tone}-solid)` }} /><span>{s.name}</span><b>{format(s.value)}</b>
+            <i style={{ background: `var(--${s.tone}-solid)` }} /><span>{s.name}{s.note && <small>{s.note}</small>}</span><b>{format(s.value)}</b>
           </li>
         ))}
       </ul>

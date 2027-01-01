@@ -21,14 +21,18 @@
 .mid b { font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
 .end { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 9px; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; font-kerning: none; white-space: nowrap; color: var(--main); }
 .end[data-low] { color: var(--mute); }
+.railHead { grid-column: 3; grid-row: 1; justify-self: end; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
 .rail { text-align: right; font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.rail small { display: none; }
 
 /* layar sempit: nama dan skornya sebaris di atas barnya */
 @container (max-width: 760px) {
   .grid { --t: 24px; grid-template-columns: minmax(0, 1fr) auto; }
   .row { row-gap: 6px; }
   .name { padding: 0; }
+  .railHead { display: none; }
   .rail { grid-row: 1; grid-column: 2; }
+  .rail small { display: inline; margin-right: 7px; font: 400 0.8125rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
   .plot, .sides { grid-column: 1 / -1; margin-right: 64px; }
   .axis { display: none; } /* garisnya menembus nama; angka netral yang berjajar sudah menandai tengahnya */
 }

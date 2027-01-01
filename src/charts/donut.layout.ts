@@ -1,6 +1,7 @@
 import { pacer, sum } from "@/lib/scale";
 
-export type Slice = { name: string; value: number; tone: string };
+/** note = arti kelompoknya, kecil di bawah namanya. */
+export type Slice = { name: string; value: number; tone: string; note?: string };
 
 const GAP = 0.0035; // putaran, sekitar 2px di tepi luar
 const STEP = 1 / 90; // 4 derajat per titik; lengkungnya meleset kurang dari 0,1px

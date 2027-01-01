@@ -1,12 +1,14 @@
 /** Arti kedua ujung penggaris korelasi. */
 const KORELASI = ["0 tidak berkaitan", "1 selalu beriringan"];
+/** Ketiga aspek komunikasi di Panel 46 dan agenda kelima. */
+const KOMUNIKASI = { kemudahan: "Kemudahan", respons: "Kecepatan respons", frekuensi: "Frekuensi" };
 
 /**
  * Naskah Bab 4 dari draft 1 Januari 2027. Cukup teks: **tebal**, dan rujukan "Gambar 22" / "Panel 40" otomatis jadi tautan.
  * Rujukan ke bab lain ditulis lengkap: [Gambar 8](/kinerja#gambar-8).
  */
 /** Angka yang dikutip kelima agenda di 4.5, sudah diformat. */
-type Bukti = Record<"dampak" | "mudah" | "mitra" | "omda" | "semua" | "non" | "tanpa" | "fasilitas" | "komitmen" | "partisipasi" | "sdm" | "akademik" | "realisasi" | "informasi" | "administrasi" | "mendadak", string>;
+type Bukti = Record<"dampak" | "mudah" | "mitra" | "omda" | "semua" | "non" | "tanpa" | "fasilitas" | "komitmen" | "partisipasi" | "sdm" | "akademik" | "realisasi" | "informasi" | "administrasi" | "mendadak" | "transisi" | "pilihan", string>;
 
 const text = {
   title: "Refleksi Kinerja dan Arah Penguatan",
@@ -85,7 +87,7 @@ const text = {
       note: "Skala 1 sampai 5, makin tinggi makin terasa pengaruhnya",
       colors: ["Tiga faktor teratas", "Faktor lain"],
       head: { name: "Faktor", columns: ["Skor pengaruh"], status: "Dibanding 2025" },
-      legend: { from: "Skor 2025", to: "Skor 2026" },
+      legend: { from: "2025", to: "2026" },
       change: (up: boolean, n: string) => `${up ? "naik" : "turun"} ${n}`,
       tip: (from: string, to: string) => `${from} pada 2025, ${to} pada 2026`,
       source: "Sumber: LPJ Ormawa 2025 dan 2026 (156 pelapor, 149 untuk dukungan fakultas). Skor 2025 indikatif",
@@ -135,14 +137,16 @@ const text = {
       row: "Indeks kepuasan",
       group: "Ormawa menurut rata-rata skornya",
       names: { sangat: "Sangat puas", puas: "Puas", kurang: "Kurang puas" },
-      sub: { sangat: "4,5\u00a0ke\u00a0atas", puas: "3,5\u00a0sampai\u00a04,5", kurang: "di\u00a0bawah\u00a03,5" },
+      center: "puas",
+      sub: { sangat: "Skor 4,5 ke atas", puas: "Skor 3,5 sampai 4,5", kurang: "Skor di bawah 3,5" },
       tip: (n: number) => `${n} dari 156 Ormawa`,
     },
     heading1: "Pendampingan Positif, Respons dan Fasilitas Perlu Perhatian",
     figure: {
       number: "Gambar 26",
       title: "Distribusi Kepuasan terhadap Enam Dimensi Layanan Ditmawa",
-      note: "Porsi Ormawa menurut jawabannya. Angka di kanan rata-rata skornya, dari 1 sampai 5",
+      note: "Porsi Ormawa menurut jawabannya, lalu skor rata-ratanya dari 1 sampai 5",
+      rail: "Skor",
       names: {
         pendampingan: "Pendampingan dan bimbingan", pengembangan: "Dukungan pengembangan", pembinaan: "Layanan pembinaan",
         dana: "Dana dan fasilitas", kemudahan: "Kemudahan komunikasi", respons: "Kecepatan respons",
@@ -181,9 +185,9 @@ const text = {
     panel44: {
       number: "Panel 44",
       title: "Frekuensi Komunikasi dan Korelasinya dengan Kepuasan Layanan",
-      note: "Rata-rata indeks kepuasan menurut seberapa sering Ormawa berkomunikasi dengan Ditmawa, skala 1 sampai 5",
-      names: { rendah: "Jarang", sedang: "Sedang", tinggi: "Sering" },
-      sub: (n: number, share: string) => `${n} Ormawa (${share})`,
+      note: "Seberapa sering berkomunikasi dengan Ditmawa. Satu kotak satu Ormawa",
+      names: { rendah: "Rendah", lain: "Sedang atau tinggi" },
+      tip: (n: string) => `${n} dari 156 Ormawa`,
       foot: { title: "Korelasi moderat dan signifikan", note: "Yang lebih sering berkomunikasi cenderung lebih puas" },
       ends: KORELASI,
     },
@@ -227,9 +231,11 @@ const text = {
       number: "Panel 46",
       title: "Perbandingan Rata-\u2060Rata Tujuh Aspek Layanan Ditmawa",
       note: "Skala 1 sampai 5. Ditambah frekuensi komunikasi, jadi berbeda dari indeks enam dimensi",
-      legend: ["Klaster terendah", "Klaster lain"],
-      reference: (v: string) => `Semua Ormawa ${v}`,
-      sub: (n: number) => `${n}\u00a0pelapor`,
+      /** Di bawah ketiga angkanya. */
+      all: "Semua Ormawa",
+      few: (cluster: string, n: number) => `${cluster}, cuma ${n}\u00a0pelapor`,
+      group: "Aspek komunikasi",
+      names: KOMUNIKASI,
     },
     heading3: "Kesenjangan Dukungan Tidak Menghapus Potensi Jangkauan",
     body3: "Meskipun mencatat nilai terendah pada sejumlah indikator, **OMDA memiliki rasio partisipasi tertinggi sebesar 186 peserta per program** ([Gambar 8](/kinerja#gambar-8)). Potensi tersebut membuka ruang pengembangan melalui fasilitasi jejaring, pendanaan, dan dukungan kelembagaan. Namun, cakupan pelaporan OMDA sebesar 47,1% ([Gambar 5](/lanskap#gambar-5)) tetap perlu diperhatikan dalam menarik kesimpulan.",
@@ -263,7 +269,7 @@ const text = {
         title: "Dukungan Proporsional",
         who: "Untuk Ditmawa, fakultas, dan Ormawa",
         act: "Sesuaikan skema dukungan bagi OMDA dan Ormawa non-BPPTN, termasuk narahubung fakultas.",
-        why: (n: Bukti) => `**Seluruh OMDA** pelapor tidak mencatat dana BPPTN. Skor layanannya **${n.omda}**, di bawah rata⁠-⁠rata semua Ormawa **${n.semua}**.`,
+        why: (n: Bukti) => `**Seluruh OMDA** pelapor tidak mencatat dana BPPTN. Skor layanannya **${n.omda}**, di bawah rata⁠-⁠rata semua Ormawa **${n.semua}**. Transisi struktur disebut di **${n.transisi} jawaban**.`,
         watch: () => "Kepuasan layanan OMDA dan porsi Ormawa yang memakai BPPTN",
       },
       dana: {
@@ -284,14 +290,14 @@ const text = {
         title: "",
         who: "Untuk Ditmawa",
         act: "Kalender satu periode, kanal informasi terpusat, prosedur izin dan pencairan, serta target waktu layanan.",
-        why: (n: Bukti) => `Kritik Ormawa menyoroti informasi (**${n.informasi}**) dan administrasi (**${n.administrasi}**). **${n.mendadak} Ormawa** menyebut agenda yang mendadak.`,
+        why: (n: Bukti) => `Kritik Ormawa menyoroti informasi (**${n.informasi}**) dan administrasi (**${n.administrasi}**). **${n.mendadak} Ormawa** menyebut agenda yang mendadak, dan **${n.pilihan}** memilih administrasi untuk diperbaiki.`,
         watch: () => "Skor layanan komunikasi",
       },
     },
     score: {
       title: "Skor layanan komunikasi Ditmawa",
       note: "Skala 1 sampai 5",
-      names: { kemudahan: "Kemudahan", respons: "Kecepatan respons", frekuensi: "Frekuensi" },
+      names: KOMUNIKASI,
     },
     heading4: "Menyempurnakan Instrumen Pelaporan 2027",
     body4: "Penyempurnaan instrumen pelaporan 2027 perlu diarahkan pada **penyeragaman definisi indikator, metode pengukuran, dan kelengkapan dokumentasi kegiatan**. Prioritasnya mencakup pencatatan peserta, metrik media sosial, kerja sama berulang, sumber pendanaan, serta kategori prestasi. Standardisasi ini diharapkan dapat meningkatkan konsistensi data antarorganisasi dan antartahun, sekaligus memperkuat dasar evaluasi dan kebijakan pendampingan Ormawa.",

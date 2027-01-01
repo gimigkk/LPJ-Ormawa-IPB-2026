@@ -13,6 +13,8 @@ export type Column<D extends Row> = {
   hot?: (d: D) => boolean;
   /** Nilainya persen: barnya selalu penuh, dan sisanya sampai 100% diisi tone ini. */
   rest?: string;
+  /** Kolom tanpa bar yang tetap tampil di tablet. */
+  keep?: boolean;
   /** Ujung skalanya kalau bukan nilai terbesarnya, misalnya 5 untuk skor 1 sampai 5. */
   top?: number;
   /** Jumlah garis bantu. */

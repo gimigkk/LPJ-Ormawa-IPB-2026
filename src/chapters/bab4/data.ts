@@ -95,8 +95,8 @@ export const masukan = [
   { id: "pemerataan", saran: 29, kritik: 19 },
 ] as const;
 
-/** Panel 44: indeks kepuasan menurut frekuensi komunikasi (rendah = skor 1 dan 2, sedang = 3, tinggi = 4 dan 5) [riset]; korelasinya dari draft. */
-export const komunikasi = [{ id: "rendah", n: 41, skor: 3.07 }, { id: "sedang", n: 61, skor: 3.56 }, { id: "tinggi", n: 54, skor: 4.1 }] as const;
+/** Panel 44: Ormawa menurut frekuensi komunikasinya dengan Ditmawa. rendah = skor 1 dan 2. */
+export const komunikasi = { rendah: 41, lain: 115 };
 export const RHO_KOMUNIKASI = 0.58;
 
 /* ---------- 4.4 ---------- */
@@ -114,11 +114,10 @@ export const indikator = [
   { id: "prestasi", unit: "persen", nilai: [34.2, 66.7, 63.2, 56.3] },
 ] as const;
 
-/** Panel 46: rata-rata ketujuh aspek layanan, termasuk frekuensi komunikasi. Draft memuat OMDA, Pusat, dan semuanya; sisanya [riset]. */
-export const ASPEK_SEMUA = 3.56;
-export const aspek: { id: Klaster; skor: number }[] = [
-  { id: "Pusat", skor: 4 }, { id: "UKM", skor: 3.87 }, { id: "Wilayah", skor: 3.58 }, { id: "Komunitas", skor: 3.41 }, { id: "IOMS", skor: 2.95 }, { id: "OMDA", skor: 2.88 },
-];
+/** Panel 46: rata-rata ketujuh aspek layanan, termasuk frekuensi komunikasi. */
+export const aspek = { semua: 3.56, OMDA: 2.88, Pusat: 4 };
+/** Aspek komunikasi di antaranya, juga dipakai agenda kelima di 4.5. */
+export const skorKomunikasi = [{ id: "kemudahan", skor: 3.53 }, { id: "respons", skor: 3.45 }, { id: "frekuensi", skor: 3.19 }] as const;
 
 /* ---------- 4.5 ---------- */
 
@@ -127,5 +126,5 @@ export const SWASTA = { dampak: 35.3, mudah: 9 };
 export const REALISASI = 92.4;
 /** Ormawa yang menyebut agenda disampaikan mendadak. */
 export const MENDADAK = 20;
-/** Skor layanan komunikasi Ditmawa, skala 1 sampai 5. */
-export const skorKomunikasi = [{ id: "kemudahan", skor: 3.53 }, { id: "respons", skor: 3.45 }, { id: "frekuensi", skor: 3.19 }] as const;
+/** Jawaban yang menyebut transisi struktur organisasinya. */
+export const TRANSISI = 5;

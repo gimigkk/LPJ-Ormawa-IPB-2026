@@ -15,6 +15,7 @@
 .key li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding-block: 8px; }
 .key li + li { border-top: 1px solid var(--line); }
 .key i { width: 10px; height: 10px; border-radius: 2px; }
+.key small { display: block; font-size: 0.8125rem; color: var(--muted); }
 .key b { font: 700 var(--num-row)/1 var(--figure); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 
 @media screen {

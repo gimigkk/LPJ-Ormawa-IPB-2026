@@ -7,7 +7,7 @@ import { Bars } from "@/charts/Bars";
 import { sum } from "@/lib/scale";
 import { head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
-import { aspek, ASPEK_SEMUA, JAWABAN, KRITIK, layanan, masukan, MENDADAK, nonBpptn, REALISASI, skorKomunikasi, SWASTA, tema } from "../data";
+import { aspek, JAWABAN, KRITIK, layanan, masukan, MENDADAK, nonBpptn, PELAPOR, perbaikan, REALISASI, skorKomunikasi, SWASTA, tema, TRANSISI } from "../data";
 import type { Text } from "../text.id";
 
 const of = <D extends { id: string }>(rows: readonly D[], id: D["id"]) => rows.find((d) => d.id === id)!;
@@ -18,10 +18,10 @@ export function Agenda({ t, f: { num, pct, share } }: SectionProps<Text["agenda"
   const kritik = (id: (typeof masukan)[number]["id"]) => share(of(masukan, id).kritik, KRITIK);
   const n = {
     dampak: pct(SWASTA.dampak), mudah: pct(SWASTA.mudah), mitra: kendala("mitra"),
-    omda: num(of(aspek, "OMDA").skor, 2), semua: num(ASPEK_SEMUA, 2),
+    omda: num(aspek.OMDA, 2), semua: num(aspek.semua, 2), transisi: num(TRANSISI),
     non: pct(nonBpptn.total), tanpa: num(nonBpptn.tanpa), fasilitas: num(of(layanan, "dana").skor, 2),
     komitmen: kendala("komitmen"), partisipasi: kendala("partisipasi"), sdm: kendala("sdm"), akademik: kendala("waktu"), realisasi: pct(REALISASI),
-    informasi: kritik("informasi"), administrasi: kritik("administrasi"), mendadak: num(MENDADAK),
+    informasi: kritik("informasi"), administrasi: kritik("administrasi"), mendadak: num(MENDADAK), pilihan: share(of(perbaikan, "administrasi").n, PELAPOR),
   };
   const plan = (key: keyof typeof t.items) => {
     const { title, who, act, why, watch } = t.items[key];

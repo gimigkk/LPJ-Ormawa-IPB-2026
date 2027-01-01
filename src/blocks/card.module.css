@@ -51,6 +51,7 @@
 .group { --names: 112px; } /* kolom nama sama lebar, jadi garis nolnya lurus antar-chart */
 .group > p { margin-bottom: 10px; font-size: 0.9375rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
 .halves { --names: 156px; display: grid; gap: 6px; }
+.halves > .group { display: flex; flex-direction: column; }
 .halves > .group + .group { margin-top: 18px; }
 @container (min-width: 520px) { .halves { --names: 190px; } }
 @container (min-width: 800px) { .halves > .group + .group { margin-top: 0; } .halves { --names: 0px; --names-max: 200px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }

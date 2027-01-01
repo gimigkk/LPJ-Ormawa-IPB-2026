@@ -21,10 +21,24 @@
 .dot { position: absolute; top: 50%; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; overflow: hidden; }
 .value { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 14px; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tone); }
 
+/* selebar kartu gambar: tiap tema satu baris bergaris, seperti tabel gambar lainnya */
+.range[data-roomy] {
+  row-gap: 0; margin-bottom: 0;
+  .row { padding-block: 10px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .name { padding-right: 28px; text-align: left; }
+  .plot, .lines { margin-inline: 76px; }
+  .dot { width: 22px; height: 22px; }
+  .value { padding-inline: 18px; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+}
+
 @container (max-width: 520px) {
   .range[data-stack] { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
   .range[data-stack] .lines { grid-column: 1; }
   .range[data-stack] .name { grid-column: 1 / -1; padding: 0; text-align: left; }
+  .range[data-roomy] .row { row-gap: 4px; }
+  .range[data-roomy] .dot { width: 18px; height: 18px; }
+  .range[data-roomy] :is(.plot, .lines) { margin-inline: 66px; }
   .range[data-stack][data-rail] { grid-template-columns: minmax(0, 1fr) auto; }
   .range[data-stack] .railHead { grid-column: 2; }
 }
