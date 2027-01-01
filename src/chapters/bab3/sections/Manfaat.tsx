@@ -1,18 +1,19 @@
 import { karakter } from "@/assets/karakter";
 import ombak from "@/assets/perangko/ombak.webp";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelNote } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
+import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Legend } from "@/charts/Legend";
-import { Range } from "@/charts/Range";
+import { Mirror } from "@/charts/Mirror";
 import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
-import { manfaat, PELAPOR, pilihan, tertinggi, tujuan } from "../data";
+import { manfaat, PELAPOR, pilihan, semua, tertinggi, tujuan } from "../data";
 import type { Text } from "../text.id";
 
 /** 3.3 Manfaatnya dirasakan, tetapi mitra yang paling berdampak bukan yang paling mudah diajak. */
@@ -20,29 +21,39 @@ export function Manfaat({ t, partners, f: { num, pct, share }, names }: SectionP
   const mitra = named(pilihan, partners);
   const sama = sum(pilihan.map((d) => d.sama));
   const swasta = pilihan[0];
-  const pasangan = ([a, b]: string[], ...[from, to]: string[]): [{ name: string; tone: string }, { name: string; tone: string }] => [{ name: a, tone: from }, { name: b, tone: to }];
+  const terbanyak = { dampak: Math.max(...pilihan.map((d) => d.dampak)), mudah: Math.max(...pilihan.map((d) => d.mudah)) };
 
   return (
     <Section {...head(t)} art={karakter.agro} seed={0.85}>
-      <Flow><Prose>{t.intro}</Prose></Flow>
-      <Panel
-        {...caption(t.panel33)}
-        seed={0.1}
-        foot={{ items: [tertinggi.wawasan, tertinggi.program].map((n, i) => ({ value: share(n, PELAPOR), note: t.panel33.foot[i] })) }}
-      >
-        <Range
-          label={t.panel33.title}
-          data={named(manfaat, { ...names, semua: t.panel33.all }).map((d) => ({ name: d.name, from: d.program, to: d.wawasan, indeks: d.indeks, lead: d.id === "semua" }))}
-          ends={pasangan(t.panel33.ends, "step2", "step4")}
-          span={[3.5, 5]}
-          axis={3}
-          format={(v) => num(v, 2)}
-          axisFormat={(v) => num(v, 1)}
-          stack
-          rail={{ title: t.panel33.index, text: (d) => num(d.indeks, 2) }}
-          tip={(d) => [`${t.panel33.index} ${num(d.indeks, 2)}`]}
-        />
-      </Panel>
+      <Flow>
+        <Prose>{t.intro}</Prose>
+        <Panel
+          {...caption(t.panel33)}
+          seed={0.1}
+          foot={{ items: [tertinggi.wawasan, tertinggi.program].map((n, i) => ({ value: share(n, PELAPOR), note: t.panel33.foot[i] })) }}
+        >
+          <Stats
+            size="s"
+            items={[
+              { value: num(semua.indeks, 2), note: t.panel33.index, tone: "main" },
+              { value: num(semua.wawasan, 2), note: t.panel33.scores[0], tone: "mute" },
+              { value: num(semua.program, 2), note: t.panel33.scores[1], tone: "mute" },
+            ]}
+          />
+          <PanelGroup title={t.panel33.group}>
+            <Bars
+              label={t.panel33.group}
+              data={named(manfaat, names).map((d) => ({ ...d, value: d.indeks }))}
+              thickness={18}
+              gap={10}
+              trackTo={5}
+              mute={(d) => d.id !== "OMDA"}
+              format={(v) => num(v, 2)}
+              tip={(d) => [`${t.panel33.index} ${num(d.indeks, 2)}`, `${t.panel33.scores[0]} ${num(d.wawasan, 2)}`, `${t.panel33.scores[1]} ${num(d.program, 2)}`]}
+            />
+          </PanelGroup>
+        </Panel>
+      </Flow>
       <Flow>
         <Subheading>{t.heading1}</Subheading>
         <Prose>{t.body1}</Prose>
@@ -64,15 +75,17 @@ export function Manfaat({ t, partners, f: { num, pct, share }, names }: SectionP
       <Stamp wide {...t.stamps[0]} photo={ombak} />
 
       <Subheading>{t.heading2}</Subheading>
-      <Figure {...t.figure}>
-        <Range
+      <Figure {...t.figure} legend={legend(t.figure.legend, "main", "mute")}>
+        <Mirror
           label={t.figure.title}
-          data={mitra.map((d) => ({ name: d.name, from: (d.mudah / PELAPOR) * 100, to: (d.dampak / PELAPOR) * 100 }))}
-          ends={pasangan(t.figure.ends, "accent", "main")}
-          stack
+          sides={t.figure.sides}
+          data={mitra.map((d) => ({
+            name: d.name,
+            values: [(d.dampak / PELAPOR) * 100, (d.mudah / PELAPOR) * 100],
+            hot: [d.dampak === terbanyak.dampak, d.mudah === terbanyak.mudah],
+            tip: t.figure.gap(num((Math.abs(d.dampak - d.mudah) / PELAPOR) * 100, 1)),
+          }))}
           format={(v) => pct(v)}
-          axisFormat={(v) => pct(v, 0)}
-          tip={(d) => [t.figure.gap(num(Math.abs(d.to - d.from), 1))]}
         />
       </Figure>
       <Flow>

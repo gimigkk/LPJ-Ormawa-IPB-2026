@@ -164,14 +164,14 @@ manfaat.panel33.title
   Indeks Persepsi Manfaat Kolaborasi Ormawa
 manfaat.panel33.note
   Skala 1 sampai 5, makin tinggi makin terasa manfaatnya. Indeksnya rata-rata kedua skor
-manfaat.panel33.all
-  Semua
-manfaat.panel33.ends.0
-  Dampak ke program
-manfaat.panel33.ends.1
-  Tambahan wawasan
 manfaat.panel33.index
   Indeks
+manfaat.panel33.scores.0
+  Tambahan wawasan
+manfaat.panel33.scores.1
+  Dampak ke program
+manfaat.panel33.group
+  Indeks tiap klaster
 manfaat.panel33.foot.0
   Ormawa merasa wawasannya sangat bertambah
 manfaat.panel33.foot.1
@@ -218,10 +218,14 @@ manfaat.figure.title
   Perbandingan Persepsi Dampak dan Kemudahan Bermitra
 manfaat.figure.note
   Tiap Ormawa memilih satu jenis mitra untuk masing-masing pertanyaan
-manfaat.figure.ends.0
-  Paling mudah diajak
-manfaat.figure.ends.1
+manfaat.figure.sides.0
   Dampak terbesar
+manfaat.figure.sides.1
+  Paling mudah diajak
+manfaat.figure.legend.0
+  Jawaban terbanyak
+manfaat.figure.legend.1
+  Jawaban lain
 manfaat.figure.gap
   (v) => `Selisih ${v} poin`
 manfaat.figure.source

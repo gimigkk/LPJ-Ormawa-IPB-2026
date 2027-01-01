@@ -12,7 +12,7 @@
 /* sisi kiri dicermin, jadi ujung gelapnya tetap di luar */
 .side:nth-child(2) .fill { scale: -1 1; }
 .side > b { font: 700 1rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--mute); }
-.row[data-hot-row] b { color: var(--main); }
+.side[data-hot-side] > b { color: var(--main); }
 
 @container (min-width: 640px) {
   .mirror { --num: 66px; gap: 14px; }

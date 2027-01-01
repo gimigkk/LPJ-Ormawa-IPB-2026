@@ -42,7 +42,7 @@ src/
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Diverging        jawaban yang punya lawan: kurang puas ke kiri, puas ke kanan, netral di tengah
-                Mirror           daftar yang sama dari dua sisi, misalnya saran dan kritik, barnya saling membelakangi
+                Mirror           daftar yang sama dari dua sisi, misalnya saran dan kritik, atau dampak dan kemudahan: barnya saling membelakangi
                 Below            nilai yang jatuh di bawah satu batas, menggantung dari garis batasnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Facets           beberapa ukuran yang satuannya beda-beda: satu grafik kolom kecil untuk tiap ukuran

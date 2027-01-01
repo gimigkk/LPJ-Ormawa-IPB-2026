@@ -49,8 +49,8 @@ export const jenisMitra = [
 
 export const INDEKS = 4.44;
 /** Panel 33, skala 1 sampai 5. Skor tiap klaster [riset], indeksnya dari draft. Pusat dan IOMS di bawah sepuluh pelapor. */
-export const manfaat: { id: Klaster | "semua"; wawasan: number; program: number; indeks: number }[] = [
-  { id: "semua", wawasan: 4.51, program: 4.36, indeks: INDEKS },
+export const semua = { wawasan: 4.51, program: 4.36, indeks: INDEKS };
+export const manfaat: { id: Klaster; wawasan: number; program: number; indeks: number }[] = [
   { id: "Wilayah", wawasan: 4.58, program: 4.45, indeks: 4.51 },
   { id: "UKM", wawasan: 4.69, program: 4.31, indeks: 4.5 },
   { id: "Komunitas", wawasan: 4.53, program: 4.47, indeks: 4.5 },
