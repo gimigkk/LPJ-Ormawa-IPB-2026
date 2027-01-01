@@ -19,33 +19,12 @@
 .guide i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
 .guide span { position: absolute; top: calc(100% + 6px); translate: -50% 0; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* ujungnya selalu tepat di nilainya; perubahan yang sangat kecil tetap sepanjang kepala panahnya */
-.shift { position: absolute; top: 50%; min-width: 12px; height: 21px; translate: 0 -50%; }
-.shift[data-back] .sweep { scale: -1 1; } /* digambar mengarah ke kanan, lalu dicerminkan */
-.sweep, .arrow { position: absolute; inset: 0; }
-/* panah piksel: satu anak tangga 3px */
-.arrow, .key {
-  clip-path: polygon(
-    0 6px, calc(100% - 12px) 6px, calc(100% - 12px) 0, calc(100% - 9px) 0, calc(100% - 9px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 6px, calc(100% - 3px) 6px, calc(100% - 3px) 9px, 100% 9px,
-    100% 12px, calc(100% - 3px) 12px, calc(100% - 3px) 15px, calc(100% - 6px) 15px, calc(100% - 6px) 18px, calc(100% - 9px) 18px, calc(100% - 9px) 21px, calc(100% - 12px) 21px, calc(100% - 12px) 15px, 0 15px
-  );
-}
-/* angkanya tidak berubah: kotak kecil, tanpa arah */
-.shift[data-still] { translate: 50% -50%; }
-.shift[data-still][data-back] { translate: -50% -50%; }
-.shift[data-still] .arrow { clip-path: inset(6px 1.5px); }
-
-.from, .to { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 9px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.from { right: 100%; color: var(--muted); }
-.to { left: 100%; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; color: var(--mute); }
-.line[data-strong] .to { color: var(--main); }
-[data-back] > .from { right: auto; left: 100%; }
-[data-back] > .to { left: auto; right: 100%; }
+/* ujung panahnya selalu tepat di nilainya; perubahan yang sangat kecil tetap sepanjang kepala panahnya */
+.line { --to: var(--mute); }
+.line[data-strong] { --to: var(--main); }
 
 .legend { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 0.8125rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 10px; }
-.key { flex: none; width: 40px; height: 21px; scale: -1 1; background: var(--main-solid); }
-.key[data-faded] { background: var(--mute-solid); }
 
 /* layar sempit: nama dan simpulannya sebaris, panahnya di bawah dengan judul kolomnya sendiri */
 @container (max-width: 820px) {
@@ -62,12 +41,3 @@
   .line .cell { grid-row: auto; grid-column: 1 / -1; }
   .legend li { gap: 8px; line-height: 1.25; }
 }
-
-@media screen {
-  :root[data-motion="flow"] [data-reveal]:not([data-in]) .shift { visibility: hidden; }
-  :root[data-motion="flow"] [data-in] .from { animation: show 0.3s var(--wait) backwards; }
-  :root[data-motion="flow"] [data-in] .sweep { animation: sweep 0.8s calc(0.15s + var(--wait)) var(--ease-grow) backwards; }
-  :root[data-motion="flow"] [data-in] .to { animation: show 0.3s calc(0.6s + var(--wait)) backwards; }
-}
-@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes show { from { opacity: 0; } }

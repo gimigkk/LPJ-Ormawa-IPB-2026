@@ -41,6 +41,7 @@ src/
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
                 Ruler            penggaris 0 sampai 1 untuk korelasi dan indeks Gini
+                Shift            satu panah perubahan dengan angka besar di kedua ujungnya
                 Shifts           tabel panah: dari angka awal ke angka setelah sesuatu diperhitungkan
                 Heat             satu angka di tiap pertemuan baris dan kolom
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.

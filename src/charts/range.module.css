@@ -29,21 +29,6 @@
   .range[data-stack] .railHead { grid-column: 2; }
 }
 
-/* satu baris saja: titik dan angkanya besar, namanya menempel */
-.range[data-direct] { margin-bottom: 0; padding-top: 4px; }
-.range[data-direct] :is(.plot, .lines) { margin-inline: 8px; }
-.range[data-direct] .name { padding: 0; }
-.range[data-direct] .plot { height: 46px; }
-.range[data-direct] .lines span:first-child { white-space: nowrap; }
-.range[data-direct] .dot { width: 24px; height: 24px; }
-.range[data-direct] .link { height: 8px; margin-top: -4px; }
-.range[data-direct] .value { display: flex; align-items: baseline; gap: 7px; padding-inline: 20px; font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
-.range[data-direct] .value small { font: 500 0.875rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
-@container (max-width: 420px) {
-  .range[data-direct] .value { flex-direction: column; gap: 4px; }
-  .range[data-direct] .value[data-left] { align-items: flex-end; }
-}
-
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.plot, .rail) { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .link { animation: stretch 0.7s calc(0.2s + var(--wait)) var(--ease-grow) backwards; }

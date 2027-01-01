@@ -1,7 +1,7 @@
-import { Dither } from "@/dither/Dither";
 import { wait } from "@/lib/scale";
 import { mark } from "@/ui/mark";
 import { Reveal } from "@/ui/Reveal";
+import { Arrow, ArrowKey } from "./Arrow";
 import { layoutShifts, type ShiftRow } from "./shifts.layout";
 import css from "./shifts.module.css";
 
@@ -42,35 +42,21 @@ export function Shifts({ label, data, head, legend, format, axisFormat, tip }: S
             {...mark(d.name, [...head.columns.map((title, k) => tip(title, d.cells[k])), d.status], i === 0)}
           >
             <span className={css.name}>{d.name}</span>
-            {cells.map(({ d: c, from, to, back, speed }, k) => {
-              const still = format(c.from) === format(c.to);
-              return (
-                <div key={head.columns[k]} className={css.cell}>
-                  <small>{head.columns[k]}</small>
-                  <div className={css.plot}>
-                    <div
-                      className={css.shift}
-                      data-back={back || undefined}
-                      data-still={still || undefined}
-                      style={{ [back ? "left" : "right"]: `${back ? to : 100 - to}%`, width: `${Math.abs(from - to)}%` }}
-                    >
-                      <div className={css.sweep}><div className={css.arrow}>
-                        <Dither tone={d.strong ? "main" : "mute"} speed={speed} swell={0.24} wave={{ base: 0.46, along: 0.44, skew: 0, amp: 0.04 }} />
-                      </div></div>
-                      <span className={css.from}>{format(c.from)}</span>
-                      <b className={css.to}>{format(c.to)}</b>
-                    </div>
-                  </div>
+            {cells.map(({ d: c, ...at }, k) => (
+              <div key={head.columns[k]} className={css.cell}>
+                <small>{head.columns[k]}</small>
+                <div className={css.plot}>
+                  <Arrow {...at} still={format(c.from) === format(c.to)} tone={d.strong ? "main" : "mute"} start={format(c.from)} end={format(c.to)} />
                 </div>
-              );
-            })}
+              </div>
+            ))}
             <span className={css.status}>{d.status}</span>
           </div>
         ))}
       </div>
       <ul className={css.legend}>
-        <li>{legend.to}<i className={css.key} aria-hidden />{legend.from}</li>
-        <li><i className={css.key} data-faded aria-hidden />{legend.faded}</li>
+        <li>{legend.to}<ArrowKey tone="main" />{legend.from}</li>
+        <li><ArrowKey tone="mute" />{legend.faded}</li>
       </ul>
     </Reveal>
   );

@@ -4,7 +4,7 @@ import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
-import { Range } from "@/charts/Range";
+import { Shift } from "@/charts/Shift";
 import { Units } from "@/charts/Units";
 import { kepengurusan } from "@/chapters/bab1/data";
 import { caption, head, legend, named } from "@/chapters/tools";
@@ -26,13 +26,13 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
         <Subheading>{t.heading1}</Subheading>
         <Prose>{t.body1}</Prose>
         <Panel {...caption(t.panel13)}>
-          <Range
+          <Shift
             label={t.panel13.title}
-            direct
+            name={t.panel13.row}
+            from={{ name: "2025", value: REALISASI_2025 }}
+            to={{ name: "2026", value: total }}
             span={[85, 100]}
             axis={3}
-            ends={[{ name: "2025", tone: "mute" }, { name: "2026", tone: "main" }]}
-            data={[{ name: t.panel13.row, from: REALISASI_2025, to: total }]}
             format={(v) => pct(v)}
             axisFormat={(v) => pct(v, 0)}
           />

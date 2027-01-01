@@ -1,0 +1,36 @@
+import type { ReactNode } from "react";
+import { Dither } from "@/dither/Dither";
+import css from "./arrow.module.css";
+
+export type ArrowProps = {
+  /** Letak pangkal dan ujungnya dalam persen; `back` kalau mengarah ke kiri. Dari layoutRange. */
+  from: number;
+  to: number;
+  back: boolean;
+  speed: number;
+  /** Angkanya tidak berubah: kotak kecil, tanpa arah. */
+  still?: boolean;
+  tone: string;
+  /** Tulisan di pangkal dan di ujung. */
+  start: ReactNode;
+  end: ReactNode;
+};
+
+/** Panah piksel satu perubahan: pangkalnya nilai awal, ujungnya nilai akhir. Ditaruh di dalam kotak ber-position. */
+export const Arrow = ({ from, to, back, speed, still, tone, start, end }: ArrowProps) => (
+  <div
+    className={css.shift}
+    data-back={back || undefined}
+    data-still={still || undefined}
+    style={{ [back ? "left" : "right"]: `${back ? to : 100 - to}%`, width: `${Math.abs(from - to)}%` }}
+  >
+    <div className={css.sweep}><div className={`${css.arrow} ${css.shape}`}>
+      <Dither tone={tone} speed={speed} swell={0.24} wave={{ base: 0.46, along: 0.44, skew: 0, amp: 0.04 }} />
+    </div></div>
+    <span className={css.from}>{start}</span>
+    <b className={css.to}>{end}</b>
+  </div>
+);
+
+/** Panah kecil untuk legenda. */
+export const ArrowKey = ({ tone }: { tone: string }) => <i className={`${css.key} ${css.shape}`} style={{ background: `var(--${tone}-solid)` }} aria-hidden />;
