@@ -9,12 +9,14 @@ import bab3en from "@/chapters/bab3/text.en";
 import bab3id from "@/chapters/bab3/text.id";
 import bab4en from "@/chapters/bab4/text.en";
 import bab4id from "@/chapters/bab4/text.id";
+import bab5en from "@/chapters/bab5/text.en";
+import bab5id from "@/chapters/bab5/text.id";
 import { ChapterView } from "@/views/ChapterView";
 
 vi.mock("next/image", () => ({ default: ({ alt }: { alt: string }) => <span data-img={alt} /> }));
 
 /** Tambahkan bab lain di sini begitu punya text.en.ts. */
-const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }, { bab: "bab3", id: bab3id, en: bab3en }, { bab: "bab4", id: bab4id, en: bab4en }];
+const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }, { bab: "bab2", id: bab2id, en: bab2en }, { bab: "bab3", id: bab3id, en: bab3en }, { bab: "bab4", id: bab4id, en: bab4en }, { bab: "bab5", id: bab5id, en: bab5en }];
 
 /** Semua kalimat satu naskah: "jumlah.body.0" -> isinya. Teks yang berupa fungsi diambil kodenya. */
 function lines(node: unknown, at = ""): [string, string][] {

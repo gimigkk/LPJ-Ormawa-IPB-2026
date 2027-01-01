@@ -12,9 +12,10 @@ import { Konsentrasi } from "./sections/Konsentrasi";
 import { Sebaran } from "./sections/Sebaran";
 import { Sorotan } from "./sections/Sorotan";
 import { Unggulan } from "./sections/Unggulan";
+import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id };
+const texts: Partial<Record<Lang, Text>> = { id, en };
 
 /** Urutan isi Bab 5, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab5: ChapterModule["Page"] = ({ lang }) => {

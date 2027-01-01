@@ -36,7 +36,7 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Sekolah Sains Data, Matematika, dan Informatika | School of Data Science, Mathematics and Informatics | Belum ketemu versi resminya |
 | Sekolah Kedokteran Hewan & Biomedis | School of Veterinary & Biomedical Sciences | Dipendekkan untuk grafik |
 | Program Kompetensi Umum | General Competency Programme | |
-| Judul Bab 5 | lihat `chapters/index.ts` | Naskahnya belum ada |
+| Judul Bab 5: Prestasi dan Program Unggulan | Awards and Flagship Programmes | |
 | Realisasi program | programme delivery; tingkatnya "delivery rate" | |
 | BPPTN | BPPTN; dijelaskan sekali sebagai "government funding for state universities" | Singkatan dan penjelasannya perlu dipastikan |
 | Non-BPPTN | Non-BPPTN | |
@@ -68,6 +68,16 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Pencairan; hibah; narahubung | disbursement; grants; contact person | |
 | Saran dan kritik | suggestions and criticisms | |
 | LPK | LPK | Kepanjangannya tidak ada di naskah, jadi tidak diterjemahkan |
+| Prestasi, capaian | awards; "achievements" hanya untuk capaian secara umum | |
+| Skala prestasi (provinsi, nasional, internasional) | level (provincial, national, international) | |
+| Ajang; satuan pencatatan | event; unit of recording | |
+| Prestasi internal kampus | awards within the campus | |
+| Peringkat (juara 1–3, juara umum, harapan) | placing (1st to 3rd place, overall champion, honourable mention) | |
+| Kandidat sorotan | highlight candidates | Minimal satu internasional atau lima nasional |
+| Praktik baik; program unggulan; program unik | good practice; flagship programmes; unique programmes | |
+| Kongres I Forum Mahasiswa Ekonomi Indonesia (FMEI) | Congress I of the Indonesian Economics Students Forum (FMEI) | Belum ketemu versi resminya |
+| Konservasi dan Survei Lapang Kelautan (KONSURV) | Marine Conservation and Field Survey (KONSURV) | Belum ketemu versi resminya |
+| Eksplorasi (rangkaian CONNECTION) | Eksplorasi (exploration) | Nama acara, tidak diterjemahkan |
 | Fakultas Ekonomi dan Manajemen; Fakultas Kehutanan dan Lingkungan | Faculty of Economics and Management; Faculty of Forestry and Environment | |
 
 Nama SDG mengikuti versi PBB, dipendekkan untuk grafik (SDG 16 Strong Institutions).
