@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { seek } from "./seek";
 import css from "./tooltip.module.css";
 
 const GRACE = 120; // ms, supaya pindah antar-mark tidak berkedip
@@ -57,7 +58,8 @@ export function Tooltip() {
     }
 
     const point = (e: PointerEvent) => {
-      const mark = markAt(e.target);
+      const near = seek(e.target, e.clientX, e.clientY);
+      const mark = near === undefined ? markAt(e.target) : near;
       pointing = true;
       if (mark) show(mark, e.clientX, e.clientY);
       else if (e.type === "pointerdown") hide();

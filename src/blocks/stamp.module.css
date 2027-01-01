@@ -26,6 +26,7 @@
 .sheet > .face { --hole: 7.5px; } /* sedikit lebih besar dari lubang lembarnya: selisihnya jadi garis tepi */
 .stamp[data-wide] .face { --hole: 8.5px; }
 .plate { left: auto; width: var(--plate); }
+.photo { position: absolute; inset: 0 0 0 auto; width: calc(var(--plate) + 14%); height: 100%; object-fit: cover; mask: linear-gradient(90deg, #0000, #000 42%); }
 
 /* yang selebar halaman gambarnya boleh keluar ke atas (--up; di dalam dua kolom teks itu merusak pembagiannya), tapi bawahnya ikut terpotong lubang yang sama */
 .cut {
@@ -60,6 +61,7 @@
   .stamp, .stamp[data-wide] { --plate: 100%; --low: 148px; --hole: 6px; --step: 21px; padding-bottom: var(--low); }
   .stamp .face { --hole: 7.5px !important; }
   .plate { inset: auto 0 0; height: var(--low); }
+  .photo { inset: auto 0 0; width: 100%; height: calc(var(--low) + 20px); mask: linear-gradient(#0000, #000 42%); }
   .text, .stamp[data-wide] .text { width: 100%; min-height: 0; padding: 24px 22px 30px; }
   .line, .stamp[data-wide] .line { font-size: 1.5rem; }
   .note, .stamp[data-wide] .note { font-size: 0.875rem; }

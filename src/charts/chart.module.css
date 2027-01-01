@@ -193,6 +193,7 @@
     .name > :not(:last-child)::after { content: " "; }
     .name small { margin-left: 2px; white-space: nowrap; }
     .name .aside { display: inline; white-space: normal; }
+    &[data-notes="own"] .name .aside { display: block; margin: 1px 0 0; }
     .aside span { font-weight: 600; color: var(--ink); white-space: nowrap; }
     .ghost { visibility: visible; }
     .ghost .value { padding: 0; }

@@ -1,8 +1,10 @@
 import { expect, test } from "vitest";
 import { layoutBars } from "@/charts/bars.layout";
 import { layoutDonut, sector } from "@/charts/donut.layout";
+import { layoutHeat } from "@/charts/heat.layout";
 import { layoutLeaders } from "@/charts/leaders.layout";
-import { layoutRange } from "@/charts/range.layout";
+import { layoutPixels, pile, seat, type Dot } from "@/charts/pixels.layout";
+import { layoutRange, layoutRangeTable } from "@/charts/range.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
 import { formatter } from "@/lib/format";
@@ -120,4 +122,43 @@ test("donut: juring menutup satu putaran, bentuknya berawal dari pusat", () => {
   expect(slices[0].share * 100).toBeCloseTo(44.2, 1);
   expect([slices[0].from, slices[1].from, slices[1].to]).toEqual([0, slices[0].to, 1]);
   expect(sector(0, 0.25)).toMatch(/^polygon\(50% 50%,/);
+});
+
+test("heatmap: pekatnya sebanding nilai di dalam rentangnya", () => {
+  const [row] = layoutHeat([{ name: "a", cells: [0, 50, 100, 120] }], [0, 100]);
+  expect(row.cells.map((c) => c.level)).toEqual([0, 0.5, 1, 1]);
+  expect(row.cells[2].speed).toBeGreaterThan(row.cells[1].speed);
+});
+
+test("tabel rentang: semua kolomnya satu sumbu", () => {
+  const { rows, ticks } = layoutRangeTable([
+    { name: "a", status: "", strong: true, cells: [{ from: 0.4, to: 0.2 }, { from: 0.6, to: 0.3 }] },
+    { name: "b", status: "", strong: false, cells: [{ from: 0.2, to: 0 }, { from: 0, to: 0.1 }] },
+  ], 3);
+  expect(rows.map((r) => r.cells.length)).toEqual([2, 2]);
+  expect(rows[0].cells[0].to).toBeCloseTo(rows[1].cells[0].from); // 0,2 di kolom mana pun letaknya sama
+  expect(ticks[0].v).toBe(0);
+});
+
+const dots = (n: number): Dot[] => Array.from({ length: n }, (_, i) => ({ name: `o${i}`, group: i % 3 ? "A" : "B", x: 10 ** (1 + (i % 7) / 3), y: 10 ** (1 + (i % 5) / 2) }));
+
+test("sebaran: sumbunya logaritmik dan kelompoknya terhitung", () => {
+  const { dots: placed, ticks, groups } = layoutPixels([...dots(30), { name: "bintang", group: "A", x: 1000, y: 1000 }], [{ name: "A", tone: "a" }, { name: "B", tone: "b" }], "bintang", num);
+  expect(ticks.x.map((t) => t.text).slice(0, 3)).toEqual(["10", "100", "1.000"]);
+  expect(ticks.x[2].at - ticks.x[1].at).toBeCloseTo(ticks.x[1].at - ticks.x[0].at);
+  expect(groups.map((g) => g.count)).toEqual([21, 10]);
+  expect(placed.filter((d) => d.star)).toHaveLength(1);
+});
+
+test("sebaran: satu kotak satu tempat, dan histogramnya memuat semuanya", () => {
+  const { dots: placed } = layoutPixels(dots(60), [{ name: "A", tone: "a" }, { name: "B", tone: "b" }], "o7", num);
+  const cells = seat(placed, 60, 40);
+  expect(new Set(cells.map(String)).size).toBe(60);
+  expect(cells.flat().every((v) => v >= 0)).toBe(true);
+  const { at, rows } = pile(placed, "x", 60, 3, 1);
+  expect(new Set(at.map(String)).size).toBe(60);
+  expect(rows).toBe(Math.max(...at.map(([, y]) => y)) + 1);
+  /* kelompok yang dipilih duduk di dasar lajurnya */
+  const lane = (i: number) => Math.floor(at[i][0] / 3);
+  placed.forEach((d, i) => { if (d.rank === 1) for (const [j, e] of placed.entries()) if (e.rank !== 1 && lane(j) === lane(i)) expect(at[j][1]).toBeGreaterThanOrEqual(at[i][1]); });
 });

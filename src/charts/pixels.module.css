@@ -1,0 +1,54 @@
+.box { container-type: inline-size; font-size: 0.875rem; line-height: 1.35; }
+.pixels { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 32px; }
+
+/* plot, histogram, dan angka sumbunya di satu panggung; letak `field` diisi dari kanvasnya */
+.stage { position: relative; isolation: isolate; height: 500px; touch-action: pan-y; }
+.canvas { position: absolute; z-index: 1; left: 0; bottom: 0; pointer-events: none; }
+.field { position: absolute; inset: 60px 60px 49px 45px; border: solid var(--mute-solid); border-width: 0 0 1px 1px; }
+.tickX, .tickY { position: absolute; border: 0 dashed var(--line); }
+.tickX { top: 0; bottom: 0; border-left-width: 1px; }
+.tickY { left: 0; right: 0; border-bottom-width: 1px; }
+.tickX span, .tickY span { position: absolute; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tickX span { top: calc(100% + 7px); translate: -50% 0; }
+.tickY span { right: calc(100% + 8px); bottom: 0; translate: 0 50%; }
+.trend { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trend line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+.axisX, .axisY { position: absolute; z-index: 2; font-size: 0.8125rem; line-height: 1.2; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.axisX { top: calc(100% + 28px); left: 50%; translate: -50% 0; }
+.axisY { top: 3px; left: 10px; }
+.spot { position: absolute; z-index: 2; }
+.spot:focus-visible { outline: none; } /* kanvasnya yang menandai */
+.star { position: absolute; z-index: 2; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; color: var(--accent); text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper); pointer-events: none; transition: opacity 0.2s; }
+.star small { font-size: inherit; font-weight: 400; }
+.star[data-off] { opacity: 0.15; }
+
+.stat { display: grid; gap: 2px; font-size: 0.8125rem; color: var(--muted); }
+.stat b { margin-bottom: 8px; font: 700 2.125rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; white-space: nowrap; color: var(--ink); }
+.stat strong { font-weight: 600; color: var(--ink); }
+.key { display: flex; gap: 8px; margin-top: 14px; font-size: 0.8125rem; color: var(--muted); }
+.key i { flex: none; width: 9px; height: 9px; margin-top: 0.32em; border: 1.5px solid var(--mute); }
+
+.picks { margin: 14px 0 0 -10px; }
+.pick { display: grid; grid-template-columns: 1fr auto; gap: 5px; width: 100%; padding: 7px 10px 8px; border: 0; border-radius: 7px; background: none; font-weight: 500; line-height: 1.2; text-align: left; cursor: pointer; }
+.pick b { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pick i { position: relative; grid-column: 1 / -1; overflow: hidden; }
+.pick:hover, .pick[aria-pressed="true"] { background: var(--soft); }
+
+@container (max-width: 760px) {
+  .pixels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .stage { order: 1; height: 440px; }
+  .picks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; margin-right: -10px; }
+}
+@container (max-width: 420px) {
+  .stage { height: 400px; }
+  .star small { display: none; }
+}
+@container (max-width: 290px) { .tickX:nth-of-type(even) span { display: none; } }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.trend, .star, .picks) { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .trend { animation: draw 0.9s var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] :is(.star, .picks) { animation: show 0.5s 0.7s backwards; }
+}
+@keyframes draw { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+@keyframes show { from { opacity: 0; } }

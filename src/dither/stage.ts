@@ -27,10 +27,10 @@ export type TextureOptions = {
 };
 
 /** Kapan perlu digerakkan lagi: tidak usah, di detak berikutnya, atau tiap frame. */
-const REST = 0, NEXT = 1, NOW = 2;
-type Need = typeof REST | typeof NEXT | typeof NOW;
+export const REST = 0, NEXT = 1, NOW = 2;
+export type Need = typeof REST | typeof NEXT | typeof NOW;
 
-type Actor = {
+export type Actor = {
   /** Terlihat, atau hampir (160 px dari layar). */
   see: (visible: boolean) => void;
   /** Masih agak jauh, tapi sudah waktunya bersiap. */
@@ -58,7 +58,7 @@ function watch() {
 }
 
 /** Ikut panggung selama `host` ada. Mengembalikan cara keluarnya. */
-function join(host: Element, actor: Actor) {
+export function join(host: Element, actor: Actor) {
   if (!byHost.has(host)) byHost.set(host, new Set());
   byHost.get(host)!.add(actor);
   const all = Object.values(watch());
@@ -80,7 +80,7 @@ let due = 0; // detak yang dituju saat tidur; 0 = tidak sedang menuju detak
 let stamp = 0; // waktu frame sebelumnya
 let chained = false; // frame ini langsung menyusul frame sebelumnya
 let gap = 1000 / 60; // ms antar-frame di layar ini, diukur dari dua frame yang berurutan
-function wake() {
+export function wake() {
   if (frame) return;
   if (!nap) last = performance.now();
   clearTimeout(nap);

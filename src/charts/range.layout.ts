@@ -14,3 +14,21 @@ export function layoutRange<D extends RangeRow>(data: D[], axis: number, span?: 
     rows: data.map((d) => ({ d, from: pos(d.from), to: pos(d.to), back: d.to < d.from, speed: speed(Math.abs(d.to - d.from)) })),
   };
 }
+
+export type RangeTableRow = {
+  name: string;
+  /** Simpulan barisnya, di kolom terakhir. */
+  status: string;
+  /** Masih berarti sesudahnya; yang lain abu-abu. */
+  strong: boolean;
+  /** Satu pasang angka untuk tiap kolom. */
+  cells: { from: number; to: number; note?: string }[];
+};
+
+/** Semua kolomnya satu sumbu, jadi boleh dibandingkan ke samping. */
+export function layoutRangeTable(data: RangeTableRow[], axis: number) {
+  const all = data.flatMap((d) => d.cells.map((c) => ({ ...c, name: d.name })));
+  const { ticks, rows } = layoutRange(all, axis);
+  const cols = data[0].cells.length;
+  return { ticks, rows: data.map((d, i) => ({ d, cells: rows.slice(i * cols, (i + 1) * cols) })) };
+}

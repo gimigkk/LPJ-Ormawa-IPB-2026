@@ -18,13 +18,15 @@ export type BarsProps<D extends Row> = {
   absolute?: boolean;
   /** Pembanding di baris yang sama, misalnya tahun lalu: bar tipis abu-abu di bawah bar utama (khusus h). */
   past?: (d: D) => number;
+  /** Warna bar tipisnya, kalau pembandingnya ukuran lain dan bukan tahun lalu. */
+  pastTone?: string;
   /** Batangnya tipis dengan titik di ujung: untuk nilai tengah seperti median, yang bukan jumlah (khusus h). */
   dot?: boolean;
   refs?: Reference[];
   /** Angkanya di kolom sendiri, rata kanan, dan catatannya di bawah nama: untuk chart bergaris acuan, supaya garisnya tidak terpotong angka (khusus names "left"). */
   column?: boolean;
-  /** Di layar sempit namanya selalu di atas bar. Bawaannya cuma kalau angkanya punya catatan. */
-  above?: boolean;
+  /** Di layar sempit namanya selalu di atas bar. Bawaannya cuma kalau angkanya punya catatan. "notes" = catatannya juga di barisnya sendiri. */
+  above?: boolean | "notes";
   dir?: "h" | "v";
   /** Posisi nama baris (khusus h). */
   names?: "left" | "top" | "none";

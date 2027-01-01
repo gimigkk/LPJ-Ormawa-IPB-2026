@@ -15,7 +15,7 @@ export const breakable = (name: string) => name.replaceAll("/", "/\u200b");
  * Bar utuh tumbuh dari titik nol bergiliran; angkanya menumpang di ujungnya.
  */
 export function Bars<D extends Row>(p: BarsProps<D>) {
-  const { dir = "h", thickness = 26, gap = 14, height = 260 } = p;
+  const { dir = "h", thickness = 26, gap = 14, height = 260, pastTone = "mute" } = p;
   const v = dir === "v";
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
@@ -101,8 +101,8 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
       )}
       {r.past && (
         <div className={css.past}>
-          <div className={css.seg} data-tip-end style={{ ...along(0, r.past.to), "--fill": "var(--mute-ramp)" }}>
-            <Dither tone="mute" shape={{ type: "bar" }} wave={{ phase: i * 0.13 }} />
+          <div className={css.seg} data-tip-end style={{ ...along(0, r.past.to), "--fill": `var(--${pastTone}-ramp)` }}>
+            <Dither tone={pastTone} shape={{ type: "bar" }} wave={{ phase: i * 0.13 }} />
           </div>
           <span className={css.value} style={{ left: `${r.past.to}%`, "--from-x": `${-r.past.to}cqw` }}>{r.past.text}</span>
         </div>
@@ -119,7 +119,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-across={p.across ? rows.length : undefined}
         data-axis={ticks.length > 0 || undefined}
         data-axis-label={!!p.axisLabel || undefined}
-        data-notes={p.above || rows.some((r) => r.label?.note || r.label?.gain) || undefined}
+        data-notes={p.above === "notes" ? "own" : p.above || rows.some((r) => r.label?.note || r.label?.gain) || undefined}
         data-column={p.column || undefined}
         data-parts={!!p.parts || undefined}
         data-past={!!p.past || undefined}

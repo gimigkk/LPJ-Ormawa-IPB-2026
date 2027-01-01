@@ -5,8 +5,8 @@ import { Stats, type StatsProps } from "./Stats";
 import css from "./card.module.css";
 
 export type PanelProps = {
-  /** "Panel 1"; jadi tujuan rujukan di teks. */
-  number: string;
+  /** "Panel 1"; jadi tujuan rujukan di teks. Kosong kalau panelnya tidak ada di buku. */
+  number?: string;
   title: string;
   note?: string;
   /** Kaki biru. */
@@ -21,7 +21,7 @@ export type PanelProps = {
 
 /** Kartu kecil di samping teks: judul, isi bebas, dan kaki biru. */
 export const Panel = ({ number, title, note, foot, seed, inline, stub, children }: PanelProps) => (
-  <article id={anchor(number)} className={stub ? `${css.panel} ${css.stub}` : css.panel}>
+  <article id={number && anchor(number)} className={stub ? `${css.panel} ${css.stub}` : css.panel}>
     <div className={css.main} data-inline={inline || undefined}>
       <Caption number={number} title={title} note={note} />
       {children}

@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/i18n";
 import type { ThemeName } from "@/theme/tones";
 import bab1 from "./bab1";
 import bab2 from "./bab2";
+import bab3 from "./bab3";
 import type { ChapterModule } from "./types";
 
 export type Chapter = {
@@ -15,7 +16,7 @@ export type Chapter = {
   module?: ChapterModule;
 };
 
-/** Kelima bab. Judul Bab 3–5 dari repo riset, belum tentu sama dengan naskah akhirnya. */
+/** Kelima bab. Judul Bab 4 dari kartu penutup Bab 3, Bab 5 masih dari repo riset. */
 export const chapters: Chapter[] = [
   {
     number: 1, theme: "blue", module: bab1,
@@ -30,15 +31,15 @@ export const chapters: Chapter[] = [
     short: { id: "Kinerja", en: "Performance" },
   },
   {
-    number: 3, theme: "purple",
-    slug: { id: "kolaborasi", en: "collaboration" },
-    title: { id: "Ruang Kolaborasi", en: "Spaces for Collaboration" },
-    short: { id: "Kolaborasi", en: "Collaboration" },
+    number: 3, theme: "purple", module: bab3,
+    slug: { id: "jejaring", en: "networks" },
+    title: { id: "Jejaring dan Jangkauan Ormawa", en: "Networks and Reach" },
+    short: { id: "Jejaring", en: "Networks" },
   },
   {
     number: 4, theme: "gold",
     slug: { id: "refleksi", en: "reflection" },
-    title: { id: "Refleksi Kinerja", en: "Reflecting on Performance" },
+    title: { id: "Refleksi Kinerja dan Arah Penguatan", en: "Reflection and the Way Forward" },
     short: { id: "Refleksi", en: "Reflection" },
   },
   {

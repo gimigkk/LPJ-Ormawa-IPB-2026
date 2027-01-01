@@ -20,8 +20,9 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 | Bab | Status |
 | --- | --- |
 | 1. Lanskap dan Dinamika Ormawa | Lengkap dari draft 1 Januari 2027 |
-| 2. Kinerja dan Kapasitas Berkarya | Lengkap dari draft 1 Januari 2027, baru bahasa Indonesia |
-| 3–5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
+| 2. Kinerja dan Kapasitas Berkarya | Lengkap dari draft 1 Januari 2027 |
+| 3. Jejaring dan Jangkauan Ormawa | Lengkap dari draft 1 Januari 2027, baru bahasa Indonesia |
+| 4–5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
 | Beranda | Paling akhir, setelah semua bab jadi. Sekarang `/` menampilkan Bab 1 |
 
 ## Peta kode
@@ -39,6 +40,10 @@ src/
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
+                RangeTable       beberapa Range satu sumbu dalam tabel: apa yang tersisa setelah sesuatu diperhitungkan
+                Heat             satu angka di tiap pertemuan baris dan kolom
+                Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
+                                 Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)
                 Donut            bagian dari keseluruhan
   dither/     mesin tekstur: engine dan hills (murni), stage (satu detak 30x per detik untuk semua yang bergerak terus), surfaces (latar bergerak),
               Backdrop (ilustrasi bab jadi latar abu-abu; diam)
@@ -90,9 +95,10 @@ dipangkas atau dikonversi.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Isi `potret.end.text` di naskah Bab 1 (teks kecil di bawah "Organisasi Digerakkan oleh Manusia").
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
-- [ ] Angka bertanda `[riset]` di `chapters/bab2/data.ts` dihitung sendiri dari data riset, tidak ada di draft: minta tim riset mencocokkannya.
+- [ ] Angka bertanda `[riset]` di `chapters/bab2/data.ts` dan `chapters/bab3/data.ts` dihitung sendiri dari data riset, tidak ada di draft: minta tim riset mencocokkannya.
 - [ ] Logo di Gambar 10 (`src/assets/ormawa/`) diambil dari akun resmi tiap Ormawa: minta Ditmawa memastikan, terutama BEM SV IPB yang ganti logo tiap kabinet. Logo BP KM IPB belum ada, sementara tampil sebagai inisial.
 - [ ] Jumlah pelapor per klaster di Gambar 5 (UKM 33, Komunitas 23, Wilayah 75) beda dari Gambar 3 dan seluruh Bab 2 (36, 19, 76), walau totalnya sama-sama 156. Tanyakan tim riset mana yang dipakai.
 - [ ] Naskah 2.3 cuma menyebut BEM FAPET di kategori Kompetisi, padahal BEM SV IPB jumlahnya sama (8).
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.
+- [ ] Dua label di draft Bab 3 tidak cocok dengan datanya dan sudah dibetulkan di sini, bukunya belum: Gambar 18 menulis total peserta "melemah" padahal tidak lagi signifikan, dan Panel 38 menulis 17,9% "netral atau rendah" padahal 27 Ormawa menjawab cukup meningkat dan satu tidak meningkat.
