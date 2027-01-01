@@ -103,3 +103,4 @@ dipangkas atau dikonversi.
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.
 - [ ] Dua label di draft Bab 3 tidak cocok dengan datanya dan sudah dibetulkan di sini, bukunya belum: Gambar 18 menulis total peserta "melemah" padahal tidak lagi signifikan, dan Panel 38 menulis 17,9% "netral atau rendah" padahal 27 Ormawa menjawab cukup meningkat dan satu tidak meningkat.
+- [ ] Hero lebar Bab 1 (`assets/bab/bab-1-lebar.webp`) hasil pelebaran dengan Gemini: minta persetujuan desainer atau ganti dengan versinya. Bab 2 dan 3 belum punya gambar 16:9 (minimal lebar 2400 px, objek utamanya di tengah agak atas), pasang lewat `wide` di `Opener`.

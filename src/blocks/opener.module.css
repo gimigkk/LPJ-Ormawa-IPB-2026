@@ -1,6 +1,15 @@
 /* Di layar lebar sedikit lebih tinggi dari layar: ilustrasinya (4:5) terbuka lagi sebagian, tanpa scroll yang panjang. */
 .opener { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(560px, 100svh, min(125vw, 120svh)); overflow: clip; background: var(--ink); color: #fff; }
-.art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+/* ada gambar lebarnya: pas satu layar. Batasnya sama dengan <source> di Opener.tsx */
+@media (min-aspect-ratio: 5/4) {
+  .opener[data-wide] { min-height: max(560px, 100svh); }
+  .opener[data-wide] .art { object-position: 50% 50%; }
+}
+/* makin lebar layarnya, makin banyak gambar yang tertutup judul: dinaikkan, sisa di bawahnya warna latar */
+@media (min-aspect-ratio: 3/2) {
+  .opener[data-wide] .art { translate: 0 -8%; mask-image: linear-gradient(#000 80%, transparent); }
+}
 
 /* --melt = pita tempat gambarnya larut; di bawahnya warna rata, jadi teksnya tidak pernah kena piksel */
 .text { --melt: clamp(110px, 16svh, 200px); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 14px clamp(32px, 5vw, 48px); align-items: end; padding: calc(var(--melt) + 8px) max(var(--gutter), (100% - var(--page)) / 2) clamp(36px, 6vh, 64px); }

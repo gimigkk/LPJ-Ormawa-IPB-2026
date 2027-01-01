@@ -1,4 +1,5 @@
 import art from "@/assets/bab/bab-1.webp";
+import wide from "@/assets/bab/bab-1-lebar.webp";
 import { foto } from "@/assets/foto/bab-1";
 import { Closer } from "@/blocks/Closer";
 import { Gallery } from "@/blocks/Gallery";
@@ -29,7 +30,7 @@ const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
 
   return (
     <>
-      <Opener art={art} focus="50% 45%" count={[1, 5]} title={t.title} aside={t.aside} />
+      <Opener art={art} wide={wide} focus="50% 45%" count={[1, 5]} title={t.title} aside={t.aside} />
       <Summary
         title={ringkasan.title}
         text={ringkasan.text}

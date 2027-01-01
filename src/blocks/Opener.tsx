@@ -7,6 +7,8 @@ import css from "./opener.module.css";
 
 export type OpenerProps = {
   art: StaticImageData;
+  /** Versi lebar (16:9) untuk layar mendatar. Kalau ada, pembukanya pas satu layar dan gambarnya hampir tidak terpotong. */
+  wide?: StaticImageData;
   /** Bagian gambar yang harus kelihatan (object-position). */
   focus?: string;
   /** Bab ke berapa, dari berapa. */
@@ -16,9 +18,13 @@ export type OpenerProps = {
 };
 
 /** Pembuka bab selayar penuh: ilustrasinya jadi latar, larut jadi piksel di belakang judul yang menempel di bawah layar. */
-export const Opener = ({ art, focus, count, title, aside }: OpenerProps) => (
-  <Reveal as="header" className={css.opener} data-full>
-    <Image src={art} alt="" preload fetchPriority="high" className={css.art} style={{ objectPosition: focus }} />
+export const Opener = ({ art, wide, focus, count, title, aside }: OpenerProps) => (
+  <Reveal as="header" className={css.opener} data-full data-wide={wide ? "" : undefined}>
+    <picture>
+      {wide && <source media="(min-aspect-ratio: 5/4)" srcSet={wide.src} width={wide.width} height={wide.height} />}
+      {/* preload cuma tahu gambar 4:5, jadi dimatikan kalau ada versi lebarnya */}
+      <Image src={art} alt="" preload={!wide} loading={wide && "eager"} fetchPriority="high" className={css.art} style={{ "--focus": focus }} />
+    </picture>
     <div className={css.text}>
       <div className={css.scrim}><Veil className={css.veil} /></div>
       <h1 className={css.title}><Words>{title}</Words></h1>
