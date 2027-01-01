@@ -7,7 +7,7 @@
 
 .cell { position: relative; height: 46px; overflow: hidden; border-radius: 4px; transition: opacity 0.2s ease; }
 [data-hot] .cell:not([data-on]) { opacity: 0.35; }
-.cell b { position: absolute; inset: 0; display: grid; place-content: center; font: 700 1.25rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--paper); }
+.cell b { position: absolute; inset: 0; display: grid; place-content: center; font: 700 1.25rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: color-mix(in srgb, var(--ink) clamp(0%, (var(--heat-pale) - var(--at)) * 100000%, 100%), var(--paper)); }
 
 .scale { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .scale i { position: relative; width: 132px; height: 10px; overflow: hidden; border-radius: 2px; }

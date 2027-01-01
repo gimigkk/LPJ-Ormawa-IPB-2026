@@ -18,7 +18,7 @@
 .flow > .subheading:first-child { margin-top: -2px; }
 .flow > .subheading + * { margin-top: 18px; }
 
-.quote { position: relative; isolation: isolate; padding-block: clamp(24px, 5vw, 64px); text-align: center; }
+.quote { position: relative; padding-block: clamp(24px, 5vw, 64px); text-align: center; }
 .quote p { max-width: 20em; margin-inline: auto; font: italic 700 clamp(1.75rem, 4.2vw, 3.25rem)/1.18 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 
 /* sama dengan --page di globals.css: di bawah ini satu kolom */

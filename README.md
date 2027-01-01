@@ -40,7 +40,7 @@ src/
                 Units            satu kotak = satu Ormawa, kalau jumlahnya bisa dihitung
                 Changes          siapa naik, siapa turun, dan totalnya
                 Range            jarak dua ukuran, misalnya median ke rata-rata
-                RangeTable       beberapa Range satu sumbu dalam tabel: apa yang tersisa setelah sesuatu diperhitungkan
+                Shifts           tabel panah: dari angka awal ke angka setelah sesuatu diperhitungkan
                 Heat             satu angka di tiap pertemuan baris dan kolom
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
                                  Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)

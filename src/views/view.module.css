@@ -1,8 +1,11 @@
 .skip { position: absolute; z-index: 30; left: 12px; top: -60px; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: #fff; }
 .skip:focus { top: 8px; }
 
-/* isi selebar halaman; yang ber-atribut data-full menyentuh tepi layar */
-.chapter { overflow-x: clip; display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [page-start] minmax(0, var(--page)) [page-end] minmax(var(--gutter), 1fr) [full-end]; row-gap: 56px; }
+/*
+ * isi selebar halaman; yang ber-atribut data-full menyentuh tepi layar.
+ * Satu lapisan untuk seluruh bab: latar piksel tiap bagian (Backdrop) melebar ke bagian sebelumnya, dan harus tetap di bawah teksnya.
+ */
+.chapter { isolation: isolate; overflow-x: clip; display: grid; grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [page-start] minmax(0, var(--page)) [page-end] minmax(var(--gutter), 1fr) [full-end]; row-gap: 56px; }
 .chapter > * { grid-column: page; }
 .chapter > [data-full] { grid-column: full; }
 .chapter > section + section { margin-top: 56px; }

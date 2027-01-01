@@ -56,7 +56,7 @@ export type BackdropProps = {
 
 /**
  * Ilustrasi bab yang dicetak ulang jadi piksel abu-abu pucat, selebar layar, di belakang isi induknya.
- * Kalau gambarnya habis duluan, ia larut di situ. Digambar sekali saat hampir terlihat, lalu diam. Induknya harus `position: relative`, di dalam sesuatu yang `isolation: isolate`.
+ * Kalau gambarnya habis duluan, ia larut di situ. Digambar sekali saat hampir terlihat, lalu diam. Induknya harus `position: relative` dan tidak boleh `isolation: isolate`: lapisannya milik seluruh bab, supaya tidak menimpa teks tetangganya.
  */
 export function Backdrop({ src, from = 0, clear = false }: BackdropProps) {
   const ref = useRef<HTMLCanvasElement>(null);

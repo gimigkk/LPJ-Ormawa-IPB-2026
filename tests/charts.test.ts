@@ -4,7 +4,8 @@ import { layoutDonut, sector } from "@/charts/donut.layout";
 import { layoutHeat } from "@/charts/heat.layout";
 import { layoutLeaders } from "@/charts/leaders.layout";
 import { layoutPixels, pile, seat, type Dot } from "@/charts/pixels.layout";
-import { layoutRange, layoutRangeTable } from "@/charts/range.layout";
+import { layoutRange } from "@/charts/range.layout";
+import { layoutShifts } from "@/charts/shifts.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
 import { formatter } from "@/lib/format";
@@ -130,8 +131,8 @@ test("heatmap: pekatnya sebanding nilai di dalam rentangnya", () => {
   expect(row.cells[2].speed).toBeGreaterThan(row.cells[1].speed);
 });
 
-test("tabel rentang: semua kolomnya satu sumbu", () => {
-  const { rows, ticks } = layoutRangeTable([
+test("panah perubahan: semua kolomnya satu sumbu", () => {
+  const { rows, ticks } = layoutShifts([
     { name: "a", status: "", strong: true, cells: [{ from: 0.4, to: 0.2 }, { from: 0.6, to: 0.3 }] },
     { name: "b", status: "", strong: false, cells: [{ from: 0.2, to: 0 }, { from: 0, to: 0.1 }] },
   ], 3);

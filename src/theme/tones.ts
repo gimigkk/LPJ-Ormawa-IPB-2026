@@ -44,7 +44,7 @@ export const SHARED = {
  * mute: yang di luar sorotan.
  * step1..step4: kategori berurut (jarang ke sering).
  * deep: latar tua panel dan banner, selalu aman untuk teks putih.
- * heat: heatmap; ujung mudanya cukup tua supaya angka putih terbaca (minimal 3:1).
+ * heat: heatmap. Angkanya putih; di warna yang terlalu muda untuk itu (di bawah 3:1) angkanya pindah ke --ink, lihat css.ts.
  */
 export const THEMES = {
   blue: {
@@ -67,7 +67,7 @@ export const THEMES = {
   },
   purple: {
     ink: "#312e81", soft: "#f0effe", main: t(["#ede9fe", "#a596ec", "#6455d4", "#4338ca", "#312e81"], "#312e81", "#4338ca"), accent: amber, accent2: bronze, mute: grey(["#e7e5ef", "#cdc9dc", "#9993ad"], "#635d78"),
-    heat: t(["#cb7610", "#ad5673", "#7748bd", "#4338ca", "#2b2875"], "#312e81"),
+    heat: t(["#f6b73c", "#f29a45", "#d9536b", "#b0449b", "#7d44c6", "#4a38cd", "#2b2875"], "#312e81"),
     step1: t(["#ede9fe", "#ddd6fe", "#c4b5fd"], "#4338ca", "#ddd6fe", "#312e81"),
     step2: t(["#9b8ae0", "#7c6ae6", "#5842bd"], "#5842bd", "#7361d6"),
     step3: t(["#5842bd", "#4338ca", "#312e81"], "#312e81", "#4338ca"),

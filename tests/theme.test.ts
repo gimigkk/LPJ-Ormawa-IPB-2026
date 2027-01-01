@@ -19,3 +19,8 @@ test("semua tema punya peran yang sama, dan cahaya banner aman untuk teks putih"
   expect(glows).toHaveLength(all.length);
   for (const glow of glows) expect(contrast("#ffffff", glow)).toBeGreaterThanOrEqual(4.5);
 });
+
+test("angka heatmap terbaca di seluruh ramp: putih, atau warna bab di ujung mudanya (3:1)", () => {
+  for (const [name, { ink, heat }] of all)
+    for (const hex of heat.ramp) expect(Math.max(contrast("#ffffff", hex), contrast(ink, hex)), `${name} heat ${hex}`).toBeGreaterThanOrEqual(3);
+});

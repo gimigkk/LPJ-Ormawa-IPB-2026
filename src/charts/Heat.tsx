@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Dither } from "@/dither/Dither";
 import { mark } from "@/ui/mark";
 import { Reveal } from "@/ui/Reveal";
-import { layoutHeat, type HeatRow } from "./heat.layout";
+import { CELL, layoutHeat, type HeatRow } from "./heat.layout";
 import css from "./heat.module.css";
 
 export type HeatProps = {
@@ -16,7 +16,7 @@ export type HeatProps = {
   tip: (row: string, column: number, value: number) => string[];
 };
 
-/** Heatmap: makin besar nilainya, makin pekat selnya. Angkanya sewarna kertas, seolah lubang di tintanya. */
+/** Heatmap: makin besar nilainya, makin pekat selnya. Angkanya sewarna kertas, seolah lubang di tintanya; di sel yang muda jadi warna bab. */
 export function Heat({ label, data, columns, head, domain, format, tip }: HeatProps) {
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
@@ -27,8 +27,8 @@ export function Heat({ label, data, columns, head, domain, format, tip }: HeatPr
           <Fragment key={row.name}>
             <span className={css.name}>{row.name}</span>
             {row.cells.map((c, j) => (
-              <div key={columns[j].name} className={css.cell} style={{ "--wait": `${(i + j) * 45}ms` }} {...mark(`${row.name}, ${columns[j].name}`, tip(row.name, j, c.value), !i && !j)}>
-                <Dither tone="heat" speed={c.speed} spread={0.42} swell={0.05} wave={{ base: 0.01 + c.level * 0.9, along: 0.16, skew: -0.1, amp: 0.03, phase: (i * 0.3 + j * 0.2) % 1 }} />
+              <div key={columns[j].name} className={css.cell} style={{ "--wait": `${(i + j) * 45}ms`, "--at": +(CELL.base + c.level * CELL.reach + CELL.along / 2).toFixed(3) }} {...mark(`${row.name}, ${columns[j].name}`, tip(row.name, j, c.value), !i && !j)}>
+                <Dither tone="heat" speed={c.speed} spread={0.2} swell={0.05} wave={{ base: CELL.base + c.level * CELL.reach, along: CELL.along, skew: -0.06, amp: 0.03, phase: (i * 0.3 + j * 0.2) % 1 }} />
                 <b>{format(c.value)}</b>
               </div>
             ))}
@@ -37,7 +37,7 @@ export function Heat({ label, data, columns, head, domain, format, tip }: HeatPr
       </div>
       <p className={css.scale} aria-hidden>
         {format(domain[0])}
-        <i><Dither tone="heat" wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
+        <i><Dither tone="heat" spread={0.2} wave={{ base: 0.02, along: 0.96, skew: 0, amp: 0 }} /></i>
         {format(domain[1])}
       </p>
     </Reveal>

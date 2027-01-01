@@ -1,4 +1,4 @@
-.end { position: relative; isolation: isolate; }
+.end { position: relative; }
 .closer { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 18px clamp(32px, 5vw, 64px); padding: clamp(36px, 5.5vw, 68px) clamp(20px, 4vw, 52px); border-radius: 18px; color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); }
 .closer > :not(i) { position: relative; }
 .closer h2 { font: 700 clamp(1.75rem, 4vw, 3rem)/1.08 var(--display); letter-spacing: -0.02em; text-wrap: balance; }

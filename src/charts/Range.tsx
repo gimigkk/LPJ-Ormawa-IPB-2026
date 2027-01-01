@@ -34,7 +34,7 @@ type TrackProps = Pick<ReturnType<typeof layoutRange>["rows"][number], "from" | 
 };
 
 /** Satu garis dengan dua titik; angkanya selalu di sisi luar. Gelombangnya makin cepat kalau jaraknya makin lebar. */
-export function Track({ from, to, back, speed, values, ends, format, direct }: TrackProps) {
+function Track({ from, to, back, speed, values, ends, format, direct }: TrackProps) {
   const dots = [{ ...ends[0], v: values[0], at: from, speed: 0 }, { ...ends[1], v: values[1], at: to, speed }];
   return (
     <div className={css.plot}>
@@ -47,7 +47,7 @@ export function Track({ from, to, back, speed, values, ends, format, direct }: T
         </div>
       ))}
       {dots.map((p, k) => (
-        <span key={p.name} className={css.value} data-end={k > 0 || undefined} data-left={(k > 0) === back || undefined} style={{ "--tone": `var(--${p.tone})`, ...((k > 0) === back ? { right: `${100 - p.at}%` } : { left: `${p.at}%` }) }}>{direct && <small>{p.name}</small>}{format(p.v)}</span>
+        <span key={p.name} className={css.value} data-left={(k > 0) === back || undefined} style={{ "--tone": `var(--${p.tone})`, ...((k > 0) === back ? { right: `${100 - p.at}%` } : { left: `${p.at}%` }) }}>{direct && <small>{p.name}</small>}{format(p.v)}</span>
       ))}
     </div>
   );
