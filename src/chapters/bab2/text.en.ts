@@ -253,12 +253,12 @@ const text: Text = {
     body1: "Non-BPPTN funding dominates overall, but the mix of sources differs between clusters. In total, **37 of 156 organizations (23.7%)** recorded no BPPTN funding (Panel 24). Faculty-based organizations raised 80.7% of all funding, while **all funding of the reporting OMDA came from Non-BPPTN sources** (Figure 12). These differences describe how each cluster is funded, and do not by themselves show how financially independent its organizations are.",
     panel24: {
       number: "Panel 24",
-      title: "Organizations With and Without BPPTN Funding",
-      note: "Number of organizations without BPPTN funding. Each square is one organization",
+      title: "Reach of BPPTN Funding Among Organizations",
+      note: "Number of organizations receiving BPPTN funding. Each square is one organization",
       of: (n) => `of ${n}`,
-      tip: (n, of) => [`${n} of ${of} organizations without BPPTN funding`],
-      legend: ["Without BPPTN funding", "With BPPTN funding"],
-      all: (n) => `**${n} of 156 organizations** (23.7%) recorded no BPPTN funding`,
+      tip: (n, of) => [`${n} of ${of} organizations receive BPPTN funding`],
+      legend: ["With BPPTN funding", "Without BPPTN funding"],
+      all: (n, tanpa) => `**${n} of 156 organizations** (76.3%) receive BPPTN funding, the other ${tanpa} (23.7%) do not`,
     },
     figure12: {
       number: "Figure 12",

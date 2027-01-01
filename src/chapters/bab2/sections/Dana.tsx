@@ -65,13 +65,13 @@ export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }:
           rows
           down={2}
           narrow={3}
-          data={klaster.map((d) => ({ ...d, n: programOf(d.id).n })).sort((a, b) => b.tanpa - a.tanpa).map((d) => ({
-            name: d.name, value: num(d.tanpa), note: t.panel24.of(d.n),
-            parts: [{ n: d.tanpa, tone: "main" }, { n: d.n - d.tanpa, tone: "accent" }], tip: t.panel24.tip(d.tanpa, d.n),
+          data={klaster.map((d) => ({ ...d, n: programOf(d.id).n, dapat: programOf(d.id).n - d.tanpa })).sort((a, b) => b.dapat - a.dapat).map((d) => ({
+            name: d.name, value: num(d.dapat), note: t.panel24.of(d.n),
+            parts: [{ n: d.dapat, tone: "accent" }, { n: d.tanpa, tone: "mute" }], tip: t.panel24.tip(d.dapat, d.n),
           }))}
         />
-        <Legend items={legend(t.panel24.legend, "main", "accent")} />
-        <PanelNote>{t.panel24.all(num(tanpa))}</PanelNote>
+        <Legend items={legend(t.panel24.legend, "accent", "mute")} />
+        <PanelNote>{t.panel24.all(num(PELAPOR - tanpa), num(tanpa))}</PanelNote>
       </Panel>
 
       <Subheading>{t.heading2}</Subheading>

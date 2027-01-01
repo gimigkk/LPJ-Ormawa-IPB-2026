@@ -18,7 +18,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-top) + var(--bar) + 20px); background: var(--paper); }
-:root[data-motion="flow"] { scroll-behavior: smooth; }
+/* hanya selama melompat ke tautan di dalam halaman (ui/Reveal). Kalau menyala terus, pindah bab dan tombol kembali ikut meluncur dan memicu semua gerak masuk */
+:root[data-motion="flow"][data-jump] { scroll-behavior: smooth; }
 /* scrollbar aslinya makan tempat; gantinya site/Scrollbar. Tanpa JavaScript, atau kalau skripnya gagal, yang asli tetap ada */
 @media (hover: hover) and (pointer: fine) {
   :root[data-motion]:not([data-plain]) { scrollbar-width: none; }

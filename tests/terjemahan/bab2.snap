@@ -447,17 +447,17 @@ dana.panel24.number
 dana.panel24.title
   Cakupan Pendanaan BPPTN pada Ormawa
 dana.panel24.note
-  Jumlah Ormawa tanpa dana BPPTN. Tiap kotak mewakili satu Ormawa
+  Jumlah Ormawa yang menerima dana BPPTN. Tiap kotak mewakili satu Ormawa
 dana.panel24.of
   (n) => `dari ${n}`
 dana.panel24.tip
-  (n, of) => [`${n} dari ${of} Ormawa tanpa dana BPPTN`]
+  (n, of) => [`${n} dari ${of} Ormawa menerima dana BPPTN`]
 dana.panel24.legend.0
-  Tanpa dana BPPTN
-dana.panel24.legend.1
   Menerima dana BPPTN
+dana.panel24.legend.1
+  Tanpa dana BPPTN
 dana.panel24.all
-  (n) => `**${n} dari 156 Ormawa** (23,7%) tidak mencatat dana BPPTN`
+  (n, tanpa) => `**${n} dari 156 Ormawa** (76,3%) menerima dana BPPTN, ${tanpa} lainnya (23,7%) tidak`
 dana.figure12.number
   Gambar 12
 dana.figure12.title

@@ -13,7 +13,7 @@ export function ChapterView({ lang, chapter }: { lang: Lang; chapter: Chapter })
       <a className={css.skip} href="#isi">{dict(lang).skip}</a>
       <SiteHeader lang={lang} chapter={chapter} />
       <main id="isi" className={css.chapter}>
-        <Page lang={lang} next={next && { theme: next.theme, href: published(next, lang) ? path(lang, next.slug[lang]) : undefined }} />
+        <Page lang={lang} next={next && published(next, lang) ? path(lang, next.slug[lang]) : undefined} />
       </main>
       <SiteFooter lang={lang} />
     </div>

@@ -45,7 +45,7 @@ const Bab2: ChapterModule["Page"] = ({ lang, next }) => {
       <Biaya t={t.biaya} {...shared} />
       <Kaitan t={t.kaitan} {...shared} />
 
-      <Closer {...closer} lang={lang} to={next} backdrop={{ src: art.src }} />
+      <Closer {...closer} lang={lang} href={next} backdrop={{ src: art.src }} />
     </>
   );
 };

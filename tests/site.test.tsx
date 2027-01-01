@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test, vi } from "vitest";
 import { Closer } from "@/blocks/Closer";
@@ -37,8 +38,15 @@ test("tombol bahasa menuju bab yang sama, dan redup kalau babnya belum diterjema
 });
 
 test("kartu penutup: tombolnya baru ada kalau bab berikutnya sudah terbit", () => {
-  const html = (href?: string) => renderToStaticMarkup(<Closer lang="id" title="" text="" next="Bab II" to={{ theme: "green", href }} />);
+  const html = (href?: string) => renderToStaticMarkup(<Closer lang="id" title="" text="" next="Bab II" href={href} />);
   expect(html("/capaian")).toMatch(/<a [^>]*href="\/capaian"[^>]*>Lanjut ke Bab II<\/a>/);
   expect(html()).toContain("Bab II segera hadir");
   expect(html()).not.toContain("<a ");
+});
+
+test("gulir halus cuma menyala selama lompatan di dalam halaman", () => {
+  // kalau menyala terus, pindah bab meluncur dari bawah ke atas dan semua gerak masuk sudah terputar duluan
+  const rules = readFileSync("src/app/globals.css", "utf8").match(/[^{}]*\{[^{}]*scroll-behavior:\s*smooth/g) ?? [];
+  expect(rules).toHaveLength(1);
+  expect(rules[0]).toContain("[data-jump]");
 });

@@ -49,7 +49,7 @@ const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
         {...potret}
         photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...potret.photos[k], ...foto[k] }))}
       />
-      <Closer {...closer} lang={lang} to={next} backdrop={{ src: art.src }} />
+      <Closer {...closer} lang={lang} href={next} backdrop={{ src: art.src }} />
     </>
   );
 };

@@ -10,12 +10,14 @@ const settle = (node: Element) => {
   for (const a of node.getAnimations({ subtree: true })) if (a.effect?.getTiming().iterations !== Infinity) a.finish();
 };
 
+const waiting = new Set<Element>(); // belum bergerak masuk
 let observers: { enter: IntersectionObserver; leave: IntersectionObserver } | undefined;
 function watch(node: Element | null) {
   if (!node) return;
   observers ??= {
     enter: new IntersectionObserver((entries) => entries.filter(seen).forEach(({ target }) => {
       target.setAttribute("data-in", "");
+      waiting.delete(target);
       observers!.enter.unobserve(target);
       observers!.leave.observe(target);
     }), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }),
@@ -25,8 +27,39 @@ function watch(node: Element | null) {
       observers!.leave.unobserve(target);
     }), { rootMargin: "40px" }), // karakter banner boleh keluar sedikit dari kotaknya
   };
+  waiting.add(node);
   observers.enter.observe(node);
-  return () => Object.values(observers!).forEach((o) => o.unobserve(node));
+  return () => {
+    waiting.delete(node);
+    Object.values(observers!).forEach((o) => o.unobserve(node));
+  };
+}
+
+let arrive: (() => void) | undefined;
+/**
+ * Dipanggil saat tautan di dalam halaman mulai melompat. Gulirannya halus, dan yang cuma dilewati tidak ikut bergerak masuk,
+ * jadi animasinya masih utuh waktu pembacanya sampai di sana. Selesai begitu lompatannya berhenti atau pembacanya mengambil alih.
+ */
+export function jump() {
+  arrive?.();
+  const page = document.documentElement;
+  const patience = "onscrollend" in window ? 1500 : 300; // ms; cadangan kalau tidak ada kabar berhenti: browser lama, atau memang sudah di tempatnya
+  const events = new AbortController();
+  const done = () => {
+    events.abort();
+    clearTimeout(timer);
+    delete page.dataset.jump;
+    waiting.forEach((node) => observers?.enter.observe(node));
+    arrive = undefined;
+  };
+  const wait = () => setTimeout(done, patience);
+  let timer = wait();
+  waiting.forEach((node) => observers?.enter.unobserve(node));
+  page.dataset.jump = "";
+  page.getClientRects(); // tanpa ini Chrome belum melihat scroll-behavior yang baru
+  addEventListener("scroll", () => { clearTimeout(timer); timer = wait(); }, { passive: true, signal: events.signal });
+  for (const type of ["scrollend", "wheel", "touchmove", "pointerdown"]) addEventListener(type, done, { passive: true, signal: events.signal });
+  arrive = done;
 }
 
 /**

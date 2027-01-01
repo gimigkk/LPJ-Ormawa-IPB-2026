@@ -253,11 +253,11 @@ const text = {
     panel24: {
       number: "Panel 24",
       title: "Cakupan Pendanaan BPPTN pada Ormawa",
-      note: "Jumlah Ormawa tanpa dana BPPTN. Tiap kotak mewakili satu Ormawa",
+      note: "Jumlah Ormawa yang menerima dana BPPTN. Tiap kotak mewakili satu Ormawa",
       of: (n: number) => `dari ${n}`,
-      tip: (n: number, of: number) => [`${n} dari ${of} Ormawa tanpa dana BPPTN`],
-      legend: ["Tanpa dana BPPTN", "Menerima dana BPPTN"],
-      all: (n: string) => `**${n} dari 156 Ormawa** (23,7%) tidak mencatat dana BPPTN`,
+      tip: (n: number, of: number) => [`${n} dari ${of} Ormawa menerima dana BPPTN`],
+      legend: ["Menerima dana BPPTN", "Tanpa dana BPPTN"],
+      all: (n: string, tanpa: string) => `**${n} dari 156 Ormawa** (76,3%) menerima dana BPPTN, ${tanpa} lainnya (23,7%) tidak`,
     },
     figure12: {
       number: "Gambar 12",
