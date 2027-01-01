@@ -1,7 +1,9 @@
 import { karakter } from "@/assets/karakter";
+import ombak from "@/assets/perangko/ombak.webp";
 import { Panel } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Pair, Prose, Subheading } from "@/blocks/Text";
+import { Ticket } from "@/blocks/Ticket";
 import { Bars } from "@/charts/Bars";
 import { Donut } from "@/charts/Donut";
 import { sum } from "@/lib/scale";
@@ -55,11 +57,13 @@ export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["
       <Flow>
         <Subheading>{t.heading}</Subheading>
         <Prose>{t.body}</Prose>
-        <Panel {...caption(t.panel7)} seed={0.4}>
+        <Ticket {...caption(t.panel7)} art={ombak} seed={0.4}>
           <Bars
             label={t.panel7.title}
             data={minat.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
             names="top"
+            across
+            tone="step1"
             track="flat"
             trackTo={100}
             thickness={18}
@@ -68,7 +72,7 @@ export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["
             sub={(d) => t.panel7.sub(d.n, d.of)}
             tip={(d) => [t.panel7.sub(d.n, d.of)]}
           />
-        </Panel>
+        </Ticket>
       </Flow>
       <Panel {...caption(t.panel8)} seed={0.15}>
         <Bars

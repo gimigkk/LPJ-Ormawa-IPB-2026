@@ -35,9 +35,34 @@
 @container (min-width: 520px) { .halves { --names: 190px; } }
 @container (min-width: 800px) { .halves { --names: 0px; --names-max: 200px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
 .note { font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+/* tepi atas berlubang seperti perangko (lihat stamp.module.css): pojoknya utuh, garis tepinya ikut melengkung */
+.stub {
+  --hole: 6px; --step: 21px; border-radius: 0 0 var(--radius) var(--radius); background: color-mix(in srgb, var(--ink) 24%, #fff); box-shadow: none;
+  &, &::before {
+    --whole: linear-gradient(#000 0 0);
+    mask:
+      var(--whole) 0 0 / var(--step) 100% no-repeat,
+      var(--whole) 100% 0 / var(--step) 100% no-repeat,
+      radial-gradient(circle at 50% 0, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / var(--step) 100% round no-repeat;
+  }
+  &::before { --hole: 7.2px; content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid #0000; border-radius: inherit; background: var(--paper) padding-box; } /* garis tepinya dari border supaya selalu pas di piksel */
+}
+/* judul di kiri, gambarnya menipis ke arah judul */
+.cover { position: relative; display: grid; align-content: center; min-height: 152px; padding: 26px 20px 20px; }
+.cover .caption { max-width: 50%; }
+.cover .art { position: absolute; inset: 0 0 0 auto; width: 60%; height: 100%; object-fit: cover; object-position: 30% 0; mask: linear-gradient(90deg, #0000, #000 34%); }
+.deep { position: relative; isolation: isolate; padding: 15px 20px 20px; --ink: #fff; --text: #fff; --muted: rgb(255 255 255 / 0.86); --soft: rgb(255 255 255 / 0.18); color: #fff; }
+.deep > :not(i) { position: relative; }
+
 .points { display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.4; }
 .points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); }
 .points li::before { content: ""; width: 6px; height: 6px; margin-top: 0.5em; background: var(--main-solid); }
+
+@media screen {
+  :root[data-motion="flow"] .cover:not([data-in]) .art { visibility: hidden; }
+  :root[data-motion="flow"] .cover[data-in] .art { animation: surge 1.3s var(--ease-out) backwards; }
+}
+@keyframes surge { from { translate: 14% 0; opacity: 0; } }
 
 @container figure (max-width: 460px) {
   .figure > .caption { font-size: 1.125rem; }

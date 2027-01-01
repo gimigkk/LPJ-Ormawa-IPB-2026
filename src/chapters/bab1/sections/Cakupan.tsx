@@ -94,7 +94,7 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
       <Flow>
         <Subheading>{t.heading3}</Subheading>
         <Prose>{t.body3}</Prose>
-        <Panel {...caption(t.panel12)} seed={0.8}>
+        <Panel stub {...caption(t.panel12)}>
           <Bars
             label={t.panel12.title}
             data={[TERDAFTAR, PELAPOR].map((value, i) => ({ ...t.panel12.sources[i], value }))}

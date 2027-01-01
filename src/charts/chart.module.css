@@ -99,6 +99,10 @@
   .bars[data-across] { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: clamp(32px, 7cqi, 72px); }
   .bars[data-across] .row { grid-column: auto; }
 }
+@container chart (min-width: 400px) {
+  .bars[data-across="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .bars[data-across="2"] .row { grid-column: auto; }
+}
 .bars[data-names="top"] .name { order: 1; font-weight: 600; }
 .bars[data-names="top"] .name small { display: block; margin-top: 1px; }
 .bars[data-names="top"] .plot { order: 3; grid-column: 1 / -1; }
