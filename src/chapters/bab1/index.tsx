@@ -49,12 +49,7 @@ function Bab1({ lang }: { lang: Lang }) {
         {...potret}
         photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...potret.photos[k], ...foto[k] }))}
       />
-      <Closer
-        backdrop={{ src: art.src }}
-        title={closer.title}
-        text={closer.text}
-        stats={[{ value: f.num(PELAPOR), note: closer.stats[0] }, { value: f.num(POSISI), note: closer.stats[1] }, closer.next]}
-      />
+      <Closer {...closer} backdrop={{ src: art.src }} />
     </>
   );
 }

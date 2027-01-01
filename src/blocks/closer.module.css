@@ -1,8 +1,8 @@
 .end { position: relative; isolation: isolate; }
-.closer { position: relative; isolation: isolate; overflow: hidden; container-type: inline-size; padding: clamp(28px, 4.5vw, 52px) clamp(20px, 4vw, 52px); border-radius: 18px; color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); }
-.closer > :not(i) { position: relative; --ink: #fff; --muted: rgb(255 255 255 / 0.86); --line: rgb(255 255 255 / 0.3); }
+.closer { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 18px clamp(32px, 5vw, 64px); padding: clamp(36px, 5.5vw, 68px) clamp(20px, 4vw, 52px); border-radius: 18px; color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); }
+.closer > :not(i) { position: relative; }
 .closer h2 { font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
-.text { margin-block: 18px 24px; padding-block: 20px; border-block: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.6; }
-@container (max-width: 520px) {
-  .closer .text + * { --pad: 0; --rule: none; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-}
+.closer p { font-size: 1.0625rem; line-height: 1.6; }
+
+/* celahnya sama dengan dua kolom teks halaman, jadi kolom kanannya lurus dengan naskah di atasnya */
+@media (min-width: 1080px) { .closer { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; } }

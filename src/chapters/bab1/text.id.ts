@@ -263,8 +263,6 @@ const text = {
   closer: {
     title: "Kinerja dan Kapasitas Berkarya",
     text: "Sebanyak **156 Ormawa pelapor** dengan **10.928 posisi kepengurusan** menjadi basis pembahasan berikutnya. Setelah mengenali variasi ukuran, keragaman, dan cakupan data, Bab II menilai bagaimana kapasitas tersebut tercermin dalam **realisasi program, jangkauan kegiatan, dan pengelolaan sumber daya.**",
-    stats: ["Ormawa pelapor", "Posisi kepengurusan"],
-    next: { value: "Bab II", note: "Realisasi, jangkauan, dan sumber daya" },
   },
 };
 

@@ -8,8 +8,8 @@ export type Stat = { value: string; label?: string; note?: string; tone?: string
 
 export type StatsProps = {
   items: Stat[];
-  /** s = kaki panel, m = isi panel, l = pembuka bab */
-  size?: "s" | "m" | "l";
+  /** s = kaki panel, l = pembuka bab */
+  size: "s" | "l";
   /** Di atas latar tua; `seed` menggeser lipatannya. */
   deep?: boolean;
   seed?: number;
@@ -18,7 +18,7 @@ export type StatsProps = {
 };
 
 /** Angka berjajar. Semua angkanya sejajar walau ada label atau catatan yang dua baris. */
-export function Stats({ items, size = "m", deep, seed, lead }: StatsProps) {
+export function Stats({ items, size, deep, seed, lead }: StatsProps) {
   const row = items.some((it) => it.label) ? 2 : 1;
   const rows = row + (items.some((it) => it.note) ? 1 : 0);
   return (

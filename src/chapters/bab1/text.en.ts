@@ -268,8 +268,6 @@ const text: Text = {
   closer: {
     title: "Performance and the Capacity to Create",
     text: "The **156 reporting organizations** and their **10,928 officer positions** are the basis for what follows. Having seen how size, diversity, and data coverage vary, Chapter II looks at how that capacity translates into **programme delivery, reach, and resource management.**",
-    stats: ["Reporting organizations", "Officer positions"],
-    next: { value: "Chapter II", note: "Delivery, reach, and resources" },
   },
 };
 
