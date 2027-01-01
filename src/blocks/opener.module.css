@@ -31,6 +31,9 @@
 @media (max-width: 1079px) { .summary { grid-template-columns: minmax(0, 1fr); } }
 
 @media screen {
+  /* keadaan awalnya sama dengan awal animasinya, jadi tidak meloncat waktu skripnya baru jalan */
+  :root[data-motion="flow"] .opener:not([data-in]) .art { scale: 1.07; }
+  :root[data-motion="flow"] .opener:not([data-in]) :is(.count, .aside) { opacity: 0; }
   :root[data-motion="flow"] [data-in] .art { animation: settle 2.4s var(--ease-out) backwards; }
   :root[data-motion="flow"] [data-in] :is(.count, .aside) { animation: fade 0.8s 0.5s backwards; }
 }

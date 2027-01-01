@@ -21,6 +21,8 @@
 .end h3 + p { margin-top: 16px; color: var(--muted); text-wrap: pretty; }
 
 @media screen {
+  /* sudah membesar sebelum masuk; kalau tidak, fotonya tampil dulu lalu meloncat */
+  :root[data-motion="flow"] .photo:not([data-in]) img { scale: 1.08; }
   :root[data-motion="flow"] [data-in] .frame img { animation: settle 1.6s var(--ease-out) backwards; }
 }
 @keyframes settle { from { scale: 1.08; } }
