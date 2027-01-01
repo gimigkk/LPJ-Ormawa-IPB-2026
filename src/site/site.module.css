@@ -57,12 +57,20 @@
 
 /* di layar sempit nama direktoratnya cukup terdengar pembaca layar; di navigasi berjajar, begitu juga "segera hadir" */
 @media (max-width: 1023px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1119px) { .brand:lang(en) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .languages small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (min-width: 900px) { .row small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 640px) {
   .bar { gap: 4px; }
   .corner { gap: 2px; }
 }
-@media (max-width: 380px) { .word { display: none; } }
+@media (max-width: 380px) {
+  .word { display: none; }
+  .bar, .corner { gap: 0; }
+  .chapters { font-size: 1rem; }
+  .open { padding: 0 4px; }
+  .open svg { margin-left: 0; }
+  .languages li > * { min-width: 30px; }
+}
 
 @media print { .bar { display: none; } }

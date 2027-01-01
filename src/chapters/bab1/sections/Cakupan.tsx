@@ -6,7 +6,7 @@ import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
-import { caption, head, legend } from "@/chapters/tools";
+import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { klaster, komunitas, omda, PELAPOR, TERDAFTAR } from "../data";
 import type { Text } from "../text.id";
@@ -15,7 +15,7 @@ import type { Text } from "../text.id";
 const priority = (k: { lapor: number; total: number }) => k.lapor / k.total <= 0.5;
 
 /** 1.6 Siapa yang sudah dan belum melapor, lalu arah pendampingannya. */
-export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupan"]>) {
+export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text["cakupan"]>) {
   const belum = TERDAFTAR - PELAPOR;
 
   return (
@@ -38,7 +38,7 @@ export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupa
       <Figure {...t.figure} legend={legend(t.figure.legend, "main", "mute", "accent")}>
         <Bars
           label={t.figure.title}
-          data={klaster.map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
+          data={named(klaster, names).map((d) => ({ ...d, value: (d.lapor / d.total) * 100 })).sort((a, b) => b.value - a.value || b.total - a.total)}
           track="dither"
           trackTo={100}
           axis={4}
@@ -47,7 +47,7 @@ export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupa
           format={(v) => pct(v)}
           axisFormat={(v) => pct(v, 0)}
           note={(d) => `(${d.lapor}/${d.total})`}
-          gain={(d) => (d.name === "OMDA" ? { text: t.figure.gain, tone: "accent" } : undefined)}
+          gain={(d) => (d.id === "OMDA" ? { text: t.figure.gain, tone: "accent" } : undefined)}
           tip={(d) => t.figure.tip(d.lapor, d.total)}
         />
       </Figure>
@@ -59,8 +59,8 @@ export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupa
             side
             down={3}
             data={[
-              { name: "Komunitas", n: komunitas.total - komunitas.lapor, tone: "accent" },
-              { name: "OMDA", n: omda.total - omda.lapor, tone: "accent2" },
+              { name: names.Komunitas, n: komunitas.total - komunitas.lapor, tone: "accent" },
+              { name: names.OMDA, n: omda.total - omda.lapor, tone: "accent2" },
             ].concat({ name: t.panel10.other, n: belum - sum([komunitas, omda].map((k) => k.total - k.lapor)), tone: "mute" })
               .map(({ name, n, tone }) => ({ name, value: num(n), note: share(n, belum), parts: [{ n, tone }], tip: t.panel10.tip(n, share(n, belum)) }))}
           />
@@ -78,10 +78,10 @@ export function Cakupan({ t, f: { num, pct, share } }: SectionProps<Text["cakupa
             trackTo={100}
             thickness={18}
             gap={14}
-            data={[omda, komunitas].map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
+            data={named([omda, komunitas], names).map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
             hot={priority}
             format={(v) => pct(v)}
-            rail={(d) => t.panel11.rail[d.name]}
+            rail={(d) => t.panel11.rail[d.id]}
             tip={(d) => t.figure.tip(d.lapor, d.total)}
           />
           <PanelNote>{t.panel11.text}</PanelNote>

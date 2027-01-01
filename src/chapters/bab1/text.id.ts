@@ -1,6 +1,6 @@
 /**
  * Naskah Bab 1 dari draft 1 Januari 2027. Cukup teks: **tebal**, dan rujukan "Gambar 1" / "Panel 2" otomatis jadi tautan.
- * Versi Inggris: salin jadi text.en.ts, beri tipe `Text`, dan TypeScript menagih yang belum diterjemahkan.
+ * Terjemahannya di text.en.ts. TypeScript menagih yang belum diterjemahkan, `npm test` menagih yang sudah berubah.
  */
 const text = {
   title: "Lanskap dan Dinamika Ormawa",
@@ -58,8 +58,8 @@ const text = {
       title: "Komposisi dan Perubahan Jumlah Ormawa Tahun 2025–2026",
       note: "Sebaran 200 Ormawa terdaftar & selisih terhadap SK Rektor 2025",
       axis: "Jumlah Ormawa terdaftar",
-      gain: (name: string, diff: string, pct: string) =>
-        name === "Komunitas" ? `${diff} terbesar (${pct})` : name === "OMDA" ? `${diff} (${pct} tertinggi)` : `${diff} (${pct})`,
+      gain: (id: string, diff: string, pct: string) =>
+        id === "Komunitas" ? `${diff} terbesar (${pct})` : id === "OMDA" ? `${diff} (${pct} tertinggi)` : `${diff} (${pct})`,
       tip: (n: number, prev?: number, diff?: string) => [`${n} dari 200 Ormawa`, ...(prev ? [`${diff} dari ${prev} di SK Rektor 2025`] : [])],
       legend: ["6 klaster Ormawa", "Sorotan pertumbuhan (Komunitas +9 · OMDA +25,9%)"],
       source: "Sumber: Roster Ditmawa & SK Rektor 2025",
@@ -70,7 +70,7 @@ const text = {
       title: "Kenaikan Jumlah Ormawa Berdasarkan Klaster",
       note: "SK 2025 ke Roster 2026. Satu kotak = satu Ormawa",
       sub: (from: number, to: number) => `${from} → ${to}`,
-      gain: (name: string, pct: string) => (name === "Komunitas" ? `terbanyak (${pct})` : name === "OMDA" ? `(${pct}, tertinggi)` : `(${pct})`),
+      gain: (id: string, pct: string) => (id === "Komunitas" ? `terbanyak (${pct})` : id === "OMDA" ? `(${pct}, tertinggi)` : `(${pct})`),
       legend: ["Jumlah 2025", "Tambahan 2026"],
     },
     heading1: "Komunitas Bertambah Sembilan Organisasi",

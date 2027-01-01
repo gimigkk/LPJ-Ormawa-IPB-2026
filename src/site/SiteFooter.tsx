@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import lemma from "@/assets/logo/lemma.svg";
-import { chapters } from "@/chapters";
+import { chapters, published } from "@/chapters";
 import { Dune } from "@/dither/surfaces";
 import { dict, path, type Lang } from "@/lib/i18n";
 import css from "./footer.module.css";
@@ -30,7 +30,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <ol>
             {chapters.map((c) => (
               <li key={c.number}>
-                {c.module ? <Link href={path(lang, c.slug[lang])}>{c.title[lang]}</Link> : <span title={soon}>{c.title[lang]}</span>}
+                {published(c, lang) ? <Link href={path(lang, c.slug[lang])}>{c.title[lang]}</Link> : <span title={soon}>{c.title[lang]}</span>}
               </li>
             ))}
           </ol>

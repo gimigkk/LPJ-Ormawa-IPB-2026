@@ -1,0 +1,518 @@
+title
+  Lanskap dan Dinamika Ormawa
+aside.title
+  Arah Dinamika
+aside.text
+  Mencakup dinamika 2024–2026, komposisi klaster, skala kepengurusan, keterwakilan fakultas, dan cakupan LPJ.
+ringkasan.title
+  Lanskap Ormawa 2026
+ringkasan.text
+  Perkembangan kelembagaan, keragaman kepengurusan, dan keterwakilan dalam pelaporan.
+ringkasan.stats.0
+  Ormawa terdaftar
+ringkasan.stats.1
+  Posisi kepengurusan tercatat
+ringkasan.stats.2
+  Cakupan pelaporan Ormawa
+ringkasan.left
+  Tercatat **200 Ormawa pada tahun 2026**, meningkat 15,6% dibandingkan tahun 2024 dan 8,7% dibandingkan tahun 2025, berdasarkan sumber pendataan yang berbeda. Ormawa Wilayah mendominasi komposisi dengan 76 organisasi (38,0%), sementara Komunitas mencatat pertambahan jumlah terbesar (+9) dan OMDA mencatat kenaikan relatif tertinggi (25,9%). Dari 156 Ormawa pelapor, tercatat **10.928 posisi kepengurusan** dengan rata-rata 70,1 posisi per organisasi.
+ringkasan.right
+  Seluruh **13 fakultas dan sekolah tercakup dalam keanggotaan Ormawa**, dengan 69 organisasi (44,2%) memiliki anggota lintas fakultas. Keragaman tersebut juga tercermin pada bidang minat UKM dan Komunitas. Namun, cakupan pelaporan baru mencapai 78,0%, dengan **93,2% organisasi yang belum melapor berasal dari Komunitas dan OMDA**. Perbedaan komposisi, skala kepengurusan, serta cakupan pelaporan menjadi landasan dalam memahami capaian dan kebutuhan setiap klaster.
+ringkasan.quote
+  Sejauh mana pertambahan jumlah Ormawa mencerminkan perkembangan ekosistem kemahasiswaan IPB?
+jumlah.number
+  1.1
+jumlah.title
+  Dinamika Jumlah Ormawa 2024–2026
+jumlah.headline
+  Jumlah Ormawa Tercatat Bertambah 15,6% dalam Dua Tahun
+jumlah.note
+  Dinamika kelembagaan Ormawa 2024–2026
+jumlah.figure.number
+  Gambar 1
+jumlah.figure.title
+  Perkembangan Jumlah Ormawa IPB University Tahun 2024–2026
+jumlah.figure.axis
+  Jumlah Ormawa
+jumlah.figure.by.0
+  SK Rektor
+jumlah.figure.by.1
+  Roster Ditmawa
+jumlah.figure.yes.title
+  156 mengisi LPJ
+jumlah.figure.yes.text
+  78,0% dari roster
+jumlah.figure.no.title
+  44 belum isi LPJ
+jumlah.figure.no.text
+  22,0% dari roster
+jumlah.figure.tipRoster.0
+  200 Ormawa di roster Ditmawa
+jumlah.figure.tipRoster.1
+  156 mengisi LPJ, 44 belum
+jumlah.figure.tipSk
+  (n) => `${n} Ormawa di SK Rektor`
+jumlah.figure.legend.0
+  SK Rektor & mengisi LPJ
+jumlah.figure.legend.1
+  Belum mengisi LPJ
+jumlah.figure.source
+  Sumber: Evaluasi Ormawa IPB 2026 (156/200 roster)
+jumlah.intro
+  Ormawa menjadi salah satu wadah bagi mahasiswa IPB University untuk mengembangkan minat, kapasitas, dan jejaring di luar kegiatan akademik. Pada tahun 2026, tercatat **200 Ormawa** dalam daftar Ditmawa, dibandingkan 184 pada tahun 2025 dan 173 pada tahun 2024. Dalam dua tahun, jumlah Ormawa tercatat meningkat sebanyak **27 organisasi atau 15,6%** (Gambar 1).
+jumlah.panel.number
+  Panel 1
+jumlah.panel.title
+  Dinamika Jumlah Ormawa Tahun 2025–2026
+jumlah.panel.note
+  Klaster yang bertambah dan berkurang. Satu kotak = satu Ormawa
+jumlah.panel.total
+  Total
+jumlah.panel.span
+  (from, to) => `${from} jadi ${to} Ormawa`
+jumlah.panel.tip
+  (n, diff) => [n > 0 ? `Bertambah ${n} Ormawa` : `Berkurang ${-n} Ormawa`, `${diff} dibanding 2025`]
+jumlah.heading
+  Pertambahan Jumlah, Perluasan Ruang Berorganisasi
+jumlah.body.0
+  Pertambahan 16 Ormawa pada tahun 2026 berasal dari akumulasi **kenaikan sebanyak 18 organisasi** pada klaster Komunitas, OMDA, dan Ormawa Wilayah, di tengah penurunan masing-masing satu organisasi pada klaster UKM dan Ormawa Pusat (Panel 1).
+jumlah.body.1
+  Di tengah peningkatan jumlah Ormawa secara keseluruhan, **penurunan jumlah organisasi pada beberapa klaster perlu ditelaah lebih lanjut** untuk memahami faktor yang melatarbelakanginya serta keberlanjutan organisasi dari tahun ke tahun.
+komposisi.number
+  1.2
+komposisi.title
+  Komposisi dan Perubahan Antarklaster
+komposisi.headline
+  Komunitas dan OMDA Mencatat Perubahan Terbesar
+komposisi.note
+  Komposisi enam klaster Ormawa · 2026
+komposisi.figure.number
+  Gambar 2
+komposisi.figure.title
+  Komposisi dan Perubahan Jumlah Ormawa Tahun 2025–2026
+komposisi.figure.note
+  Sebaran 200 Ormawa terdaftar & selisih terhadap SK Rektor 2025
+komposisi.figure.axis
+  Jumlah Ormawa terdaftar
+komposisi.figure.gain
+  (id, diff, pct) => id === "Komunitas" ? `${diff} terbesar (${pct})` : id === "OMDA" ? `${diff} (${pct} tertinggi)` : `${diff} (${pct})`
+komposisi.figure.tip
+  (n, prev, diff) => [`${n} dari 200 Ormawa`, ...prev ? [`${diff} dari ${prev} di SK Rektor 2025`] : []]
+komposisi.figure.legend.0
+  6 klaster Ormawa
+komposisi.figure.legend.1
+  Sorotan pertumbuhan (Komunitas +9 · OMDA +25,9%)
+komposisi.figure.source
+  Sumber: Roster Ditmawa & SK Rektor 2025
+komposisi.intro
+  Sebanyak **76 dari 200 Ormawa terdaftar (38,0%)** merupakan Ormawa Wilayah. Komunitas menempati posisi berikutnya dengan **46 organisasi (23,0%)**, disusul **UKM (35; 17,5%)**, **OMDA (34; 17,0%)**, **Pusat (6; 3,0%)**, dan **IOMS (3; 1,5%)** (Gambar 2). Dominasi Wilayah memberi konteks mengapa jenis ini dapat menyumbang porsi besar dalam indikator kepengurusan, program, dan pendanaan pada bab berikutnya. Sementara itu, data pembanding 2025 tersedia untuk **tiga jenis** pada ringkasan di bawah.
+komposisi.panel.number
+  Panel 2
+komposisi.panel.title
+  Kenaikan Jumlah Ormawa Berdasarkan Klaster
+komposisi.panel.note
+  SK 2025 ke Roster 2026. Satu kotak = satu Ormawa
+komposisi.panel.sub
+  (from, to) => `${from} → ${to}`
+komposisi.panel.gain
+  (id, pct) => id === "Komunitas" ? `terbanyak (${pct})` : id === "OMDA" ? `(${pct}, tertinggi)` : `(${pct})`
+komposisi.panel.legend.0
+  Jumlah 2025
+komposisi.panel.legend.1
+  Tambahan 2026
+komposisi.heading1
+  Komunitas Bertambah Sembilan Organisasi
+komposisi.body1
+  Komunitas mencatat pertambahan jumlah terbesar di antara jenis organisasi yang memiliki data pembanding, dari **37 menjadi 46 organisasi (+9)** (Panel 2). OMDA bertambah dari **27 menjadi 34 (+7)**, sedangkan Wilayah bertambah dari **74 menjadi 76 (+2)** (Panel 2). Dengan demikian, kelompok dengan jumlah organisasi terbesar bukanlah kelompok dengan pertambahan terbesar.
+komposisi.heading2
+  OMDA Mencatat Kenaikan Relatif 25,9%
+komposisi.body2
+  Secara persentase, OMDA mencatat kenaikan tertinggi di antara ketiga jenis organisasi tersebut. Tambahan tujuh organisasi dari 27 pada tahun sebelumnya setara dengan kenaikan **25,9%**. Perkembangan ini penting diperhatikan dalam perencanaan pembinaan dan jangkauan layanan, mengingat cakupan pelaporan OMDA masih menjadi yang terendah sebagaimana dibahas pada **Subbab 1.5**. Kenaikan jumlah tercatat **belum menunjukkan peningkatan keaktifan**.
+skala.number
+  1.3
+skala.title
+  Distribusi dan Skala Kepengurusan
+skala.headline
+  10.928 Posisi Kepengurusan Tercatat pada 156 Ormawa
+skala.note
+  Distribusi kepengurusan berdasarkan klaster.
+skala.figure.number
+  Gambar 3
+skala.figure.title
+  Distribusi dan Skala Kepengurusan Berdasarkan Klaster Ormawa
+skala.figure.head
+  Klaster (pelapor)
+skala.figure.total.0
+  Total posisi (porsi)
+skala.figure.total.1
+  Total posisi
+skala.figure.mean.0
+  Rata-rata per Ormawa
+skala.figure.mean.1
+  Rata-rata
+skala.figure.median
+  Median
+skala.figure.max
+  Maks
+skala.figure.highest
+  tertinggi
+skala.figure.lowest
+  terendah
+skala.figure.tip
+  (total, n, mean, median, max) => [`${total} posisi dari ${n} Ormawa`, `Rata-rata ${mean} · median ${median} · maks ${max}`]
+skala.figure.legend.0
+  Skala posisi per klaster
+skala.figure.legend.1
+  Sorotan ekstrem (Wilayah 6.478 · OMDA 39,7 · maks 312)
+skala.figure.source
+  Sumber: Evaluasi Ormawa IPB 2026 (156 pelapor)
+skala.intro.0
+  Dari 156 Ormawa pelapor, tercatat **10.928 posisi kepengurusan**, dengan Ormawa Wilayah menyumbang 59,3% dari keseluruhan posisi (Gambar 3). Besarnya kontribusi tersebut memperlihatkan skala kepengurusan Ormawa Wilayah, meskipun tidak dapat dibandingkan langsung dengan proporsi jumlah organisasi pada Subbab 1.2 karena perbedaan basis klasifikasi dan cakupan data.
+skala.intro.1
+  Secara keseluruhan, rata-rata Ormawa memiliki **70,1 posisi kepengurusan dengan median 64,5** (Panel 3). Perbedaan antara kedua angka tersebut menunjukkan bahwa organisasi berukuran besar turut memengaruhi rata-rata keseluruhan. Angka ini mencerminkan jumlah posisi kepengurusan, bukan jumlah mahasiswa unik, karena seorang mahasiswa dapat berperan dalam lebih dari satu organisasi.
+skala.heading1
+  Tingginya Rata-Rata, Tidak Meratanya Skala Kepengurusan
+skala.body1
+  Ormawa Pusat memiliki rata-rata **97,7 posisi kepengurusan**, sekitar 2,5 kali rata-rata OMDA (Panel 3). Namun, satu dari enam Ormawa Pusat memiliki 312 posisi kepengurusan, mencakup **53,2% dari total posisi pada klaster tersebut** (Gambar 3). Tanpa organisasi tersebut, rata-rata kepengurusan Pusat menjadi 54,8 posisi. Hal ini menunjukkan besarnya pengaruh satu organisasi terhadap rata-rata kepengurusan klaster Pusat.
+skala.heading2
+  Ukuran Kepengurusan sebagai Konteks Kinerja
+skala.body2
+  Perbedaan skala kepengurusan antarklaster (Gambar 3) menjadi pertimbangan dalam merancang pembinaan, pembagian kerja, dan regenerasi sesuai karakteristik organisasi. **Jumlah posisi kepengurusan tidak secara langsung mencerminkan beban kerja maupun efektivitas organisasi.** Oleh karena itu, skala kepengurusan menjadi konteks dalam memahami pelaksanaan program pada Bab II dan peran jejaring pada Bab III.
+skala.panel.number
+  Panel 3
+skala.panel.title
+  Karakteristik Kepengurusan Ormawa Tahun 2026
+skala.panel.note
+  Posisi kepengurusan per Ormawa, dari 156 pelapor
+skala.panel.all
+  Semua
+skala.panel.ends.0
+  Median
+skala.panel.ends.1
+  Rata-rata
+fakultas.number
+  1.4
+fakultas.title
+  Keterwakilan Fakultas dan Pengurus Berbobot
+fakultas.headline
+  Seluruh Fakultas dan Sekolah Tercakup dalam Keanggotaan Ormawa
+fakultas.names.fahutan
+  Fakultas Kehutanan dan Lingkungan
+fakultas.names.fmipa
+  Fakultas Matematika & IPA
+fakultas.names.fem
+  Fakultas Ekonomi dan Manajemen
+fakultas.names.fpik
+  Fakultas Perikanan dan Ilmu Kelautan
+fakultas.names.faperta
+  Fakultas Pertanian
+fakultas.names.fateta
+  Fakultas Teknik dan Teknologi
+fakultas.names.vokasi
+  Sekolah Vokasi
+fakultas.names.fapet
+  Fakultas Peternakan
+fakultas.names.fema
+  Fakultas Ilmu Sosial dan Ekologi Manusia
+fakultas.names.ssmi
+  Sekolah Sains Data, Mat. & Informatika
+fakultas.names.skhb
+  Sekolah Kedokteran Hewan & Biomedis
+fakultas.names.sb
+  Sekolah Bisnis
+fakultas.names.fkg
+  Fakultas Kedokteran dan Gizi
+fakultas.names.sps
+  Sekolah Pascasarjana (non-S1)
+fakultas.names.pku
+  Program Kompetensi Umum (non-fak.)
+fakultas.figure.number
+  Gambar 4
+fakultas.figure.title
+  Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah
+fakultas.figure.note
+  Pembobotan merata jumlah pengurus antar-fakultas teridentifikasi
+fakultas.figure.count.0
+  Jumlah Ormawa per Fakultas dan Sekolah
+fakultas.figure.count.1
+  Ormawa
+fakultas.figure.seats.0
+  Estimasi Posisi Kepengurusan per Fakultas dan Sekolah
+fakultas.figure.seats.1
+  Estimasi posisi
+fakultas.figure.highest
+  tertinggi
+fakultas.figure.lowest
+  terendah fak.
+fakultas.figure.tip
+  (n, seats) => [`Ada di ${n} Ormawa`, `Estimasi ${seats} posisi kepengurusan`]
+fakultas.figure.legend.0
+  13 fakultas/sekolah
+fakultas.figure.legend.1
+  Sorotan (FKG 32 · Sekolah Vokasi 15,5%)
+fakultas.figure.legend.2
+  Unit non-fakultas (SPS, PKU)
+fakultas.figure.source
+  Sumber: Pemetaan Fakultas LPJ 2026 (151 pelapor)
+fakultas.intro
+  Dari 156 Ormawa pelapor, **asal fakultas dan sekolah anggota dapat diidentifikasi pada 151 Ormawa (96,8%)**. Hasil pemetaan menunjukkan bahwa seluruh 13 fakultas dan sekolah tingkat sarjana dan sarjana terapan tercakup dalam keanggotaan Ormawa (Panel 4). Mahasiswa Fakultas Kehutanan dan Lingkungan memiliki sebaran terluas pada **67 Ormawa**, sedangkan mahasiswa Fakultas Kedokteran dan Gizi tersebar pada 32 Ormawa (Gambar 4).
+fakultas.panel.number
+  Panel 4
+fakultas.panel.title
+  Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah
+fakultas.panel.note
+  13 dari 13 fakultas dan sekolah tercakup di 151 Ormawa (96,8%). Tiga di antaranya:
+fakultas.panel.names.fahutan
+  FAHUTAN
+fakultas.panel.names.vokasi
+  Sekolah Vokasi
+fakultas.panel.names.fkg
+  FKG
+fakultas.panel.groups.ormawa
+  Tersebar di berapa Ormawa
+fakultas.panel.groups.posisi
+  Estimasi posisi kepengurusan
+fakultas.panel.best.ormawa
+  terluas
+fakultas.panel.best.posisi
+  tertinggi
+fakultas.panel.least
+  terendah
+fakultas.heading
+  FAHUTAN Terluas dalam Sebaran, Vokasi Tertinggi dalam Estimasi
+fakultas.body.0
+  Meskipun mahasiswa FAHUTAN tersebar di lebih banyak Ormawa, Sekolah Vokasi mencatat **estimasi posisi kepengurusan terbesar, yaitu 1.658 posisi (15,5%)** (Gambar 4). Perbedaan ini menunjukkan bahwa luasnya sebaran keanggotaan tidak selalu diikuti oleh besarnya estimasi posisi kepengurusan.
+fakultas.body.1
+  Estimasi diperoleh melalui pembagian merata posisi kepengurusan berdasarkan fakultas asal anggota. Karena jumlah anggota dari setiap fakultas belum tersedia, **hasil estimasi belum mencerminkan tingkat partisipasi mahasiswa secara aktual**. Pemetaan ini dapat menjadi pertimbangan awal dalam memperluas jangkauan sosialisasi UKM dan Komunitas.
+lintas.number
+  1.5
+lintas.title
+  Keanggotaan Lintas Fakultas dan Bidang Minat
+lintas.headline
+  69 Ormawa Menjadi Ruang Pertemuan Lintas Fakultas
+lintas.note
+  69 dari 156 Ormawa (44,2%) lintas fakultas · Pusat 100% · UKM 94% · OMDA 94% · Komunitas 63% · Wilayah 1%
+lintas.intro
+  Sebanyak **69 dari 156 Ormawa pelapor (44,2%)** memiliki anggota lintas fakultas, dengan UKM dan OMDA menyumbang 71,0% dari keseluruhan Ormawa lintas fakultas (Panel 5). Seluruh Ormawa Pusat pelapor memiliki anggota lintas fakultas, diikuti UKM dan OMDA yang masing-masing mencapai 94%, serta Komunitas sebesar 63%. Sebaliknya, hanya 1% Ormawa Wilayah beranggotakan lintas fakultas, sejalan dengan karakter organisasinya yang berbasis fakultas atau departemen (Panel 6).
+lintas.panel5.number
+  Panel 5
+lintas.panel5.title
+  Keanggotaan Lintas Fakultas
+lintas.panel5.note
+  Proporsi lintas fakultas pada 156 Ormawa pelapor
+lintas.panel5.center
+  lintas fakultas
+lintas.panel5.other
+  Klaster lain
+lintas.panel5.none
+  Tidak lintas
+lintas.panel5.tip
+  (n, of) => `${n} dari ${of} Ormawa pelapor`
+lintas.panel6.number
+  Panel 6
+lintas.panel6.title
+  Distribusi Keanggotaan Lintas Fakultas Berdasarkan Klaster
+lintas.panel6.note
+  Rasio dan proporsi lintas fakultas per jenis
+lintas.panel6.tip
+  (n, of) => [`${n} dari ${of} Ormawa lintas fakultas`]
+lintas.heading
+  Tiga Bidang Minat Mencakup Hampir Separuh UKM dan Komunitas
+lintas.body
+  Dari 55 UKM dan Komunitas pelapor, sebanyak **27 organisasi (49,1%)** bergerak pada tiga bidang utama, yaitu Olahraga dan Kesehatan (12), Kerohanian dan Keagamaan (8), serta Seni dan Budaya (7) (Panel 8). Ketiga bidang tersebut mencakup 58,3% UKM dan 31,6% Komunitas (Panel 7). Hal ini menunjukkan bahwa **bidang minat Komunitas lebih tersebar di luar tiga bidang utama tersebut.**
+lintas.panel7.number
+  Panel 7
+lintas.panel7.title
+  Konsentrasi Bidang Minat UKM dan Komunitas
+lintas.panel7.note
+  Porsi yang bergerak di 3 bidang teratas
+lintas.panel7.sub
+  (n, of) => `${n} dari ${of} pelapor`
+lintas.panel8.number
+  Panel 8
+lintas.panel8.title
+  Tiga Bidang Minat Terbanyak pada UKM dan Komunitas
+lintas.panel8.note
+  3 teratas dari 12 bidang, pada 55 UKM & Komunitas pelapor
+lintas.panel8.names.olahraga
+  Olahraga dan Kesehatan
+lintas.panel8.names.kerohanian
+  Kerohanian dan Keagamaan
+lintas.panel8.names.seni
+  Seni dan Budaya
+lintas.panel8.sub
+  (ukm, komunitas) => [`${ukm} UKM`, `${komunitas} Komunitas`]
+cakupan.number
+  1.6
+cakupan.title
+  Cakupan LPJ dan Keterwakilan Ormawa
+cakupan.headline
+  78,0% Ormawa Telah Melapor, Cakupan Antarklaster Belum Merata
+cakupan.note
+  156 Ormawa menyampaikan LPJ (78,0%) · 44 belum (22,0%)
+cakupan.intro
+  Sebanyak **156 dari 200 Ormawa terdaftar (78,0%)** telah menyampaikan laporan, sementara 44 organisasi lainnya belum tercakup dalam data (Panel 9). Meskipun mencakup lebih dari tiga perempat Ormawa terdaftar, organisasi yang belum melapor terkonsentrasi pada klaster tertentu, sehingga **cakupan pelaporan belum merata antarklaster**. Perbedaan ini menjadi konteks penting dalam membaca dan membandingkan capaian kinerja Ormawa pada Bab II hingga Bab V.
+cakupan.panel9.number
+  Panel 9
+cakupan.panel9.title
+  Cakupan Pelaporan Ormawa Tahun 2026
+cakupan.panel9.note
+  Satu kotak = satu Ormawa di daftar Ditmawa
+cakupan.panel9.yes
+  melapor
+cakupan.panel9.no
+  belum melapor
+cakupan.panel9.tip
+  (share) => `${share} dari 200 Ormawa`
+cakupan.heading1
+  OMDA Menjadi Prioritas Pendampingan Pelaporan
+cakupan.figure.number
+  Gambar 5
+cakupan.figure.title
+  Tingkat Pelaporan Ormawa Berdasarkan Klaster
+cakupan.figure.note
+  156 dari 200 Ormawa melapor (78,0%); 18 dari 44 belum melapor adalah OMDA
+cakupan.figure.axis
+  Proporsi Ormawa terdaftar menyampaikan LPJ
+cakupan.figure.gain
+  18 belum melapor
+cakupan.figure.tip
+  (n, of) => [`${n} dari ${of} Ormawa melapor`, `${of - n} belum`]
+cakupan.figure.legend.0
+  Melapor LPJ
+cakupan.figure.legend.1
+  Belum menyampaikan LPJ
+cakupan.figure.legend.2
+  Prioritas (≤ 50%)
+cakupan.figure.source
+  Sumber: Roster Ditmawa & LPJ 2026 (156/200)
+cakupan.body1
+  Ormawa Pusat dan IOMS mencatat tingkat pelaporan 100%, sedangkan OMDA dan Komunitas memiliki cakupan terendah, masing-masing sebesar 47,1% dan 50,0% (Gambar 5). Sebanyak 18 OMDA dan 23 Komunitas belum melapor, mencakup **93,2% dari seluruh Ormawa yang belum melapor** (Panel 10). Pendampingan pelaporan pada kedua klaster tersebut berpotensi memberikan kontribusi terbesar terhadap peningkatan kelengkapan data pada periode berikutnya.
+cakupan.panel10.number
+  Panel 10
+cakupan.panel10.title
+  Distribusi Ormawa yang Belum Melapor
+cakupan.panel10.note
+  Dua klaster menyumbang 93,2% (41 dari 44) belum melapor
+cakupan.panel10.other
+  Klaster lain
+cakupan.panel10.tip
+  (n, share) => [`${n} dari 44 yang belum melapor`, share]
+cakupan.heading2
+  Jumlah OMDA dan Komunitas Bertambah, Cakupan Pelaporan Masih Rendah
+cakupan.body2.0
+  OMDA mencatat kenaikan jumlah relatif tertinggi sebesar **25,9%**, sedangkan Komunitas bertambah sembilan organisasi (Gambar 2). Namun, tingkat pelaporan kedua klaster masih menjadi yang terendah, masing-masing sebesar 47,1% dan 50,0% (Panel 11). Kondisi ini menunjukkan bahwa pertambahan jumlah organisasi belum disertai cakupan pendataan yang memadai. Organisasi yang belum melapor tidak serta-merta dapat dikategorikan sebagai organisasi tidak aktif.
+cakupan.body2.1
+  Pendampingan dapat diarahkan melalui tenggat pelaporan bertahap, pengingat berkala, penyederhanaan format laporan, serta verifikasi status organisasi. **Komunitas dan OMDA menjadi prioritas pendampingan** karena mencakup 93,2% dari seluruh Ormawa yang belum melapor. Peningkatan cakupan pelaporan pada kedua klaster tersebut diharapkan dapat memberikan gambaran yang lebih menyeluruh mengenai kondisi, potensi, dan kebutuhan organisasi. Dengan demikian, tingkat pelaporan setiap klaster dapat menjadi indikator terukur dalam mengevaluasi hasil pendampingan pada periode berikutnya (Panel 11).
+cakupan.panel11.number
+  Panel 11
+cakupan.panel11.title
+  Dinamika Pelaporan dan Arah Pendampingan Ormawa
+cakupan.panel11.note
+  Pertumbuhan daftar tinggi belum otomatis diikuti pelaporan
+cakupan.panel11.rail.OMDA
+  +25,9% daftar · 47,1% lapor
+cakupan.panel11.rail.Komunitas
+  +9 organisasi · 50,0% lapor
+cakupan.panel11.text
+  Cakupan pelaporan terhadap daftar Ditmawa 2026
+cakupan.panel11.heading
+  Arah pendampingan terarah
+cakupan.panel11.steps.0
+  Tenggat pelaporan bertahap
+cakupan.panel11.steps.1
+  Pengingat pelaporan berkala
+cakupan.panel11.steps.2
+  Templat laporan lebih sederhana
+cakupan.panel11.steps.3
+  Verifikasi status keaktifan organisasi
+cakupan.panel11.foot.title
+  Indikator tindak lanjut
+cakupan.panel11.foot.note
+  Evaluasi cakupan bertahap, per jenis
+cakupan.panel11.next
+  LPJ 2027
+cakupan.heading3
+  Mengenali Cakupan dan Keterbatasan Data
+cakupan.body3
+  Laporan ini menggunakan dua sumber klasifikasi organisasi, yaitu daftar Ormawa Ditmawa sebagai dasar penghitungan cakupan pelaporan dan formulir laporan sebagai dasar analisis kinerja. Terdapat enam organisasi dengan klasifikasi berbeda pada kedua sumber tersebut (Panel 12). Oleh karena itu, pembahasan Bab II hingga Bab V terutama menggambarkan kondisi **156 Ormawa pelapor**, dengan mempertimbangkan perbedaan cakupan pelaporan antarklaster.
+cakupan.panel12.number
+  Panel 12
+cakupan.panel12.title
+  Sumber Data dan Klasifikasi Ormawa
+cakupan.panel12.note
+  Jumlah Ormawa di tiap sumber
+cakupan.panel12.sources.0.name
+  Daftar Ditmawa
+cakupan.panel12.sources.0.use
+  Basis perhitungan cakupan pelaporan pada Subbab 1.5
+cakupan.panel12.sources.1.name
+  Formulir LPJ
+cakupan.panel12.sources.1.use
+  Basis analisis jawaban & indikator kinerja pada Bab II–V
+cakupan.panel12.differ
+  6 unit
+cakupan.panel12.foot.title
+  Klasifikasi berbeda antarsumber
+cakupan.panel12.foot.note
+  Bab II–V memakai basis 156 pelapor
+potret.title
+  Potret Ruang Berorganisasi Mahasiswa IPB
+potret.text
+  Dokumentasi aktivitas lintas klaster — dari forum akademik, aksi lingkungan, hingga kolaborasi lintas kampus.
+potret.photos.seminar.who
+  BEM FAHUTAN
+potret.photos.seminar.kind
+  Wilayah
+potret.photos.seminar.caption
+  Seminar publik FACT — ruang diskusi akademik ratusan mahasiswa
+potret.photos.seminar.alt
+  Ratusan mahasiswa memenuhi aula saat seminar
+potret.photos.sidang.who
+  IPB MUN Club
+potret.photos.sidang.kind
+  Komunitas
+potret.photos.sidang.caption
+  Simulasi sidang diplomasi antar-fakultas
+potret.photos.sidang.alt
+  Peserta simulasi sidang mengangkat papan nama negara
+potret.photos.tanam.who
+  Pramuka IPB
+potret.photos.tanam.kind
+  UKM
+potret.photos.tanam.caption
+  Aksi penanaman pohon oleh warga racana
+potret.photos.tanam.alt
+  Anggota Pramuka berjongkok menanam bibit pohon
+potret.photos.biofarm.who
+  HIMABIO
+potret.photos.biofarm.kind
+  Wilayah
+potret.photos.biofarm.caption
+  Praktik lapangan BIOFARM bersama pembina
+potret.photos.biofarm.alt
+  Peserta bertopi lapangan berkumpul mengelilingi meja kerja di luar ruangan
+potret.photos.simakrama.who
+  KMHD IPB
+potret.photos.simakrama.kind
+  Lintas kampus
+potret.photos.simakrama.caption
+  Simakrama & Tirta Yatra bersama KMH Praja Natha IPDN
+potret.photos.simakrama.alt
+  Foto bersama puluhan peserta di depan gapura pura
+potret.end.over
+  Di balik angka Bab I
+potret.end.title
+  Organisasi Digerakkan oleh Manusia
+closer.title
+  Kinerja dan Kapasitas Berkarya
+closer.text
+  Sebanyak **156 Ormawa pelapor** dengan **10.928 posisi kepengurusan** menjadi basis pembahasan berikutnya. Setelah mengenali variasi ukuran, keragaman, dan cakupan data, Bab II menilai bagaimana kapasitas tersebut tercermin dalam **realisasi program, jangkauan kegiatan, dan pengelolaan sumber daya.**
+closer.stats.0
+  Ormawa pelapor
+closer.stats.1
+  Posisi kepengurusan
+closer.next.value
+  Bab II · Kinerja
+closer.next.note
+  Realisasi · Jangkauan · Sumber daya

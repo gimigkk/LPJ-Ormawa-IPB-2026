@@ -5,7 +5,7 @@ import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { BarTable } from "@/charts/BarTable";
-import { caption, head, legend } from "@/chapters/tools";
+import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { fakultas } from "../data";
 import type { Text } from "../text.id";
@@ -21,7 +21,7 @@ export function Fakultas({ t, f: { num, pct } }: SectionProps<Text["fakultas"]>)
         <Figure bare {...t.figure} legend={legend(t.figure.legend, "main", "accent", "mute")}>
           <BarTable
             label={t.figure.title}
-            data={fakultas.map((d) => ({ ...d, name: t.names[d.id] }))}
+            data={named(fakultas, t.names)}
             dense
             strong={(d) => ["fahutan", "vokasi", "fkg"].includes(d.id)}
             mute={(d) => ["sps", "pku"].includes(d.id)}

@@ -6,13 +6,13 @@ import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Changes } from "@/charts/Units";
-import { caption, head, legend } from "@/chapters/tools";
+import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { perubahan, tahun, TERDAFTAR } from "../data";
 import type { Text } from "../text.id";
 
 /** 1.1 Berapa Ormawa yang tercatat, dan dari mana tambahannya. */
-export function Jumlah({ t, f: { num, share, signed } }: SectionProps<Text["jumlah"]>) {
+export function Jumlah({ t, f: { num, share, signed }, names }: SectionProps<Text["jumlah"]>) {
   return (
     <Section
       {...head(t)}
@@ -46,7 +46,7 @@ export function Jumlah({ t, f: { num, share, signed } }: SectionProps<Text["juml
         <Panel {...caption(t.panel)}>
           <Changes
             label={t.panel.title}
-            data={perubahan}
+            data={named(perubahan, names)}
             total={{ name: t.panel.total, note: t.panel.span(tahun[1].total, tahun[2].total) }}
             signed={signed}
             tip={(d) => t.panel.tip(d.delta, signed(d.delta))}

@@ -1,0 +1,54 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, test, vi } from "vitest";
+import { chapters, published } from "@/chapters";
+import bab1en from "@/chapters/bab1/text.en";
+import bab1id from "@/chapters/bab1/text.id";
+import { ChapterView } from "@/views/ChapterView";
+
+vi.mock("next/image", () => ({ default: ({ alt }: { alt: string }) => <span data-img={alt} /> }));
+
+/** Tambahkan bab lain di sini begitu punya text.en.ts. */
+const pairs = [{ bab: "bab1", id: bab1id, en: bab1en }];
+
+/** Semua kalimat satu naskah: "jumlah.body.0" -> isinya. Teks yang berupa fungsi diambil kodenya. */
+function lines(node: unknown, at = ""): [string, string][] {
+  if (typeof node === "string") return [[at, node]];
+  if (typeof node === "function") return [[at, String(node).replace(/\s+/g, " ")]];
+  return Object.entries(node as object).flatMap(([key, value]) => lines(value, at ? `${at}.${key}` : key));
+}
+
+/** Angka di satu kalimat, tanpa peduli gaya bahasanya: 10.928 = 10,928 dan 78,0% = 78.0%. */
+const numbers = (text: string, lang: "id" | "en") =>
+  [...text.matchAll(/(?<![A-Za-z\d])(?:\d[\d.,]*\d|\d|[IVX]+\b)/g)]
+    .map(([n]) => (lang === "id" ? n.replace(/^(\d{1,3})\.(\d{3})$/, "$1$2").replace(",", ".") : n.replace(/,(?=\d{3})/g, "")))
+    .sort();
+
+describe.each(pairs)("terjemahan $bab", ({ bab, id, en }) => {
+  const [from, to] = [lines(id), new Map(lines(en))];
+
+  /*
+   * Berkas .snap memuat naskah Indonesia yang terakhir diterjemahkan. Kalau tes ini gagal, yang tampil adalah kalimat yang
+   * berubah sejak itu: perbarui text.en.ts, lalu `npm run diterjemahkan` untuk menandainya beres.
+   */
+  test("tidak ketinggalan dari naskah Indonesianya", async () => {
+    await expect(from.map(([at, text]) => `${at}\n  ${text}`).join("\n")).toMatchFileSnapshot(`./terjemahan/${bab}.snap`);
+  });
+
+  test("angka dan tebalnya sama dengan naskah Indonesia", () => {
+    for (const [at, text] of from) {
+      const translated = to.get(at);
+      expect(translated, at).toBeTruthy();
+      expect(numbers(translated!, "en"), at).toEqual(numbers(text, "id"));
+      expect(translated!.split("**").length, at).toBe(text.split("**").length);
+    }
+  });
+});
+
+test("tidak ada sisa bahasa Indonesia di halaman Inggris", () => {
+  for (const chapter of chapters.filter((c) => published(c, "en"))) {
+    const html = renderToStaticMarkup(<ChapterView lang="en" chapter={chapter} />);
+    const text = html.replace(/\(Ormawa Wilayah\)/g, "").replace(/ (?:id|class|href|popoverTarget|aria-labelledby|data-[a-z]+(?<!data-tip|data-mark))="[^"]*"/gi, "");
+    const left = text.match(/\b(?:yang|dan|dari|pada|dengan|untuk|belum|tidak|atau|klaster|gambar|bab|subbab|sumber|jumlah|rata-rata|posisi|fakultas|sekolah|melapor|wilayah|komunitas|pusat|tahun)\b/gi);
+    expect(left).toBeNull();
+  }
+});

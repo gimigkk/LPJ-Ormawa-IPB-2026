@@ -54,7 +54,7 @@
 .bars[data-dir="h"] .axisLabel { top: calc(100% + 26px); left: 50%; translate: -50% 0; }
 .bars[data-dir="h"][data-axis] { padding-bottom: 28px; }
 .bars[data-dir="h"][data-axis][data-axis-label] { padding-bottom: 48px; }
-.bars[data-names="left"][data-dir="h"] .name { min-width: var(--names, 0); padding-right: 12px; max-width: 34cqi; text-align: right; }
+.bars[data-names="left"][data-dir="h"] .name { min-width: var(--names, 0); padding-right: 12px; max-width: max(34cqi, min(46cqi, 140px)); text-align: right; }
 .bars[data-names="left"][data-dir="h"] .name small { margin-left: 7px; }
 
 /* nama di atas bar */

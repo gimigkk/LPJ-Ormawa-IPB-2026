@@ -73,7 +73,7 @@ export function Changes({ label, data, total, signed, tip }: ChangesProps) {
   const view = layoutChanges(data);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.changes} style={{ "--across": view.left + view.right, "--zero": view.left }}>
+      <div className={css.changes} style={{ "--across": view.left + view.right, "--zero": view.left, "--longest": Math.max(...data.map((d) => d.name.length)) }}>
         {view.rows.map((d, i) => (
           <div key={d.name} className={css.change} data-down={d.delta < 0 || undefined} style={{ "--wait": `${wait(i, data.length)}ms` }} {...mark(d.name, tip(d), i === 0)}>
             <span className={css.name}>{d.name}</span>

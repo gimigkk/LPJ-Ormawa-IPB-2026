@@ -25,27 +25,28 @@ export const chapters: Chapter[] = [
   {
     number: 2, theme: "green",
     slug: { id: "capaian", en: "achievements" },
-    title: { id: "Aksi, Capaian, dan Jangkauan", en: "Action, Achievement, and Reach" },
+    title: { id: "Aksi, Capaian, dan Jangkauan", en: "Actions, Achievements, and Reach" },
     short: { id: "Capaian", en: "Achievements" },
   },
   {
     number: 3, theme: "purple",
     slug: { id: "kolaborasi", en: "collaboration" },
-    title: { id: "Ruang Kolaborasi", en: "Collaboration" },
+    title: { id: "Ruang Kolaborasi", en: "Spaces for Collaboration" },
     short: { id: "Kolaborasi", en: "Collaboration" },
   },
   {
     number: 4, theme: "gold",
     slug: { id: "refleksi", en: "reflection" },
-    title: { id: "Refleksi Kinerja", en: "Reflection" },
+    title: { id: "Refleksi Kinerja", en: "Reflecting on Performance" },
     short: { id: "Refleksi", en: "Reflection" },
   },
   {
     number: 5, theme: "maroon",
     slug: { id: "prestasi", en: "flagship" },
-    title: { id: "Jejak Prestasi dan Program Unggulan", en: "Flagship Programmes" },
+    title: { id: "Jejak Prestasi dan Program Unggulan", en: "Awards and Flagship Programmes" },
     short: { id: "Prestasi", en: "Flagship" },
   },
 ];
 
-export const bySlug = (lang: Lang, slug: string) => chapters.find((c) => c.module && c.slug[lang] === slug);
+/** Sudah ada isinya dalam bahasa itu? Kalau belum, di navigasi dan footer tampil sebagai "segera hadir". */
+export const published = (c: Chapter, lang: Lang) => !!c.module?.langs.includes(lang);

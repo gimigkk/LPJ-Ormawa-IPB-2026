@@ -22,7 +22,7 @@ export function SiteHeader({ lang, chapter }: { lang: Lang; chapter?: Chapter })
       <ChapterNav lang={lang} current={chapter?.number} />
       <div className={css.corner}>
         {sections && <SectionNav label={t.sections} name={t.section} items={sections} />}
-        <LanguageNav lang={lang} slugs={chapter?.slug} />
+        <LanguageNav lang={lang} chapter={chapter} />
       </div>
     </Glass>
   );

@@ -4,6 +4,7 @@ import type { Lang } from "@/lib/i18n";
 import { motionScript } from "@/lib/motion";
 import { AutoClose } from "@/site/AutoClose";
 import { Landing } from "@/site/Landing";
+import { recallScript } from "@/site/place";
 import { Ready } from "@/site/Ready";
 import { Scrollbar } from "@/site/Scrollbar";
 import { SmoothScroll } from "@/site/SmoothScroll";
@@ -21,6 +22,7 @@ export const Document = ({ lang, children }: { lang: Lang; children: ReactNode }
     </head>
     <body>
       {children}
+      <script dangerouslySetInnerHTML={{ __html: recallScript }} />
       <Tooltip />
       <Landing />
       <AutoClose />

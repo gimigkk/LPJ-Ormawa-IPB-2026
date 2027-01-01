@@ -12,5 +12,5 @@ export const rich = (text: string): ReactNode[] =>
     return <a key={i} className={css.ref} href={`#${anchor(part)}`}>{part}</a>;
   });
 
-/** Rentang angka (2024–2026) jangan terpotong di ujung baris, dan panah menempel ke angkanya. */
-export const glue = (text: string) => text.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2").replaceAll(" → ", "\u00a0→\u00a0");
+/** Rentang angka (2024–2026) jangan terpotong di ujung baris, panah menempel ke angkanya, dan titik pemisah tidak mengawali baris. */
+export const glue = (text: string) => text.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2").replaceAll(" → ", "\u00a0→\u00a0").replaceAll(" · ", "\u00a0· ");

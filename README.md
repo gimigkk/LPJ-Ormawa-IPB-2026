@@ -27,9 +27,9 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 
 ```
 src/
-  app/        rute. (id) = bahasa Indonesia di akar situs
-  chapters/   isi bab. bab1/text.id.ts naskah, data.ts angka, sections/ satu berkas per subbab,
-              index.tsx urutannya. tools.ts dipakai semua bab
+  app/        rute. (id) = bahasa Indonesia di akar situs, (en) = Inggris di /en. Isinya dari views/pages
+  chapters/   isi bab. bab1/text.id.ts naskah dan text.en.ts terjemahannya, data.ts angka,
+              sections/ satu berkas per subbab, index.tsx urutannya. klaster.ts dan tools.ts dipakai semua bab
   blocks/     bagian halaman: Opener, Section, Figure, Panel, Stats, Gallery, Closer, teks
   charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
                 Bars, BarTable   besar kecilnya nilai
@@ -42,7 +42,7 @@ src/
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
   ui/         alat kecil untuk isi: angka bergulir, tooltip, gerak masuk, teks bertanda
   site/       navigasi, footer, dan perilaku halaman (gulir lembut, scrollbar tipis,
-              tempat mendarat tautan, daftar yang menutup sendiri)
+              tempat mendarat tautan, ganti bahasa tanpa kehilangan posisi baca, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh
   assets/     bab (ilustrasi pembuka), foto, karakter, logo, font
   lib/        format angka, skala, teks antarmuka, gerak ikut setelan perangkat, kerja di waktu santai
@@ -68,9 +68,12 @@ Alamat, navigasi, dan footer mengikuti. Warnanya ikut `theme` bab tersebut.
 piksel abu-abu di belakangnya. `from` memilih mulai dari bagian mana (0 = paling atas). Pakai di sebagian subbab saja,
 dan cuma yang punya kartu gambar; tanpa kartu latarnya terlalu pendek untuk terbaca.
 
-**Menambah bahasa Inggris.** Isi `en` di `lib/i18n.ts`, buat `text.en.ts` bertipe `Text` di tiap bab dan daftarkan
-di `texts` pada `index.tsx`-nya, lalu salin `app/(id)` ke `app/(en)/en` dan ganti `"id"` jadi `"en"`.
-Format angka ikut sendiri (10.928 jadi 10,928), dan tombol EN di navigasi menyala begitu `en` terisi.
+**Bahasa Inggris.** Kata di `text.en.ts` tiap bab, teks navigasi dan footer di `lib/i18n.ts`, istilahnya di `docs/istilah-inggris.md`.
+Bab baru: buat `text.en.ts` bertipe `Text`, daftarkan di `texts` pada `index.tsx` dan di `pairs` pada `tests/terjemahan.test.tsx`.
+Selama belum ada, bab itu tampil sebagai "Coming soon" di versi Inggris. Format angka ikut sendiri (10.928 jadi 10,928).
+
+**Setelah mengubah naskah Indonesia.** `npm test` gagal dan menunjukkan kalimat yang berubah sejak terakhir diterjemahkan. Perbarui
+`text.en.ts`, lalu `npm run diterjemahkan` untuk menandainya beres. Angka yang beda antara dua bahasa juga ketahuan di situ.
 
 **Font judul.** Beautique Display 1.2 dari [pembuatnya](https://beautique.vn/showcase/BeautiqueDisplay), lisensinya ikut di
 `src/assets/font/`. Boleh dipakai di situs, tapi berkas yang diubah tidak boleh disebar lagi: pakai aslinya, jangan
@@ -78,7 +81,8 @@ dipangkas atau dikonversi.
 
 ## Sebelum rilis
 
-- [ ] Hapus `robots: { index: false }` di `app/(id)/layout.tsx` supaya bisa ditemukan di Google.
+- [ ] Hapus `robots: { index: false }` di `views/pages.tsx` supaya bisa ditemukan di Google, lalu isi `metadataBase` dan `alternates.languages` di situ dengan domain aslinya.
+- [ ] Terjemahan Inggris dibaca orang, dan istilah "perlu dicek" di `docs/istilah-inggris.md` dikonfirmasi Ditmawa.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Isi `potret.end.text` di naskah Bab 1 (teks kecil di bawah "Organisasi Digerakkan oleh Manusia").
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.

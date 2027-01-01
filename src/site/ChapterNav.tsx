@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { chapters } from "@/chapters";
+import { chapters, published } from "@/chapters";
 import { dict, path, type Lang } from "@/lib/i18n";
 import { Chevron } from "./Chevron";
 import css from "./site.module.css";
@@ -14,7 +14,7 @@ export function ChapterNav({ lang, current }: { lang: Lang; current?: number }) 
       <ol id="daftar-bab" popover="auto" className={`${css.list} ${css.row}`}>
         {chapters.map((c) => (
           <li key={c.number}>
-            {c.module
+            {published(c, lang)
               ? <Link href={path(lang, c.slug[lang])} aria-current={c === now ? "page" : undefined}><b>{c.number}</b> <span>{c.short[lang]}</span></Link>
               : <span className={css.soon} title={t.soon}><b>{c.number}</b> <span>{c.short[lang]}</span> <small>{t.soon}</small></span>}
           </li>

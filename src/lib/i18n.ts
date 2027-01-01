@@ -34,11 +34,40 @@ const id = {
 };
 export type Dict = typeof id;
 
-/** Inggris menyusul: isi `en: Dict` di sini, text.en.ts di tiap bab, lalu app/(en)/en/. Lihat README. */
-const dictionaries: Partial<Record<Lang, Dict>> = { id };
+const en: Dict = {
+  siteName: "IPB Student Organizations Report 2026",
+  siteTitle: "IPB University Student Organizations Accountability Report 2026",
+  owner: ["Directorate of Student Affairs", "IPB University"],
+  skip: "Skip to content",
+  chapters: "Chapters",
+  sections: "In this chapter",
+  section: "Section",
+  language: "Language",
+  read: "Read this chapter",
+  soon: "Coming soon",
+  draft: "Preview from a draft. Figures, text, and images are not final.",
+  footer: {
+    report: "Accountability Report",
+    name: ["Ormawa IPB", "2026"],
+    address: ["Andi Hakim Nasoetion Building, 1st Floor,", "IPB Dramaga Campus,", "Bogor 16680, West Java, Indonesia"],
+    contents: "Contents",
+    related: "Related links",
+    links: [
+      { name: "IPB University", href: "https://www.ipb.ac.id" },
+      { name: "Student Affairs", href: "https://kemahasiswaan.ipb.ac.id" },
+      { name: "2025 Report", href: "https://laporanormawaipb2025.id" },
+    ],
+    with: "In collaboration with",
+    top: "Back to top",
+    rights: "© 2027 Directorate of Student Affairs, IPB University",
+  },
+  notFound: "This page does not exist",
+  goHome: "Go to the home page",
+  notFoundHint: "The link may be wrong, or the chapter has not been published yet.",
+};
 
-export const dict = (lang: Lang): Dict => dictionaries[lang] ?? id;
-/** Pilihan di navigasi. Yang belum ada isinya tampil redup, dan jadi tautan sendiri begitu kamusnya diisi. */
-export const languages = ([["id", "Indonesia"], ["en", "English"]] as const).map(([code, name]) => ({ code, name, ready: code in dictionaries }));
+const dictionaries: Record<Lang, Dict> = { id, en };
+export const dict = (lang: Lang) => dictionaries[lang];
+export const languages: { code: Lang; name: string }[] = [{ code: "id", name: "Indonesia" }, { code: "en", name: "English" }];
 /** Alamat dalam bahasa itu: Indonesia di akar, bahasa lain berawalan. */
 export const path = (lang: Lang, slug = "") => `${lang === "id" ? "" : `/${lang}`}/${slug}`;

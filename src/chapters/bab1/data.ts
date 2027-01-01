@@ -1,3 +1,5 @@
+import type { Klaster } from "../klaster";
+
 /** Angka Bab 1, dipakai semua bahasa. Sumber: draft Bab 1 (1 Januari 2027), dicocokkan dengan tabel agregat repo riset. */
 
 export const TERDAFTAR = 200;
@@ -12,37 +14,37 @@ export const tahun = [
 ];
 
 /** Gambar 2 dan 5: klaster di daftar Ditmawa. prev = SK Rektor 2025, kalau ada pembandingnya. */
-export const klaster = [
-  { name: "Wilayah", total: 76, prev: 74, lapor: 75 },
-  { name: "Komunitas", total: 46, prev: 37, lapor: 23 },
-  { name: "UKM", total: 35, lapor: 33 },
-  { name: "OMDA", total: 34, prev: 27, lapor: 16 },
-  { name: "Pusat", total: 6, lapor: 6 },
-  { name: "IOMS", total: 3, lapor: 3 },
+export const klaster: { id: Klaster; total: number; prev?: number; lapor: number }[] = [
+  { id: "Wilayah", total: 76, prev: 74, lapor: 75 },
+  { id: "Komunitas", total: 46, prev: 37, lapor: 23 },
+  { id: "UKM", total: 35, lapor: 33 },
+  { id: "OMDA", total: 34, prev: 27, lapor: 16 },
+  { id: "Pusat", total: 6, lapor: 6 },
+  { id: "IOMS", total: 3, lapor: 3 },
 ];
 
-const satu = (name: string) => klaster.find((k) => k.name === name)!;
+const satu = (id: Klaster) => klaster.find((k) => k.id === id)!;
 export const wilayah = satu("Wilayah");
 export const komunitas = satu("Komunitas");
 export const omda = satu("OMDA");
 
 /** Panel 1: asal selisih 184 ke 200. Tiga yang pertama = total - prev di atas; UKM dan Pusat dari naskah Subbab 1.1. */
-export const perubahan = [
-  { name: "Komunitas", delta: 9 },
-  { name: "OMDA", delta: 7 },
-  { name: "Wilayah", delta: 2 },
-  { name: "UKM", delta: -1 },
-  { name: "Pusat", delta: -1 },
+export const perubahan: { id: Klaster; delta: number }[] = [
+  { id: "Komunitas", delta: 9 },
+  { id: "OMDA", delta: 7 },
+  { id: "Wilayah", delta: 2 },
+  { id: "UKM", delta: -1 },
+  { id: "Pusat", delta: -1 },
 ];
 
 /** Gambar 3. Klasifikasinya dari formulir LPJ, jadi n per klaster sedikit beda dari daftar Ditmawa (Panel 12). */
-export const kepengurusan = [
-  { name: "Pusat", n: 6, posisi: 586, rata: 97.7, median: 52.5, maks: 312 },
-  { name: "Wilayah", n: 76, posisi: 6478, rata: 85.2, median: 86.5, maks: 260 },
-  { name: "IOMS", n: 3, posisi: 195, rata: 65, median: 60, maks: 90 },
-  { name: "UKM", n: 36, posisi: 1989, rata: 55.2, median: 39, maks: 260 },
-  { name: "Komunitas", n: 19, posisi: 1045, rata: 55, median: 46, maks: 108 },
-  { name: "OMDA", n: 16, posisi: 635, rata: 39.7, median: 34, maks: 80 },
+export const kepengurusan: { id: Klaster; n: number; posisi: number; rata: number; median: number; maks: number }[] = [
+  { id: "Pusat", n: 6, posisi: 586, rata: 97.7, median: 52.5, maks: 312 },
+  { id: "Wilayah", n: 76, posisi: 6478, rata: 85.2, median: 86.5, maks: 260 },
+  { id: "IOMS", n: 3, posisi: 195, rata: 65, median: 60, maks: 90 },
+  { id: "UKM", n: 36, posisi: 1989, rata: 55.2, median: 39, maks: 260 },
+  { id: "Komunitas", n: 19, posisi: 1045, rata: 55, median: 46, maks: 108 },
+  { id: "OMDA", n: 16, posisi: 635, rata: 39.7, median: 34, maks: 80 },
 ];
 
 /** Panel 3: seluruh 156 pelapor. */
@@ -68,13 +70,13 @@ export const fakultas = [
 ] as const;
 
 /** Panel 6: Ormawa pelapor yang anggotanya lintas fakultas. */
-export const lintas = [
-  { name: "Pusat", n: 6, of: 6 },
-  { name: "UKM", n: 34, of: 36 },
-  { name: "OMDA", n: 15, of: 16 },
-  { name: "Komunitas", n: 12, of: 19 },
-  { name: "IOMS", n: 1, of: 3 },
-  { name: "Wilayah", n: 1, of: 76 },
+export const lintas: { id: Klaster; n: number; of: number }[] = [
+  { id: "Pusat", n: 6, of: 6 },
+  { id: "UKM", n: 34, of: 36 },
+  { id: "OMDA", n: 15, of: 16 },
+  { id: "Komunitas", n: 12, of: 19 },
+  { id: "IOMS", n: 1, of: 3 },
+  { id: "Wilayah", n: 1, of: 76 },
 ];
 
 /** Panel 8. */

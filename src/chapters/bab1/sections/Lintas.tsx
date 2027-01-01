@@ -5,18 +5,19 @@ import { Flow, Pair, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Donut } from "@/charts/Donut";
 import { sum } from "@/lib/scale";
-import { caption, head } from "@/chapters/tools";
+import { caption, head, named } from "@/chapters/tools";
+import type { Klaster } from "@/chapters/klaster";
 import type { SectionProps } from "@/chapters/types";
 import { bidang, kepengurusan, lintas, PELAPOR } from "../data";
 import type { Text } from "../text.id";
 
 /** 1.5 Ormawa yang anggotanya lintas fakultas, dan bidang minatnya. */
-export function Lintas({ t, f: { num, pct, share } }: SectionProps<Text["lintas"]>) {
+export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["lintas"]>) {
   const total = sum(lintas.map((d) => d.n));
-  const anggota = (name: string) => lintas.find((d) => d.name === name)!.n;
+  const anggota = (id: Klaster) => lintas.find((d) => d.id === id)!.n;
   /** Panel 7: dari tiap klaster, berapa yang bergerak di tiga bidang teratas. */
-  const minat = [{ name: "UKM", n: sum(bidang.map((b) => b.ukm)) }, { name: "Komunitas", n: sum(bidang.map((b) => b.komunitas)) }]
-    .map((d) => ({ ...d, of: kepengurusan.find((k) => k.name === d.name)!.n }));
+  const minat = named([{ id: "UKM", n: sum(bidang.map((b) => b.ukm)) }, { id: "Komunitas", n: sum(bidang.map((b) => b.komunitas)) }], names)
+    .map((d) => ({ ...d, of: kepengurusan.find((k) => k.id === d.id)!.n }));
 
   return (
     <Section {...head(t)} art={karakter.kelautan} seed={0.9}>
@@ -27,8 +28,8 @@ export function Lintas({ t, f: { num, pct, share } }: SectionProps<Text["lintas"
             label={t.panel5.title}
             center={{ value: share(total, PELAPOR), label: t.panel5.center }}
             data={[
-              { name: "UKM", value: anggota("UKM"), tone: "step4" },
-              { name: "OMDA", value: anggota("OMDA"), tone: "step2" },
+              { name: names.UKM, value: anggota("UKM"), tone: "step4" },
+              { name: names.OMDA, value: anggota("OMDA"), tone: "step2" },
               { name: t.panel5.other, value: total - anggota("UKM") - anggota("OMDA"), tone: "step1" },
               { name: t.panel5.none, value: PELAPOR - total, tone: "mute" },
             ]}
@@ -39,7 +40,7 @@ export function Lintas({ t, f: { num, pct, share } }: SectionProps<Text["lintas"
         <Panel {...caption(t.panel6)} seed={0.9}>
           <Bars
             label={t.panel6.title}
-            data={lintas.map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
+            data={named(lintas, names).map((d) => ({ ...d, value: (d.n / d.of) * 100 }))}
             thickness={18}
             gap={12}
             track="flat"
@@ -57,7 +58,7 @@ export function Lintas({ t, f: { num, pct, share } }: SectionProps<Text["lintas"
         <Panel {...caption(t.panel8)} seed={0.15}>
           <Bars
             label={t.panel8.title}
-            data={bidang.map((b, i) => ({ ...b, name: `${i + 1}. ${t.panel8.names[b.id]}`, value: b.ukm + b.komunitas }))}
+            data={named(bidang, t.panel8.names).map((b, i) => ({ ...b, name: `${i + 1}. ${b.name}`, value: b.ukm + b.komunitas }))}
             names="top"
             track="flat"
             thickness={18}

@@ -8,6 +8,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "diterjemahkan": "vitest run tests/terjemahan.test.tsx --update",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
