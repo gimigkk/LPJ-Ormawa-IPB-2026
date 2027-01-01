@@ -8,6 +8,10 @@ export type UnitItem = {
   /** Angka yang ditonjolkan, dan catatan kecilnya. */
   value: string;
   note?: string;
+  /** Sebelum dan sesudahnya, di bawah nama; `label` untuk pembaca layar. */
+  change?: { from: string; to: string; label: string };
+  /** Pengganti `value` di layar: beberapa angka setara, masing-masing satu kolom. `tag` = kenapa angkanya disorot. */
+  figures?: { value: string; tag?: string }[];
   /** Bagian-bagiannya, berurutan dari kiri. */
   parts: UnitPart[];
   tip?: string[];

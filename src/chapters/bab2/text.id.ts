@@ -59,9 +59,10 @@ const text = {
     panel15: {
       number: "Panel 15",
       title: "Selisih Realisasi UKM dan Ormawa Pusat",
-      note: "Sama-sama kurang 30 program, tetapi rencana UKM jauh lebih banyak",
+      note: "Porsi rencana program yang terealisasi",
       sub: (n: string, of: string) => `${n} dari ${of} program`,
-      gap: (v: string) => `Tingkat realisasinya berselisih **${v} poin persentase**`,
+      foot: { title: "Pusat tertinggal", note: "Padahal keduanya sama-sama kurang 30 program" },
+      unit: "poin persentase",
     },
     heading3: "Ukuran Kepengurusan Bukan Jaminan Ketercapaian",
     body3: "Ormawa Pusat memiliki rata-rata kepengurusan tertinggi, yaitu 97,7 posisi per organisasi ([Gambar 3](/lanskap#gambar-3) pada Subbab 1.3), tetapi mencatat tingkat realisasi terendah sebesar 79,2%. Sebaliknya, OMDA dengan rata-rata 39,7 posisi kepengurusan mencapai realisasi 88,8% (Panel 16). Perbedaan ini menunjukkan bahwa **besarnya skala kepengurusan tidak selalu diikuti oleh tingginya tingkat realisasi program kerja**, meskipun belum menjelaskan hubungan langsung antara kedua indikator tersebut.",
@@ -178,8 +179,7 @@ const text = {
     panel19: {
       number: "Panel 19",
       title: "Dua Ormawa yang Masuk Tiga Besar di Empat Kategori",
-      note: "Tiap kotak mewakili satu dari tujuh kategori orientasi",
-      tip: (group: string, n: string, rank: number) => `Peringkat ${rank} di ${group} (${n} kegiatan)`,
+      note: "Jumlah kegiatan di tiap kategori itu",
     },
     heading2: "Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama",
     body2: "Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).",

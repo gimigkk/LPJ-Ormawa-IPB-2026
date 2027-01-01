@@ -29,6 +29,13 @@
 .lead b { font-size: 0.875rem; font-weight: 600; }
 .ruler { --ruler: var(--c); grid-column: 1 / -1; margin-top: 9px; }
 
+/* empat angka: dua-dua kalau sempit */
+@container (max-width: 440px) {
+  .stats[data-four] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats[data-four][data-size] .cell:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .stats[data-four] .cell:nth-child(n + 3) { margin-top: 12px; }
+}
+
 /* di panel sempit */
 @container (max-width: 340px) {
   .stats[data-size="s"]:not([data-deep]) .big { font-size: 1.625rem; }

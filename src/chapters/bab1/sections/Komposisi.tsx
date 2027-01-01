@@ -49,9 +49,9 @@ export function Komposisi({ t, f: { num, share, signed }, names }: SectionProps<
             down={3}
             data={named([komunitas, omda, wilayah], names).map((k) => ({
               name: k.name,
-              sub: t.panel.sub(k.prev!, k.total),
+              change: { from: num(k.prev!), to: num(k.total), label: t.panel.change(k.prev!, k.total) },
               value: growth(k),
-              note: t.panel.gain(k.id, growthPct(k)),
+              figures: [{ value: growth(k), tag: k.id === "Komunitas" ? t.panel.most : undefined }, { value: growthPct(k), tag: k.id === "OMDA" ? t.panel.highest : undefined }],
               parts: [{ n: k.prev!, tone: "main" }, { n: k.total - k.prev!, tone: "accent" }],
               tip: t.figure.tip(k.total, k.prev, growth(k)),
             }))}

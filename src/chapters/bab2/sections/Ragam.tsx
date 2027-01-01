@@ -2,14 +2,14 @@ import { karakter } from "@/assets/karakter";
 import { logo } from "@/assets/ormawa";
 import pesawat from "@/assets/perangko/pesawat.svg";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelHalves, PanelNote } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelHalves, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
+import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Leaders } from "@/charts/Leaders";
 import { Legend } from "@/charts/Legend";
-import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
@@ -29,7 +29,7 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
     ...named(orientasiKlaster, names),
   ].map((d) => ({ ...d, kedua: d.kompetensi + d.kepemimpinan, lain: d.total - d.kompetensi - d.kepemimpinan }));
   /** Panel 19: kategori tempat Ormawa itu masuk tiga besar. */
-  const masuk = (id: string) => kategori.flatMap((k) => k.top.map(([org, value], i) => ({ name: k.name, org, value, rank: i + 1 }))).filter((d) => d.org === id).sort((a, b) => b.value - a.value);
+  const masuk = (id: string) => kategori.flatMap((k) => k.top.map(([org, value]) => ({ name: k.name, org, value }))).filter((d) => d.org === id).sort((a, b) => b.value - a.value);
 
   return (
     <Section
@@ -89,17 +89,11 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
       <Flow>
         <Prose>{t.body1}</Prose>
         <Panel {...caption(t.panel19)}>
-          <Units
-            label={t.panel19.title}
-            down={1}
-            data={(["fisema", "fapet"] as const).map((id) => ({
-              name: ormawa[id],
-              sub: masuk(id).map((d) => d.name).join(", "),
-              value: `${masuk(id).length}/${orientasi.length}`,
-              parts: [{ n: masuk(id).length, tone: "main" }, { n: orientasi.length - masuk(id).length, tone: "mute" }],
-              tip: masuk(id).map((d) => t.panel19.tip(d.name, num(d.value), d.rank)),
-            }))}
-          />
+          {(["fisema", "fapet"] as const).map((id) => (
+            <PanelGroup key={id} title={ormawa[id]}>
+              <Stats size="s" items={masuk(id).map((d) => ({ value: num(d.value), note: d.name }))} />
+            </PanelGroup>
+          ))}
         </Panel>
       </Flow>
       <Flow>

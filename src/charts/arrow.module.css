@@ -25,6 +25,10 @@
 
 .key { --step: 3px; flex: none; width: 40px; height: 21px; scale: -1 1; }
 
+.pair { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--muted); }
+.pair i { --step: 2px; width: 18px; height: 14px; background: var(--mute-solid); }
+.pair b { font-weight: 700; color: var(--ink); }
+
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) .shift { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .from { animation: show 0.3s var(--wait, 0ms) backwards; }

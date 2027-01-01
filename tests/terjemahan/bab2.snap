@@ -91,11 +91,15 @@ realisasi.panel15.number
 realisasi.panel15.title
   Selisih Realisasi UKM dan Ormawa Pusat
 realisasi.panel15.note
-  Sama-sama kurang 30 program, tetapi rencana UKM jauh lebih banyak
+  Porsi rencana program yang terealisasi
 realisasi.panel15.sub
   (n, of) => `${n} dari ${of} program`
-realisasi.panel15.gap
-  (v) => `Tingkat realisasinya berselisih **${v} poin persentase**`
+realisasi.panel15.foot.title
+  Pusat tertinggal
+realisasi.panel15.foot.note
+  Padahal keduanya sama-sama kurang 30 program
+realisasi.panel15.unit
+  poin persentase
 realisasi.heading3
   Ukuran Kepengurusan Bukan Jaminan Ketercapaian
 realisasi.body3
@@ -281,9 +285,7 @@ ragam.panel19.number
 ragam.panel19.title
   Dua Ormawa yang Masuk Tiga Besar di Empat Kategori
 ragam.panel19.note
-  Tiap kotak mewakili satu dari tujuh kategori orientasi
-ragam.panel19.tip
-  (group, n, rank) => `Peringkat ${rank} di ${group} (${n} kegiatan)`
+  Jumlah kegiatan di tiap kategori itu
 ragam.heading2
   Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama
 ragam.body2

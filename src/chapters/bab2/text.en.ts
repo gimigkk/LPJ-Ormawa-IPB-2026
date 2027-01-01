@@ -59,9 +59,10 @@ const text: Text = {
     panel15: {
       number: "Panel 15",
       title: "Delivery Gap Between UKM and Central",
-      note: "Both fell 30 programmes short, but UKM had planned far more",
+      note: "Share of planned programmes delivered",
       sub: (n, of) => `${n} of ${of} programmes`,
-      gap: (v) => `Their delivery rates are **${v} percentage points** apart`,
+      foot: { title: "Central is behind", note: "Yet both fell 30 programmes short" },
+      unit: "percentage points",
     },
     heading3: "A Large Leadership Team Does Not Guarantee Delivery",
     body3: "Central organizations have the largest leadership teams, averaging 97.7 positions per organization ([Figure 3](/en/landscape#figure-3) in Section 1.3), yet the lowest delivery rate at 79.2%. OMDA, with an average of 39.7 officer positions, reached 88.8% (Panel 16). The contrast shows that **a larger leadership team is not always matched by a higher delivery rate**, although it does not explain how the two indicators are directly related.",
@@ -178,8 +179,7 @@ const text: Text = {
     panel19: {
       number: "Panel 19",
       title: "Two Organizations in the Top Three of Four Categories",
-      note: "Each square is one of the seven focus categories",
-      tip: (group, n, rank) => `Rank ${rank} in ${group} (${n} activities)`,
+      note: "Number of activities in each of those categories",
     },
     heading2: "Publicity, Capacity Building, and Seminars Are the Main Formats",
     body2: "Publicity and Public Relations has 564 activities, followed by Capacity Building (413) and Seminars and Workshops (322). Together, these three formats make up **33.8% of all activity records**, while Expeditions are the least common (41) (Panel 20). Faculty-based organizations account for 68.9% of the records, in line with their large share of participation (Figure 8).",

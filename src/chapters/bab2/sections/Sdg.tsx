@@ -68,7 +68,7 @@ export function Sdg({ t, f: { num, pct, share } }: SectionProps<Text["sdg"]>) {
             value="n"
             thickness={20}
             gap={10}
-            tone="accent"
+            hot={(d) => d.id === "s6" || d.id === "s7"}
             format={num}
             note={note}
             tip={tip}

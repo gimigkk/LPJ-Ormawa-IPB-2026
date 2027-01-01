@@ -2,6 +2,7 @@ import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
 import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
+import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Shift } from "@/charts/Shift";
@@ -73,21 +74,8 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
         <Prose>{t.body2}</Prose>
         <Subheading>{t.heading3}</Subheading>
         <Prose>{t.body3}</Prose>
-        <Panel {...caption(t.panel15)}>
-          <Bars
-            label={t.panel15.title}
-            data={[ukm, pusat]}
-            names="top"
-            track="dither"
-            trackTo={100}
-            thickness={20}
-            gap={16}
-            hot={isPusat}
-            format={(v) => pct(v)}
-            sub={(d) => t.panel15.sub(num(d.realisasi), num(d.rencana))}
-            tip={(d) => t.figure.tip(num(d.realisasi), num(d.rencana), num(d.rencana - d.realisasi))}
-          />
-          <PanelNote>{t.panel15.gap(num(14.8, 1))}</PanelNote>
+        <Panel {...caption(t.panel15)} seed={0.5} foot={{ lead: t.panel15.foot, items: [{ value: num(14.8, 1), note: t.panel15.unit }] }}>
+          <Stats size="s" items={[ukm, pusat].map((d) => ({ label: d.name, value: pct(d.value), note: t.panel15.sub(num(d.realisasi), num(d.rencana)), tone: isPusat(d) ? "accent" : undefined }))} />
         </Panel>
         <Panel {...caption(t.panel16)}>
           {(["pengurus", "realisasi"] as const).map((key) => (

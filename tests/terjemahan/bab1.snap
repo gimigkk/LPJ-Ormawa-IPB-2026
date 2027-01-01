@@ -100,10 +100,12 @@ komposisi.panel.title
   Kenaikan Jumlah Ormawa Berdasarkan Klaster
 komposisi.panel.note
   SK 2025 ke Roster 2026. Tiap kotak mewakili satu Ormawa
-komposisi.panel.sub
+komposisi.panel.change
   (from, to) => `${from} jadi ${to}`
-komposisi.panel.gain
-  (id, pct) => id === "Komunitas" ? `terbanyak (${pct})` : id === "OMDA" ? `(${pct}, tertinggi)` : `(${pct})`
+komposisi.panel.most
+  terbanyak
+komposisi.panel.highest
+  tertinggi
 komposisi.panel.legend.0
   Jumlah 2025
 komposisi.panel.legend.1

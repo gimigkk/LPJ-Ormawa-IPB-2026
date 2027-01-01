@@ -80,7 +80,7 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
               thickness={18}
               gap={14}
               data={named([omda, komunitas], names).map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
-              hot={priority}
+              hot={(d) => d.id === "OMDA"}
               format={(v) => pct(v)}
               sub={(d) => t.panel11.sub(d.total - d.prev!, pct((d.total / d.prev! - 1) * 100))}
               tip={(d) => t.figure.tip(d.lapor, d.total)}

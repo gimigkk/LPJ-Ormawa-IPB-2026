@@ -32,5 +32,10 @@ export const Arrow = ({ from, to, back, speed, still, tone, start, end }: ArrowP
   </div>
 );
 
+/** Sebelum dan sesudah sebaris, dengan panah kecil di tengahnya. */
+export const BeforeAfter = ({ from, to, label }: { from: string; to: string; label: string }) => (
+  <span className={css.pair} role="img" aria-label={label}>{from}<i className={css.shape} /><b>{to}</b></span>
+);
+
 /** Panah kecil untuk legenda. */
 export const ArrowKey = ({ tone }: { tone: string }) => <i className={`${css.key} ${css.shape}`} style={{ background: `var(--${tone}-solid)` }} aria-hidden />;

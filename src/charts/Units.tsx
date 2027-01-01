@@ -3,6 +3,7 @@ import { wait } from "@/lib/scale";
 import { mark } from "@/ui/mark";
 import { Num } from "@/ui/Num";
 import { Reveal } from "@/ui/Reveal";
+import { BeforeAfter } from "./Arrow";
 import { layoutChanges, layoutUnits, type Change, type UnitItem } from "./units.layout";
 import css from "./units.module.css";
 
@@ -49,8 +50,10 @@ export function Units({ label, data, down, narrow = down, side, rows, end }: Uni
         {items.map((d, i) => (
           <div key={d.name} className={css.item} style={{ "--wait": `${wait(i, items.length)}ms` }} {...mark(d.name, d.tip ?? [d.value], i === 0)}>
             <p className={css.head}>
-              <span className={css.name}>{d.name}{d.sub && <small>{d.sub}</small>}</span>
-              <span className={css.value}><b><Num>{d.value}</Num></b>{d.note && <small>{d.note}</small>}</span>
+              <span className={css.name}>{d.name}{d.sub && <small>{d.sub}</small>}{d.change && <BeforeAfter {...d.change} />}</span>
+              {d.figures
+                ? <span className={css.figures}>{d.figures.map((f) => <span key={f.value} data-hi={!!f.tag || undefined}><b><Num>{f.value}</Num></b>{f.tag && <small>{f.tag}</small>}</span>)}</span>
+                : <span className={css.value}><b><Num>{d.value}</Num></b>{d.note && <small>{d.note}</small>}</span>}
             </p>
             <Squares parts={d.parts} down={down} cols={d.cols} at={narrow === down ? undefined : "wide"} />
             {narrow !== down && <Squares parts={d.parts} down={narrow} cols={slim[i].cols} at="narrow" />}

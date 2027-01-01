@@ -17,7 +17,14 @@
 
 .name { font-weight: 500; }
 .name small, .value small { font-size: 0.8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-.value b { font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
+.name > :last-child:not(small) { display: flex; margin-top: 6px; }
+/* beberapa angka setara: kolomnya sama lebar di tiap kelompok, jadi bisa dibaca ke bawah */
+.figures { display: grid; grid-auto-flow: column; grid-auto-columns: 98px; align-self: start; text-align: right; }
+.head:has(.figures) { gap: 0; white-space: nowrap; }
+.figures > span { display: grid; gap: 5px; align-content: start; justify-items: end; }
+.figures small { font-size: 0.8125rem; line-height: 1; font-weight: 600; color: var(--accent); }
+.figures [data-hi] b { color: var(--accent); }
+:is(.value, .figures) b { font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
 
 /* ---------- kelompok ke bawah: nama di kiri, angka di kanan ---------- */
 .units { display: grid; gap: 18px; }
