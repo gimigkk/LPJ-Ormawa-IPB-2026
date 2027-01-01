@@ -21,7 +21,7 @@ import id, { type Text } from "./text.id";
 const texts: Partial<Record<Lang, Text>> = { id, en };
 
 /** Urutan isi Bab 1, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
-function Bab1({ lang }: { lang: Lang }) {
+const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
   const t = texts[lang]!;
   const shared = { f: formatter(lang), names: klasterNames[lang] };
   const { f } = shared;
@@ -49,10 +49,10 @@ function Bab1({ lang }: { lang: Lang }) {
         {...potret}
         photos={(["seminar", "sidang", "tanam", "biofarm", "simakrama"] as const).map((k) => ({ ...potret.photos[k], ...foto[k] }))}
       />
-      <Closer {...closer} backdrop={{ src: art.src }} />
+      <Closer {...closer} lang={lang} href={next} backdrop={{ src: art.src }} />
     </>
   );
-}
+};
 
 const bab1: ChapterModule = {
   langs: Object.keys(texts) as Lang[],

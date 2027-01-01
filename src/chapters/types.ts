@@ -7,7 +7,8 @@ import type { Klaster } from "./klaster";
 export type ChapterModule = {
   /** Bahasa yang naskahnya sudah ada. Di bahasa lain babnya tampil sebagai "segera hadir". */
   langs: Lang[];
-  Page: ComponentType<{ lang: Lang }>;
+  /** `next` = alamat bab berikutnya, kalau sudah terbit dalam bahasa itu. */
+  Page: ComponentType<{ lang: Lang; next?: string }>;
   /** Ringkasan satu kalimat untuk mesin pencari. */
   description: (lang: Lang) => string;
   /** Daftar subbab untuk navigasi. */

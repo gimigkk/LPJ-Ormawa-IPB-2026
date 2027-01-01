@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test, vi } from "vitest";
+import { Closer } from "@/blocks/Closer";
 import { chapters, published, type Chapter } from "@/chapters";
 import { languages, path } from "@/lib/i18n";
 import { SiteFooter } from "@/site/SiteFooter";
@@ -33,4 +34,11 @@ test("tombol bahasa menuju bab yang sama, dan redup kalau babnya belum diterjema
   const [bab1] = chapters;
   expect(html(bab1)).toContain('href="/en/landscape"');
   expect(html({ ...bab1, module: { ...bab1.module!, langs: ["id"] } })).not.toContain('href="/en');
+});
+
+test("kartu penutup: tombolnya baru ada kalau bab berikutnya sudah terbit", () => {
+  const html = (href?: string) => renderToStaticMarkup(<Closer lang="id" title="" text="" next="Bab II" href={href} />);
+  expect(html("/capaian")).toMatch(/<a [^>]*href="\/capaian"[^>]*>Lanjut ke Bab II<\/a>/);
+  expect(html()).toContain("Bab II segera hadir");
+  expect(html()).not.toContain("<a ");
 });

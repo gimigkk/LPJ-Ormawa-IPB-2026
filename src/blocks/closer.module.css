@@ -2,7 +2,12 @@
 .closer { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 18px clamp(32px, 5vw, 64px); padding: clamp(36px, 5.5vw, 68px) clamp(20px, 4vw, 52px); border-radius: 18px; color: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); }
 .closer > :not(i) { position: relative; }
 .closer h2 { font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
-.closer p { font-size: 1.0625rem; line-height: 1.6; }
+.closer p { font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.closer .soon { margin-top: 20px; font-size: 0.9375rem; color: rgb(255 255 255 / 0.8); }
+.button { display: inline-grid; place-items: center; height: 46px; margin-top: 24px; padding: 0 22px; border-radius: 10px; background: #fff; font-weight: 600; color: var(--ink); text-decoration: none; transition: background-color 0.15s ease; }
+.button:hover { background: color-mix(in srgb, #fff 84%, var(--ink)); }
+.button:focus-visible { outline-color: #fff; }
+@media (max-width: 520px) { .button { display: grid; } }
 
 /* celahnya sama dengan dua kolom teks halaman, jadi kolom kanannya lurus dengan naskah di atasnya */
 @media (min-width: 1080px) { .closer { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; } }

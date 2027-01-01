@@ -10,7 +10,7 @@ const id = {
   sections: "Isi bab ini",
   section: "Subbab",
   language: "Bahasa",
-  read: "Baca bab ini",
+  next: "Lanjut ke",
   soon: "Segera hadir",
   draft: "Pratinjau dari draft. Angka, teks, dan gambar belum final.",
   footer: {
@@ -43,7 +43,7 @@ const en: Dict = {
   sections: "In this chapter",
   section: "Section",
   language: "Language",
-  read: "Read this chapter",
+  next: "Continue to",
   soon: "Coming soon",
   draft: "Preview from a draft. Figures, text, and images are not final.",
   footer: {
