@@ -22,6 +22,7 @@
 .side { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .side > * { grid-column: 1 / -1; }
 .side .caption { font-size: 0.9375rem; }
+.side .caption b:only-child { font-weight: 600; }
 .fact { display: grid; grid-template-columns: subgrid; align-items: center; row-gap: 14px; }
 .fact + .fact { padding-top: 18px; border-top: 1px solid var(--line); }
 .fact > b { font: 700 1.75rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; white-space: nowrap; color: var(--main); }
@@ -32,6 +33,9 @@
 @container figure (min-width: 900px) {
   .chart[data-side] { display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 30px; }
   .side { grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; padding: 0 0 0 30px; border: 0; border-left: 1px solid var(--line); }
+  .chart[data-side]:has(> [data-wide]) { grid-template-columns: minmax(0, 1fr) 400px; }
+  .chart:has(> [data-wide]) > div { --names-max: 228px; }
+  .side[data-wide] { --names-max: 178px; grid-template-columns: auto minmax(0, 1fr); font-size: 0.8125rem; }
   .fact { row-gap: 6px; }
   .fact > b { font-size: 2rem; }
   .side > .caption + .fact > b { font-size: 3.25rem; }
@@ -49,13 +53,14 @@
 }
 .main > :not(.caption) + .group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .group { --names: 112px; } /* kolom nama sama lebar, jadi garis nolnya lurus antar-chart */
-.group > p { margin-bottom: 10px; font-size: 0.9375rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.group > p:first-child { margin-bottom: 10px; font-size: 0.9375rem; line-height: 1.3; font-weight: 600; color: var(--ink); }
 .halves { --names: 156px; display: grid; gap: 6px; }
 .halves > .group { display: flex; flex-direction: column; }
 .halves > .group + .group { margin-top: 18px; }
 @container (min-width: 520px) { .halves { --names: 190px; } }
 @container (min-width: 800px) { .halves > .group + .group { margin-top: 0; } .halves { --names: 0px; --names-max: 200px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
 .note { font-size: 0.875rem; line-height: 1.45; }
+.group > .note { margin-top: 16px; color: var(--muted); text-wrap: pretty; }
 /* tepi atas berlubang seperti perangko (lihat stamp.module.css): pojoknya utuh, garis tepinya ikut melengkung */
 .stub {
   --hole: 6px; --step: 21px; border-radius: 0 0 var(--radius) var(--radius); background: color-mix(in srgb, var(--ink) 24%, #fff); box-shadow: none;

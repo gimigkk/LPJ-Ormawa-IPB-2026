@@ -4,6 +4,7 @@ import bab1 from "./bab1";
 import bab2 from "./bab2";
 import bab3 from "./bab3";
 import bab4 from "./bab4";
+import bab5 from "./bab5";
 import type { ChapterModule } from "./types";
 
 export type Chapter = {
@@ -17,7 +18,7 @@ export type Chapter = {
   module?: ChapterModule;
 };
 
-/** Kelima bab. Judul Bab 5 masih dari repo riset. */
+/** Kelima bab. */
 export const chapters: Chapter[] = [
   {
     number: 1, theme: "blue", module: bab1,
@@ -44,9 +45,9 @@ export const chapters: Chapter[] = [
     short: { id: "Refleksi", en: "Reflection" },
   },
   {
-    number: 5, theme: "maroon",
+    number: 5, theme: "maroon", module: bab5,
     slug: { id: "prestasi", en: "flagship" },
-    title: { id: "Jejak Prestasi dan Program Unggulan", en: "Awards and Flagship Programmes" },
+    title: { id: "Prestasi dan Program Unggulan", en: "Awards and Flagship Programmes" },
     short: { id: "Prestasi", en: "Flagship" },
   },
 ];

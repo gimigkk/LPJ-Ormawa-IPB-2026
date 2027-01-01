@@ -150,7 +150,18 @@
 .table .ghost { padding-right: 22px; }
 .table .ghost .value { height: 0; }
 .table[data-axis] { padding-bottom: 26px; }
+/* dua titik bergaris di dalam kolom: yang awal kosong, yang akhir berisi */
+.seg.link { --corner: 0px; top: calc(50% - 2px); height: 4px; }
+.table .dot { --t: 16px; }
+.dot[data-open] { border: 3px solid var(--tone); background: var(--paper); }
+.key { display: inline-block; width: 11px; height: 11px; margin-left: 6px; border-radius: 50%; background: var(--tone); vertical-align: -1px; }
+.key[data-open] { border: 2px solid var(--tone); background: var(--paper); }
 .right { padding-left: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.row .right[data-strong] { padding-right: 24px; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.head .right:not([data-text]):has(+ span:not(.right)) { padding-right: 24px; }
+.right[data-text]:not(:last-child) { text-align: left; }
+.right[data-text] + .right { padding-left: 32px; }
+.row[data-mute] .right { color: var(--muted); }
 .lists { display: none; }
 .lists > div + div { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
 .lists > div > p { margin-bottom: 14px; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }

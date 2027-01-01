@@ -5,7 +5,8 @@ import { glue } from "@/ui/rich";
 import { Reveal } from "@/ui/Reveal";
 import css from "./stats.module.css";
 
-export type Stat = { value: string; label?: string; note?: string; tone?: string };
+/** `title` = nama tebal di bawah angkanya, lalu `note`. */
+export type Stat = { value: string; label?: string; title?: string; note?: string; tone?: string };
 
 export type StatsProps = {
   items: Stat[];
@@ -39,7 +40,7 @@ export function Stats({ items, size, deep, seed, lead, ruler }: StatsProps) {
           <b className={css.big}>
             <Num>{it.value}</Num>
           </b>
-          {it.note && <span className={css.small}>{glue(it.note)}</span>}
+          {it.note && <span className={css.small}>{it.title && <b>{it.title}</b>}{glue(it.note)}</span>}
         </p>
       ))}
       {ruler && <div className={css.ruler}><Ruler {...ruler} /></div>}

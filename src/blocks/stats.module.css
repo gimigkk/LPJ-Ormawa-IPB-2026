@@ -7,6 +7,8 @@
 .big { display: flex; align-items: center; gap: 0.24em; font: 700 var(--num-lead)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--c, var(--ink)); white-space: nowrap; }
 .small { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .cell[data-tone] .small { color: var(--c, var(--muted)); }
+.stats .cell .small:has(> b) { font-size: 0.875rem; color: var(--muted); }
+.small b { display: block; margin-bottom: 2px; font-size: 0.9375rem; font-weight: 600; color: var(--c, var(--ink)); }
 
 .stats[data-size="l"] { --gutter: clamp(12px, 2.4vw, 28px); row-gap: 8px; }
 /* angkanya mengecil sendiri kalau jumlah hurufnya tidak muat sebaris; 0.57em = lebar rata-rata satu huruf */

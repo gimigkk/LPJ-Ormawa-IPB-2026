@@ -38,15 +38,17 @@ export const Figure = ({ number, title, note, legend, source, bare, side, childr
 
 export type SideProps = {
   /** "Panel 40", kalau di buku panel ini berdiri sendiri; rujukannya jadi menuju ke sini. */
-  number: string;
+  number?: string;
   title: string;
+  /** Kolomnya lebih lebar, untuk chart yang namanya panjang. */
+  wide?: boolean;
   /** Tiap angka boleh punya chart kecil dan catatan di bawahnya. */
   facts: { value: string; text: string; chart?: ReactNode; note?: string }[];
 };
 
 /** Simpulan satu gambar dalam beberapa angka, sekartu dengan chart-nya. */
-export const Side = ({ number, title, facts }: SideProps) => (
-  <aside id={anchor(number)} className={css.side}>
+export const Side = ({ number, title, wide, facts }: SideProps) => (
+  <aside id={number && anchor(number)} className={css.side} data-wide={wide || undefined}>
     <Caption number={number} title={title} />
     {facts.map((d) => (
       <Reveal key={d.text} className={css.fact}>

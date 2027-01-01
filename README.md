@@ -22,8 +22,8 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 | 1. Lanskap dan Dinamika Ormawa | Lengkap dari draft 1 Januari 2027 |
 | 2. Kinerja dan Kapasitas Berkarya | Lengkap dari draft 1 Januari 2027 |
 | 3. Jejaring dan Jangkauan Ormawa | Lengkap dari draft 1 Januari 2027 |
-| 4. Refleksi Kinerja dan Arah Penguatan | Lengkap dari draft 1 Januari 2027, baru bahasa Indonesia |
-| 5 | Menunggu draft. Judulnya di `src/chapters/index.ts` masih sementara |
+| 4. Refleksi Kinerja dan Arah Penguatan | Lengkap dari draft 1 Januari 2027 |
+| 5. Prestasi dan Program Unggulan | Lengkap dari draft 2 Januari 2027, baru bahasa Indonesia. Enam profil di 5.4 menunggu foto |
 | Beranda | Paling akhir, setelah semua bab jadi. Sekarang `/` menampilkan Bab 1 |
 
 ## Peta kode
@@ -33,7 +33,7 @@ src/
   app/        rute. (id) = bahasa Indonesia di akar situs, (en) = Inggris di /en. Isinya dari views/pages
   chapters/   isi bab. bab1/text.id.ts naskah dan text.en.ts terjemahannya, data.ts angka,
               sections/ satu berkas per subbab, index.tsx urutannya. klaster.ts dan tools.ts dipakai semua bab
-  blocks/     bagian halaman: Opener, Section, Figure, Panel, Plan, Stats, Gallery, Closer, teks.
+  blocks/     bagian halaman: Opener, Section, Figure, Panel, Plan, Profile, Stats, Stamp, Gallery, Closer, teks.
               Simpulan satu gambar boleh sekartu dengan chart-nya: isi `side` di Figure dengan Side
   charts/     *.layout.ts menghitung posisi (murni), *.tsx menggambar
                 Bars, BarTable   besar kecilnya nilai. Bars juga bisa memuat angka tahun lalu (past), garis acuan (refs),
@@ -104,15 +104,17 @@ dipangkas atau dikonversi.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Isi `potret.end.text` di naskah Bab 1 (teks kecil di bawah "Organisasi Digerakkan oleh Manusia").
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.
-- [ ] Angka bertanda `[riset]` di `data.ts` Bab 2, 3, dan 4 dihitung sendiri dari data riset, tidak ada di draft: minta tim riset mencocokkannya.
+- [ ] Angka bertanda `[riset]` di `data.ts` Bab 2 sampai 5 dihitung sendiri dari data riset, tidak ada di draft: minta tim riset mencocokkannya.
 - [ ] Logo di Gambar 10 (`src/assets/ormawa/`) diambil dari akun resmi tiap Ormawa: minta Ditmawa memastikan, terutama BEM SV IPB yang ganti logo tiap kabinet. Logo BP KM IPB belum ada, sementara tampil sebagai inisial.
 - [ ] Jumlah pelapor per klaster di Gambar 5 (UKM 33, Komunitas 23, Wilayah 75) beda dari Gambar 3 dan seluruh Bab 2 (36, 19, 76), walau totalnya sama-sama 156. Tanyakan tim riset mana yang dipakai.
 - [ ] Naskah 2.3 cuma menyebut BEM FAPET di kategori Kompetisi, padahal BEM SV IPB jumlahnya sama (8).
 - [ ] Naskah 1.1 menyebut UKM dan Pusat turun satu (dipakai Panel 1), padahal 1.2 bilang pembanding 2025 cuma ada untuk tiga klaster.
 - [ ] Naskah menyebut "Subbab 1.5" untuk cakupan pelaporan (Subbab 1.2 dan Panel 12), padahal bagiannya 1.6.
 - [ ] Dua label di draft Bab 3 tidak cocok dengan datanya dan sudah dibetulkan di sini, bukunya belum: Gambar 18 menulis total peserta "melemah" padahal tidak lagi signifikan, dan Panel 38 menulis 17,9% "netral atau rendah" padahal 27 Ormawa menjawab cukup meningkat dan satu tidak meningkat.
-- [ ] Hero lebar Bab 1 (`assets/bab/bab-1-lebar.webp`) hasil pelebaran dengan Gemini: minta persetujuan desainer atau ganti dengan versinya. Bab 2, 3, dan 4 belum punya gambar 16:9 (minimal lebar 2400 px, objek utamanya di tengah agak atas), pasang lewat `wide` di `Opener`.
+- [ ] Hero lebar Bab 1 (`assets/bab/bab-1-lebar.webp`) hasil pelebaran dengan Gemini: minta persetujuan desainer atau ganti dengan versinya. Bab 2 sampai 5 belum punya gambar 16:9 (minimal lebar 2400 px, objek utamanya di tengah agak atas), pasang lewat `wide` di `Opener`.
 - [ ] Angka 74,8% "masalah internal" di Bab 4 cuma menghitung tiga tema (komitmen, koordinasi, SDM: 107 dari 143 jawaban), padahal naskahnya ikut menyebut partisipasi anggota. Kalau partisipasi dihitung, jadinya 87,4% (125 jawaban) dan judul 4.1 "Tiga dari Empat" ikut berubah. Minta tim riset memutuskan; sementara ini keempat tema di Gambar 22 diwarnai sebagai masalah internal, dan Panel 40 (kolom kanan Gambar 22) menyebut apa saja yang dihitung di 74,8%.
 - [ ] Gambar 22 memuat dua hitungan soal akademik: tema "waktu dan beban akademik" 51 jawaban (35,7%) dan "beban jadwal akademik" 33 jawaban di kolom kanannya. Minta tim riset menjelaskan bedanya.
 - [ ] Naskah 4.3 menyebut dana dan fasilitas punya porsi kurang puas terbesar (13,5%), padahal kemudahan komunikasi sama persis (21 Ormawa).
 - [ ] Cap di 4.4 menulis "indikator pemeringkatan", sementara naskahnya bilang "bukan pemeringkatan kualitas organisasi".
+- [ ] Panel 48 menulis 5,2% untuk kelompok yang rincian skalanya terisi, padahal dari tabel entri prestasi riset hasilnya 19 dari 218 deskripsi (8,7%). Yang 70,0% cocok (35 dari 50). Minta tim riset memastikan.
+- [ ] Foto keenam profil di 5.4 belum ada berkasnya: isi `photo` di `Profile`. Selama kosong, tempatnya diisi bukit dither.

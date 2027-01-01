@@ -1,0 +1,48 @@
+.profile { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 22px; padding: 16px; border-radius: var(--radius); background: var(--paper); box-shadow: inset 0 0 0 1px var(--edge); }
+.mist { width: min(50%, 440px); height: 112px; }
+
+/* kiri: foto, lalu angkanya di kotak bawahnya */
+.side { display: grid; align-content: start; gap: 14px; }
+.side dl { display: grid; grid-template-columns: auto auto minmax(0, 1fr); padding: 2px 18px; border: 1px solid var(--line); border-radius: 8px; }
+.side :is(dl > div, dt) { display: grid; grid-template-columns: subgrid; align-items: center; }
+.side dl > div { grid-column: 1 / -1; column-gap: 20px; padding-block: 14px; }
+.side dl > div + div { border-top: 1px solid var(--line); }
+.side dt { grid-column: span 2; font: 700 2.25rem/1 var(--figure); letter-spacing: -0.035em; font-variant-numeric: lining-nums; text-align: center; white-space: nowrap; color: var(--ink); }
+.side svg { width: 26px; height: 26px; fill: none; stroke: var(--main); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.side dd { font-size: 0.9375rem; line-height: 1.35; }
+.frame { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 8px; }
+.frame img { width: 100%; height: 100%; object-fit: cover; background: var(--soft); mask: linear-gradient(to top, transparent 2px, #000 20px); }
+.melt { --ink: var(--paper); --veil-ramp: var(--paper), transparent; inset: auto -1px -1px; height: 52px; }
+.side figcaption { margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
+
+.story { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 4px 6px 6px; }
+.who { font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+.who b { margin-right: 6px; font-weight: 600; color: var(--main); }
+.story h3 { max-width: 20em; margin-top: 6px; font: 700 clamp(1.5rem, 2.6vw, 1.875rem)/1.14 var(--display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.text { margin: 14px 0 22px; line-height: 1.62; text-wrap: pretty; }
+.sdg { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.sdg ul { display: flex; flex: none; gap: 5px; }
+.sdg li { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 4px; background: var(--goal); font: 700 1.25rem/1 var(--figure); font-variant-numeric: lining-nums; letter-spacing: -0.02em; color: #fff; }
+.sdg p { font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.sdg b { display: block; font-weight: 600; color: var(--ink); }
+
+@media (min-width: 1080px) {
+  .profile { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 20px; }
+  .story { padding: 8px 12px 8px 0; }
+}
+@media (max-width: 520px) {
+  .side dl { padding-inline: 14px; }
+  .side dl > div { column-gap: 14px; padding-block: 11px; }
+  .side dt { font-size: 1.875rem; }
+}
+
+/* ---------- daftar isinya ---------- */
+.list { display: grid; margin-bottom: -8px; }
+.list li + li { border-top: 1px solid var(--line); }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 16px; align-items: center; margin-inline: -8px; padding: 9px 8px; border-radius: 6px; text-decoration: none; transition: background-color 0.15s ease; }
+.list a:hover { background: var(--soft); }
+.list small { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.list small b { font-weight: 600; color: var(--main); }
+.list a > span { font-size: 0.9375rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.list .count { grid-area: 1 / 2 / span 2; display: grid; justify-items: end; font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+.count b { font: 700 var(--num-row)/1.2 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
