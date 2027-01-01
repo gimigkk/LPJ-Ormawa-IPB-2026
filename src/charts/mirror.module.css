@@ -1,0 +1,38 @@
+/* HP: nama di atas, kedua barnya bertemu di garis tengah */
+.mirror { --num: 54px; position: relative; display: grid; gap: 14px; }
+.head, .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+.head { padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 0.875rem; line-height: 1.3; font-weight: 600; color: var(--main); }
+.head > :last-child { text-align: right; }
+.row { row-gap: 6px; transition: opacity 0.2s ease; }
+.name { grid-column: 1 / -1; text-align: center; font-size: 0.8125rem; line-height: 1.3; font-weight: 500; color: var(--muted); }
+.row[data-hot-row] .name { font-weight: 600; color: var(--text); }
+.side { display: flex; align-items: center; gap: 7px; }
+.side:nth-child(2) { flex-direction: row-reverse; }
+.fill { position: relative; overflow: hidden; width: calc((100% - var(--num)) * var(--size)); height: 20px; border-radius: 0 6px 6px 0; }
+/* sisi kiri dicermin, jadi ujung gelapnya tetap di luar */
+.side:nth-child(2) .fill { scale: -1 1; }
+.side > b { font: 700 1rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--mute); }
+.row[data-hot-row] b { color: var(--main); }
+
+@container (min-width: 640px) {
+  .mirror { --num: 66px; gap: 14px; }
+  .head, .row { grid-template-columns: minmax(0, 1fr) clamp(170px, 24cqi, 270px) minmax(0, 1fr); column-gap: 16px; align-items: center; }
+  .head { padding: 0; border: 0; font-size: 1rem; }
+  .head > :first-child { text-align: right; }
+  .head > :last-child { grid-column: 3; text-align: left; }
+  .name { grid-area: 1 / 2; font-size: 0.875rem; text-wrap: balance; }
+  .side { grid-row: 1; }
+  .side:nth-child(2) { grid-column: 1; }
+  .side:nth-child(3) { grid-column: 3; }
+  .fill { height: 26px; border-radius: 0 7px 7px 0; }
+  .side > b { font-size: var(--num-row); letter-spacing: -0.02em; }
+}
+
+[data-hot] .row { opacity: 0.35; }
+[data-hot] .row[data-on] { opacity: 1; }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) .fill { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .fill { animation: reach 0.8s var(--wait) var(--ease-grow) backwards; }
+}
+@keyframes reach { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

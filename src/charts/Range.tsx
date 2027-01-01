@@ -18,8 +18,6 @@ export type RangeProps<D extends RangeRow> = {
   span?: [number, number];
   /** Namanya panjang: di HP naik ke atas garisnya. */
   stack?: boolean;
-  /** Selebar kartu gambar: barisnya bergaris, angkanya besar, dan legendanya ikut kaki gambarnya. */
-  roomy?: boolean;
   /** Kolom angka di kanan, dengan judulnya. */
   rail?: { title: string; text: (d: D) => string };
   /** Baris tooltip tambahan di bawah kedua angkanya. */
@@ -53,11 +51,11 @@ function Track({ from, to, back, speed, values, ends, format }: TrackProps) {
 }
 
 /** Dua titik di satu garis: seberapa jauh jarak dua ukuran. */
-export function Range<D extends RangeRow>({ label, data, ends, format, axisFormat = format, axis = 4, span, stack, roomy, rail, tip }: RangeProps<D>) {
+export function Range<D extends RangeRow>({ label, data, ends, format, axisFormat = format, axis = 4, span, stack, rail, tip }: RangeProps<D>) {
   const { rows, ticks } = layoutRange(data, axis, span);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.range} data-stack={stack || undefined} data-roomy={roomy || undefined} data-rail={!!rail || undefined} style={{ "--n": rows.length }}>
+      <div className={css.range} data-stack={stack || undefined} data-rail={!!rail || undefined} style={{ "--n": rows.length }}>
         {rail && <span className={css.railHead}>{rail.title}</span>}
         <div className={css.lines}>{ticks.map((t) => <i key={t.v} style={{ left: `${t.at}%` }}><span>{axisFormat(t.v)}</span></i>)}</div>
         {rows.map(({ d, ...at }, i) => (
@@ -74,7 +72,7 @@ export function Range<D extends RangeRow>({ label, data, ends, format, axisForma
           </div>
         ))}
       </div>
-      {!roomy && <Legend items={ends} />}
+      <Legend items={ends} />
     </Reveal>
   );
 }

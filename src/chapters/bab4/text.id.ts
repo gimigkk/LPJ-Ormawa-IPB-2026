@@ -171,12 +171,13 @@ const text = {
     figure27: {
       number: "Gambar 27",
       title: "Distribusi Tema Saran dan Kritik Ormawa terhadap Ditmawa",
-      note: "Porsi saran dan porsi kritik yang menyebut tema itu. Satu jawaban bisa menyebut beberapa tema",
+      note: "Porsi saran dan kritik yang menyebut tema itu. Satu jawaban bisa menyebut beberapa tema",
       names: {
         informasi: "Informasi tepat waktu dan jelas", administrasi: "Administrasi, birokrasi, dan perizinan", pendanaan: "Pendanaan dan pencairan",
         respons: "Responsivitas dan komunikasi", pembinaan: "Pembinaan, pendampingan, dan pelatihan", pemerataan: "Pemerataan dan kelompok tertentu",
       },
-      ends: ["Saran", "Kritik"],
+      sides: ["Saran", "Kritik"] as [string, string],
+      legend: ["Dua tema teratas", "Tema lain"],
       tip: (suggestions: number, critiques: number) => `${suggestions} saran dan ${critiques} kritik`,
       source: "Sumber: LPJ Ormawa 2026 (115 saran dan 96 kritik)",
     },

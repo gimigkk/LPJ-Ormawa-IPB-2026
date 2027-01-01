@@ -6,7 +6,7 @@ import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Diverging } from "@/charts/Diverging";
 import { Donut } from "@/charts/Donut";
-import { Range } from "@/charts/Range";
+import { Mirror } from "@/charts/Mirror";
 import { Shift } from "@/charts/Shift";
 import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
@@ -14,9 +14,6 @@ import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { indeks, kepuasan, komunikasi, KRITIK, layanan, masukan, PELAPOR, perbaikan, RHO_KOMUNIKASI, SARAN } from "../data";
 import type { Text } from "../text.id";
-
-/** Warna saran dan kritik di Gambar 27. */
-const TONES = ["step2", "step4"];
 
 /** 4.3 Seberapa puas Ormawa dengan Ditmawa, apa yang diminta diperbaiki, dan kaitannya dengan seringnya berkomunikasi. */
 export function Layanan({ t, f: { num, pct, share } }: SectionProps<Text["layanan"]>) {
@@ -79,16 +76,12 @@ export function Layanan({ t, f: { num, pct, share } }: SectionProps<Text["layana
           />
         </Panel>
       </Flow>
-      <Figure {...figure27} legend={legend(figure27.ends, ...TONES)}>
-        <Range
+      <Figure {...figure27} legend={legend(figure27.legend, "main", "mute")}>
+        <Mirror
           label={figure27.title}
-          data={named(masukan, figure27.names).map((d) => ({ ...d, from: (d.saran / SARAN) * 100, to: (d.kritik / KRITIK) * 100 }))}
-          ends={[{ name: figure27.ends[0], tone: TONES[0] }, { name: figure27.ends[1], tone: TONES[1] }]}
-          stack
-          roomy
+          sides={figure27.sides}
+          data={named(masukan, figure27.names).map((d, i) => ({ name: d.name, values: [(d.saran / SARAN) * 100, (d.kritik / KRITIK) * 100], hot: i < 2, tip: figure27.tip(d.saran, d.kritik) }))}
           format={(v) => pct(v)}
-          axisFormat={(v) => pct(v, 0)}
-          tip={(d) => [figure27.tip(d.saran, d.kritik)]}
         />
       </Figure>
       <Flow>
