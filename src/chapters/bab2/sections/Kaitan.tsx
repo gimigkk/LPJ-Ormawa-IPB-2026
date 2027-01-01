@@ -20,10 +20,10 @@ export function Kaitan({ t, f: { num, pct } }: SectionProps<Text["kaitan"]>) {
         <Prose>{t.body1}</Prose>
       </Flow>
       <Pair>
-        <Panel {...caption(t.panel28)} seed={0.15} foot={{ lead: t.panel28.foot, items: [{ value: num(0.68, 2) }] }}>
+        <Panel {...caption(t.panel28)} seed={0.15} foot={{ lead: t.panel28.foot, items: [{ value: `ρ = ${num(0.68, 2)}` }] }}>
           <Bars {...shared} label={t.panel28.title} value="program" format={(v) => num(v, 1)} tip={(d) => [num(d.program, 1), t.tip(d.n)]} />
         </Panel>
-        <Panel {...caption(t.panel29)} seed={0.55} foot={{ lead: t.panel29.foot, items: [{ value: num(0.13, 2) }] }}>
+        <Panel {...caption(t.panel29)} seed={0.55} foot={{ lead: t.panel29.foot, items: [{ value: `ρ = ${num(0.13, 2)}` }] }}>
           <Bars {...shared} label={t.panel29.title} value="realisasi" format={(v) => pct(v)} tip={(d) => [pct(d.realisasi), t.tip(d.nPersen)]} />
         </Panel>
       </Pair>

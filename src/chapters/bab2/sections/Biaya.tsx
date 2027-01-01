@@ -57,7 +57,7 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
         <Prose>{t.body1}</Prose>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
-        <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: num(0.11, 2) }] }}>
+        <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: `ρ = ${num(0.11, 2)}` }] }}>
           <Bars
             label={t.panel27.title}
             data={biayaSkor.map((d, i) => ({ ...d, name: t.panel27.names[i] }))}
