@@ -128,6 +128,8 @@ test("donut: juring menutup satu putaran, bentuknya berawal dari pusat", () => {
 test("heatmap: pekatnya sebanding nilai di dalam rentangnya", () => {
   const [row] = layoutHeat([{ name: "a", cells: [0, 50, 100, 120] }], [0, 100]);
   expect(row.cells.map((c) => c.level)).toEqual([0, 0.5, 1, 1]);
+  expect(row.cells.map((c) => c.deep)).toEqual([false, true, true, true]);
+  expect(row.cells.map((c) => c.at)).toEqual([0, 0, 1, 1]);
   expect(row.cells[2].speed).toBeGreaterThan(row.cells[1].speed);
 });
 

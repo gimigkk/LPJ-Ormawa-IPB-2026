@@ -80,7 +80,7 @@ const text = {
     figure: {
       number: "Gambar 16",
       title: "Distribusi Jenis Mitra Berdasarkan Klaster Ormawa",
-      note: "Porsi Ormawa di tiap klaster yang mencantumkan jenis mitra itu. Pusat dan IOMS sedikit pelapornya, jadi satu Ormawa saja sudah mengubah banyak",
+      note: "Porsi Ormawa di tiap klaster yang bermitra dengan jenis itu. Pusat dan IOMS hanya sedikit pelapornya",
       head: "Jenis mitra",
       sub: (n: number) => `${n} pelapor`,
       tip: (share: string, cluster: string) => `${share} Ormawa ${cluster}`,
