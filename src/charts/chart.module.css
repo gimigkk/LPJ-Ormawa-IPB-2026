@@ -44,11 +44,13 @@
 .past .value { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* garis acuan: garis tipis bertepi putih supaya tetap terbaca di atas bar. Labelnya sekali di atas chart */
-.ref { position: absolute; z-index: 2; top: calc(var(--gap) / -2); bottom: calc(var(--gap) / -2); width: 2px; margin-left: -1px; background: var(--text); box-shadow: 1.5px 0 var(--paper), -1.5px 0 var(--paper); pointer-events: none; }
+/* garis acuan: di layar lebar satu garis utuh di atas semua bar; di layar sempit terpotong per baris supaya tidak menimpa tulisan */
+.lines .refLine { z-index: 2; top: 0; bottom: 0; width: 2px; margin-left: -1px; border: 0; background: var(--text); box-shadow: 1.5px 0 var(--paper), -1.5px 0 var(--paper); }
+.ref { display: none; position: absolute; z-index: 2; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 1.5px 0 var(--paper), -1.5px 0 var(--paper); pointer-events: none; }
 /* angkanya duduk di jalur garis itu: garisnya putus di belakang angka */
 .row[data-under] .plot .value { z-index: 3; margin-left: 5px; padding: 3px 6px 3px 4px; background: var(--paper); }
 [data-dot] .row[data-under] .plot .value { margin-left: calc(var(--t) / 2 + 4px); }
-.lines .refLine, .aside { display: none; } /* cuma di layar sempit */
+.aside { display: none; } /* cuma di layar sempit */
 .lines .refText { bottom: calc(100% + 6px); left: var(--at); translate: -50% 0; font-size: 0.8125rem; font-weight: 600; color: var(--text); }
 
 .ghost { visibility: hidden; }
@@ -206,8 +208,8 @@
     > .lines { grid-column: 1; width: var(--wide); margin: 0; }
     > .lines > :not(.refText, .refLine) { display: none; }
     /* garis acuannya utuh dari atas ke bawah, dan putus di belakang tulisan */
-    .refLine { display: block; top: 0; bottom: -3px; width: 2px; margin-left: -1px; border: 0; background: var(--text); }
-    .ref { top: -3px; bottom: -3px; }
+    > .lines .refLine { z-index: auto; bottom: -3px; box-shadow: none; }
+    .ref { display: block; top: -3px; bottom: -3px; }
     .refText { left: min(var(--at), 100cqi - 46px); }
     &[data-refs] :is(.name, .ghost) { z-index: 1; background: var(--paper); box-shadow: 0 0 0 5px var(--paper); }
     &[data-refs] .name { padding-right: 6px; }
