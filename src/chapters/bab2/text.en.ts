@@ -179,7 +179,10 @@ const text: Text = {
     panel19: {
       number: "Panel 19",
       title: "Two Organizations in the Top Three of Four Categories",
-      note: "Number of activities in each of those categories",
+      note: "Ranked by number of activities, from the largest category to the smallest. An empty square is outside the top three",
+      ranks: ["1st", "2nd", "3rd"],
+      tip: (n, rank) => `Rank ${rank}, ${n} activities`,
+      none: "Outside the top three",
     },
     heading2: "Publicity, Capacity Building, and Seminars Are the Main Formats",
     body2: "Publicity and Public Relations has 564 activities, followed by Capacity Building (413) and Seminars and Workshops (322). Together, these three formats make up **33.8% of all activity records**, while Expeditions are the least common (41) (Panel 20). Faculty-based organizations account for 68.9% of the records, in line with their large share of participation (Figure 8).",

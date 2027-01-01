@@ -179,7 +179,10 @@ const text = {
     panel19: {
       number: "Panel 19",
       title: "Dua Ormawa yang Masuk Tiga Besar di Empat Kategori",
-      note: "Jumlah kegiatan di tiap kategori itu",
+      note: "Peringkat menurut jumlah kegiatan, dari kategori terbesar ke terkecil. Kotak kosong berarti di luar tiga besar",
+      ranks: ["ke-1", "ke-2", "ke-3"],
+      tip: (n: string, rank: number) => `Peringkat ${rank}, ${n} kegiatan`,
+      none: "Di luar tiga besar",
     },
     heading2: "Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama",
     body2: "Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).",

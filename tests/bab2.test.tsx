@@ -72,7 +72,7 @@ test("tiap rujukan di teks menuju bagian yang ada, termasuk yang ke Bab 1", () =
 });
 
 test("angka dan naskah ada di HTML tanpa JavaScript, tanpa sisa tanda tebal atau tautan", () => {
-  for (const text of ["92,4%", "turun 0,8 poin", "202.303", "70,2%", "HIMPRO HKSA", "1.238", "80,1%", "Rp11,94 M", "Rp848,7 jt", "Jumlah kegiatan di tiap kategori itu", "Pusat tertinggal", "2,3", "4 dari 5 Ormawa berdana nol", "0,74", "4,27", "Rp806 rb", "0,68"])
+  for (const text of ["92,4%", "turun 0,8 poin", "202.303", "70,2%", "HIMPRO HKSA", "1.238", "80,1%", "Rp11,94 M", "Rp848,7 jt", "Peringkat 1, 37 kegiatan", "Pusat tertinggal", "2,3", "4 dari 5 Ormawa berdana nol", "0,74", "4,27", "Rp806 rb", "0,68"])
     expect(html.replaceAll("\u00a0", " "), text).toContain(text);
   expect(html).not.toMatch(/\*\*|\]\(|undefined|NaN/);
 });

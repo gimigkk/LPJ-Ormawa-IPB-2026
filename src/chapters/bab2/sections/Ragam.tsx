@@ -2,14 +2,14 @@ import { karakter } from "@/assets/karakter";
 import { logo } from "@/assets/ormawa";
 import pesawat from "@/assets/perangko/pesawat.svg";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelGroup, PanelHalves, PanelNote } from "@/blocks/Panel";
+import { Panel, PanelHalves, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
-import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Leaders } from "@/charts/Leaders";
 import { Legend } from "@/charts/Legend";
+import { Ranks } from "@/charts/Ranks";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
@@ -17,6 +17,8 @@ import { bentuk, ormawa, orientasi, orientasiKlaster } from "../data";
 import type { Text } from "../text.id";
 
 const KEDUA = ["kompetensi", "kepemimpinan"];
+/** Panel 19. */
+const DUA = ["fisema", "fapet"] as const;
 
 /** 2.3 Arah kegiatannya, siapa penyumbang terbanyak, dan bentuknya. */
 export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<Text["ragam"]> & { orgs: Text["orgs"] }) {
@@ -28,8 +30,6 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
     { name: t.panel18.all, kompetensi: orientasi[0].n, kepemimpinan: orientasi[1].n, total: kegiatan },
     ...named(orientasiKlaster, names),
   ].map((d) => ({ ...d, kedua: d.kompetensi + d.kepemimpinan, lain: d.total - d.kompetensi - d.kepemimpinan }));
-  /** Panel 19: kategori tempat Ormawa itu masuk tiga besar. */
-  const masuk = (id: string) => kategori.flatMap((k) => k.top.map(([org, value]) => ({ name: k.name, org, value }))).filter((d) => d.org === id).sort((a, b) => b.value - a.value);
 
   return (
     <Section
@@ -86,16 +86,16 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
           tip={(group, value, rank) => t.figure10.tip(group, num(value), rank)}
         />
       </Figure>
-      <Flow>
-        <Prose>{t.body1}</Prose>
-        <Panel {...caption(t.panel19)}>
-          {(["fisema", "fapet"] as const).map((id) => (
-            <PanelGroup key={id} title={ormawa[id]}>
-              <Stats size="s" items={masuk(id).map((d) => ({ value: num(d.value), note: d.name }))} />
-            </PanelGroup>
-          ))}
-        </Panel>
-      </Flow>
+      <Flow><Prose>{t.body1}</Prose></Flow>
+      <Panel {...caption(t.panel19)}>
+        <Ranks
+          label={t.panel19.title}
+          columns={kategori.map((k) => k.name)}
+          data={DUA.map((id) => ({ name: ormawa[id], logo: logo[id], ranks: kategori.map((k) => ([1, 2, 3] as const).find((n) => k.top[n - 1][0] === id)) }))}
+          format={(rank) => t.panel19.ranks[rank - 1]}
+          tip={(i, j, rank) => [rank ? t.panel19.tip(num(kategori[j].top[rank - 1][1]), rank) : t.panel19.none]}
+        />
+      </Panel>
       <Flow>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>

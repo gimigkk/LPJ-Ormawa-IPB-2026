@@ -25,7 +25,7 @@ export function Stats({ items, size, deep, seed, lead, ruler }: StatsProps) {
   const row = items.some((it) => it.label) ? 2 : 1;
   const rows = row + (items.some((it) => it.note) ? 1 : 0);
   return (
-    <Reveal className={css.stats} data-size={size} data-deep={deep || undefined} data-lead={!!lead || undefined} data-four={items.length === 4 || undefined} style={{ "--n": items.length, "--chars": items.reduce((s, it) => s + it.value.length, 0), "--row": row, "--rows": rows }}>
+    <Reveal className={css.stats} data-size={size} data-deep={deep || undefined} data-lead={!!lead || undefined} style={{ "--n": items.length, "--chars": items.reduce((s, it) => s + it.value.length, 0), "--row": row, "--rows": rows }}>
       {deep && <Dune seed={seed} />}
       {lead && (
         <p className={css.lead}>
