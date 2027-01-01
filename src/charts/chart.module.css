@@ -189,9 +189,11 @@
     &[data-past] { --wide: calc((100% - var(--room) * 7px - 10px) * var(--fit)); } /* angka pembandingnya tetap di ujung bar */
     .row { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 12px; }
     .name { grid-row: auto; justify-self: start; max-width: none; padding: 0; font-size: 0.875rem; font-weight: 600; text-align: left; }
-    .name small { margin-left: 5px; }
-    .aside { display: inline; }
-    .aside span { font-weight: 600; color: var(--ink); }
+    /* catatan yang tidak muat turun baris utuh, tidak terpotong di tengahnya */
+    .name > :not(:last-child)::after { content: " "; }
+    .name small { margin-left: 2px; white-space: nowrap; }
+    .name .aside { display: inline; white-space: normal; }
+    .aside span { font-weight: 600; color: var(--ink); white-space: nowrap; }
     .ghost { visibility: visible; }
     .ghost .value { padding: 0; }
     .ghost small, .plot .value { display: none; }

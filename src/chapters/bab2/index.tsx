@@ -14,9 +14,10 @@ import { Ragam } from "./sections/Ragam";
 import { Realisasi } from "./sections/Realisasi";
 import { Sdg } from "./sections/Sdg";
 import { Skala } from "./sections/Skala";
+import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id };
+const texts: Partial<Record<Lang, Text>> = { id, en };
 
 /** Urutan isi Bab 2, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab2: ChapterModule["Page"] = ({ lang, next }) => {

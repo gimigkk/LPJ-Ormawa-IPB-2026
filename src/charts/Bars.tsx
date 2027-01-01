@@ -52,7 +52,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
       {names !== "none" && (
         <div className={css.name}>
           <span>{breakable(r.d.name)}</span>
-          {p.sub && <small>{p.sub(r.d)}</small>}
+          {p.sub?.(r.d) && <small>{p.sub(r.d)}</small>}
           {!v && !stacked && r.label && (r.label.note || r.label.gain) && ( // di layar sempit catatannya pindah ke samping nama
             <small className={css.aside} aria-hidden>{r.label.note} {r.label.gain && <span style={r.label.gain.tone ? { color: `var(--${r.label.gain.tone})` } : undefined}>{r.label.gain.text}</span>}</small>
           )}

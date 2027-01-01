@@ -1,0 +1,638 @@
+title
+  Kinerja dan Kapasitas Berkarya
+aside.title
+  Fokus Kinerja
+aside.text
+  Mencakup ketercapaian rencana, skala dan partisipasi kegiatan, tujuh kategori orientasi, agenda SDGs, struktur pendanaan, serta efisiensi biaya.
+orgs.eksekutif
+  Organisasi Mahasiswa Eksekutif
+ringkasan.title
+  Kinerja dan Kapasitas 2026
+ringkasan.text
+  Realisasi program, jangkauan kegiatan, orientasi pengembangan, dan pengelolaan sumber daya.
+ringkasan.stats.0
+  Tingkat realisasi program
+ringkasan.stats.1
+  Partisipasi tercatat
+ringkasan.stats.2
+  Total pendanaan Ormawa
+ringkasan.left
+  Sebanyak **3.532 dari 3.824 rencana program kerja terealisasi (92,4%)**, turun secara indikatif sebesar 2,2 poin persentase dibandingkan tahun 2025. Pelaksanaan kegiatan mencatat 288.260 partisipasi, dengan 90,5% isian skala kegiatan berada di lingkup IPB. Kompetensi dan kepemimpinan mencakup 53,8% catatan orientasi kegiatan, sementara SDG 4 dan SDG 17 menyumbang 41,5% keterkaitan program dengan SDGs. Pelaksanaan program didukung pendanaan sebesar **Rp11,94 miliar**, dengan 88,0% berasal dari sumber non-BPPTN.
+ringkasan.right
+  Median biaya per program terealisasi mencapai Rp1,5 juta, sementara 78,8% Ormawa menilai penggunaan dananya efisien. Besaran dana berkorelasi positif dengan jumlah program terealisasi, tetapi tidak menunjukkan hubungan yang signifikan dengan persentase realisasi. Temuan ini memperlihatkan bahwa **volume kegiatan, jangkauan, dan efektivitas penggunaan sumber daya merupakan dimensi kinerja yang perlu dibaca secara berbeda**.
+ringkasan.quote
+  Di balik tingginya realisasi program, sejauh mana kapasitas dan sumber daya Ormawa tercermin dalam jangkauan serta capaian kegiatannya?
+realisasi.number
+  2.1
+realisasi.title
+  Ketercapaian Rencana Program Kerja
+realisasi.headline
+  92,4% Rencana Terwujud, Ruang Evaluasi Tetap Terbuka
+realisasi.intro
+  Dari 3.824 program kerja yang direncanakan oleh 156 Ormawa pelapor, sebanyak **3.532 program terealisasi**, dengan tingkat realisasi agregat mencapai 92,4% (Panel 13). Capaian ini menunjukkan bahwa sebagian besar rencana program telah terlaksana. Namun, tingkat realisasi belum menggambarkan kualitas pelaksanaan maupun dampak yang dihasilkan dari setiap kegiatan.
+realisasi.panel13.number
+  Panel 13
+realisasi.panel13.title
+  Perbandingan Tingkat Realisasi Program Kerja Tahun 2025–2026
+realisasi.panel13.note
+  Porsi rencana yang terealisasi. Perbandingannya indikatif, karena pelapornya berbeda
+realisasi.panel13.row
+  Tingkat realisasi
+realisasi.heading1
+  Tingkat Realisasi Turun 2,2 Poin Persentase
+realisasi.body1
+  Tingkat realisasi program kerja tahun 2026 turun **2,2 poin persentase** dibandingkan tahun 2025 yang mencapai 94,6% (Panel 13). Perbandingan ini bersifat indikatif karena cakupan pelapor berbeda antartahun. Selisih 292 program merupakan selisih bersih antara rencana dan realisasi, mengingat enam Ormawa melaporkan realisasi melebihi rencana, termasuk satu organisasi tanpa rencana awal. Tanpa keenam organisasi tersebut, tingkat realisasi tetap mencapai **91,6%** (Panel 14).
+realisasi.panel14.number
+  Panel 14
+realisasi.panel14.title
+  Capaian Rencana di Tiap Ormawa
+realisasi.panel14.note
+  Program terealisasi dibanding rencananya. Tiap kotak mewakili satu Ormawa
+realisasi.panel14.names.kurang
+  di bawah
+realisasi.panel14.names.pas
+  sesuai
+realisasi.panel14.names.lebih
+  di atas
+realisasi.panel14.tip
+  (share) => `${share} dari 156 Ormawa pelapor`
+realisasi.panel14.without
+  (v) => `Tanpa enam Ormawa di atas rencana, realisasinya **${v}**`
+realisasi.heading2
+  UKM Mencatat Realisasi Tertinggi, Pusat Terendah
+realisasi.figure.number
+  Gambar 6
+realisasi.figure.title
+  Tingkat Realisasi Program Kerja Berdasarkan Klaster Ormawa Tahun 2026
+realisasi.figure.axis
+  Porsi rencana program yang terealisasi
+realisasi.figure.reference
+  (v) => `Agregat ${v}`
+realisasi.figure.lowest
+  terendah
+realisasi.figure.tip
+  (n, of, diff) => [`${n} dari ${of} program terealisasi`, `Selisih ${diff} program`]
+realisasi.figure.legend.0
+  Terealisasi
+realisasi.figure.legend.1
+  Selisih dengan rencana
+realisasi.figure.legend.2
+  Klaster terendah
+realisasi.figure.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor)
+realisasi.body2
+  UKM mencatat tingkat realisasi tertinggi sebesar **94,0%**, disusul IOMS (93,9%) dan Ormawa Wilayah (93,2%), sedangkan Ormawa Pusat mencatat realisasi terendah sebesar 79,2% (Gambar 6). Selisih tingkat realisasi antara UKM dan Pusat mencapai **14,8 poin persentase** (Panel 15). Capaian Pusat dan IOMS perlu dibaca dengan mempertimbangkan jumlah pelapor yang relatif sedikit, masing-masing enam dan tiga organisasi.
+realisasi.panel15.number
+  Panel 15
+realisasi.panel15.title
+  Selisih Realisasi UKM dan Ormawa Pusat
+realisasi.panel15.note
+  Sama-sama kurang 30 program, tetapi rencana UKM jauh lebih banyak
+realisasi.panel15.sub
+  (n, of) => `${n} dari ${of} program`
+realisasi.panel15.gap
+  (v) => `Tingkat realisasinya berselisih **${v} poin persentase**`
+realisasi.heading3
+  Ukuran Kepengurusan Bukan Jaminan Ketercapaian
+realisasi.body3
+  Ormawa Pusat memiliki rata-rata kepengurusan tertinggi, yaitu 97,7 posisi per organisasi ([Gambar 3](/lanskap#gambar-3) pada Subbab 1.3), tetapi mencatat tingkat realisasi terendah sebesar 79,2%. Sebaliknya, OMDA dengan rata-rata 39,7 posisi kepengurusan mencapai realisasi 88,8% (Panel 16). Perbedaan ini menunjukkan bahwa **besarnya skala kepengurusan tidak selalu diikuti oleh tingginya tingkat realisasi program kerja**, meskipun belum menjelaskan hubungan langsung antara kedua indikator tersebut.
+realisasi.panel16.number
+  Panel 16
+realisasi.panel16.title
+  Skala Kepengurusan dan Tingkat Realisasi Pusat dan OMDA
+realisasi.panel16.groups.pengurus
+  Rata-rata posisi kepengurusan per Ormawa
+realisasi.panel16.groups.realisasi
+  Tingkat realisasi program
+skala.number
+  2.2
+skala.title
+  Skala Kegiatan dan Jangkauan Partisipasi
+skala.headline
+  Sembilan dari Sepuluh Catatan Kegiatan Berskala IPB
+skala.figure.number
+  Gambar 7
+skala.figure.title
+  Distribusi Skala Kegiatan Ormawa Tahun 2025–2026
+skala.figure.note
+  Porsi dari 2.903 catatan skala kegiatan. Angka 2025 indikatif
+skala.figure.names.ipb
+  Skala IPB
+skala.figure.names.nasional
+  Skala Nasional
+skala.figure.names.internasional
+  Skala Internasional
+skala.figure.diff
+  (v, n) => `${v < 0 ? "turun" : "naik"} ${n} poin`
+skala.figure.tip
+  (n, now, then) => [`${n} catatan (${now})`, `${then} pada 2025`]
+skala.figure.source
+  Sumber: LPJ Ormawa 2026 dan LPJ Ormawa 2025
+skala.intro.0
+  Tingginya realisasi program kerja belum menggambarkan luasnya jangkauan kegiatan. Dari **2.903 catatan skala kegiatan** setelah satu pencilan dikeluarkan, 90,5% berskala IPB, 8,9% nasional, dan 0,6% internasional (Gambar 7). Komposisi ini menunjukkan bahwa kegiatan Ormawa masih terkonsentrasi pada lingkup kampus.
+skala.intro.1
+  Dibandingkan tahun 2025 secara indikatif, proporsi kegiatan berskala IPB menurun dari 91,3% menjadi 90,5%. Skala nasional mengalami **kenaikan sebesar 1,1 poin persentase**, sementara skala internasional menurun sebesar 0,3 poin persentase (Gambar 7). Secara umum, komposisi skala kegiatan relatif stabil dibandingkan tahun sebelumnya.
+skala.heading1
+  Jangkauan Luar Kampus Masih Terbatas
+skala.body1.0
+  Dari 276 catatan kegiatan berskala luar kampus, terdapat 17 catatan kegiatan internasional atau 0,6% dari keseluruhan catatan skala kegiatan (Gambar 7). Kegiatan tersebut dilaporkan oleh **16 dari 156 Ormawa (10,3%)** (Panel 17). Temuan ini menunjukkan bahwa keterlibatan Ormawa pada skala internasional masih terbatas, baik dari jumlah kegiatan maupun jumlah organisasi yang terlibat.
+skala.body1.1
+  Namun, **102 dari 156 Ormawa (65,4%)** memiliki perbedaan antara jumlah catatan skala kegiatan dan jumlah program terealisasi. Selain melalui skala pelaksanaannya, jangkauan kegiatan Ormawa juga dapat dilihat dari jumlah partisipasi yang tercatat serta rasio peserta per program.
+skala.panel17.number
+  Panel 17
+skala.panel17.title
+  Skala Kegiatan Terjauh di Tiap Ormawa
+skala.panel17.note
+  Tiap kotak mewakili satu Ormawa pelapor
+skala.panel17.names.internasional
+  Internasional
+skala.panel17.names.nasional
+  Nasional
+skala.panel17.names.ipb
+  Hanya lingkup IPB
+skala.panel17.names.kosong
+  Tidak mengisi skala
+skala.panel17.tip
+  (share) => `${share} dari 156 Ormawa pelapor`
+skala.panel17.outside
+  (n) => `**${n} catatan kegiatan** berskala luar kampus, 9,5% dari 2.903 catatan`
+skala.heading2
+  Wilayah Menyumbang 70,2% dari 288 Ribu Partisipasi
+skala.figure8.number
+  Gambar 8
+skala.figure8.title
+  Distribusi Partisipasi dan Rasio Peserta per Program Berdasarkan Klaster Ormawa
+skala.figure8.note
+  Rasio keseluruhan 82 peserta per program terealisasi
+skala.figure8.head
+  Klaster
+skala.figure8.sub
+  (n) => `${n} pelapor`
+skala.figure8.total
+  Total peserta (porsi)
+skala.figure8.ratio
+  Peserta per program
+skala.figure8.program
+  Program
+skala.figure8.highest
+  tertinggi
+skala.figure8.tip
+  (n, program, ratio) => [`${n} peserta dari ${program} program`, `${ratio} peserta per program`]
+skala.figure8.legend.0
+  Rasio tertinggi
+skala.figure8.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor)
+skala.body2
+  Total partisipasi kegiatan mencapai **288.260**, dengan rasio keseluruhan sebesar 82 peserta per program terealisasi (Gambar 8). Ormawa Wilayah menyumbang 70,2% dari total partisipasi, sejalan dengan besarnya volume program kerja pada klaster tersebut. Sementara itu, lima Ormawa dengan partisipasi tertinggi mencakup 36,4% dari keseluruhan partisipasi.
+skala.heading3
+  OMDA Menjangkau 186 Peserta per Program
+skala.body3
+  OMDA mencatat rasio sebesar **186 peserta per program**, sekitar 2,3 kali rasio keseluruhan (Gambar 8). Meskipun memiliki rata-rata kepengurusan terendah ([Gambar 3](/lanskap#gambar-3)), OMDA mencatat jangkauan peserta per program yang relatif besar. Namun, dengan cakupan pelaporan sebesar 47,1% ([Gambar 5](/lanskap#gambar-5)), temuan ini belum dapat menggambarkan kondisi seluruh OMDA. Jumlah partisipasi juga tidak mencerminkan jumlah individu unik maupun dampak kegiatan.
+skala.stamp.text
+  Pengurus kecil bukan batas jangkauan peserta.
+skala.stamp.note
+  OMDA menjangkau 186 peserta per program, rasio keseluruhannya 82
+skala.stamp.unit
+  kali
+ragam.number
+  2.3
+ragam.title
+  Pilar Pengembangan dan Ragam Kegiatan
+ragam.headline
+  Kompetensi dan Kepemimpinan Menopang Separuh Orientasi
+ragam.names.kompetensi
+  Kompetensi
+ragam.names.kepemimpinan
+  Kepemimpinan
+ragam.names.publikasi
+  Publikasi
+ragam.names.pengabdian
+  Pengabdian Masyarakat
+ragam.names.minat
+  Minat Bakat
+ragam.names.kewirausahaan
+  Kewirausahaan
+ragam.names.kompetisi
+  Kompetisi
+ragam.figure.number
+  Gambar 9
+ragam.figure.title
+  Distribusi Kegiatan Ormawa Berdasarkan Kategori Orientasi
+ragam.figure.tip
+  (n) => `${n} catatan kegiatan`
+ragam.figure.legend.0
+  Dua kategori terbesar
+ragam.figure.legend.1
+  Lima kategori lain
+ragam.figure.source
+  Sumber: LPJ Ormawa 2026 (3.839 catatan kegiatan)
+ragam.intro.0
+  Jangkauan kegiatan menjadi lebih bermakna ketika dibaca bersama arah pengembangannya. Dari 3.839 catatan kegiatan, Kompetensi (30,4%) dan Kepemimpinan (23,4%) menjadi dua kategori terbesar dengan proporsi gabungan mencapai **53,8%** (Panel 18). Komposisi ini menunjukkan bahwa lebih dari separuh catatan kegiatan Ormawa berorientasi pada pengembangan keterampilan dan kapasitas kepemimpinan mahasiswa.
+ragam.intro.1
+  Publikasi menempati urutan berikutnya (14,7%), disusul Pengabdian Masyarakat (12,9%), Minat Bakat (6,5%), Kewirausahaan (6,1%), dan Kompetisi (6,0%) (Gambar 9). Distribusi ini menggambarkan **keragaman arah kegiatan, bukan tingkat kebutuhan mahasiswa maupun kualitas program.** Ketujuh kategori tersebut berbeda dari enam pilar kurasi program unggulan pada Bab V.
+ragam.panel18.number
+  Panel 18
+ragam.panel18.title
+  Proporsi Orientasi Kompetensi dan Kepemimpinan
+ragam.panel18.note
+  Dari catatan kegiatan tiap klaster. Angka di kanan gabungan keduanya
+ragam.panel18.all
+  Semua
+ragam.panel18.series.0
+  Kompetensi
+ragam.panel18.series.1
+  Kepemimpinan
+ragam.panel18.series.2
+  Kategori lain
+ragam.panel18.tip
+  (n) => `Dari ${n} catatan kegiatan`
+ragam.stamps.0.text
+  Kompetensi dan kepemimpinan menyerap lebih dari separuh orientasi kegiatan.
+ragam.stamps.0.note
+  2.064 dari 3.839 catatan kegiatan. Tujuh kategori ini berbeda dari enam pilar kurasi di Bab V
+ragam.stamps.1.text
+  Bentuk menunjukkan cara dijalankan; pilar menunjukkan arahnya.
+ragam.stamps.1.note
+  564 kegiatan publikasi, 413 pengembangan kapasitas, dan 41 ekspedisi
+ragam.heading1
+  Kontribusi Lintas Pilar Menunjukkan Keragaman
+ragam.figure10.number
+  Gambar 10
+ragam.figure10.title
+  Ormawa dengan Kontribusi Terbanyak pada Setiap Kategori Orientasi
+ragam.figure10.note
+  Tiga teratas di tiap kategori, menurut jumlah kegiatan
+ragam.figure10.sub
+  (share) => `${share} catatan kegiatan`
+ragam.figure10.short.eksekutif
+  Ormawa Eksekutif
+ragam.figure10.tip
+  (group, n, rank) => [`${n} kegiatan ${group}`, `Peringkat ${rank}`]
+ragam.figure10.source
+  Sumber: LPJ Ormawa 2026 (3.839 catatan kegiatan)
+ragam.body1
+  **BEM FAPET** dan **BEM FISEMA** masing-masing masuk tiga besar kontributor pada empat kategori kegiatan (Gambar 10). **BEM FISEMA** mencatat jumlah tertinggi pada Kompetensi (**37**) dan Publikasi (**28**), **Organisasi Mahasiswa Eksekutif** pada Kepemimpinan (**38**), **BEM SB** pada Pengabdian Masyarakat (**25**), **HIMAKOVA** pada Minat Bakat (**11**), **HIMPRO HKSA** pada Kewirausahaan (**9**), serta **BEM FAPET** pada Kompetisi (**8**). Jumlah kegiatan ini menggambarkan kontribusi program, bukan peringkat kualitas organisasi.
+ragam.panel19.number
+  Panel 19
+ragam.panel19.title
+  Dua Ormawa yang Masuk Tiga Besar di Empat Kategori
+ragam.panel19.note
+  Tiap kotak mewakili satu dari tujuh kategori orientasi
+ragam.panel19.tip
+  (group, n, rank) => `Peringkat ${rank} di ${group} (${n} kegiatan)`
+ragam.heading2
+  Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama
+ragam.body2
+  Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).
+ragam.panel20.number
+  Panel 20
+ragam.panel20.title
+  Distribusi Bentuk Kegiatan Ormawa
+ragam.panel20.note
+  Jumlah catatan untuk tiap bentuk kegiatan
+ragam.panel20.names.publikasi
+  Publikasi dan Humas
+ragam.panel20.names.kapasitas
+  Pengembangan Kapasitas
+ragam.panel20.names.seminar
+  Seminar dan Lokakarya
+ragam.panel20.names.pelatihan
+  Pelatihan
+ragam.panel20.names.kampanye
+  Kampanye dan Sosialisasi
+ragam.panel20.names.sidang
+  Sidang dan Rapat Kerja
+ragam.panel20.names.lomba
+  Kompetisi dan Lomba
+ragam.panel20.names.mentoring
+  Mentoring dan Coaching
+ragam.panel20.names.studi
+  Studi Banding
+ragam.panel20.names.pengabdian
+  Pengabdian Masyarakat
+ragam.panel20.names.advokasi
+  Advokasi
+ragam.panel20.names.festival
+  Festival dan Pertunjukan
+ragam.panel20.names.bazar
+  Bazar
+ragam.panel20.names.riset
+  Riset dan Survei
+ragam.panel20.names.pameran
+  Ekspo dan Pameran
+ragam.panel20.names.ekspedisi
+  Ekspedisi
+ragam.panel20.tip
+  (share) => `${share} dari 3.839 catatan kegiatan`
+ragam.panel20.wilayah
+  (v) => `**${v}** dicatat oleh Ormawa Wilayah, yaitu 2.646 dari 3.839 catatan kegiatan`
+sdg.number
+  2.4
+sdg.title
+  Keterkaitan Program dengan Agenda SDGs
+sdg.headline
+  Pendidikan dan Kemitraan Mendominasi Keterkaitan SDGs
+sdg.names.s3
+  SDG 3 Kesehatan
+sdg.names.s4
+  SDG 4 Pendidikan
+sdg.names.s6
+  SDG 6 Air Bersih
+sdg.names.s7
+  SDG 7 Energi Bersih
+sdg.names.s8
+  SDG 8 Pekerjaan Layak
+sdg.names.s9
+  SDG 9 Industri dan Inovasi
+sdg.names.s10
+  SDG 10 Berkurangnya Kesenjangan
+sdg.names.s13
+  SDG 13 Iklim
+sdg.names.s14
+  SDG 14 Ekosistem Laut
+sdg.names.s15
+  SDG 15 Ekosistem Darat
+sdg.names.s16
+  SDG 16 Kelembagaan Tangguh
+sdg.names.s17
+  SDG 17 Kemitraan
+sdg.names.lingkungan
+  Lima SDG lingkungan
+sdg.names.lain
+  Lima SDG lainnya
+sdg.figure.number
+  Gambar 11
+sdg.figure.title
+  Distribusi Keterkaitan Program Ormawa dengan SDGs
+sdg.figure.sub.lingkungan
+  SDG 6, 7, 13, 14, 15
+sdg.figure.sub.lain
+  SDG 1, 2, 5, 11, 12
+sdg.figure.tip
+  (n, share) => [`${n} keterkaitan`, `${share} dari semuanya`]
+sdg.figure.legend.0
+  SDG tersendiri
+sdg.figure.legend.1
+  Lingkungan, dirinci di Panel 22
+sdg.figure.legend.2
+  Gabungan SDG lainnya
+sdg.figure.source
+  Sumber: LPJ Ormawa 2026 (5.026 keterkaitan SDGs)
+sdg.intro.0
+  Dari **5.026 keterkaitan program dengan SDGs**, Pendidikan Berkualitas (SDG 4) menempati posisi tertinggi dengan 1.238 keterkaitan (24,6%), diikuti Kemitraan untuk Mencapai Tujuan (SDG 17) sebanyak 849 keterkaitan (16,9%) (Gambar 11).
+sdg.intro.1
+  Keduanya mencakup **41,5% dari keseluruhan keterkaitan**, selaras dengan dominasi orientasi kompetensi dan kepemimpinan (Gambar 9). Pola serupa juga terlihat pada 2025, meskipun perubahan secara kuantitatif antartahun belum dapat dibandingkan.
+sdg.heading1
+  8 dari 10 Ormawa Mengaitkan Programnya dengan SDGs
+sdg.body1
+  Sebanyak **80,1% Ormawa pelapor** menyatakan seluruh atau sebagian besar programnya berkaitan dengan SDGs (Panel 21). Rata-rata setiap organisasi memilih 5,2 SDG sebagai fokus program, dengan 90% memilih SDG 4. Temuan ini memperlihatkan kuatnya orientasi pendidikan dalam pengembangan program Ormawa, meskipun keterkaitan tersebut belum menggambarkan dampak terukur terhadap pencapaian SDGs.
+sdg.panel21.number
+  Panel 21
+sdg.panel21.title
+  Cakupan Keterkaitan Program Ormawa dengan SDGs
+sdg.panel21.note
+  Seberapa banyak program yang berkaitan, menurut 156 Ormawa
+sdg.panel21.center
+  mayoritas
+sdg.panel21.names.semua
+  Seluruh program
+sdg.panel21.names.sebagian
+  Sebagian besar
+sdg.panel21.names.beberapa
+  Hanya beberapa
+sdg.panel21.names.belum
+  Belum ada
+sdg.panel21.tip
+  (n) => `${n} dari 156 Ormawa pelapor`
+sdg.heading2
+  Agenda Lingkungan Masih Memiliki Ruang Penguatan
+sdg.body2
+  Lima SDG terkait lingkungan hanya mencakup **8,0% dari keseluruhan keterkaitan program**, dengan SDG 7 dan SDG 6 mencatat jumlah terendah (Panel 22). Dalam konteks IPB sebagai perguruan tinggi berbasis pertanian dan lingkungan, temuan ini membuka peluang pengembangan program Ormawa yang lebih berorientasi pada isu keberlanjutan lingkungan.
+sdg.panel22.number
+  Panel 22
+sdg.panel22.title
+  Keterkaitan Program dengan Lima SDG Lingkungan
+sdg.panel22.note
+  SDG 6 dan SDG 7 paling sedikit di antara 17 SDG
+sdg.panel22.all
+  (v) => `Kelimanya **${v}** dari seluruh keterkaitan (400 dari 5.026)`
+dana.number
+  2.5
+dana.title
+  Struktur dan Konsentrasi Pendanaan
+dana.headline
+  Rp11,94 Miliar Menopang Aktivitas Ormawa
+dana.intro
+  Pelaksanaan program kerja Ormawa pada 2026 ditopang oleh total pendanaan sebesar **Rp11,94 miliar**, turun 0,7% dibandingkan Rp12,02 miliar pada 2025 secara indikatif (Panel 23). Sumber pendanaan Non-BPPTN mencapai **Rp10,51 miliar (88,0%)**, sedangkan BPPTN menyumbang Rp1,43 miliar (12,0%). Meskipun perubahan relatif kecil, perbedaan cakupan pelaporan antartahun perlu diperhatikan dalam menilai perkembangan pendanaan Ormawa.
+dana.sources.0
+  Non-BPPTN
+dana.sources.1
+  BPPTN
+dana.panel23.number
+  Panel 23
+dana.panel23.title
+  Perkembangan dan Komposisi Pendanaan Ormawa
+dana.panel23.note
+  Angka 2025 pembulatan, dan jumlah pelapornya berbeda
+dana.panel23.total
+  Total
+dana.panel23.tip
+  (now, then) => [`${now} pada 2026`, `Sekitar ${then} pada 2025`]
+dana.heading1
+  Non-BPPTN Menopang 88% Pendanaan Ormawa
+dana.body1
+  Dominasi pendanaan Non-BPPTN diikuti oleh perbedaan komposisi sumber dana antarklaster. Sebanyak **37 dari 156 Ormawa (23,7%)** tidak mencatat pendanaan BPPTN (Panel 24). Ormawa Wilayah menghimpun 80,7% dari total pendanaan, sementara **seluruh pendanaan OMDA pelapor bersumber dari Non-BPPTN** (Gambar 12). Perbedaan tersebut memberikan gambaran mengenai karakteristik pendanaan masing-masing klaster, tanpa serta-merta menunjukkan tingkat kemandirian finansial organisasi.
+dana.panel24.number
+  Panel 24
+dana.panel24.title
+  Cakupan Pendanaan BPPTN pada Ormawa
+dana.panel24.note
+  Jumlah Ormawa tanpa dana BPPTN. Tiap kotak mewakili satu Ormawa
+dana.panel24.of
+  (n) => `dari ${n}`
+dana.panel24.tip
+  (n, of) => [`${n} dari ${of} Ormawa tanpa dana BPPTN`]
+dana.panel24.legend.0
+  Tanpa dana BPPTN
+dana.panel24.legend.1
+  Menerima dana BPPTN
+dana.panel24.all
+  (n) => `**${n} dari 156 Ormawa** (23,7%) tidak mencatat dana BPPTN`
+dana.figure12.number
+  Gambar 12
+dana.figure12.title
+  Distribusi Sumber Pendanaan Berdasarkan Klaster Ormawa
+dana.figure12.head
+  Klaster
+dana.figure12.total
+  Total dana (porsi)
+dana.figure12.share
+  Porsi dana Non-BPPTN
+dana.figure12.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor)
+dana.heading2
+  Lima Ormawa Menghimpun 39,2% dari Total Dana
+dana.figure13.number
+  Gambar 13
+dana.figure13.title
+  Ormawa dengan Pendanaan Terbesar Tahun 2026
+dana.figure13.share
+  (v) => `${v} Non-BPPTN`
+dana.figure13.full.fem
+  Badan Eksekutif Mahasiswa Fakultas Ekonomi dan Manajemen
+dana.figure13.full.fahutan
+  Badan Eksekutif Mahasiswa Fakultas Kehutanan dan Lingkungan
+dana.figure13.full.gsb
+  Himpunan Mahasiswa Statistika dan Sains Data (Gamma Sigma Beta)
+dana.figure13.full.sv
+  Badan Eksekutif Mahasiswa Sekolah Vokasi IPB
+dana.figure13.full.eksekutif
+  Organisasi Mahasiswa Eksekutif PKU IPB
+dana.figure13.source
+  Sumber: LPJ Ormawa 2026 (156 pelapor)
+dana.body2
+  Lima Ormawa dengan pendanaan terbesar menghimpun sekitar **Rp4,68 miliar atau 39,2% dari total pendanaan**. BEM FEM menempati posisi tertinggi dengan Rp1,47 miliar, disusul BEM FAHUTAN (Rp1,05 miliar), GSB (Rp848,7 juta), BEM SV IPB (Rp783,4 juta), dan Organisasi Mahasiswa Eksekutif (Rp517,3 juta) (Gambar 13). Organisasi terakhir juga mencatat penerimaan BPPTN terbesar, yakni Rp123 juta.
+dana.heading3
+  10% Ormawa Menghimpun 63,2% Total Pendanaan
+dana.body3
+  Sebanyak 16 Ormawa dengan pendanaan terbesar menghimpun **63,2% dari total pendanaan**, dengan indeks Gini sebesar **0,74** yang menunjukkan tingginya konsentrasi dana antarorganisasi. Sementara itu, median pendanaan tercatat sebesar Rp21,1 juta per Ormawa (Panel 25). Perbedaan skala pendanaan ini perlu menjadi pertimbangan dalam menilai karakteristik biaya, volume program, dan efisiensi penggunaan dana.
+dana.panel25.number
+  Panel 25
+dana.panel25.title
+  Konsentrasi dan Distribusi Pendanaan Ormawa
+dana.panel25.note
+  Ormawa diurutkan dari dana terbesar, lalu dikelompokkan
+dana.panel25.names.0
+  16 teratas
+dana.panel25.names.1
+  62 berikutnya
+dana.panel25.names.2
+  78 terbawah
+dana.panel25.tip
+  (dana, ormawa) => [`${dana} dari total dana`, `${ormawa} dari jumlah Ormawa`]
+dana.panel25.rows.0
+  Porsi jumlah Ormawa
+dana.panel25.rows.1
+  Porsi dana
+dana.panel25.foot
+  (median) => ({ title: "Indeks Gini dana", note: `Mediannya ${median} per Ormawa` })
+biaya.number
+  2.6
+biaya.title
+  Biaya Program dan Persepsi Efisiensi
+biaya.headline
+  78,8% Ormawa Menilai Dana Efisien, tetapi Biaya Program Beragam
+biaya.intro
+  Besarnya pendanaan belum sepenuhnya menggambarkan efisiensi penggunaannya. Sebanyak **78,8% Ormawa memberikan penilaian efisiensi pada skor 4–5**, dengan rata-rata 4,27 dari 5 (Panel 26). Penilaian tersebut mencerminkan persepsi pengurus, bukan pengukuran efisiensi berdasarkan hasil atau dampak program. Oleh karena itu, persepsi ini perlu dibaca bersama variasi biaya pelaksanaan kegiatan.
+biaya.panel26.number
+  Panel 26
+biaya.panel26.title
+  Persepsi Efisiensi Penggunaan Dana Ormawa
+biaya.panel26.note
+  Jumlah Ormawa di tiap skor, dari 1 sampai 5
+biaya.panel26.score
+  (n) => `Skor ${n}`
+biaya.panel26.tip
+  (n, share) => [`${n} dari 156 Ormawa`, share]
+biaya.heading1
+  Biaya Tipikal Program Pusat Hampir Empat Kali OMDA
+biaya.figure.number
+  Gambar 14
+biaya.figure.title
+  Median Biaya per Program Berdasarkan Klaster Ormawa
+biaya.figure.note
+  Total dana tiap Ormawa dibagi jumlah program terealisasinya
+biaya.figure.axis
+  Rupiah per program terealisasi
+biaya.figure.reference
+  (v) => `Median semua ${v}`
+biaya.figure.sub
+  (n) => `${n} Ormawa`
+biaya.figure.highest
+  3,9 kali OMDA
+biaya.figure.lowest
+  terendah
+biaya.figure.source
+  Sumber: LPJ Ormawa 2026 (154 pelapor dengan program terealisasi)
+biaya.body1
+  Median biaya per program terealisasi mencapai **Rp1,5 juta**, dengan Ormawa Pusat mencatat median tertinggi sebesar Rp2,7 juta dan OMDA terendah sebesar Rp688.819 (Gambar 14). Selisih sekitar **3,9 kali** tersebut dapat berkaitan dengan perbedaan karakter dan skala kegiatan. Selain itu, empat dari lima Ormawa yang mencatat dana nol tetap merealisasikan program, sehingga sumber daya nonfinansial dan kualitas pencatatan juga perlu diperhatikan.
+biaya.stamp.text
+  Dana nol tidak otomatis berarti tanpa program.
+biaya.stamp.note
+  4 dari 5 Ormawa berdana nol tetap berkegiatan
+biaya.heading2
+  Persepsi Efisiensi Tidak Selalu Sejalan dengan Biaya
+biaya.body2
+  Hubungan antara persepsi efisiensi dan biaya per program tergolong sangat lemah, dengan **korelasi Spearman sebesar 0,11** dan tidak signifikan pada taraf 5% (Panel 27). Temuan ini belum menunjukkan bahwa biaya program yang lebih rendah berkaitan dengan penilaian efisiensi yang lebih tinggi. Evaluasi efisiensi perlu mempertimbangkan hasil kegiatan, bukan besarnya biaya semata.
+biaya.panel27.number
+  Panel 27
+biaya.panel27.title
+  Persepsi Efisiensi dan Biaya Program
+biaya.panel27.note
+  Median biaya per program, menurut skor efisiensi yang diberikan
+biaya.panel27.names.0
+  Skor 1 sampai 3
+biaya.panel27.names.1
+  Skor 4
+biaya.panel27.names.2
+  Skor 5
+biaya.panel27.sub
+  (n) => `${n} Ormawa`
+biaya.panel27.foot.title
+  Korelasi Spearman
+biaya.panel27.foot.note
+  Sangat lemah dan tidak signifikan
+kaitan.number
+  2.7
+kaitan.title
+  Keterkaitan Pendanaan dengan Realisasi Program
+kaitan.headline
+  Dana Beriringan dengan Volume, Bukan Ketercapaian Rencana
+kaitan.intro
+  Ormawa dengan pendanaan lebih besar cenderung merealisasikan lebih banyak program kerja. Analisis terhadap 156 Ormawa menunjukkan **hubungan positif yang kuat antara total pendanaan dan jumlah program terealisasi**, dengan korelasi Spearman sebesar 0,68 (Panel 28). Temuan ini menggambarkan keterkaitan kapasitas pendanaan dengan volume kegiatan, meskipun belum membuktikan bahwa besarnya pendanaan menjadi penyebab langsung peningkatan jumlah program kerja.
+kaitan.heading1
+  Ketercapaian Rencana Berkorelasi Lemah dengan Pendanaan
+kaitan.body1
+  Berbeda dengan jumlah program, persentase realisasi menunjukkan hubungan yang jauh lebih lemah dengan pendanaan. Analisis sementara terhadap 154 Ormawa menghasilkan **korelasi sebesar 0,13**, yang tidak signifikan pada taraf 5% (Panel 29). Perbedaan ini menunjukkan bahwa pendanaan yang lebih besar dapat berkaitan dengan banyaknya kegiatan, tetapi belum tentu diikuti oleh tingginya ketercapaian rencana program kerja.
+kaitan.groups.0
+  Sampai Rp8 juta
+kaitan.groups.1
+  Rp8–21 juta
+kaitan.groups.2
+  Rp21–58 juta
+kaitan.groups.3
+  Di atas Rp58 juta
+kaitan.tip
+  (n) => `Rata-rata dari ${n} Ormawa`
+kaitan.panel28.number
+  Panel 28
+kaitan.panel28.title
+  Korelasi Pendanaan dan Jumlah Program Terealisasi
+kaitan.panel28.note
+  Rata-rata program per Ormawa, di empat kelompok dana
+kaitan.panel28.foot.title
+  Korelasi Spearman
+kaitan.panel28.foot.note
+  Hubungan positif yang kuat
+kaitan.panel29.number
+  Panel 29
+kaitan.panel29.title
+  Korelasi Pendanaan dan Persentase Realisasi
+kaitan.panel29.note
+  Rata-rata tingkat realisasi per Ormawa, di kelompok yang sama
+kaitan.panel29.foot.title
+  Korelasi Spearman
+kaitan.panel29.foot.note
+  Sangat lemah dan tidak signifikan
+kaitan.heading2
+  Sumber Daya Tidak Berhenti pada Pendanaan
+kaitan.body2.0
+  Pendanaan, ukuran kepengurusan, dan karakter kegiatan memberikan konteks dalam memahami variasi kinerja Ormawa. Namun, indikator tersebut belum sepenuhnya menjelaskan perbedaan kapasitas dan capaian antarorganisasi dalam menjalankan program kerja.
+kaitan.body2.1
+  Selain kapasitas internal, **jejaring eksternal membuka akses terhadap kesempatan, pengetahuan, dan sumber daya lainnya**. Kemampuan membangun kemitraan menjadi aspek penting dalam mendukung pelaksanaan program sekaligus memperluas jangkauan kegiatan Ormawa.
+closer.title
+  Jejaring Eksternal, Kolaborasi, dan Komunikasi Publik
+closer.text
+  Pendanaan bukan satu-satunya sumber daya yang berkaitan dengan pelaksanaan program. Organisasi juga dapat memperoleh kesempatan, pengetahuan, dan akses sumber daya melalui jejaring eksternal. Oleh karena itu, Bab III akan membahas bagaimana kolaborasi dan komunikasi publik berkaitan dengan pengembangan kinerja Ormawa.
+closer.next
+  Bab III

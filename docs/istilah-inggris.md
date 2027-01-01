@@ -36,6 +36,23 @@ konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
 | Sekolah Sains Data, Matematika, dan Informatika | School of Data Science, Mathematics and Informatics | Belum ketemu versi resminya |
 | Sekolah Kedokteran Hewan & Biomedis | School of Veterinary & Biomedical Sciences | Dipendekkan untuk grafik |
 | Program Kompetensi Umum | General Competency Programme | |
-| Judul Bab 2–5 | lihat `chapters/index.ts` | Naskahnya belum ada |
+| Judul Bab 3–5 | lihat `chapters/index.ts` | Naskahnya belum ada |
+| Realisasi program | programme delivery; tingkatnya "delivery rate" | |
+| BPPTN | BPPTN; dijelaskan sekali sebagai "government funding for state universities" | Singkatan dan penjelasannya perlu dipastikan |
+| Non-BPPTN | Non-BPPTN | |
+| Partisipasi | participation | Jumlah kehadiran, bukan orang unik |
+| Skala kegiatan: Lingkup IPB, Nasional, Internasional | Within IPB, National, International | |
+| Kategori orientasi | focus category | |
+| Kompetensi, Kepemimpinan, Publikasi, Pengabdian Masyarakat | Competence, Leadership, Publicity, Community Service | |
+| Minat Bakat, Kewirausahaan, Kompetisi | Interests and Talents, Entrepreneurship, Competitions | |
+| Bentuk kegiatan (16 nama di Panel 20) | lihat `panel20.names` | Studi banding jadi "Benchmarking Visits", sidang jadi "Assemblies and Meetings" |
+| Persepsi efisiensi | perceived efficiency | Penilaian pengurus sendiri |
+| Ormawa Eksekutif PKU | Executive Student Organization, General Competency Programme (PKU) | Di grafik sempit: "Executive Org." |
+| BEM Fakultas | Student Executive Board, Faculty of … | Singkatannya tetap (BEM FEM) |
+| GSB | Statistics and Data Science Student Association (Gamma Sigma Beta) | |
+| Fakultas Ekonomi dan Manajemen; Fakultas Kehutanan dan Lingkungan | Faculty of Economics and Management; Faculty of Forestry and Environment | |
 
-Ejaannya Inggris-Britania versi Oxford: *programme*, tapi *organization*. Angkanya 10,928 dan 78.0%.
+Nama SDG mengikuti versi PBB, dipendekkan untuk grafik (SDG 16 Strong Institutions).
+
+Ejaannya Inggris-Britania versi Oxford: *programme*, tapi *organization*. Angkanya 10,928 dan 78.0%. Uang di grafik Rp11.94 bn,
+Rp848.7 m, Rp806k; di kalimat ditulis utuh (Rp11.94 billion).
