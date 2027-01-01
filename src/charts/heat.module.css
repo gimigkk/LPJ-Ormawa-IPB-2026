@@ -10,26 +10,35 @@
 .cell[data-none] { box-shadow: inset 0 0 0 1px var(--line); }
 .cell[data-none] b { color: var(--muted); }
 [data-hot] .cell:not([data-on]) { opacity: 0.35; }
-.cell b { position: absolute; inset: 0; display: grid; place-content: center; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.cell b { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .cell[data-deep] b { color: var(--paper); }
+.cell small { font-size: inherit; }
 
 .scale { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .scale i { position: relative; width: 64px; height: 10px; overflow: hidden; border-radius: 2px; }
 
-/* namanya naik ke atas barisnya, selnya selebar kartu */
+/* sempit: tetap satu tabel supaya kolomnya bisa diikuti; namanya dua baris, dan persennya cukup disebut di skala */
 @container (max-width: 620px) {
-  .heat { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
-  .head { display: none; }
-  .name { grid-column: 1 / -1; padding: 9px 0 1px; }
+  .heat { grid-template-columns: 84px repeat(var(--cols), minmax(0, 1fr)); gap: 3px; }
+  .name { padding-right: 6px; font-size: 0.8125rem; line-height: 1.2; text-wrap: balance; }
+  .head, .col small, .cell small { display: none; }
+  .head + .col { grid-column: 2; }
   .cell { height: 40px; }
   .cell b { font-size: 1rem; }
-  .scale { justify-content: flex-start; }
+  .scale { justify-content: flex-start; margin-left: 87px; }
 }
-@container (max-width: 420px) {
-  .col { font-size: 0.6875rem; letter-spacing: -0.02em; white-space: nowrap; }
-  .col small { display: none; }
+/* nama kolomnya lebih lebar dari selnya: miring, berpangkal di tengah kolomnya */
+@container (max-width: 480px) {
+  .col { display: block; justify-self: start; margin: 30px 0 0 50%; padding: 0 0 4px; font-size: 0.75rem; line-height: 1; white-space: nowrap; transform-origin: 0 100%; rotate: -45deg; }
+  .cell b { font-size: 0.9375rem; }
+  .scale i { width: 44px; }
 }
-@container (max-width: 290px) { .cell b { font-size: 0.875rem; } }
+@container (max-width: 290px) {
+  .heat { grid-template-columns: 74px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; }
+  .name { padding-right: 2px; font-size: 0.75rem; }
+  .cell b { font-size: 0.75rem; }
+  .scale { margin-left: 0; }
+}
 
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) .cell { visibility: hidden; }

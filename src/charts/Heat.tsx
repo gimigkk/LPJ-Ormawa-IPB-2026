@@ -22,6 +22,7 @@ export type HeatProps = {
 
 /** Heatmap satu warna: makin besar nilainya, makin pekat selnya, dan nol tidak diisi. Mulai tengah skala angkanya sewarna kertas, seolah lubang di tintanya. */
 export function Heat({ label, data, columns, head, domain, format, tip }: HeatProps) {
+  const unit = format(domain[1]).endsWith("%") && "%"; // di layar sempit disembunyikan
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
       <div className={css.heat} style={{ "--cols": columns.length }}>
@@ -33,7 +34,7 @@ export function Heat({ label, data, columns, head, domain, format, tip }: HeatPr
             {row.cells.map((c, j) => (
               <div key={columns[j].name} className={css.cell} data-none={c.level === 0 || undefined} data-deep={c.deep || undefined} style={{ "--wait": `${(i + j) * 45}ms` }} {...mark(`${row.name}, ${columns[j].name}`, tip(row.name, j, c.value), !i && !j)}>
                 {c.level > 0 && <Dither tone="heat" shades={c.deep ? DEEP : PALE} speed={c.speed} spread={0.2} swell={0.05} wave={{ base: 0.02 + c.at * 0.82, along: 0.14, skew: -0.08, amp: 0.04, phase: (i * 0.3 + j * 0.2) % 1 }} />}
-                <b>{format(c.value)}</b>
+                <b>{format(c.value).replace(/%$/, "")}{unit && <small>{unit}</small>}</b>
               </div>
             ))}
           </Fragment>
