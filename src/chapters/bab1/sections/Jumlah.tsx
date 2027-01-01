@@ -24,8 +24,10 @@ export function Jumlah({ t, f: { num, signed }, names }: SectionProps<Text["juml
             label={t.figure.title}
             dir="v"
             height={300}
-            data={tahun}
-            value="total"
+            data={tahun.map((d) => ({ ...d, value: d.lapor ?? d.total }))}
+            track="dither"
+            trackTo={(d) => d.total}
+            show={(d) => num(d.total)}
             axis={4}
             axisLabel={t.figure.axis}
             sub={(d) => t.figure.by[d.lapor ? 1 : 0]}

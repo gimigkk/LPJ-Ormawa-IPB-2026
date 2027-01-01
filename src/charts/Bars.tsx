@@ -6,6 +6,7 @@ import { Num } from "@/ui/Num";
 import { Reveal } from "@/ui/Reveal";
 import { layoutBars, type BarsProps, type Row } from "./bars.layout";
 import css from "./chart.module.css";
+import { Legend } from "./Legend";
 
 /** Boleh patah setelah garis miring ("Fakultas/Departemen"). */
 export const breakable = (name: string) => name.replaceAll("/", "/\u200b");
@@ -140,6 +141,9 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         )}
         {body}
       </div>
+      {rows.some((r) => r.callouts.length) && ( // di layar sempit keterangannya pindah ke bawah chart
+        <div className={css.calls} aria-hidden><Legend items={rows.flatMap((r) => r.callouts.map((c) => ({ name: c.title, tone: c.tone ?? "main" }))).reverse()} /></div>
+      )}
     </Reveal>
   );
 }
