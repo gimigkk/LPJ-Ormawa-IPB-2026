@@ -52,11 +52,11 @@ export function Komposisi({ t, f: { num, share, signed }, names }: SectionProps<
               sub: t.panel.sub(k.prev!, k.total),
               value: growth(k),
               note: t.panel.gain(k.id, growthPct(k)),
-              parts: [{ n: k.prev!, tone: "step1" }, { n: k.total - k.prev!, tone: "step4" }],
+              parts: [{ n: k.prev!, tone: "main" }, { n: k.total - k.prev!, tone: "accent" }],
               tip: t.figure.tip(k.total, k.prev, growth(k)),
             }))}
           />
-          <Legend items={legend(t.panel.legend, "step1", "step4")} />
+          <Legend items={legend(t.panel.legend, "main", "accent")} />
         </Panel>
       </Flow>
     </Section>
