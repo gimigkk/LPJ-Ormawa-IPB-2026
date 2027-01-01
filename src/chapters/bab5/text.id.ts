@@ -32,10 +32,10 @@ const text = {
     figure: {
       number: "Gambar 29",
       title: "Total Prestasi dan Ketimpangan Mean vs Median per Klaster",
-      head: "Klaster",
-      total: (n: string) => `Total prestasi (${n} capaian)`,
-      gap: "Ketimpangan per Ormawa",
-      ends: ["Median", "Mean"],
+      note: "Satu batang satu Ormawa, makin tinggi makin banyak prestasinya. Ormawa di tengah adalah mediannya",
+      facts: ["Rata⁠-⁠rata", "Ormawa di tengah", "Belum lapor"],
+      of: (n: string, all: string) => `${n} dari ${all}`,
+      peak: "dari satu Ormawa",
       tip: (share: string) => `${share} dari seluruh prestasi`,
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor)",
     },
@@ -54,8 +54,9 @@ const text = {
     panel48: {
       number: "Panel 48",
       title: "Indikasi Kebutuhan Kategori Prestasi Internal Kampus",
-      note: "Porsi deskripsi yang menyebut ajang internal kampus, menurut kelengkapan skalanya",
-      names: { nol: "Baris dengan seluruh skala nol", terisi: "Baris dengan skala terisi" },
+      note: "Dari tiap 100 deskripsi prestasi, yang menyebut ajang internal kampus",
+      names: { nol: "Skalanya kosong", terisi: "Skalanya terisi" },
+      tip: (share: string) => `${share} menyebut ajang internal kampus`,
       text: (all: string, share: string, more: string, moreBy: string, less: string, lessBy: string) => `${all} Ormawa (${share}) berselisih antara total dan rincian skalanya: ${more} selisih positif (akumulasi ${moreBy}), ${less} selisih negatif (${lessBy})`,
     },
   },
@@ -72,17 +73,17 @@ const text = {
     panel49: {
       number: "Panel 49",
       title: "Konsentrasi Perolehan Prestasi Antarorganisasi",
-      note: "Porsi dari 375 prestasi yang dipegang sepuluh Ormawa teratas, menurut dua cara mengurutkannya",
-      names: { jumlah: "10 Ormawa jumlah tertinggi", skor: "10 Ormawa skor berbobot" },
-      sub: { jumlah: "", skor: "Provinsi bernilai 1, nasional 2, internasional 3" },
+      names: (top: string, awards: string) => [`${top} Ormawa teratas`, `memegang ${awards} prestasi`],
+      sub: (all: string, awards: string) => [`dari ${all} pelapor`, `dari ${awards} yang tercatat`],
+      weighted: (share: string) => `Diurutkan menurut skor berbobot (provinsi 1, nasional 2, internasional 3), porsinya ${share}`,
       stats: (funding: string) => [`indeks Gini (dana: ${funding})`, "belum lapor prestasi"],
     },
     stamp: {
       text: "Satu Ajang, Beragam Capaian",
       sub: "UKM MP IPB, pencilan pencatatan tertinggi",
-      fact: (share: string) => `prestasi tercatat (${share} dari total 375)`,
-      note: (n: string, events: string, national: string, international: string, score: string) =>
-        `Skor berbobot ${score}, dari ${national} nasional dan ${international} internasional. Rekap per medali pada ${events} ajang menghasilkan ${n} entri.`,
+      unit: "prestasi",
+      note: (share: string, n: string, events: string, national: string, international: string, score: string) =>
+        `Porsinya ${share} dari total 375. Skor berbobot ${score}, dari ${national} nasional dan ${international} internasional. Rekap per medali pada ${events} ajang menghasilkan ${n} entri.`,
     },
     heading1: "Akademik dan Kepemimpinan Mendominasi Bidang Prestasi",
     figure30: {
@@ -99,7 +100,7 @@ const text = {
       },
       winners: (list: string[]) => `(${list.join(", ")})`,
       lead: (n: string, all: string) => `juara 1–3, juara umum, atau medali (${n} dari ${all} entri)`,
-      rest: (best: string, delegate: string, finalist: string, none: string) => `Terbaik atau favorit ${best}, delegasi atau penerima dana ${delegate}, finalis dan harapan ${finalist}, tidak terdeteksi ${none}`,
+      rest: "peringkat lain atau tidak terdeteksi",
       tip: (n: string) => `${n} dari 268 deskripsi`,
       source: "Sumber: LPJ Ormawa 2026 (268 deskripsi). Klasifikasi kata kunci, bukan pengganti verifikasi LPK",
     },
@@ -111,17 +112,10 @@ const text = {
     figure31: {
       number: "Gambar 31",
       title: "Korelasi Pendanaan, Kompetisi, dan Jejaring dengan Jumlah Prestasi",
-      note: "0 tidak berkaitan, 1 selalu beriringan",
-      head: "Pasangan variabel",
-      columns: ["Korelasi (ρ)", "Kekuatan relasi", "Konteks pembanding", "Status"],
-      names: {
-        dana: "Total dana dan jumlah prestasi", kompetisi: "Kompetisi diselenggarakan dan prestasi", frekuensi: "Frekuensi mitra dan prestasi (Bab III)",
-        ragam: "Keragaman mitra dan prestasi (Bab III)", pembanding: "Pembanding: dana dan program (Bab II)",
-      },
-      strength: "Hubungan sangat lemah",
+      ends: ["0 tidak berkaitan", "1 selalu beriringan"],
+      groups: [["Dengan jumlah prestasi", "Sangat lemah, tidak signifikan"], ["Pembanding", "Signifikan"]],
+      names: { dana: "Total dana", kompetisi: "Kompetisi yang diselenggarakan", frekuensi: "Frekuensi kolaborasi", ragam: "Keragaman mitra", pembanding: "Dana dan jumlah program" },
       controlled: (v: string) => `Kendali pengurus: ${v}`,
-      reference: "Acuan volume kegiatan",
-      significant: ["Tidak signifikan", "Signifikan"],
       source: "Uji Spearman (156 pelapor). Dana agregat, bukan biaya lomba",
     },
     body2: [
@@ -154,9 +148,10 @@ const text = {
     figure: {
       number: "Gambar 32",
       title: "Sebaran Klaster Pelapor Internasional dan Kandidat Sorotan",
-      head: "Klaster",
-      columns: (international: string, candidates: string) => [`Pelapor prestasi internasional (${international} Ormawa)`, `Kandidat sorotan (${candidates} Ormawa)`],
-      legend: ["UKM, dominan di keduanya", "Komunitas dan Wilayah", "IOMS, basisnya kecil"],
+      note: "Satu kotak satu Ormawa pelapor. Yang berwarna kandidat sorotan",
+      of: (all: string) => `dari ${all}`,
+      legend: (international: string, national: string) => [`Punya prestasi internasional (${international})`, `Minimal lima prestasi nasional (${national})`, "Pelapor lain"],
+      tip: (candidates: string, all: string, international: string) => [`${candidates} dari ${all} pelapor jadi kandidat sorotan`, `${international} punya prestasi internasional`],
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor). IOMS dan Pusat maksimal enam pelapor",
     },
     stamp: {
@@ -180,7 +175,7 @@ const text = {
     figure: {
       number: "Gambar 33",
       title: "Distribusi 2.993 Program Unik Ormawa Menurut Pilar Pengembangan",
-      legend: ["Enam pilar praktik baik", "Publikasi, di luar enam profil pilar", "Kompetisi, porsi terkecil"],
+      legend: ["Enam pilar yang punya profil di bawah", "Publikasi, tanpa profil"],
       tip: (n: string) => `${n} program`,
       source: "Sumber: Rekap 2.993 program unik LPJ 2026",
     },

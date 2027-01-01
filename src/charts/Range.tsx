@@ -14,8 +14,6 @@ export type RangeProps<D extends RangeRow> = {
   format: (v: number) => string;
   axisFormat?: (v: number) => string;
   axis?: number;
-  /** Titik awalnya kosong tanpa angka; yang ditulis cuma angka titik akhirnya. */
-  quiet?: boolean;
 };
 
 type TrackProps = Pick<ReturnType<typeof layoutRange>["rows"][number], "from" | "to" | "back" | "speed"> & {
@@ -45,10 +43,10 @@ function Track({ from, to, back, speed, values, ends, format }: TrackProps) {
 }
 
 /** Dua titik di satu garis: seberapa jauh jarak dua ukuran. */
-export function Range<D extends RangeRow>({ label, data, ends, format, axisFormat = format, axis = 4, quiet }: RangeProps<D>) {
+export function Range<D extends RangeRow>({ label, data, ends, format, axisFormat = format, axis = 4 }: RangeProps<D>) {
   const { rows, ticks } = layoutRange(data, axis);
   return (
-    <Reveal className={css.box} role="group" aria-label={label} data-marks="" data-quiet={quiet || undefined}>
+    <Reveal className={css.box} role="group" aria-label={label} data-marks="">
       <div className={css.range} style={{ "--n": rows.length }}>
         <div className={css.lines}>{ticks.map((t) => <i key={t.v} style={{ left: `${t.at}%` }}><span>{axisFormat(t.v)}</span></i>)}</div>
         {rows.map(({ d, ...at }, i) => (

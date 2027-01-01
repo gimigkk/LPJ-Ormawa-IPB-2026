@@ -26,15 +26,12 @@ export function Unggulan({ t, f: { num, pct, share } }: SectionProps<Text["unggu
       art={karakter.agro}
       seed={0.3}
       figure={
-        <Figure bare {...figure} legend={legend(figure.legend, "main", "mute", "accent")}>
+        <Figure bare {...figure} legend={legend(figure.legend, "main", "mute")}>
           <Bars
             label={figure.title}
             data={named(pilar, t.names)}
             value="n"
             axis={4}
-            track="flat"
-            trackTo={1000}
-            hot={(d) => d.id === "kompetisi"}
             mute={(d) => d.id === "publikasi"}
             format={num}
             note={(d) => `(${share(d.n, PROGRAM)})`}

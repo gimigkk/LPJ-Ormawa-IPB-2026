@@ -1,12 +1,13 @@
 import { karakter } from "@/assets/karakter";
 import { Figure, Side } from "@/blocks/Figure";
-import { Panel, PanelGroup } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Stats } from "@/blocks/Stats";
-import { Flow, Pair, Prose, Subheading } from "@/blocks/Text";
+import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
-import { BarTable } from "@/charts/BarTable";
+import { Spectrum } from "@/charts/Spectrum";
+import { Units } from "@/charts/Units";
 import { caption, head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { sum } from "@/lib/scale";
@@ -15,43 +16,45 @@ import { BERPRESTASI, bidang, GINI, JUARA, korelasi, PELAPOR, pencilan, peringka
 import type { Text } from "../text.id";
 
 const DESKRIPSI = sum(bidang.map((d) => d.n));
-const signifikan = (d: { id: string }) => d.id === "pembanding";
 
 /** 5.2 Seberapa terpusat prestasinya, di bidang apa, dan apa yang (tidak) berkaitan dengannya. */
 export function Konsentrasi({ t, f: { num, pct, share } }: SectionProps<Text["konsentrasi"]>) {
   const { figure30, figure31, panel49, stamp } = t;
-  const juara = peringkat[0].n + peringkat[1].n;
   const of = (n: number) => share(n, DESKRIPSI);
-  const konteks = (d: (typeof korelasi)[number]) => (signifikan(d) ? figure31.reference : "kendali" in d ? figure31.controlled(num(d.kendali, 2)) : figure31.strength);
-  const [rho, kekuatan, pembanding, status] = figure31.columns;
+  const ranks = named(peringkat, figure30.ranks);
+  const [juara, lain] = [ranks.slice(0, 2), ranks.slice(2)];
+  const kaitan = named(korelasi, figure31.names).toSorted((a, b) => a.rho - b.rho);
   return (
     <Section {...head(t)} art={karakter.kelautan} seed={0.45}>
-      <Flow><Prose>{t.intro}</Prose></Flow>
-      <Pair>
+      <Flow>
+        <Prose>{t.intro}</Prose>
         <Panel {...caption(panel49)}>
-          <Bars
+          <Units
             label={panel49.title}
-            data={named(sepuluh, panel49.names)}
-            value="porsi"
-            names="top"
-            sub={(d) => panel49.sub[d.id]}
-            track="flat"
-            trackTo={100}
-            mute={(d) => d.id === "skor"}
-            format={(v) => pct(v)}
+            down={6}
+            narrow={8}
+            data={[[sepuluh.n, PELAPOR], [sepuluh.prestasi, PRESTASI]].map(([n, all], i) => ({
+              name: panel49.names(num(sepuluh.n), num(sepuluh.prestasi))[i],
+              sub: panel49.sub(num(PELAPOR), num(PRESTASI))[i],
+              value: share(n, all),
+              parts: [{ n, tone: "main" }, { n: all - n, tone: "mute" }],
+            }))}
           />
           <Stats
             size="s"
             items={[num(GINI, 2), share(PELAPOR - BERPRESTASI, PELAPOR)].map((value, i) => ({ value, tone: i ? "mute" : undefined, note: panel49.stats(num(GINI_DANA, 2))[i] }))}
           />
+          <PanelNote>{panel49.weighted(pct(sepuluh.skor))}</PanelNote>
         </Panel>
-        <Stamp
-          text={stamp.text}
-          sub={stamp.sub}
-          facts={[{ value: num(pencilan.n), text: stamp.fact(share(pencilan.n, PRESTASI)), tone: "accent" }]}
-          note={stamp.note(num(pencilan.n), num(pencilan.ajang), num(pencilan.nasional), num(pencilan.internasional), num(pencilan.skor))}
-        />
-      </Pair>
+      </Flow>
+      <Stamp
+        wide
+        text={stamp.text}
+        sub={stamp.sub}
+        note={stamp.note(share(pencilan.n, PRESTASI), num(pencilan.n), num(pencilan.ajang), num(pencilan.nasional), num(pencilan.internasional), num(pencilan.skor))}
+        figure={{ value: num(pencilan.n), unit: stamp.unit }}
+        seed={0.6}
+      />
 
       <Subheading>{t.heading1}</Subheading>
       <Figure
@@ -62,26 +65,29 @@ export function Konsentrasi({ t, f: { num, pct, share } }: SectionProps<Text["ko
           <Side
             wide
             title={figure30.groups[1]}
-            facts={[{
-              value: of(juara),
-              text: figure30.lead(num(juara), num(DESKRIPSI)),
-              chart: (
-                <Bars
-                  label={figure30.groups[1]}
-                  data={named(peringkat, figure30.ranks)}
-                  value="n"
-                  column
-                  thickness={18}
-                  gap={11}
-                  sub={(d) => (d.id === "juara" ? figure30.winners(JUARA.map((n) => num(n))) : "")}
-                  hot={(d) => d.id === "medali"}
-                  mute={(d) => d.id !== "juara"}
-                  format={num}
-                  show={(d) => of(d.n)}
-                  tip={(d) => [of(d.n), figure30.tip(num(d.n))]}
-                />
-              ),
-            }]}
+            facts={[juara, lain].map((list, i) => {
+              const n = sum(list.map((d) => d.n));
+              return {
+                value: of(n),
+                text: i ? figure30.rest : figure30.lead(num(n), num(DESKRIPSI)),
+                chart: (
+                  <Bars
+                    label={figure30.groups[1]}
+                    data={list}
+                    value="n"
+                    column
+                    thickness={18}
+                    gap={11}
+                    trackTo={juara[0].n}
+                    sub={(d) => (d.id === "juara" ? figure30.winners(JUARA.map((n) => num(n))) : "")}
+                    mute={() => !!i}
+                    format={num}
+                    show={(d) => of(d.n)}
+                    tip={(d) => [of(d.n), figure30.tip(num(d.n))]}
+                  />
+                ),
+              };
+            })}
           />
         }
       >
@@ -102,19 +108,17 @@ export function Konsentrasi({ t, f: { num, pct, share } }: SectionProps<Text["ko
       <Flow><Prose>{t.body1}</Prose></Flow>
 
       <Subheading>{t.heading2}</Subheading>
-      <Figure number={figure31.number} title={figure31.title} note={figure31.note} source={figure31.source}>
-        <BarTable
+      <Figure number={figure31.number} title={figure31.title} source={figure31.source}>
+        <Spectrum
           label={figure31.title}
-          head={figure31.head}
-          data={named(korelasi, figure31.names)}
-          columns={[
-            { key: "rho", title: rho, format: (v) => num(v, 2), keep: true, strong: true },
-            { key: "rho", title: kekuatan, bar: true, bare: true, track: true, top: 1, format: (v) => num(v, 2), aside: (d) => `${konteks(d)}, ${figure31.significant[+signifikan(d)].toLowerCase()}` },
-            { key: "rho", title: pembanding, format: num, text: konteks },
-            { key: "rho", title: status, format: num, text: (d) => figure31.significant[+signifikan(d)], keep: true },
-          ]}
-          mute={(d) => !signifikan(d)}
-          tip={(d) => [`ρ = ${num(d.rho, 2)}`, figure31.significant[+signifikan(d)], konteks(d)]}
+          ends={figure31.ends}
+          groups={[kaitan.filter((d) => d.id !== "pembanding"), kaitan.filter((d) => d.id === "pembanding")].map((rows, i) => ({
+            title: figure31.groups[i][0],
+            note: figure31.groups[i][1],
+            mute: !!i,
+            rows: rows.map((d) => ({ name: d.name, value: d.rho, tip: [`ρ = ${num(d.rho, 2)}`, ..."kendali" in d ? [figure31.controlled(num(d.kendali, 2))] : []] })),
+          }))}
+          format={(v) => num(v, 2)}
         />
       </Figure>
       <Flow><Prose>{t.body2}</Prose></Flow>

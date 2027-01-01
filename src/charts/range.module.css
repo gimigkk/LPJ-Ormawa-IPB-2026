@@ -15,10 +15,6 @@
 
 .link { position: absolute; top: 50%; height: 6px; margin-top: -3px; overflow: hidden; }
 .dot { position: absolute; top: 50%; width: 18px; height: 18px; translate: -50% -50%; border-radius: 50%; overflow: hidden; }
-/* titik awal kosong, tanpa angka: ruang di kirinya cukup setengah titik */
-[data-quiet] :is(.plot, .lines) { margin-left: 9px; }
-[data-quiet] .dot:not([data-end])::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--paper); }
-[data-quiet] .dot:not([data-end]) ~ .value:not(:last-child) { display: none; }
 .value { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 14px; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tone); }
 
 @media screen {

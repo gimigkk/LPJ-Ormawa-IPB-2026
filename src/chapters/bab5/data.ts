@@ -23,6 +23,15 @@ export const klaster: { id: Klaster; n: number; total: number; rata: number; med
   { id: "IOMS", n: 3, total: 14, rata: 4.67, median: 2 },
   { id: "Pusat", n: 6, total: 3, rata: 0.5, median: 0 },
 ];
+/** Gambar 29: prestasi tiap Ormawa yang melapor minimal satu, dari yang terbanyak [riset]. */
+export const jajaran: Record<Klaster, number[]> = {
+  UKM: [63, 26, 14, 14, 12, 11, 10, 5, 5, 4, 3, 3, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  Wilayah: [33, 15, 5, 5, 5, 4, 4, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  Komunitas: [14, 8, 4, 4, 3, 2, 2, 1, 1, 1, 1, 1],
+  OMDA: [10, 5, 4, 3, 2, 2, 1, 1, 1],
+  IOMS: [11, 2, 1],
+  Pusat: [3],
+};
 export const satu = (id: Klaster) => klaster.find((d) => d.id === id)!;
 
 /** Panel 48: porsi deskripsi yang menyebut ajang internal kampus, menurut kelengkapan rincian skalanya. */
@@ -32,8 +41,8 @@ export const selisih = { lebih: { n: 41, jumlah: 98 }, kurang: { n: 6, jumlah: 2
 
 /* ---------- 5.2 ---------- */
 
-/** Panel 49: porsi prestasi milik sepuluh Ormawa teratas, menurut dua cara mengurutkannya. Bobot skornya [riset]: provinsi 1, nasional 2, internasional 3. */
-export const sepuluh = [{ id: "jumlah", porsi: 56.8 }, { id: "skor", porsi: 49.9 }] as const;
+/** Panel 49: sepuluh Ormawa dengan prestasi terbanyak, jumlah prestasinya, dan porsinya kalau diurutkan menurut skor. Bobot skornya [riset]: provinsi 1, nasional 2, internasional 3. */
+export const sepuluh = { n: 10, prestasi: 213, skor: 49.9 };
 export const GINI = 0.81;
 /** Ormawa dengan prestasi tercatat terbanyak, UKM MP IPB. */
 export const pencilan = { n: 63, nasional: 55, internasional: 8, skor: 134, ajang: 5 };

@@ -58,6 +58,14 @@ test("kotak satuan: jumlahnya pas, kolom demi kolom, dan tidak saling menempel",
   expect([filled(1, 2).has(10 * 40), filled(1, 2).has(0)]).toEqual([true, false]); // kotak kedua ada di bawah yang pertama
 });
 
+test("jajaran: satu kolom satu nilai dari dasar, yang terkecil tetap kelihatan, dan antarkolom ada celah", () => {
+  const [cols, rows] = [12, 10];
+  const { index } = compile({ cols, rows, levels: 5, shape: { type: "stacks", heights: [1, 0.5, 0.01] } });
+  const tall = Array.from({ length: cols }, (_, x) => [...index].filter((i) => i % cols === x).length);
+  expect(tall).toEqual([10, 10, 10, 0, 5, 5, 5, 0, 1, 1, 1, 0]);
+  expect([...index].filter((i) => i % cols === 8)).toEqual([(rows - 1) * cols + 8]);
+});
+
 test("juring donut cuma mengisi bagiannya, tanpa sel di luar lingkaran", () => {
   const half = compile({ cols: 60, rows: 60, levels: 5, shape: { type: "arc", from: 0, to: 0.5, inner: 0.6 } });
   const right = half.index.filter((i) => i % 60 >= 30).length;

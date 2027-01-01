@@ -35,7 +35,7 @@
   .side { grid-template-columns: minmax(0, 1fr); align-content: start; margin: 0; padding: 0 0 0 30px; border: 0; border-left: 1px solid var(--line); }
   .chart[data-side]:has(> [data-wide]) { grid-template-columns: minmax(0, 1fr) 400px; }
   .chart:has(> [data-wide]) > div { --names-max: 228px; }
-  .side[data-wide] { --names-max: 178px; grid-template-columns: auto minmax(0, 1fr); font-size: 0.8125rem; }
+  .side[data-wide] { --names: 178px; --names-max: 178px; grid-template-columns: auto minmax(0, 1fr); font-size: 0.8125rem; }
   .fact { row-gap: 6px; }
   .fact > b { font-size: 2rem; }
   .side > .caption + .fact > b { font-size: 3.25rem; }

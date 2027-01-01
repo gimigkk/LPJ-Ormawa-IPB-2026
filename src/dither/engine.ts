@@ -23,6 +23,8 @@ export type Shape =
   | { type: "disc" }
   /** Kotak ke `from` sampai sebelum `to`, diisi kolom demi kolom setinggi `down`. */
   | { type: "units"; down: number; from: number; to: number }
+  /** Kolom-kolom tipis berjajar, tingginya masing-masing (0..1). */
+  | { type: "stacks"; heights: number[] }
   | { type: "mist" };
 
 /** Bentuk = (cols, rows) => (x, y, o) => apakah sel ini diisi. */
@@ -92,6 +94,21 @@ function probe(shape: Shape, cols: number, rows: number): Probe {
         o.a = Math.min(1, Math.max(0, (x - left + bend) / wide));
         o.c = (row + 0.5) / down;
         o.d = x - 0.35 * y + 1.5 * bend;
+        return true;
+      };
+    }
+
+    case "stacks": {
+      const { heights } = shape;
+      const pitch = Math.max(2, Math.floor(cols / heights.length));
+      return (x, y, o) => {
+        const i = Math.floor(x / pitch);
+        const tall = Math.max(1, Math.round((heights[i] ?? 0) * rows));
+        const up = rows - 1 - y;
+        if (i >= heights.length || x % pitch === pitch - 1 || up >= tall) return false; // celah satu sel
+        o.a = up / rows;
+        o.c = 0.5;
+        o.d = up - 0.5 * x;
         return true;
       };
     }

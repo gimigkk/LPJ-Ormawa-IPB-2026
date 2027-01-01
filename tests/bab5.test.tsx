@@ -23,6 +23,21 @@ test("prestasi per klaster berjumlah 375, dan rata-ratanya cocok dengan pelaporn
   }
 });
 
+test("jajaran tiap Ormawa menjumlah ke total klasternya, dan sepuluh teratas memegang 56,8%", () => {
+  for (const d of D.klaster) {
+    const values = D.jajaran[d.id];
+    expect(sum(values), d.id).toBe(d.total);
+    expect(values, d.id).toEqual(values.toSorted((a, b) => b - a));
+    const all = [...values, ...Array(d.n - values.length).fill(0)];
+    expect((all[Math.ceil(d.n / 2) - 1] + all[Math.floor(d.n / 2)]) / 2, d.id).toBe(d.median);
+  }
+  const semua = Object.values(D.jajaran).flat().toSorted((a, b) => b - a);
+  expect(semua.length).toBe(D.BERPRESTASI);
+  expect(semua[0]).toBe(D.pencilan.n);
+  expect(sum(semua.slice(0, D.sepuluh.n))).toBe(D.sepuluh.prestasi);
+  expect(persen(D.sepuluh.prestasi, D.PRESTASI)).toBe(56.8);
+});
+
 test("prestasi yang tidak cocok dengan rincian skalanya sama dengan selisih totalnya", () => {
   expect(sum(Object.values(D.skala)) + D.selisih.lebih.jumlah - D.selisih.kurang.jumlah).toBe(D.PRESTASI);
   expect(persen(D.selisih.lebih.n + D.selisih.kurang.n, D.PELAPOR)).toBe(30.1);
@@ -76,7 +91,7 @@ test("tiap rujukan di teks menuju bagian yang ada, termasuk yang ke Bab 2", () =
 });
 
 test("angka dan naskah ada di HTML tanpa JavaScript, tanpa sisa tanda tebal atau tautan", () => {
-  for (const text of ["375", "48,1%", "2.993", "51,9%", "5,19", "4,67", "70,0%", "5,2%", "56,8%", "0,81", "(16,8% dari total 375)", "63 entri", "26,1%", "63,4%", "0,68", "Kendali pengurus: 0,15", "5 dari 9", "965", "64,0%", "26 Jul", "474", "156 pelapor, 2.993 program", "68,6% kolaborasi, 5 agenda", "Kepuasan 3,62/5", "(56, 37, 48)", "75 dari 156", "55,6%", "1.000"])
+  for (const text of ["375", "48,1%", "2.993", "51,9%", "5,19", "4,67", "70,0%", "5,2%", "56,8%", "0,81", "16,8% dari total 375", "63 entri", "26,1%", "63,4%", "0,68", "Kendali pengurus: 0,15", "5 dari 9", "50 dari 76", "213 prestasi", "36,6%", "965", "64,0%", "26 Jul", "474", "156 pelapor, 2.993 program", "68,6% kolaborasi, 5 agenda", "Kepuasan 3,62/5", "(56, 37, 48)", "75 dari 156", "9 dari 36 pelapor", "1.000"])
     expect(html.replaceAll("\u00a0", " "), text).toContain(text);
   expect(html).not.toMatch(/\*\*|\]\(|undefined|NaN/);
 });

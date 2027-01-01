@@ -5,21 +5,19 @@ import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Stats } from "@/blocks/Stats";
 import { Flow, Pair, Prose } from "@/blocks/Text";
-import { BarTable } from "@/charts/BarTable";
+import { Units } from "@/charts/Units";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { sum } from "@/lib/scale";
-import { skala, sorotan } from "../data";
+import { satu, skala, sorotan } from "../data";
 import type { Text } from "../text.id";
 
-type Baris = (typeof sorotan)[number];
 const jumlah = (key: "internasional" | "kandidat") => sum(sorotan.map((d) => d[key]));
 
 /** 5.3 Berapa capaian tingkat nasional dan internasional, dan klaster mana yang melaporkannya. */
-export function Sorotan({ t, f: { num, share }, names }: SectionProps<Text["sorotan"]>) {
+export function Sorotan({ t, f: { num }, names }: SectionProps<Text["sorotan"]>) {
   const { figure, panel50 } = t;
   const [internasional, kandidat] = [jumlah("internasional"), jumlah("kandidat")];
-  const columns = figure.columns(num(internasional), num(kandidat));
   return (
     <Section {...head(t)} art={karakter.evaluator} seed={0.75}>
       <Panel {...caption(panel50)}>
@@ -32,15 +30,22 @@ export function Sorotan({ t, f: { num, share }, names }: SectionProps<Text["soro
         <PanelNote>{panel50.text}</PanelNote>
       </Panel>
       <Flow><Prose>{t.intro}</Prose></Flow>
-      <Figure number={figure.number} title={figure.title} legend={legend(figure.legend, "accent", "main", "mute")} source={figure.source}>
-        <BarTable
+      <Figure number={figure.number} title={figure.title} note={figure.note} legend={legend(figure.legend(num(internasional), num(kandidat - internasional)), "accent", "main", "mute")} source={figure.source}>
+        <Units
           label={figure.title}
-          head={figure.head}
-          data={named(sorotan, names)}
-          columns={(["internasional", "kandidat"] as const).map((key, i) => ({
-            key, title: columns[i], bar: true, track: true, top: [6, 10][i], axis: [3, 2][i], format: num, note: (d: Baris) => (d[key] ? `(${share(d[key], jumlah(key))})` : ""), hot: (d: Baris) => d.id === "UKM",
-          }))}
-          mute={(d) => !["UKM", "Komunitas", "Wilayah"].includes(d.id)}
+          rows
+          down={2}
+          narrow={3}
+          data={named(sorotan, names).map((d) => {
+            const { n } = satu(d.id);
+            return {
+              name: d.name,
+              value: num(d.kandidat),
+              note: figure.of(num(n)),
+              parts: [{ n: d.internasional, tone: "accent" }, { n: d.kandidat - d.internasional, tone: "main" }, { n: n - d.kandidat, tone: "mute" }],
+              tip: figure.tip(num(d.kandidat), num(n), num(d.internasional)),
+            };
+          })}
         />
       </Figure>
       <Pair>

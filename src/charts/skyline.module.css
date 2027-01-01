@@ -1,0 +1,46 @@
+.box { container-type: inline-size; font-size: 0.875rem; line-height: 1.35; }
+
+/* --p = jarak antarbatang, --h = tinggi satu satuan; kelipatan 2px supaya pas dengan sel dither */
+.groups { --p: 8px; --h: 4px; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.group { transition: opacity 0.2s ease; }
+[data-hot] .group:not([data-on]) { opacity: 0.35; }
+
+.stage { border-bottom: 1px solid var(--mute-solid); }
+.plot { position: relative; width: calc(var(--p) * var(--n)); height: calc(var(--h) * var(--most)); }
+.bars { position: absolute; inset: 0; overflow: hidden; }
+.peak { position: absolute; top: -3px; left: calc(var(--p) + 5px); white-space: nowrap; font-size: 0.8125rem; color: var(--muted); }
+.peak b { font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
+
+.text { padding-top: 10px; }
+.text p { font-weight: 600; color: var(--ink); }
+.text > b { display: block; margin: 5px 0 7px; font: 700 var(--num-lead)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--ink); }
+.text small { display: block; font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.text small span { font-weight: 600; white-space: nowrap; color: var(--text); }
+
+/* dua kelompok terbesar di baris pertama, sisanya di bawahnya */
+@container (max-width: 1029px) {
+  .groups { --p: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; }
+  .group[data-lead] { grid-column: span 2; }
+}
+/* HP: teksnya pindah ke samping jajarannya, kelompok kecil berdua-dua */
+@container (max-width: 599px) {
+  .groups { --p: 6px; --h: 3px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .group[data-lead] { display: grid; grid-template-columns: 156px minmax(0, 1fr); gap: 16px; }
+  .group[data-lead] > * { align-self: end; }
+  .group[data-lead] .text { padding: 0; }
+}
+@container (max-width: 303px) {
+  .groups { --p: 8px; }
+  .group[data-lead] { display: block; }
+  .group[data-lead] .text { padding-top: 10px; }
+  .text small { white-space: normal; }
+}
+
+/* ---------- gerak masuk: batangnya naik dari garis dasar ---------- */
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.bars, .peak) { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .bars { animation: rise 1.1s var(--wait) var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .peak { animation: show 0.4s calc(var(--wait) + 600ms) backwards; }
+}
+@keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes show { from { opacity: 0; } }

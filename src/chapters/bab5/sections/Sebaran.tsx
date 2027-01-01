@@ -5,11 +5,11 @@ import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Stats } from "@/blocks/Stats";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
-import { Bars } from "@/charts/Bars";
-import { BarTable } from "@/charts/BarTable";
+import { Skyline } from "@/charts/Skyline";
+import { Units } from "@/charts/Units";
 import { caption, head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
-import { BERPRESTASI, internal, klaster, PELAPOR, PRESTASI, satu, selisih, skala } from "../data";
+import { BERPRESTASI, internal, jajaran, klaster, PELAPOR, PRESTASI, satu, selisih, skala } from "../data";
 import type { Text } from "../text.id";
 
 /** 5.1 Berapa prestasi yang tercatat, klaster mana penyumbangnya, dan kenapa rincian skalanya belum cocok. */
@@ -32,15 +32,20 @@ export function Sebaran({ t, f: { num, pct, share }, names }: SectionProps<Text[
 
       <Subheading>{t.heading1}</Subheading>
       <Figure {...caption(figure)} number={figure.number} source={figure.source}>
-        <BarTable
+        <Skyline
           label={figure.title}
-          head={figure.head}
-          data={named(klaster, names)}
-          columns={[
-            { key: "total", title: figure.total(num(PRESTASI)), bar: true, format: num },
-            { key: "rata", from: "median", title: figure.gap, ends: [{ name: figure.ends[0], tone: "main" }, { name: figure.ends[1], tone: "accent" }], bar: true, top: 6, axis: 3, format: (v) => num(v, 2), tick: num },
-          ]}
-          tip={(d) => [figure.tip(share(d.total, PRESTASI)), `${figure.ends[0]} ${num(d.median)}`, `${figure.ends[1]} ${num(d.rata, 2)}`]}
+          data={named(klaster, names).toSorted((a, b) => b.total - a.total).map((d, i) => {
+            const nihil = d.n - jajaran[d.id].length;
+            return {
+              name: d.name,
+              values: jajaran[d.id],
+              total: num(d.total),
+              facts: [num(d.rata, 2), num(d.median), figure.of(num(nihil), num(d.n))].map((value, k): [string, string] => [figure.facts[k], value]),
+              peak: i < 2 ? figure.peak : undefined,
+              tip: [figure.tip(share(d.total, PRESTASI))],
+            };
+          })}
+          format={num}
         />
       </Figure>
       <Flow>
@@ -56,21 +61,17 @@ export function Sebaran({ t, f: { num, pct, share }, names }: SectionProps<Text[
       <Subheading>{t.heading2}</Subheading>
       <Flow><Prose>{t.body2}</Prose></Flow>
       <Panel {...caption(panel48)}>
-          <Bars
-            label={panel48.title}
-            data={named(internal, panel48.names)}
-            value="porsi"
-            column
-            above
-            track="flat"
-            trackTo={100}
-            axis={2}
-            axisFormat={(v) => pct(v, 0)}
-            gap={18}
-            mute={(d) => d.id !== "nol"}
-            format={(v) => pct(v)}
-          />
-          <PanelNote>{panel48.text(num(selisih.lebih.n + selisih.kurang.n), share(selisih.lebih.n + selisih.kurang.n, PELAPOR), num(selisih.lebih.n), num(selisih.lebih.jumlah), num(selisih.kurang.n), num(selisih.kurang.jumlah))}</PanelNote>
+        <Units
+          label={panel48.title}
+          side
+          down={5}
+          narrow={10}
+          data={named(internal, panel48.names).map((d) => {
+            const n = Math.round(d.porsi);
+            return { name: d.name, value: pct(d.porsi), parts: [{ n, tone: "main" }, { n: 100 - n, tone: "mute" }], tip: [panel48.tip(pct(d.porsi))] };
+          })}
+        />
+        <PanelNote>{panel48.text(num(selisih.lebih.n + selisih.kurang.n), share(selisih.lebih.n + selisih.kurang.n, PELAPOR), num(selisih.lebih.n), num(selisih.lebih.jumlah), num(selisih.kurang.n), num(selisih.kurang.jumlah))}</PanelNote>
       </Panel>
     </Section>
   );
