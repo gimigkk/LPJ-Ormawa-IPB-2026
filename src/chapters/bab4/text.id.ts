@@ -213,6 +213,8 @@ const text = {
       number: "Gambar 28",
       title: "Distribusi Skor Persepsi Faktor Pengaruh Kinerja di Bawah 4,0",
       note: "Makin panjang, makin jauh skornya di bawah 4,0 dari skala 1 sampai 5. Semua skor Wilayah 4,0 ke atas",
+      /** Nama faktor di layar sempit, seperti disebut di naskahnya. \u00ad = boleh dipenggal di situ kalau tidak muat. */
+      short: { dana: "Dukungan dana", sdm: "Mutu dan jumlah SDM", koordinasi: "Koordi\u00adnasi internal", partisipasi: "Partisi\u00adpasi maha\u00adsiswa", regulasi: "Regulasi IPB", fakultas: "Dukungan fakultas" },
       tip: (n: number) => `Dihitung dari ${n} pelapor`,
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor). Pusat dan IOMS di bawah sepuluh pelapor",
     },

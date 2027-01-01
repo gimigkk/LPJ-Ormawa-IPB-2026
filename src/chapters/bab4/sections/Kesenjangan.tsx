@@ -19,7 +19,7 @@ const pelapor = (id: string) => pendanaan.find((d) => d.id === id)!.n;
 export function Kesenjangan({ t, faktor: nama, f: { num, pct }, names }: SectionProps<Text["kesenjangan"]> & { faktor: Text["faktor"] }) {
   const terendah = indikator.filter((d) => Math.min(...d.nilai) === d.nilai[PEMBANDING.indexOf("OMDA")]).length;
   // klaster yang punya skor di bawah batas, mulai dari yang terbanyak lalu yang terendah
-  const rendah = KLASTER.map((id, k) => ({ id, rows: named(faktor, nama).map((d) => ({ name: d.name, value: d.klaster[k] as number })).filter((d) => d.value < BATAS).toSorted((a, b) => a.value - b.value) }))
+  const rendah = KLASTER.map((id, k) => ({ id, rows: named(faktor, nama).map((d) => ({ name: d.name, short: t.figure.short[d.id], value: d.klaster[k] as number })).filter((d) => d.value < BATAS).toSorted((a, b) => a.value - b.value) }))
     .filter((d) => d.rows.length)
     .toSorted((a, b) => b.rows.length - a.rows.length || a.rows[0].value - b.rows[0].value);
   return (
