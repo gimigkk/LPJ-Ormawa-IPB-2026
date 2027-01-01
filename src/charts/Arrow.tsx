@@ -8,7 +8,7 @@ export type ArrowProps = {
   to: number;
   back: boolean;
   speed: number;
-  /** Angkanya tidak berubah: kotak kecil, tanpa arah. */
+  /** Angkanya tidak berubah: bulatannya saja, tanpa arah. */
   still?: boolean;
   tone: string;
   /** Tulisan di pangkal dan di ujung. */
@@ -16,17 +16,18 @@ export type ArrowProps = {
   end: ReactNode;
 };
 
-/** Panah piksel satu perubahan: pangkalnya nilai awal, ujungnya nilai akhir. Ditaruh di dalam kotak ber-position. */
+/** Panah piksel satu perubahan: bulatan abu-abunya nilai awal, ujungnya nilai akhir. Ditaruh di dalam kotak ber-position. */
 export const Arrow = ({ from, to, back, speed, still, tone, start, end }: ArrowProps) => (
   <div
     className={css.shift}
     data-back={back || undefined}
     data-still={still || undefined}
-    style={{ [back ? "left" : "right"]: `${back ? to : 100 - to}%`, width: `${Math.abs(from - to)}%` }}
+    style={{ [back ? "left" : "right"]: `${back ? to : 100 - to}%`, width: still ? 0 : `${Math.abs(from - to)}%` }}
   >
     <div className={css.sweep}><div className={`${css.arrow} ${css.shape}`}>
       <Dither tone={tone} speed={speed} swell={0.24} wave={{ base: 0.46, along: 0.44, skew: 0, amp: 0.04 }} />
     </div></div>
+    <i className={css.dot} />
     <span className={css.from}>{start}</span>
     <b className={css.to}>{end}</b>
   </div>
@@ -38,4 +39,4 @@ export const BeforeAfter = ({ from, to, label }: { from: string; to: string; lab
 );
 
 /** Panah kecil untuk legenda, mengarah ke kiri. */
-export const ArrowKey = ({ tone }: { tone: string }) => <i className={`${css.key} ${css.shape}`} style={{ background: `var(--${tone}-solid)` }} aria-hidden />;
+export const ArrowKey = ({ tone }: { tone: string }) => <span className={css.key} aria-hidden><i className={css.dot} /><i className={css.shape} style={{ background: `var(--${tone}-solid)` }} /></span>;

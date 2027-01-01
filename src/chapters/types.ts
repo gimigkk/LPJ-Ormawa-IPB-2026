@@ -8,6 +8,8 @@ export type ChapterModule = {
   /** Bahasa yang naskahnya sudah ada. Di bahasa lain babnya tampil sebagai "segera hadir". */
   langs: Lang[];
   Page: ComponentType<{ lang: Lang; /** Alamat bab berikutnya, kalau sudah terbit. */ next?: string }>;
+  /** Ilustrasi pembukanya, diambil duluan begitu kursor mendekati tautannya. */
+  art: { tall: string; wide?: string };
   /** Ringkasan satu kalimat untuk mesin pencari. */
   description: (lang: Lang) => string;
   /** Daftar subbab untuk navigasi. */

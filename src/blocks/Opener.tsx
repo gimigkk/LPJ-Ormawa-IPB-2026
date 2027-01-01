@@ -1,6 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
 import { Veil } from "@/dither/surfaces";
-import { Reveal } from "@/ui/Reveal";
 import { Words } from "@/ui/Words";
 import { Stats, type Stat } from "./Stats";
 import css from "./opener.module.css";
@@ -17,9 +16,12 @@ export type OpenerProps = {
   aside: { title: string; text: string };
 };
 
-/** Pembuka bab selayar penuh: ilustrasinya jadi latar, larut jadi piksel di belakang judul yang menempel di bawah layar. */
+/**
+ * Pembuka bab selayar penuh: ilustrasinya jadi latar, larut jadi piksel di belakang judul yang menempel di bawah layar.
+ * Selalu di puncak halaman, jadi data-in-nya sudah terpasang: geraknya mulai begitu halamannya tampil, tidak menunggu skrip.
+ */
 export const Opener = ({ art, wide, focus, count, title, aside }: OpenerProps) => (
-  <Reveal as="header" className={css.opener} data-full data-wide={wide ? "" : undefined}>
+  <header className={css.opener} data-in="" data-full data-wide={wide ? "" : undefined}>
     <picture>
       {wide && <source media="(min-aspect-ratio: 5/4)" srcSet={wide.src} width={wide.width} height={wide.height} />}
       {/* preload cuma tahu gambar 4:5, jadi dimatikan kalau ada versi lebarnya */}
@@ -34,7 +36,7 @@ export const Opener = ({ art, wide, focus, count, title, aside }: OpenerProps) =
         <p>{aside.text}</p>
       </div>
     </div>
-  </Reveal>
+  </header>
 );
 
 /** Ringkasan di awal bab: judul dan satu kalimat di kiri, angka utamanya di kanan. */

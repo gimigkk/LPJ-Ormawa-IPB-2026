@@ -58,6 +58,7 @@ const Bab1: ChapterModule["Page"] = ({ lang, next }) => {
 const bab1: ChapterModule = {
   langs: Object.keys(texts) as Lang[],
   Page: Bab1,
+  art: { tall: art.src, wide: wide.src },
   description: (lang) => texts[lang]!.ringkasan.text,
   sections: (lang) => {
     const t = texts[lang]!;

@@ -1,0 +1,3 @@
+.link:has(> [data-pending]) { opacity: 0.6; cursor: progress; }
+@media screen { :root[data-motion="flow"] .link:has(> [data-pending]) { opacity: 1; animation: throb 0.5s 0.12s ease-in-out infinite alternate; } }
+@keyframes throb { to { opacity: 0.45; } }

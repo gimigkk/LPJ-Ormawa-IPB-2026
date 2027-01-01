@@ -1,3 +1,5 @@
+"use client"; // supaya kiriman halamannya cukup berisi angkanya, bukan semua gulungannya
+
 import css from "./num.module.css";
 
 const isWords = (text: string) => !/\d/.test(text) || /[a-z]/i.test(text); // "LPJ 2027" bukan jumlah

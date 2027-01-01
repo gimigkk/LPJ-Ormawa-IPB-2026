@@ -1,7 +1,21 @@
 /* --step = satu anak tangga kepala panahnya; tingginya tujuh anak tangga */
-.shift { --step: var(--arrow, 3px); position: absolute; top: 50%; min-width: max(var(--least, 0px), 4 * var(--step)); height: calc(7 * var(--step)); translate: 0 -50%; }
+.shift { --step: var(--arrow, 3px); position: absolute; top: 50%; min-width: max(var(--least, 0px), 6.5 * var(--step)); height: calc(7 * var(--step)); translate: 0 -50%; }
 .shift[data-back] .sweep { scale: -1 1; } /* digambar mengarah ke kanan, lalu dicerminkan */
 .sweep, .arrow { position: absolute; inset: 0; }
+/* bulatan piksel abu-abu, berpusat tepat di nilai awalnya; pikselnya lebih kecil daripada anak tangga panahnya, supaya tetap bulat */
+.shift, .key { --dot: calc(16 / 3 * var(--step)); }
+.dot {
+  --a: calc(var(--dot) / 8);
+  flex: none; width: var(--dot); height: var(--dot); background: color-mix(in srgb, var(--mute-solid) 72%, #fff);
+  clip-path: polygon(
+    calc(2 * var(--a)) 0, calc(6 * var(--a)) 0, calc(6 * var(--a)) var(--a), calc(7 * var(--a)) var(--a), calc(7 * var(--a)) calc(2 * var(--a)),
+    100% calc(2 * var(--a)), 100% calc(6 * var(--a)), calc(7 * var(--a)) calc(6 * var(--a)), calc(7 * var(--a)) calc(7 * var(--a)), calc(6 * var(--a)) calc(7 * var(--a)),
+    calc(6 * var(--a)) 100%, calc(2 * var(--a)) 100%, calc(2 * var(--a)) calc(7 * var(--a)), var(--a) calc(7 * var(--a)), var(--a) calc(6 * var(--a)),
+    0 calc(6 * var(--a)), 0 calc(2 * var(--a)), var(--a) calc(2 * var(--a)), var(--a) var(--a), calc(2 * var(--a)) var(--a)
+  );
+}
+.shift > .dot { position: absolute; top: calc((100% - var(--dot)) / 2); left: calc(var(--dot) / -2); }
+.shift[data-back] > .dot { right: calc(var(--dot) / -2); left: auto; }
 .shape {
   --a: var(--step);
   clip-path: polygon(
@@ -12,18 +26,19 @@
     calc(100% - 3 * var(--a)) calc(7 * var(--a)), calc(100% - 4 * var(--a)) calc(7 * var(--a)), calc(100% - 4 * var(--a)) calc(5 * var(--a)), 0 calc(5 * var(--a))
   );
 }
-/* angkanya tidak berubah: kotak kecil, tanpa arah */
-.shift[data-still] { translate: 50% -50%; }
-.shift[data-still][data-back] { translate: -50% -50%; }
-.shift[data-still] .arrow { clip-path: inset(6px 1.5px); }
+/* angkanya tidak berubah: bulatannya saja, tanpa arah */
+.shift[data-still] { min-width: 0; --gap: calc(var(--dot) / 2); }
+.shift[data-still] .sweep { display: none; }
 
 .from, .to { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 9px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.from { right: 100%; color: var(--muted); }
-.to { left: 100%; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; color: var(--to, var(--main)); }
-[data-back] > .from { right: auto; left: 100%; }
-[data-back] > .to { left: auto; right: 100%; }
+.from { right: calc(100% + var(--dot) / 2); color: var(--muted); }
+.to { left: calc(100% + var(--gap, 0px)); font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; color: var(--to, var(--main)); }
+[data-back] > .from { right: auto; left: calc(100% + var(--dot) / 2); }
+[data-back] > .to { left: auto; right: calc(100% + var(--gap, 0px)); }
 
-.key { --step: 3px; flex: none; width: 40px; height: 21px; scale: -1 1; }
+.key { --step: 3px; display: flex; flex: none; align-items: center; scale: -1 1; }
+.key .shape { width: 36px; height: 21px; margin-left: calc(var(--dot) / -2); }
+.key .dot { z-index: 1; }
 
 .pair { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--muted); }
 .pair i { --step: 2px; width: 18px; height: 14px; background: var(--mute-solid); }
@@ -31,7 +46,7 @@
 
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) .shift { visibility: hidden; }
-  :root[data-motion="flow"] [data-in] .from { animation: show 0.3s var(--wait, 0ms) backwards; }
+  :root[data-motion="flow"] [data-in] :is(.from, .dot) { animation: show 0.3s var(--wait, 0ms) backwards; }
   :root[data-motion="flow"] [data-in] .sweep { animation: sweep 0.8s calc(0.15s + var(--wait, 0ms)) var(--ease-grow) backwards; }
   :root[data-motion="flow"] [data-in] .to { animation: show 0.3s calc(0.6s + var(--wait, 0ms)) backwards; }
 }

@@ -31,6 +31,8 @@ export const REST = 0, NEXT = 1, NOW = 2;
 export type Need = typeof REST | typeof NEXT | typeof NOW;
 
 export type Actor = {
+  /** Baca ukuran di sini, sebelum ada yang menulis ke halaman; kalau bergantian, browsernya menata ulang halaman untuk tiap kanvas. */
+  measure?: () => void;
   /** Terlihat, atau hampir (160 px dari layar). */
   see: (visible: boolean) => void;
   /** Masih agak jauh, tapi sudah waktunya bersiap. */
@@ -43,16 +45,23 @@ export type Actor = {
 const byHost = new Map<Element, Set<Actor>>();
 const each = (run: (a: Actor) => void) => byHost.forEach((set) => set.forEach(run));
 
+/** Satu rombongan: semua mengukur dulu, baru semua bekerja. */
+function together<E extends { target: Element }>(entries: E[], run: (a: Actor, e: E) => void) {
+  const cast = entries.flatMap((e) => [...(byHost.get(e.target) ?? [])].map((a) => [a, e] as const));
+  cast.forEach(([a]) => a.measure?.());
+  cast.forEach(([a, e]) => run(a, e));
+}
+
 let observers: { size: ResizeObserver; view: IntersectionObserver; near: IntersectionObserver } | undefined;
 function watch() {
   if (observers) return observers;
   const watchDpr = () =>
-    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { each((a) => a.resize?.()); watchDpr(); }, { once: true });
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { each((a) => a.measure?.()); each((a) => a.resize?.()); watchDpr(); }, { once: true });
   watchDpr();
   onMotion(wake);
   return (observers = {
-    size: new ResizeObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((a) => a.resize?.()))),
-    view: new IntersectionObserver((entries) => entries.forEach((e) => byHost.get(e.target)?.forEach((a) => a.see(e.isIntersecting))), { rootMargin: "160px" }),
+    size: new ResizeObserver((entries) => together(entries, (a) => a.resize?.())),
+    view: new IntersectionObserver((entries) => together(entries, (a, e) => a.see(e.isIntersecting)), { rootMargin: "160px" }),
     near: new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && byHost.get(e.target)?.forEach((a) => a.approach?.())), { rootMargin: "1000px" }),
   });
 }
@@ -136,6 +145,7 @@ export class Texture implements Actor {
   private visible = false;
   private near = false;
   private stale = true;
+  private room = [0, 0]; // ukuran induknya, px
   private shown = ""; // keadaan yang terakhir digambar
   travel = 0;
   time = 0; // detik bergerak
@@ -151,6 +161,10 @@ export class Texture implements Actor {
     this.destroy = join(this.host, this);
   }
 
+  measure() {
+    this.room = [this.host.offsetWidth, this.host.offsetHeight];
+  }
+
   resize() {
     this.stale = true;
     if (this.visible) this.build();
@@ -160,7 +174,7 @@ export class Texture implements Actor {
   /** Disiapkan selagi browsernya santai, supaya tidak menyendat saat akhirnya terlihat. */
   approach() {
     this.near = true;
-    if (this.stale) calm(() => { if (this.stale && this.near) this.build(); });
+    if (this.stale) calm(() => { if (this.stale && this.near) { this.measure(); this.build(); } });
   }
 
   see(visible: boolean) {
@@ -175,8 +189,7 @@ export class Texture implements Actor {
     const { cell: fine = 2, shape, spread, wave } = this.o;
     const dpr = devicePixelRatio || 1;
     const cell = Math.max(1, Math.round(fine * dpr)) / dpr; // jatuh pas di piksel layar, juga saat zoom 125%
-    const cols = Math.ceil(this.host.offsetWidth / cell - 0.01);
-    const rows = Math.ceil(this.host.offsetHeight / cell - 0.01);
+    const [cols, rows] = this.room.map((side) => Math.ceil(side / cell - 0.01));
     if (cols < 1 || rows < 1) {
       this.paint = undefined;
       this.canvas.hidden = true;

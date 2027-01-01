@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { Backdrop, type BackdropProps } from "@/dither/Backdrop";
 import { Dune } from "@/dither/surfaces";
 import { dict, type Lang } from "@/lib/i18n";
+import { ChapterLink } from "@/site/ChapterLink";
 import { rich } from "@/ui/rich";
 import css from "./closer.module.css";
 
@@ -32,7 +32,7 @@ export const Closer = ({ lang, label, title, text, recap, next, href, backdrop }
       {(text || next) && <div>
         {text && <p>{rich(text)}</p>}
         {next && (href
-          ? <Link className={css.button} href={href}>{dict(lang).next} {next}</Link>
+          ? <ChapterLink className={css.button} href={href}>{dict(lang).next} {next}</ChapterLink>
           : <p className={css.soon}>{next} {dict(lang).soon.toLowerCase()}</p>)}
       </div>}
     </div>
