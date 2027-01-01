@@ -285,13 +285,7 @@ ragam.panel19.number
 ragam.panel19.title
   Dua Ormawa yang Masuk Tiga Besar di Empat Kategori
 ragam.panel19.note
-  Peringkat menurut jumlah kegiatan, dari kategori terbesar ke terkecil. Kotak kosong berarti di luar tiga besar
-ragam.panel19.ranks.0
-  ke-1
-ragam.panel19.ranks.1
-  ke-2
-ragam.panel19.ranks.2
-  ke-3
+  Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil
 ragam.panel19.tip
   (n, rank) => `Peringkat ${rank}, ${n} kegiatan`
 ragam.panel19.none

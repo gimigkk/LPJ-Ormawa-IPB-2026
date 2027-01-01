@@ -179,8 +179,7 @@ const text: Text = {
     panel19: {
       number: "Panel 19",
       title: "Two Organizations in the Top Three of Four Categories",
-      note: "Ranked by number of activities, from the largest category to the smallest. An empty square is outside the top three",
-      ranks: ["1st", "2nd", "3rd"],
+      note: "Each square is one of the seven categories, from the largest to the smallest",
       tip: (n, rank) => `Rank ${rank}, ${n} activities`,
       none: "Outside the top three",
     },

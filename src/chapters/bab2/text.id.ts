@@ -179,8 +179,7 @@ const text = {
     panel19: {
       number: "Panel 19",
       title: "Dua Ormawa yang Masuk Tiga Besar di Empat Kategori",
-      note: "Peringkat menurut jumlah kegiatan, dari kategori terbesar ke terkecil. Kotak kosong berarti di luar tiga besar",
-      ranks: ["ke-1", "ke-2", "ke-3"],
+      note: "Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil",
       tip: (n: string, rank: number) => `Peringkat ${rank}, ${n} kegiatan`,
       none: "Di luar tiga besar",
     },

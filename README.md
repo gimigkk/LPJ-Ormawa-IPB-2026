@@ -44,7 +44,7 @@ src/
                 Shift            satu panah perubahan dengan angka besar di kedua ujungnya
                 Shifts           tabel panah: dari angka awal ke angka setelah sesuatu diperhitungkan
                 Heat             satu angka di tiap pertemuan baris dan kolom
-                Ranks            siapa masuk tiga besar di kategori mana
+                Slots            siapa ada di kategori mana, satu kotak satu kategori
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
                                  Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)
                 Donut            bagian dari keseluruhan

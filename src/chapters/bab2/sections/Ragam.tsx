@@ -9,7 +9,7 @@ import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Leaders } from "@/charts/Leaders";
 import { Legend } from "@/charts/Legend";
-import { Ranks } from "@/charts/Ranks";
+import { Slots } from "@/charts/Slots";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
@@ -86,16 +86,22 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
           tip={(group, value, rank) => t.figure10.tip(group, num(value), rank)}
         />
       </Figure>
-      <Flow><Prose>{t.body1}</Prose></Flow>
-      <Panel {...caption(t.panel19)}>
-        <Ranks
-          label={t.panel19.title}
-          columns={kategori.map((k) => k.name)}
-          data={DUA.map((id) => ({ name: ormawa[id], logo: logo[id], ranks: kategori.map((k) => ([1, 2, 3] as const).find((n) => k.top[n - 1][0] === id)) }))}
-          format={(rank) => t.panel19.ranks[rank - 1]}
-          tip={(i, j, rank) => [rank ? t.panel19.tip(num(kategori[j].top[rank - 1][1]), rank) : t.panel19.none]}
-        />
-      </Panel>
+      <Flow>
+        <Prose>{t.body1}</Prose>
+        <Panel {...caption(t.panel19)}>
+          <Slots
+            label={t.panel19.title}
+            data={DUA.map((id) => {
+              const slots = kategori.map((k) => {
+                const at = k.top.findIndex(([org]) => org === id);
+                return { name: k.name, on: at >= 0, tip: at < 0 ? t.panel19.none : t.panel19.tip(num(k.top[at][1]), at + 1) };
+              });
+              const masuk = slots.filter((s) => s.on);
+              return { name: ormawa[id], logo: logo[id], sub: masuk.map((s) => s.name).join(", "), value: `${masuk.length}/${slots.length}`, slots };
+            })}
+          />
+        </Panel>
+      </Flow>
       <Flow>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
