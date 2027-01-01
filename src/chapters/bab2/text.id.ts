@@ -56,7 +56,7 @@ const text = {
       title: "Selisih Realisasi UKM dan Ormawa Pusat",
       note: "Sama-sama kurang 30 program, tetapi rencana UKM jauh lebih banyak",
       sub: (n: string, of: string) => `${n} dari ${of} program`,
-      foot: { title: "Selisih tingkat realisasi", note: "Dalam poin persentase" },
+      gap: (v: string) => `Tingkat realisasinya berselisih **${v} poin persentase**`,
     },
     heading3: "Ukuran Kepengurusan Bukan Jaminan Ketercapaian",
     body3: "Ormawa Pusat memiliki rata-rata kepengurusan tertinggi, yaitu 97,7 posisi per organisasi ([Gambar 3](/lanskap#gambar-3) pada Subbab 1.3), tetapi mencatat tingkat realisasi terendah sebesar 79,2%. Sebaliknya, OMDA dengan rata-rata 39,7 posisi kepengurusan mencapai realisasi 88,8% (Panel 16). Perbedaan ini menunjukkan bahwa **besarnya skala kepengurusan tidak selalu diikuti oleh tingginya tingkat realisasi program kerja**, meskipun belum menjelaskan hubungan langsung antara kedua indikator tersebut.",
@@ -304,7 +304,6 @@ const text = {
       note: "Jumlah Ormawa di tiap skor, dari 1 sampai 5",
       score: (n: number) => `Skor ${n}`,
       tip: (n: number, share: string) => [`${n} dari 156 Ormawa`, share],
-      mean: (v: string, high: string) => `Rata-rata skornya **${v} dari 5**, dan ${high} Ormawa memberi skor 4 atau 5`,
     },
     heading1: "Biaya Tipikal Program Pusat Hampir Empat Kali OMDA",
     figure: {

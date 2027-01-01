@@ -73,7 +73,7 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
         <Prose>{t.body2}</Prose>
         <Subheading>{t.heading3}</Subheading>
         <Prose>{t.body3}</Prose>
-        <Panel {...caption(t.panel15)} seed={0.1} foot={{ lead: t.panel15.foot, items: [{ value: num(14.8, 1) }] }}>
+        <Panel {...caption(t.panel15)}>
           <Bars
             label={t.panel15.title}
             data={[ukm, pusat]}
@@ -87,6 +87,7 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
             sub={(d) => t.panel15.sub(num(d.realisasi), num(d.rencana))}
             tip={(d) => t.figure.tip(num(d.realisasi), num(d.rencana), num(d.rencana - d.realisasi))}
           />
+          <PanelNote>{t.panel15.gap(num(14.8, 1))}</PanelNote>
         </Panel>
         <Panel {...caption(t.panel16)}>
           {(["pengurus", "realisasi"] as const).map((key) => (
@@ -95,8 +96,8 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
                 label={t.panel16.groups[key]}
                 data={[pusat, omda].map((d) => ({ ...d, pengurus: kepengurusan.find((k) => k.id === d.id)!.rata, realisasi: programOf(d.id).realisasi / programOf(d.id).rencana * 100 }))}
                 value={key}
-                thickness={22}
-                gap={8}
+                thickness={20}
+                gap={6}
                 hot={isPusat}
                 format={(v) => (key === "pengurus" ? num(v, 1) : pct(v))}
               />

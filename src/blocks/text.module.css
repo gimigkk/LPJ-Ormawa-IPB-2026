@@ -7,7 +7,7 @@
 .flow:has(> .subheading:first-child) { margin-top: 24px; } /* pokok bahasan baru */
 .flow > * + * { margin-top: 32px; }
 .flow > :is(article, aside) { break-inside: avoid; }
-.flow > .prose { display: block; orphans: 3; widows: 3; }
+.flow > .prose { display: block; orphans: 2; widows: 2; }
 .flow > .prose > p + p { margin-top: 1.1em; }
 
 .prose { display: grid; gap: 1.1em; max-width: 66ch; font-size: 1.0625rem; line-height: 1.65; text-wrap: pretty; }

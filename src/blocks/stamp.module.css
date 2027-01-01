@@ -3,15 +3,23 @@
 .stamp[data-wide] { --hole: 7px; --step: 24px; --up: 72px; --plate: 36%; }
 
 .sheet, .face, .plate { position: absolute; inset: 0; }
-/* empat lapis, satu untuk tiap sisi. Sambungan antarubinnya jatuh di sela lubang, jadi tidak ada garis halus di dalam lubang */
+/*
+ * Empat lapis lubang, satu untuk tiap sisi; sambungan antarubinnya jatuh di sela lubang, jadi tidak ada garis halus di dalamnya.
+ * Di atasnya empat kotak selebar satu jarak yang menutup lubang pertama: pojok perangko selalu utuh, lubangnya baru mulai setelah itu.
+ */
 .sheet, .face {
   --bite: #0000 var(--hole), #000 calc(var(--hole) + 0.5px);
+  --corner: linear-gradient(#000 0 0);
   mask:
+    var(--corner) 0 0 / var(--step) var(--step) no-repeat,
+    var(--corner) 100% 0 / var(--step) var(--step) no-repeat,
+    var(--corner) 0 100% / var(--step) var(--step) no-repeat,
+    var(--corner) 100% 100% / var(--step) var(--step) no-repeat,
     radial-gradient(circle at 50% 0, var(--bite)) 0 0 / var(--step) 100% round no-repeat,
     radial-gradient(circle at 50% 100%, var(--bite)) 0 0 / var(--step) 100% round no-repeat,
     radial-gradient(circle at 0 50%, var(--bite)) 0 0 / 100% var(--step) no-repeat round,
     radial-gradient(circle at 100% 50%, var(--bite)) 0 0 / 100% var(--step) no-repeat round;
-  mask-composite: intersect;
+  mask-composite: add, add, add, add, intersect, intersect, intersect, intersect;
 }
 .sheet { z-index: -2; background: color-mix(in srgb, var(--ink) 26%, #fff); }
 .face { background: var(--paper); clip-path: inset(1.5px); }
@@ -22,7 +30,10 @@
 /* yang selebar halaman gambarnya boleh keluar ke atas (--up; di dalam dua kolom teks itu merusak pembagiannya), tapi bawahnya ikut terpotong lubang yang sama */
 .cut {
   position: absolute; z-index: -1; inset: calc(var(--up) * -1) 0 0; overflow: hidden; pointer-events: none;
-  mask: radial-gradient(circle at 50% 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / var(--step) 100% round no-repeat;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / var(--step) 100% no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / var(--step) 100% no-repeat,
+    radial-gradient(circle at 50% 100%, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) 0 0 / var(--step) 100% round no-repeat;
 }
 .art { --size: calc((100% - var(--up)) * var(--tall)); position: absolute; right: var(--right); bottom: calc(var(--size) * var(--drop) * -1); width: auto; max-width: none; height: var(--size); }
 

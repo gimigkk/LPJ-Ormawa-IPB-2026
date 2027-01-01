@@ -1,20 +1,18 @@
 import { karakter } from "@/assets/karakter";
 import buku from "@/assets/perangko/buku.svg";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelNote } from "@/blocks/Panel";
+import { Panel } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Stamp } from "@/blocks/Stamp";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
-import { sum } from "@/lib/scale";
 import { caption, head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { biaya, biayaSkor, MEDIAN_BIAYA, PELAPOR, skor } from "../data";
 import type { Text } from "../text.id";
 
 /** 2.6 Biaya satu program, dan seberapa efisien pengurus menilainya. */
-export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps<Text["biaya"]>) {
-  const rerata = sum(skor.map((n, i) => n * (i + 1))) / PELAPOR;
+export function Biaya({ t, f: { num, share, rupiah }, names }: SectionProps<Text["biaya"]>) {
   return (
     <Section {...head(t)} art={karakter.atlet} seed={0.05}>
       <Flow>
@@ -23,13 +21,12 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
           <Bars
             label={t.panel26.title}
             dir="v"
-            height={120}
+            height={96}
             data={skor.map((value, i) => ({ name: t.panel26.score(i + 1), value }))}
             mute={(d) => d.value < skor[3]}
             format={num}
             tip={(d) => t.panel26.tip(d.value, share(d.value, PELAPOR))}
           />
-          <PanelNote>{t.panel26.mean(num(rerata, 2), pct(((skor[3] + skor[4]) / PELAPOR) * 100))}</PanelNote>
         </Panel>
       </Flow>
 
@@ -53,9 +50,9 @@ export function Biaya({ t, f: { num, pct, share, rupiah }, names }: SectionProps
           tip={(d) => [rupiah(d.median, 2), t.figure.sub(d.n)]}
         />
       </Figure>
+      <Flow><Prose>{t.body1}</Prose></Flow>
+      <Stamp wide {...t.stamp} seed={0.15} art={{ src: buku, tall: 0.94, right: 7 }} />
       <Flow>
-        <Prose>{t.body1}</Prose>
-        <Stamp {...t.stamp} seed={0.15} art={{ src: buku, tall: 0.8, right: 5 }} />
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: `ρ = ${num(0.11, 2)}` }] }}>
