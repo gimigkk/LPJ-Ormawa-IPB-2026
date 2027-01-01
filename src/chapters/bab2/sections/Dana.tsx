@@ -14,7 +14,7 @@ import { dana, dana2025, GINI, konsentrasi, MEDIAN_DANA, ormawa, PELAPOR, progra
 import type { Text } from "../text.id";
 
 /** 2.5 Dari mana dananya, dan di siapa dana itu terkumpul. Kuning selalu berarti BPPTN. */
-export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }: SectionProps<Text["dana"]> & { orgs: Text["orgs"] }) {
+export function Dana({ t, orgs, f: { num, pct, share, rupiah }, names }: SectionProps<Text["dana"]> & { orgs: Text["orgs"] }) {
   const bpptn = sum(dana.map((d) => d.bpptn));
   const tanpa = sum(dana.map((d) => d.tanpa));
   const sumber = legend(t.sources, "main", "accent");
@@ -38,7 +38,7 @@ export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }:
             gap={14}
             hot={(d) => d.name === t.sources[1]}
             format={(v) => rupiah(v)}
-            note={(d) => (d.value === TOTAL_DANA ? `(${signed((d.value / d.lalu - 1) * 100, 1)}%)` : `(${share(d.value, TOTAL_DANA)})`)}
+            note={(d) => (d.value === TOTAL_DANA ? t.panel23.down(share(d.lalu - d.value, d.lalu)) : t.panel23.of(share(d.value, TOTAL_DANA)))}
             tip={(d) => t.panel23.tip(rupiah(d.value), rupiah(d.lalu))}
           />
           <Legend items={legend(["2026", "2025"], "main", "mute")} />
@@ -95,7 +95,7 @@ export function Dana({ t, orgs, f: { num, pct, share, signed, rupiah }, names }:
         <Panel
           {...caption(t.panel25)}
           seed={0.95}
-          foot={{ lead: t.panel25.foot(rupiah(MEDIAN_DANA)), items: [{ value: num(GINI, 2) }] }}
+          foot={{ lead: t.panel25.foot(rupiah(MEDIAN_DANA)), items: [{ value: num(GINI, 2) }], ruler: { at: GINI, ends: t.panel25.ends } }}
         >
           <Bars
             label={t.panel25.title}

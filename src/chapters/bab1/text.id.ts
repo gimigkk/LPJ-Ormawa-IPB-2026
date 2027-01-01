@@ -53,10 +53,10 @@ const text = {
     figure: {
       number: "Gambar 2",
       title: "Komposisi dan Perubahan Jumlah Ormawa Tahun 2025–2026",
-      note: "Sebaran 200 Ormawa terdaftar dan selisih terhadap SK Rektor 2025",
+      note: "Persen dalam kurung porsi dari 200 Ormawa. Perubahan hanya untuk tiga klaster yang punya pembanding 2025",
       axis: "Jumlah Ormawa terdaftar",
       gain: (id: string, diff: string, pct: string) =>
-        id === "Komunitas" ? `${diff} terbesar (${pct})` : id === "OMDA" ? `${diff} (${pct} tertinggi)` : `${diff} (${pct})`,
+        id === "Komunitas" ? `${diff} sejak 2025, terbanyak` : id === "OMDA" ? `${diff} sejak 2025, kenaikan tertinggi ${pct}` : `${diff} sejak 2025`,
       tip: (n: number, prev?: number, diff?: string) => [`${n} dari 200 Ormawa`, ...(prev ? [`${diff} dari ${prev} di SK Rektor 2025`] : [])],
       source: "Sumber: Roster Ditmawa dan SK Rektor 2025",
     },
@@ -82,6 +82,7 @@ const text = {
     figure: {
       number: "Gambar 3",
       title: "Distribusi dan Skala Kepengurusan Berdasarkan Klaster Ormawa",
+      note: "Menunjukkan besarnya organisasi, bukan baik buruknya kinerja. Median adalah Ormawa yang ukurannya di tengah",
       head: "Klaster (pelapor)",
       total: "Total posisi (porsi)",
       mean: "Rata-rata per Ormawa",
@@ -90,7 +91,7 @@ const text = {
       highest: "tertinggi",
       lowest: "terendah",
       tip: (total: string, n: number, mean: string, median: string, max: string) => [`${total} posisi dari ${n} Ormawa`, `Rata-rata ${mean}`, `Median ${median}`, `Maksimum ${max}`],
-      legend: ["Rata-rata terendah"],
+      legend: ["Rata-rata tertinggi"],
       source: "Sumber: Evaluasi Ormawa IPB 2026 (156 pelapor)",
     },
     intro: [
@@ -124,7 +125,7 @@ const text = {
     figure: {
       number: "Gambar 4",
       title: "Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah",
-      note: "Pembobotan merata jumlah pengurus antar-fakultas teridentifikasi",
+      note: "Satu Ormawa bisa terhitung di beberapa fakultas. Posisinya dibagi rata ke fakultas asal anggotanya, jadi hanya perkiraan",
       count: "Jumlah Ormawa per Fakultas dan Sekolah",
       seats: "Estimasi Posisi Kepengurusan per Fakultas dan Sekolah",
       highest: "tertinggi",

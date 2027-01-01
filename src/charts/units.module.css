@@ -15,9 +15,9 @@
 .item, .change { transition: opacity 0.2s ease; }
 [data-hot] :is(.item, .change):not([data-on]) { opacity: 0.35; }
 
-.name { font-weight: 600; }
+.name { font-weight: 500; }
 .name small, .value small { font-size: 0.8125rem; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
-.value b { font: 700 1.375rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
+.value b { font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--ink); }
 
 /* ---------- kelompok ke bawah: nama di kiri, angka di kanan ---------- */
 .units { display: grid; gap: 18px; }
@@ -30,8 +30,8 @@
 .units[data-side]:has(> :nth-child(3)) { justify-content: start; }
 .units[data-side] .item { flex: none; width: min-content; }
 .units[data-side] .head { flex-direction: column-reverse; align-items: start; gap: 3px; width: max-content; max-width: 9.5em; margin-bottom: 9px; }
-.units[data-side] .value b { font-size: 2.125rem; letter-spacing: -0.03em; }
-.units[data-side] .name { font-weight: 500; line-height: 1.25; }
+.units[data-side] .value b { font-size: var(--num-lead); letter-spacing: -0.03em; }
+.units[data-side] .name { line-height: 1.25; }
 
 /* ---------- satu kelompok satu baris; di layar sempit kembali ke bawah ---------- */
 @container (min-width: 641px) {
@@ -39,14 +39,13 @@
   .units[data-rows] .item { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 76px; align-items: center; }
   .units[data-rows] .head { display: contents; }
   .units[data-rows] .squares { order: 1; }
-  .units[data-rows] .name { font-weight: 500; }
   .units[data-rows] .value { order: 2; justify-content: flex-end; }
-  .units[data-rows] .value b { font-size: 1.125rem; }
+  .units[data-rows] .value b { font-size: var(--num-row); }
 }
 
 @container (min-width: 760px) {
   .units[data-end] .head { align-items: end; margin-left: auto; text-align: right; }
-  .units[data-end] .value b { font-size: 1.875rem; }
+  .units[data-end] .value b { font-size: var(--num-lead); }
 }
 
 /* ---------- naik-turun: nama, kotak dari garis nol, angka rata kanan ---------- */
@@ -55,10 +54,10 @@
 .change, .total { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 48px; align-items: center; }
 .run { position: relative; padding-block: 7px; }
 .run::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--u) * var(--zero) - 2px); border-left: 1px solid var(--mute-solid); }
-.change b, .total b { text-align: right; font: 700 1.25rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--main); }
+.change b, .total b { text-align: right; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--main); }
 .change[data-down] b { color: var(--muted); }
 .total { grid-template-columns: var(--label) minmax(0, 1fr) auto; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
-.total b { justify-self: end; font-size: 1.75rem; color: var(--ink); }
+.total b { justify-self: end; font-size: var(--num-group); color: var(--ink); }
 .total > span:not(.name) { padding-right: 12px; color: var(--muted); }
 
 /* ---------- gerak masuk: kolom demi kolom, ngebut lalu melambat seperti bar. --shown bilangan bulat, jadi kotaknya tidak pernah terpotong ---------- */
@@ -72,6 +71,4 @@
 
 @container (max-width: 340px) {
   .changes { --label: max(84px, var(--longest) * 8.2px); }
-  .total b { font-size: 1.5rem; }
-  .units[data-side] .value b { font-size: 1.75rem; }
 }

@@ -1,0 +1,17 @@
+/* warnanya ikut latarnya: di kaki panel yang tua, --ink sudah putih */
+.ruler { --c: var(--ruler, var(--main-solid)); }
+.ruler p { display: flex; justify-content: space-between; gap: 16px; margin-top: 7px; font-size: 0.75rem; line-height: 1.3; color: var(--muted); }
+.ruler p > :last-child { text-align: right; }
+.line { position: relative; height: 12px; }
+.line::before, .fill { content: ""; position: absolute; left: 0; top: 3px; height: 6px; }
+.line::before { right: 0; background: color-mix(in srgb, var(--c) 26%, transparent); }
+.fill { width: var(--at); background: var(--c); }
+.pin { position: absolute; left: var(--at); top: 0; width: 6px; height: 12px; translate: -50% 0; background: var(--c); }
+
+@media screen {
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.fill, .pin) { visibility: hidden; }
+  :root[data-motion="flow"] [data-in] .fill { animation: fill 1s 0.25s var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .pin { animation: pin 1s 0.25s var(--ease-grow) backwards; }
+}
+@keyframes fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes pin { from { left: 0; } }

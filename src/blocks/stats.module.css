@@ -4,7 +4,7 @@
 .cell > .small:first-child { align-self: end; }
 .cell > .big { grid-row: var(--row); }
 .cell + .cell { padding-left: 14px; border-left: 1px solid var(--line); }
-.big { display: flex; align-items: center; gap: 0.24em; font: 700 1.625rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--c, var(--ink)); white-space: nowrap; }
+.big { display: flex; align-items: center; gap: 0.24em; font: 700 var(--num-lead)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; color: var(--c, var(--ink)); white-space: nowrap; }
 .small { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .cell[data-tone] .small { color: var(--c, var(--muted)); }
 
@@ -27,6 +27,7 @@
 .stats[data-lead] .cell { padding: 0 0 0 16px; border: 0; }
 .lead { grid-row: span var(--rows); display: grid; gap: 2px; text-wrap: balance; }
 .lead b { font-size: 0.875rem; font-weight: 600; }
+.ruler { --ruler: var(--c); grid-column: 1 / -1; margin-top: 9px; }
 
 /* di panel sempit */
 @container (max-width: 340px) {

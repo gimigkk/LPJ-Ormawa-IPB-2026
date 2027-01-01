@@ -31,7 +31,7 @@ export function Komposisi({ t, f: { num, share, signed }, names }: SectionProps<
             axisLabel={t.figure.axis}
             format={num}
             note={(d) => `(${share(d.total, TERDAFTAR)})`}
-            gain={(d) => (d.prev ? { text: t.figure.gain(d.id, growth(d), growthPct(d)), tone: d.id === "Wilayah" ? "mute" : undefined } : undefined)}
+            gain={(d) => (d.prev ? { text: t.figure.gain(d.id, growth(d), share(d.total - d.prev, d.prev)), tone: d.id === "Wilayah" ? "mute" : undefined } : undefined)}
             tip={(d) => t.figure.tip(d.total, d.prev, d.prev ? growth(d) : undefined)}
           />
         </Figure>

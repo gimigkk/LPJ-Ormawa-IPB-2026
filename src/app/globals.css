@@ -9,6 +9,10 @@
   --display: var(--font-display), Georgia, serif;
   --figure: var(--font-figure), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
+  /* angka di kartu cuma tiga ukuran: di baris data, memimpin satu kelompok, dan angka utama kartunya */
+  --num-row: 1.125rem;
+  --num-group: 1.375rem;
+  --num-lead: 1.75rem;
   color-scheme: light;
 }
 

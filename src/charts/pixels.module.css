@@ -2,7 +2,7 @@
 .pixels { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 32px; }
 
 /* plot, histogram, dan angka sumbunya di satu panggung; letak `field` diisi dari kanvasnya */
-.stage { position: relative; isolation: isolate; height: 500px; touch-action: pan-y; }
+.stage { position: relative; isolation: isolate; min-height: 500px; touch-action: pan-y; }
 .canvas { position: absolute; z-index: 1; left: 0; bottom: 0; pointer-events: none; }
 .field { position: absolute; inset: 60px 60px 49px 45px; border: solid var(--mute-solid); border-width: 0 0 1px 1px; }
 .tickX, .tickY { position: absolute; border: 0 dashed var(--line); }
@@ -23,8 +23,9 @@
 .star[data-off] { opacity: 0.15; }
 
 .stat { display: grid; gap: 2px; font-size: 0.8125rem; color: var(--muted); }
-.stat b { margin-bottom: 8px; font: 700 2.125rem/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; white-space: nowrap; color: var(--ink); }
+.stat b { margin-bottom: 8px; font: 700 var(--num-lead)/1 var(--figure); letter-spacing: -0.03em; font-variant-numeric: lining-nums; white-space: nowrap; color: var(--ink); }
 .stat strong { font-weight: 600; color: var(--ink); }
+.stat + div { margin-top: 12px; }
 .key { display: flex; gap: 8px; margin-top: 14px; font-size: 0.8125rem; color: var(--muted); }
 .key i { flex: none; width: 9px; height: 9px; margin-top: 0.32em; border: 1.5px solid var(--mute); }
 
@@ -36,11 +37,11 @@
 
 @container (max-width: 760px) {
   .pixels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .stage { order: 1; height: 440px; }
+  .stage { order: 1; min-height: 440px; }
   .picks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; margin-right: -10px; }
 }
 @container (max-width: 420px) {
-  .stage { height: 400px; }
+  .stage { min-height: 400px; }
   .star small { display: none; }
 }
 @container (max-width: 290px) { .tickX:nth-of-type(even) span { display: none; } }

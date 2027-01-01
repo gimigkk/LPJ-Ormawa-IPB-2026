@@ -10,7 +10,7 @@ export type PanelProps = {
   title: string;
   note?: string;
   /** Kaki biru. */
-  foot?: Pick<StatsProps, "items" | "lead">;
+  foot?: Pick<StatsProps, "items" | "lead" | "ruler">;
   seed?: number;
   /** Di kartu lebar judulnya sebaris dengan kepala chart, yang harus rata kanan (Units `end`). */
   inline?: boolean;
@@ -33,8 +33,7 @@ export const Panel = ({ number, title, note, foot, seed, inline, stub, children 
 /* ---------- isi panel selain angka dan chart ---------- */
 /** Satu kalimat pelengkap di bawah chart, boleh ada **tebal**-nya. Angka yang jadi simpulan panelnya pakai `foot`. */
 export const PanelNote = ({ children }: { children: string }) => <p className={css.note}>{rich(children)}</p>;
-export const PanelHeading = ({ children }: { children: ReactNode }) => <p className={css.heading}>{children}</p>;
-/** Satu dari beberapa chart kecil dalam satu panel. */
+/** Satu dari beberapa bagian dalam satu panel, masing-masing bersubjudul. */
 export const PanelGroup = ({ title, children }: { title: string; children: ReactNode }) => <div className={css.group}><p>{title}</p>{children}</div>;
 /** Satu daftar panjang dibagi dua: berdampingan di panel selebar halaman, menyambung ke bawah kalau sempit. */
 export const PanelHalves = ({ children }: { children: ReactNode }) => <div className={css.halves}>{children}</div>;

@@ -77,7 +77,7 @@ export function Lintas({ t, f: { num, pct, share }, names }: SectionProps<Text["
       <Panel {...caption(t.panel8)} seed={0.15}>
         <Bars
           label={t.panel8.title}
-          data={named(bidang, t.panel8.names).map((b, i) => ({ ...b, name: `${i + 1}. ${b.name}`, value: b.ukm + b.komunitas }))}
+          data={named(bidang, t.panel8.names).map((b) => ({ ...b, value: b.ukm + b.komunitas }))}
           names="top"
           across
           track="flat"

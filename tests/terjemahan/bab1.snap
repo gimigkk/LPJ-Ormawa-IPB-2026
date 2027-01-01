@@ -83,11 +83,11 @@ komposisi.figure.number
 komposisi.figure.title
   Komposisi dan Perubahan Jumlah Ormawa Tahun 2025–2026
 komposisi.figure.note
-  Sebaran 200 Ormawa terdaftar dan selisih terhadap SK Rektor 2025
+  Persen dalam kurung porsi dari 200 Ormawa. Perubahan hanya untuk tiga klaster yang punya pembanding 2025
 komposisi.figure.axis
   Jumlah Ormawa terdaftar
 komposisi.figure.gain
-  (id, diff, pct) => id === "Komunitas" ? `${diff} terbesar (${pct})` : id === "OMDA" ? `${diff} (${pct} tertinggi)` : `${diff} (${pct})`
+  (id, diff, pct) => id === "Komunitas" ? `${diff} sejak 2025, terbanyak` : id === "OMDA" ? `${diff} sejak 2025, kenaikan tertinggi ${pct}` : `${diff} sejak 2025`
 komposisi.figure.tip
   (n, prev, diff) => [`${n} dari 200 Ormawa`, ...prev ? [`${diff} dari ${prev} di SK Rektor 2025`] : []]
 komposisi.figure.source
@@ -126,6 +126,8 @@ skala.figure.number
   Gambar 3
 skala.figure.title
   Distribusi dan Skala Kepengurusan Berdasarkan Klaster Ormawa
+skala.figure.note
+  Menunjukkan besarnya organisasi, bukan baik buruknya kinerja. Median adalah Ormawa yang ukurannya di tengah
 skala.figure.head
   Klaster (pelapor)
 skala.figure.total
@@ -143,7 +145,7 @@ skala.figure.lowest
 skala.figure.tip
   (total, n, mean, median, max) => [ `${total} posisi dari ${n} Ormawa`, `Rata-rata ${mean}`, `Median ${median}`, `Maksimum ${max}` ]
 skala.figure.legend.0
-  Rata-rata terendah
+  Rata-rata tertinggi
 skala.figure.source
   Sumber: Evaluasi Ormawa IPB 2026 (156 pelapor)
 skala.intro.0
@@ -211,7 +213,7 @@ fakultas.figure.number
 fakultas.figure.title
   Cakupan Keanggotaan Ormawa berdasarkan Asal Fakultas dan Sekolah
 fakultas.figure.note
-  Pembobotan merata jumlah pengurus antar-fakultas teridentifikasi
+  Satu Ormawa bisa terhitung di beberapa fakultas. Posisinya dibagi rata ke fakultas asal anggotanya, jadi hanya perkiraan
 fakultas.figure.count
   Jumlah Ormawa per Fakultas dan Sekolah
 fakultas.figure.seats

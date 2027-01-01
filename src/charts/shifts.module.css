@@ -6,7 +6,7 @@
 .line { position: relative; padding-block: 15px; transition: opacity 0.2s ease; }
 .line + .line { border-top: 1px solid var(--line); }
 [data-hot] .line:not([data-on]) { opacity: 0.35; }
-.name { padding-right: 24px; font-weight: 600; }
+.name { padding-right: 24px; font-weight: 500; }
 .status { min-width: 9em; padding-left: 12px; text-align: right; color: var(--muted); }
 .head .status { font-size: inherit; }
 .line[data-strong] :is(.name, .status) { font-weight: 600; color: var(--ink); }
@@ -37,7 +37,7 @@
 
 .from, .to { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 9px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .from { right: 100%; color: var(--muted); }
-.to { left: 100%; font: 700 1.1875rem/1 var(--figure); letter-spacing: -0.02em; color: var(--mute); }
+.to { left: 100%; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; color: var(--mute); }
 .line[data-strong] .to { color: var(--main); }
 [data-back] > .from { right: auto; left: 100%; }
 [data-back] > .to { left: auto; right: 100%; }

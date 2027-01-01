@@ -50,7 +50,7 @@ export function Digital({ t, f: { num, pct, share }, names }: SectionProps<Text[
           axes={axes}
           star={{ name: "HIMAGA", note: star(names.OMDA) }}
           anon={anon}
-          stat={{ value: `ρ = ${num(RHO_PENGIKUT, 3)}`, ...stat }}
+          stat={{ value: `ρ = ${num(RHO_PENGIKUT, 3)}`, at: RHO_PENGIKUT, ...stat }}
           format={num}
           tip={(d) => tip(d.group, num(d.x), num(d.y))}
         />
@@ -62,7 +62,8 @@ export function Digital({ t, f: { num, pct, share }, names }: SectionProps<Text[
         <Bars
           label={t.figure21.title}
           data={named(metrik, t.figure21.names).map((d) => ({ ...d, value: Math.max(0, d.rho) }))}
-          axis={4}
+          axis={5}
+          trackTo={1}
           axisLabel={t.figure21.axis}
           above="notes"
           thickness={24}

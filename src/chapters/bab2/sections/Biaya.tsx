@@ -42,11 +42,11 @@ export function Biaya({ t, f: { num, share, rupiah }, names }: SectionProps<Text
           axis={3}
           axisLabel={t.figure.axis}
           refs={[{ at: MEDIAN_BIAYA, text: t.figure.reference(rupiah(MEDIAN_BIAYA)) }]}
-          hot={(d) => d.id === "OMDA"}
+          hot={(d) => d.id === "Pusat"}
           format={(v) => rupiah(v, 2)}
           axisFormat={(v) => rupiah(v, 0)}
           note={(d) => t.figure.sub(d.n)}
-          gain={(d) => (d.id === "Pusat" ? { text: t.figure.highest } : d.id === "OMDA" ? { text: t.figure.lowest, tone: "accent" } : undefined)}
+          gain={(d) => (d.id === "Pusat" ? { text: t.figure.highest, tone: "accent" } : d.id === "OMDA" ? { text: t.figure.lowest } : undefined)}
           tip={(d) => [rupiah(d.median, 2), t.figure.sub(d.n)]}
         />
       </Figure>
@@ -55,7 +55,7 @@ export function Biaya({ t, f: { num, share, rupiah }, names }: SectionProps<Text
       <Flow>
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
-        <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: `ρ = ${num(0.11, 2)}` }] }}>
+        <Panel {...caption(t.panel27)} seed={0.85} foot={{ lead: t.panel27.foot, items: [{ value: `ρ = ${num(0.11, 2)}` }], ruler: { at: 0.11, ends: t.panel27.ends } }}>
           <Bars
             label={t.panel27.title}
             data={biayaSkor.map((d, i) => ({ ...d, name: t.panel27.names[i] }))}

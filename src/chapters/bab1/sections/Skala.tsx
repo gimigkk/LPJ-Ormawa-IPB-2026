@@ -29,7 +29,7 @@ export function Skala({ t, f: { num, share }, names }: SectionProps<Text["skala"
             sub={(d) => `(n=${d.n})`}
             columns={[
               { key: "posisi", title: t.figure.total, bar: true, format: num, note: (d) => `(${share(d.posisi, POSISI)})` },
-              { key: "rata", title: t.figure.mean, bar: true, weight: 1.35, format: (v) => num(v, 1), tag: (d) => (d.id === "Pusat" ? t.figure.highest : d.id === "OMDA" ? t.figure.lowest : undefined), hot: (d) => d.id === "OMDA" },
+              { key: "rata", title: t.figure.mean, bar: true, weight: 1.35, format: (v) => num(v, 1), tag: (d) => (d.id === "Pusat" ? t.figure.highest : d.id === "OMDA" ? t.figure.lowest : undefined), hot: (d) => d.id === "Pusat" },
               { key: "median", title: t.figure.median, format: (v) => num(v, v % 1 ? 1 : 0) },
               { key: "maks", title: t.figure.max, format: num },
             ]}

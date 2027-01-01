@@ -5,7 +5,7 @@ import css from "./card.module.css";
 export function Caption({ number, title, note, as: Tag = "p" }: { number?: string; title: string; note?: string; as?: "p" | "figcaption" }) {
   return (
     <Tag className={css.caption}>
-      {number && `${number} `}<b>{glue(title)}</b>
+      {number && <span>{number} </span>}<b>{glue(title)}</b>
       {note && <small>{note}</small>}
     </Tag>
   );

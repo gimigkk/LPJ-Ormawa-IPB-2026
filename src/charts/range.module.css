@@ -4,7 +4,7 @@
 [data-hot] .row:not([data-on]) { opacity: 0.35; }
 .row[data-lead] { margin-bottom: 4px; padding-bottom: 11px; border-bottom: 1px solid var(--line); }
 .name { padding-right: 14px; font-weight: 500; text-align: right; }
-.row[data-lead] .name { font-weight: 700; color: var(--ink); }
+.row[data-lead] .name { font-weight: 600; color: var(--ink); }
 
 /* ruang kiri-kanan untuk angka di kedua ujung */
 .plot, .lines { position: relative; margin-inline: 34px 44px; }
@@ -13,7 +13,7 @@
 .range[data-rail] { grid-template-columns: auto minmax(0, 1fr) auto; }
 .range[data-rail] .lines { grid-row: 2 / span var(--n); }
 .railHead { grid-column: 3; justify-self: end; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
-.rail { min-width: 52px; text-align: right; font: 700 1.125rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+.rail { min-width: 52px; text-align: right; font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
 .lines i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
 .lines span { position: absolute; top: calc(100% + 6px); translate: -50% 0; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
@@ -37,7 +37,7 @@
 .range[data-direct] .lines span:first-child { white-space: nowrap; }
 .range[data-direct] .dot { width: 24px; height: 24px; }
 .range[data-direct] .link { height: 8px; margin-top: -4px; }
-.range[data-direct] .value { display: flex; align-items: baseline; gap: 7px; padding-inline: 20px; font: 700 1.375rem/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.range[data-direct] .value { display: flex; align-items: baseline; gap: 7px; padding-inline: 20px; font: 700 var(--num-group)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; white-space: nowrap; }
 .range[data-direct] .value small { font: 500 0.875rem/1 var(--sans); letter-spacing: 0; color: var(--muted); }
 @container (max-width: 420px) {
   .range[data-direct] .value { flex-direction: column; gap: 4px; }

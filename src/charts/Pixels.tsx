@@ -1,6 +1,7 @@
 import { Num } from "@/ui/Num";
 import { Reveal } from "@/ui/Reveal";
 import { PixelPlot } from "./PixelPlot";
+import { Ruler } from "./Ruler";
 import { layoutPixels, type Dot, type DotGroup } from "./pixels.layout";
 import css from "./pixels.module.css";
 
@@ -14,7 +15,7 @@ export type PixelsProps = {
   /** Sebutan dan keterangan untuk data tanpa nama. */
   anon: { name: string; line: string; key: string };
   /** Angka utamanya. */
-  stat: { value: string; title: string; note: string };
+  stat: { value: string; at: number; ends: string[]; title: string; note: string };
   format: (v: number) => string;
   tip: (d: Dot) => string[];
 };
@@ -36,6 +37,7 @@ export function Pixels({ label, data, groups, axes, star, anon, stat, format, ti
           <strong>{stat.title}</strong>
           <span>{stat.note}</span>
         </p>
+        <Ruler at={stat.at} ends={stat.ends} />
         <p className={css.key}><i />{anon.key}</p>
       </PixelPlot>
     </Reveal>

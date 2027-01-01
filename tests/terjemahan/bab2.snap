@@ -64,8 +64,12 @@ realisasi.figure.number
   Gambar 6
 realisasi.figure.title
   Tingkat Realisasi Program Kerja Berdasarkan Klaster Ormawa Tahun 2026
+realisasi.figure.note
+  Menunjukkan tercapainya rencana, bukan kualitas programnya. Pusat hanya enam pelapor dan IOMS tiga
 realisasi.figure.axis
   Porsi rencana program yang terealisasi
+realisasi.figure.of
+  (n, of) => `(${n} dari ${of})`
 realisasi.figure.reference
   (v) => `Agregat ${v}`
 realisasi.figure.lowest
@@ -163,7 +167,7 @@ skala.figure8.number
 skala.figure8.title
   Distribusi Partisipasi dan Rasio Peserta per Program Berdasarkan Klaster Ormawa
 skala.figure8.note
-  Rasio keseluruhan 82 peserta per program terealisasi
+  Menunjukkan jangkauan, bukan dampak, dan satu orang bisa terhitung beberapa kali. Rasio keseluruhan 82 peserta per program
 skala.figure8.head
   Klaster
 skala.figure8.sub
@@ -261,7 +265,7 @@ ragam.figure10.number
 ragam.figure10.title
   Ormawa dengan Kontribusi Terbanyak pada Setiap Kategori Orientasi
 ragam.figure10.note
-  Tiga teratas di tiap kategori, menurut jumlah kegiatan
+  Tiga teratas di tiap kategori. Yang dihitung jumlah kegiatannya, bukan kualitas organisasinya
 ragam.figure10.sub
   (share) => `${share} catatan kegiatan`
 ragam.figure10.short.eksekutif
@@ -433,9 +437,13 @@ dana.panel23.number
 dana.panel23.title
   Perkembangan dan Komposisi Pendanaan Ormawa
 dana.panel23.note
-  Angka 2025 pembulatan, dan jumlah pelapornya berbeda
+  BPPTN adalah dana pemerintah yang disalurkan lewat IPB. Angka 2025 pembulatan, dan jumlah pelapornya berbeda
 dana.panel23.total
   Total
+dana.panel23.down
+  (v) => `turun ${v}`
+dana.panel23.of
+  (v) => `${v} dari total`
 dana.panel23.tip
   (now, then) => [`${now} pada 2026`, `Sekitar ${then} pada 2025`]
 dana.heading1
@@ -447,7 +455,7 @@ dana.panel24.number
 dana.panel24.title
   Cakupan Pendanaan BPPTN pada Ormawa
 dana.panel24.note
-  Jumlah Ormawa yang menerima dana BPPTN. Tiap kotak mewakili satu Ormawa
+  Jumlah Ormawa yang menerima dana pemerintah lewat IPB (BPPTN). Tiap kotak mewakili satu Ormawa
 dana.panel24.of
   (n) => `dari ${n}`
 dana.panel24.tip
@@ -462,6 +470,8 @@ dana.figure12.number
   Gambar 12
 dana.figure12.title
   Distribusi Sumber Pendanaan Berdasarkan Klaster Ormawa
+dana.figure12.note
+  BPPTN dana pemerintah lewat IPB, Non-BPPTN dari sumber lain. Porsi Non-BPPTN yang tinggi belum tentu berarti lebih mandiri
 dana.figure12.head
   Klaster
 dana.figure12.total
@@ -515,7 +525,11 @@ dana.panel25.rows.0
 dana.panel25.rows.1
   Porsi dana
 dana.panel25.foot
-  (median) => ({ title: "Indeks Gini dana", note: `Mediannya ${median} per Ormawa` })
+  (median) => ({ title: "Indeks Gini dana", note: `Separuh Ormawa dananya di bawah ${median}` })
+dana.panel25.ends.0
+  0 merata
+dana.panel25.ends.1
+  1 terpusat di satu Ormawa
 biaya.number
   2.6
 biaya.title
@@ -529,7 +543,7 @@ biaya.panel26.number
 biaya.panel26.title
   Persepsi Efisiensi Penggunaan Dana Ormawa
 biaya.panel26.note
-  Jumlah Ormawa di tiap skor, dari 1 sampai 5
+  Jumlah Ormawa di tiap skor, 5 paling efisien. Ini penilaian pengurusnya sendiri
 biaya.panel26.score
   (n) => `Skor ${n}`
 biaya.panel26.tip
@@ -541,7 +555,7 @@ biaya.figure.number
 biaya.figure.title
   Median Biaya per Program Berdasarkan Klaster Ormawa
 biaya.figure.note
-  Total dana tiap Ormawa dibagi jumlah program terealisasinya
+  Total dana tiap Ormawa dibagi program terealisasinya, lalu diambil nilai tengahnya. Biaya rendah belum tentu lebih efisien
 biaya.figure.axis
   Rupiah per program terealisasi
 biaya.figure.reference
@@ -576,12 +590,16 @@ biaya.panel27.names.1
   Skor 4
 biaya.panel27.names.2
   Skor 5
+biaya.panel27.ends.0
+  0 tidak berkaitan
+biaya.panel27.ends.1
+  1 selalu beriringan
 biaya.panel27.sub
   (n) => `${n} Ormawa`
 biaya.panel27.foot.title
   Korelasi Spearman
 biaya.panel27.foot.note
-  Sangat lemah dan tidak signifikan
+  Sangat lemah, bisa jadi hanya kebetulan
 kaitan.number
   2.7
 kaitan.title
@@ -604,6 +622,10 @@ kaitan.groups.3
   Di atas Rp58 juta
 kaitan.tip
   (n) => `Rata-rata dari ${n} Ormawa`
+kaitan.ends.0
+  0 tidak berkaitan
+kaitan.ends.1
+  1 selalu beriringan
 kaitan.panel28.number
   Panel 28
 kaitan.panel28.title
@@ -613,7 +635,7 @@ kaitan.panel28.note
 kaitan.panel28.foot.title
   Korelasi Spearman
 kaitan.panel28.foot.note
-  Hubungan positif yang kuat
+  Kuat, makin besar dananya makin banyak programnya
 kaitan.panel29.number
   Panel 29
 kaitan.panel29.title
@@ -623,7 +645,7 @@ kaitan.panel29.note
 kaitan.panel29.foot.title
   Korelasi Spearman
 kaitan.panel29.foot.note
-  Sangat lemah dan tidak signifikan
+  Sangat lemah, bisa jadi hanya kebetulan
 kaitan.heading2
   Sumber Daya Tidak Berhenti pada Pendanaan
 kaitan.body2.0

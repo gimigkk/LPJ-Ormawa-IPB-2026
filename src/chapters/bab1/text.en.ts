@@ -58,10 +58,10 @@ const text: Text = {
     figure: {
       number: "Figure 2",
       title: "Composition and Change in the Number of Organizations, 2025–2026",
-      note: "200 registered organizations and the difference from the 2025 Rector’s Decree",
+      note: "Percentages in brackets are shares of the 200 organizations. Change is shown only for the three clusters with 2025 data",
       axis: "Registered organizations",
       gain: (id, diff, pct) =>
-        id === "Komunitas" ? `${diff} largest (${pct})` : id === "OMDA" ? `${diff} (${pct} highest)` : `${diff} (${pct})`,
+        id === "Komunitas" ? `${diff} since 2025, the most added` : id === "OMDA" ? `${diff} since 2025, fastest growth at ${pct}` : `${diff} since 2025`,
       tip: (n, prev, diff) => [`${n} of 200 organizations`, ...(prev ? [`${diff} from ${prev} in the 2025 Rector’s Decree`] : [])],
       source: "Source: Directorate roster and 2025 Rector’s Decree",
     },
@@ -87,6 +87,7 @@ const text: Text = {
     figure: {
       number: "Figure 3",
       title: "Distribution and Scale of Officer Positions by Cluster",
+      note: "Shows how large the organizations are, not how well they perform. The median is the organization in the middle by size",
       head: "Cluster (reporting)",
       total: "Total positions (share)",
       mean: "Average per organization",
@@ -95,7 +96,7 @@ const text: Text = {
       highest: "highest",
       lowest: "lowest",
       tip: (total, n, mean, median, max) => [`${total} positions in ${orgs(n)}`, `Average ${mean}`, `Median ${median}`, `Maximum ${max}`],
-      legend: ["Lowest average"],
+      legend: ["Highest average"],
       source: "Source: IPB Student Organization Evaluation 2026 (156 reporting)",
     },
     intro: [
@@ -129,7 +130,7 @@ const text: Text = {
     figure: {
       number: "Figure 4",
       title: "Membership of Student Organizations by Faculty and School of Origin",
-      note: "Officer counts divided evenly among the faculties identified",
+      note: "One organization can count towards several faculties. Its positions are split evenly among its members’ faculties, so they are only estimates",
       count: "Organizations per Faculty and School",
       seats: "Estimated Officer Positions per Faculty and School",
       highest: "highest",

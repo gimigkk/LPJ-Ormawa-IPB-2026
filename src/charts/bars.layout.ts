@@ -52,6 +52,7 @@ export type BarsProps<D extends Row> = {
   mute?: (d: D) => boolean;
   /** Sisa bar: polos atau ber-dither, sampai `trackTo`. */
   track?: "flat" | "dither";
+  /** Tanpa `track`: sumbunya dipanjangkan sampai sini, misalnya 1 untuk korelasi. */
   trackTo?: number | ((d: D) => number);
   /** Jumlah garis bantu. */
   axis?: number;
@@ -77,7 +78,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
 
   const total = (d: D) => (p.series ? sum(p.series.map((s) => read(d, s.key))) : read(d, key));
 
-  let top = shares ? 100 : Math.max(...data.flatMap((d) => [total(d), p.past?.(d) ?? 0, p.track ? trackOf(d) : 0]), ...(p.refs ?? []).map((r) => r.at));
+  let top = shares ? 100 : Math.max(...data.flatMap((d) => [total(d), p.past?.(d) ?? 0, trackOf(d)]), ...(p.refs ?? []).map((r) => r.at));
   const ticks = p.axis ? niceTicks(top, p.axis) : [];
   if (ticks.length) top = ticks[ticks.length - 1];
   const pos = (v: number) => (v / top) * 100;
@@ -119,7 +120,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
     rows,
     refs,
     /** Ujung terjauh yang terpakai, dalam persen. Di HP sumbunya tidak tampil, jadi chart dilebarkan sampai titik ini penuh. */
-    reach: shares ? 100 : Math.max(...rows.flatMap((r) => [r.label?.at ?? 0, r.track?.to ?? 0, r.past?.to ?? 0]), ...refs.map((r) => r.at)),
+    reach: shares ? 100 : Math.max(...rows.flatMap((r) => [r.label?.at ?? 0, r.track?.to ?? 0, r.past?.to ?? 0, pos(trackOf(r.d))]), ...refs.map((r) => r.at)),
     ticks: ticks.map((v) => ({ at: pos(v), text: (p.axisFormat ?? format)(v) })),
   };
 }

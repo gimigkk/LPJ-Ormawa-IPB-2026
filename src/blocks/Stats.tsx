@@ -1,3 +1,4 @@
+import { Ruler, type RulerProps } from "@/charts/Ruler";
 import { Dune } from "@/dither/surfaces";
 import { Num } from "@/ui/Num";
 import { glue } from "@/ui/rich";
@@ -15,10 +16,12 @@ export type StatsProps = {
   seed?: number;
   /** Teks di kiri, angkanya pindah ke kanan. */
   lead?: { title: string; note?: string };
+  /** Penggaris 0 sampai 1 di bawah angkanya. */
+  ruler?: RulerProps;
 };
 
 /** Angka berjajar. Semua angkanya sejajar walau ada label atau catatan yang dua baris. */
-export function Stats({ items, size, deep, seed, lead }: StatsProps) {
+export function Stats({ items, size, deep, seed, lead, ruler }: StatsProps) {
   const row = items.some((it) => it.label) ? 2 : 1;
   const rows = row + (items.some((it) => it.note) ? 1 : 0);
   return (
@@ -39,6 +42,7 @@ export function Stats({ items, size, deep, seed, lead }: StatsProps) {
           {it.note && <span className={css.small}>{glue(it.note)}</span>}
         </p>
       ))}
+      {ruler && <div className={css.ruler}><Ruler {...ruler} /></div>}
     </Reveal>
   );
 }

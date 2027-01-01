@@ -1,6 +1,6 @@
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
-import { Panel, PanelHeading, PanelNote, Points } from "@/blocks/Panel";
+import { Panel, PanelGroup, PanelNote, Points } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
@@ -71,22 +71,24 @@ export function Cakupan({ t, f: { num, pct, share }, names }: SectionProps<Text[
         <Subheading>{t.heading2}</Subheading>
         <Prose>{t.body2}</Prose>
         <Panel {...caption(t.panel11)} seed={0.35}>
-          <Bars
-            label={t.panel11.title}
-            names="top"
-            track="flat"
-            trackTo={100}
-            thickness={18}
-            gap={14}
-            data={named([omda, komunitas], names).map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
-            hot={priority}
-            format={(v) => pct(v)}
-            sub={(d) => t.panel11.sub(d.total - d.prev!, pct((d.total / d.prev! - 1) * 100))}
-            tip={(d) => t.figure.tip(d.lapor, d.total)}
-          />
-          <PanelNote>{t.panel11.text}</PanelNote>
-          <PanelHeading>{t.panel11.heading}</PanelHeading>
-          <Points items={t.panel11.steps} />
+          <PanelGroup title={t.panel11.text}>
+            <Bars
+              label={t.panel11.title}
+              names="top"
+              track="flat"
+              trackTo={100}
+              thickness={18}
+              gap={14}
+              data={named([omda, komunitas], names).map((d) => ({ ...d, value: (d.lapor / d.total) * 100 }))}
+              hot={priority}
+              format={(v) => pct(v)}
+              sub={(d) => t.panel11.sub(d.total - d.prev!, pct((d.total / d.prev! - 1) * 100))}
+              tip={(d) => t.figure.tip(d.lapor, d.total)}
+            />
+          </PanelGroup>
+          <PanelGroup title={t.panel11.heading}>
+            <Points items={t.panel11.steps} />
+          </PanelGroup>
           <PanelNote>{t.panel11.next}</PanelNote>
         </Panel>
       </Flow>

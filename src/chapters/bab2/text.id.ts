@@ -1,3 +1,6 @@
+/** Arti kedua ujung penggaris korelasi. */
+const KORELASI = ["0 tidak berkaitan", "1 selalu beriringan"];
+
 /**
  * Naskah Bab 2 dari draft 1 Januari 2027. Cukup teks: **tebal**, dan rujukan "Gambar 6" / "Panel 13" otomatis jadi tautan.
  * Rujukan ke bab lain ditulis lengkap: [Gambar 3](/lanskap#gambar-3).
@@ -43,7 +46,9 @@ const text = {
     figure: {
       number: "Gambar 6",
       title: "Tingkat Realisasi Program Kerja Berdasarkan Klaster Ormawa Tahun 2026",
+      note: "Menunjukkan tercapainya rencana, bukan kualitas programnya. Pusat hanya enam pelapor dan IOMS tiga",
       axis: "Porsi rencana program yang terealisasi",
+      of: (n: string, of: string) => `(${n} dari ${of})`,
       reference: (v: string) => `Agregat ${v}`,
       lowest: "terendah",
       tip: (n: string, of: string, diff: string) => [`${n} dari ${of} program terealisasi`, `Selisih ${diff} program`],
@@ -101,7 +106,7 @@ const text = {
     figure8: {
       number: "Gambar 8",
       title: "Distribusi Partisipasi dan Rasio Peserta per Program Berdasarkan Klaster Ormawa",
-      note: "Rasio keseluruhan 82 peserta per program terealisasi",
+      note: "Menunjukkan jangkauan, bukan dampak, dan satu orang bisa terhitung beberapa kali. Rasio keseluruhan 82 peserta per program",
       head: "Klaster",
       sub: (n: number) => `${n} pelapor`,
       total: "Total peserta (porsi)",
@@ -163,7 +168,7 @@ const text = {
     figure10: {
       number: "Gambar 10",
       title: "Ormawa dengan Kontribusi Terbanyak pada Setiap Kategori Orientasi",
-      note: "Tiga teratas di tiap kategori, menurut jumlah kegiatan",
+      note: "Tiga teratas di tiap kategori. Yang dihitung jumlah kegiatannya, bukan kualitas organisasinya",
       sub: (share: string) => `${share} catatan kegiatan`,
       short: { eksekutif: "Ormawa Eksekutif" },
       tip: (group: string, n: string, rank: number) => [`${n} kegiatan ${group}`, `Peringkat ${rank}`],
@@ -244,8 +249,10 @@ const text = {
     panel23: {
       number: "Panel 23",
       title: "Perkembangan dan Komposisi Pendanaan Ormawa",
-      note: "Angka 2025 pembulatan, dan jumlah pelapornya berbeda",
+      note: "BPPTN adalah dana pemerintah yang disalurkan lewat IPB. Angka 2025 pembulatan, dan jumlah pelapornya berbeda",
       total: "Total",
+      down: (v: string) => `turun ${v}`,
+      of: (v: string) => `${v} dari total`,
       tip: (now: string, then: string) => [`${now} pada 2026`, `Sekitar ${then} pada 2025`],
     },
     heading1: "Non-BPPTN Menopang 88% Pendanaan Ormawa",
@@ -253,7 +260,7 @@ const text = {
     panel24: {
       number: "Panel 24",
       title: "Cakupan Pendanaan BPPTN pada Ormawa",
-      note: "Jumlah Ormawa yang menerima dana BPPTN. Tiap kotak mewakili satu Ormawa",
+      note: "Jumlah Ormawa yang menerima dana pemerintah lewat IPB (BPPTN). Tiap kotak mewakili satu Ormawa",
       of: (n: number) => `dari ${n}`,
       tip: (n: number, of: number) => [`${n} dari ${of} Ormawa menerima dana BPPTN`],
       legend: ["Menerima dana BPPTN", "Tanpa dana BPPTN"],
@@ -262,6 +269,7 @@ const text = {
     figure12: {
       number: "Gambar 12",
       title: "Distribusi Sumber Pendanaan Berdasarkan Klaster Ormawa",
+      note: "BPPTN dana pemerintah lewat IPB, Non-BPPTN dari sumber lain. Porsi Non-BPPTN yang tinggi belum tentu berarti lebih mandiri",
       head: "Klaster",
       total: "Total dana (porsi)",
       share: "Porsi dana Non-BPPTN",
@@ -289,7 +297,8 @@ const text = {
       names: ["16 teratas", "62 berikutnya", "78 terbawah"],
       tip: (dana: string, ormawa: string) => [`${dana} dari total dana`, `${ormawa} dari jumlah Ormawa`],
       rows: ["Porsi jumlah Ormawa", "Porsi dana"],
-      foot: (median: string) => ({ title: "Indeks Gini dana", note: `Mediannya ${median} per Ormawa` }),
+      foot: (median: string) => ({ title: "Indeks Gini dana", note: `Separuh Ormawa dananya di bawah ${median}` }),
+      ends: ["0 merata", "1 terpusat di satu Ormawa"],
     },
   },
 
@@ -301,7 +310,7 @@ const text = {
     panel26: {
       number: "Panel 26",
       title: "Persepsi Efisiensi Penggunaan Dana Ormawa",
-      note: "Jumlah Ormawa di tiap skor, dari 1 sampai 5",
+      note: "Jumlah Ormawa di tiap skor, 5 paling efisien. Ini penilaian pengurusnya sendiri",
       score: (n: number) => `Skor ${n}`,
       tip: (n: number, share: string) => [`${n} dari 156 Ormawa`, share],
     },
@@ -309,7 +318,7 @@ const text = {
     figure: {
       number: "Gambar 14",
       title: "Median Biaya per Program Berdasarkan Klaster Ormawa",
-      note: "Total dana tiap Ormawa dibagi jumlah program terealisasinya",
+      note: "Total dana tiap Ormawa dibagi program terealisasinya, lalu diambil nilai tengahnya. Biaya rendah belum tentu lebih efisien",
       axis: "Rupiah per program terealisasi",
       reference: (v: string) => `Median semua ${v}`,
       sub: (n: number) => `${n} Ormawa`,
@@ -329,8 +338,9 @@ const text = {
       title: "Persepsi Efisiensi dan Biaya Program",
       note: "Median biaya per program, menurut skor efisiensi yang diberikan",
       names: ["Skor 1 sampai 3", "Skor 4", "Skor 5"],
+      ends: KORELASI,
       sub: (n: number) => `${n} Ormawa`,
-      foot: { title: "Korelasi Spearman", note: "Sangat lemah dan tidak signifikan" },
+      foot: { title: "Korelasi Spearman", note: "Sangat lemah, bisa jadi hanya kebetulan" },
     },
   },
 
@@ -344,17 +354,18 @@ const text = {
     /** Empat kelompok berisi 39 Ormawa, dari dana terkecil. */
     groups: ["Sampai Rp8 juta", "Rp8–21 juta", "Rp21–58 juta", "Di atas Rp58 juta"],
     tip: (n: number) => `Rata-rata dari ${n} Ormawa`,
+    ends: KORELASI,
     panel28: {
       number: "Panel 28",
       title: "Korelasi Pendanaan dan Jumlah Program Terealisasi",
       note: "Rata-rata program per Ormawa, di empat kelompok dana",
-      foot: { title: "Korelasi Spearman", note: "Hubungan positif yang kuat" },
+      foot: { title: "Korelasi Spearman", note: "Kuat, makin besar dananya makin banyak programnya" },
     },
     panel29: {
       number: "Panel 29",
       title: "Korelasi Pendanaan dan Persentase Realisasi",
       note: "Rata-rata tingkat realisasi per Ormawa, di kelompok yang sama",
-      foot: { title: "Korelasi Spearman", note: "Sangat lemah dan tidak signifikan" },
+      foot: { title: "Korelasi Spearman", note: "Sangat lemah, bisa jadi hanya kebetulan" },
     },
     heading2: "Sumber Daya Tidak Berhenti pada Pendanaan",
     body2: [

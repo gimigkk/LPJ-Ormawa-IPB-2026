@@ -1,5 +1,7 @@
 import type { Text } from "./text.id";
 
+const CORRELATION = ["0 unrelated", "1 always rise together"];
+
 /**
  * Terjemahan text.id.ts, masih draf. Istilah yang dipakai dan yang perlu dicek Ditmawa: docs/istilah-inggris.md.
  * Kalau naskah Indonesianya berubah, `npm test` menunjukkan kalimat mana yang perlu diterjemahkan ulang.
@@ -44,7 +46,9 @@ const text: Text = {
     figure: {
       number: "Figure 6",
       title: "Programme Delivery Rate by Cluster, 2026",
+      note: "Shows whether plans were carried out, not how good the programmes were. Only six Central and three IOMS organizations reported",
       axis: "Share of planned programmes delivered",
+      of: (n, of) => `(${n} of ${of})`,
       reference: (v) => `Overall ${v}`,
       lowest: "lowest",
       tip: (n, of, diff) => [`${n} of ${of} programmes delivered`, `${diff} fewer than planned`],
@@ -102,7 +106,7 @@ const text: Text = {
     figure8: {
       number: "Figure 8",
       title: "Participation and Participants per Programme by Cluster",
-      note: "The overall ratio is 82 participants per delivered programme",
+      note: "Shows reach, not impact, and one person can be counted more than once. The overall ratio is 82 participants per programme",
       head: "Cluster",
       sub: (n) => `${n} reporting`,
       total: "Total participants (share)",
@@ -164,7 +168,7 @@ const text: Text = {
     figure10: {
       number: "Figure 10",
       title: "Organizations with the Most Activities in Each Focus Category",
-      note: "Top three in each category, by number of activities",
+      note: "Top three in each category. This counts activities, not how good the organizations are",
       sub: (share) => `${share} activity records`,
       short: { eksekutif: "Executive Org." },
       tip: (group, n, rank) => [`${n} ${group} activities`, `Rank ${rank}`],
@@ -245,8 +249,10 @@ const text: Text = {
     panel23: {
       number: "Panel 23",
       title: "Change and Composition of Funding",
-      note: "The 2025 figures are rounded, and the number of reporting organizations differs",
+      note: "BPPTN is government funding distributed through IPB. The 2025 figures are rounded, and the number of reporting organizations differs",
       total: "Total",
+      down: (v) => `down ${v}`,
+      of: (v) => `${v} of the total`,
       tip: (now, then) => [`${now} in 2026`, `About ${then} in 2025`],
     },
     heading1: "Non-BPPTN Sources Provide 88% of Funding",
@@ -254,7 +260,7 @@ const text: Text = {
     panel24: {
       number: "Panel 24",
       title: "Reach of BPPTN Funding Among Organizations",
-      note: "Number of organizations receiving BPPTN funding. Each square is one organization",
+      note: "Organizations receiving government funding through IPB (BPPTN). Each square is one organization",
       of: (n) => `of ${n}`,
       tip: (n, of) => [`${n} of ${of} organizations receive BPPTN funding`],
       legend: ["With BPPTN funding", "Without BPPTN funding"],
@@ -263,6 +269,7 @@ const text: Text = {
     figure12: {
       number: "Figure 12",
       title: "Funding Sources by Cluster",
+      note: "BPPTN is government funding through IPB, Non-BPPTN comes from other sources. A high Non-BPPTN share does not necessarily mean more independence",
       head: "Cluster",
       total: "Total funding (share)",
       share: "Share from Non-BPPTN",
@@ -290,7 +297,8 @@ const text: Text = {
       names: ["Top 16", "Next 62", "Bottom 78"],
       tip: (dana, ormawa) => [`${dana} of all funding`, `${ormawa} of all organizations`],
       rows: ["Share of organizations", "Share of funding"],
-      foot: (median) => ({ title: "Gini index of funding", note: `The median is ${median} per organization` }),
+      foot: (median) => ({ title: "Gini index of funding", note: `Half of the organizations have less than ${median}` }),
+      ends: ["0 evenly spread", "1 all in one organization"],
     },
   },
 
@@ -302,7 +310,7 @@ const text: Text = {
     panel26: {
       number: "Panel 26",
       title: "How Efficiently Organizations Feel They Use Funds",
-      note: "Number of organizations at each score, from 1 to 5",
+      note: "Number of organizations at each score, with 5 the most efficient. This is how their own officers rate it",
       score: (n) => `Score ${n}`,
       tip: (n, share) => [`${n} of 156 organizations`, share],
     },
@@ -310,7 +318,7 @@ const text: Text = {
     figure: {
       number: "Figure 14",
       title: "Median Cost per Programme by Cluster",
-      note: "Each organization’s total funding divided by the programmes it delivered",
+      note: "Each organization’s total funding divided by the programmes it delivered, then the middle value. A low cost does not necessarily mean more efficient",
       axis: "Rupiah per delivered programme",
       reference: (v) => `Overall median ${v}`,
       sub: (n) => `${n} organizations`,
@@ -330,8 +338,9 @@ const text: Text = {
       title: "Perceived Efficiency and Programme Cost",
       note: "Median cost per programme, by the efficiency score given",
       names: ["Scores 1 to 3", "Score 4", "Score 5"],
+      ends: CORRELATION,
       sub: (n) => `${n} organizations`,
-      foot: { title: "Spearman correlation", note: "Very weak and not significant" },
+      foot: { title: "Spearman correlation", note: "Very weak, and may be down to chance" },
     },
   },
 
@@ -344,17 +353,18 @@ const text: Text = {
     body1: "Unlike the number of programmes, the delivery rate has a much weaker relationship with funding. Preliminary analysis of 154 organizations gives **a correlation of 0.13**, which is not significant at the 5% level (Panel 29). More funding may therefore go with more activities, but it is not necessarily matched by a higher delivery rate.",
     groups: ["Up to Rp8 million", "Rp8–21 million", "Rp21–58 million", "Over Rp58 million"],
     tip: (n) => `Average of ${n} organizations`,
+    ends: CORRELATION,
     panel28: {
       number: "Panel 28",
       title: "Correlation Between Funding and Programmes",
       note: "Average programmes per organization, in four funding groups",
-      foot: { title: "Spearman correlation", note: "A strong positive relationship" },
+      foot: { title: "Spearman correlation", note: "Strong, more funding goes with more programmes" },
     },
     panel29: {
       number: "Panel 29",
       title: "Correlation Between Funding and Delivery Rate",
       note: "Average delivery rate per organization, in the same groups",
-      foot: { title: "Spearman correlation", note: "Very weak and not significant" },
+      foot: { title: "Spearman correlation", note: "Very weak, and may be down to chance" },
     },
     heading2: "Resources Go Beyond Funding",
     body2: [

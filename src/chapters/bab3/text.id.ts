@@ -1,3 +1,6 @@
+/** Arti kedua ujung penggaris korelasi. */
+const KORELASI = ["0 tidak berkaitan", "1 selalu beriringan"];
+
 /**
  * Naskah Bab 3 dari draft 1 Januari 2027. Cukup teks: **tebal**, dan rujukan "Gambar 15" / "Panel 30" otomatis jadi tautan.
  * Rujukan ke bab lain ditulis lengkap: [Gambar 8](/kinerja#gambar-8).
@@ -77,7 +80,7 @@ const text = {
     figure: {
       number: "Gambar 16",
       title: "Distribusi Jenis Mitra Berdasarkan Klaster Ormawa",
-      note: "Porsi Ormawa di tiap klaster yang mencantumkan jenis mitra itu",
+      note: "Porsi Ormawa di tiap klaster yang mencantumkan jenis mitra itu. Pusat dan IOMS sedikit pelapornya, jadi satu Ormawa saja sudah mengubah banyak",
       head: "Jenis mitra",
       sub: (n: number) => `${n} pelapor`,
       tip: (share: string, cluster: string) => `${share} Ormawa ${cluster}`,
@@ -107,11 +110,11 @@ const text = {
     panel33: {
       number: "Panel 33",
       title: "Indeks Persepsi Manfaat Kolaborasi Ormawa",
-      note: "Skala 1 sampai 5. Indeksnya rata-rata kedua skor",
+      note: "Skala 1 sampai 5, makin tinggi makin terasa manfaatnya. Indeksnya rata-rata kedua skor",
       all: "Semua",
       ends: ["Dampak ke program", "Tambahan wawasan"],
       index: "Indeks",
-      foot: ["sangat menambah wawasan", "dampaknya sangat besar"],
+      foot: ["Ormawa merasa wawasannya sangat bertambah", "Ormawa menilai dampaknya ke program sangat besar"],
     },
     heading1: "Pengembangan Program dan Kapasitas Menjadi Tujuan Utama",
     body1: "Pengembangan program kerja dipilih oleh **85,9% Ormawa** sebagai tujuan kolaborasi, diikuti **edukasi dan pelatihan anggota (80,1%)** serta **pendanaan dan sponsorship (60,9%)**. Pengabdian masyarakat dipilih 43,6% dan penelitian/pengembangan ilmu 29,5%; pilihan lainnya 7,7% (Panel 34). Orientasi ini sejalan dengan dominasi kompetensi dan kepemimpinan pada Bab II ([Gambar 9](/kinerja#gambar-9)). Besarnya porsi tujuan pendanaan juga memberi konteks terhadap peran **dana Non-BPPTN sebesar 88,0%** ([Panel 23](/kinerja#panel-23)), tetapi tidak menunjukkan bahwa kolaborasi benar-benar menghasilkan dana tersebut. Karena itu, membaca tujuan perlu disandingkan dengan kemudahan menjangkau tiap jenis mitra pada bagian berikutnya.",
@@ -166,12 +169,12 @@ const text = {
     figure: {
       number: "Gambar 18",
       title: "Korelasi Intensitas Kolaborasi dan Keragaman Mitra dengan Indikator Kinerja Ormawa",
-      note: "Korelasi Spearman, sebelum dan sesudah jumlah pengurus dikendalikan",
-      head: { name: "Indikator kinerja", columns: ["Frekuensi kolaborasi", "Keragaman jenis mitra"], status: "Setelah kendali" },
-      legend: { from: "Korelasi awal", to: "Setelah jumlah pengurus dikendalikan", faded: "Tidak signifikan setelah kendali" },
+      note: "Korelasi 0 tidak berkaitan, 1 selalu beriringan. Panahnya menunjukkan yang tersisa setelah jumlah pengurus diperhitungkan",
+      head: { name: "Indikator kinerja", columns: ["Frekuensi kolaborasi", "Keragaman jenis mitra"], status: "Hasil akhirnya" },
+      legend: { from: "Korelasi awal", to: "Setelah jumlah pengurus diperhitungkan", faded: "Tidak signifikan, bisa jadi hanya kebetulan" },
       names: { volume: "Volume program", peserta: "Total peserta", realisasi: "Persentase realisasi", prestasi: "Jumlah prestasi" },
       status: { volume: "Tetap signifikan", peserta: "Tidak lagi signifikan", realisasi: "Tidak signifikan", prestasi: "Tidak signifikan" },
-      tip: (column: string, from: string, to: string, p: string) => `${column} ${from}, setelah kendali ${to} (${p})`,
+      tip: (column: string, from: string, to: string, p: string) => `${column} ${from}, lalu ${to} setelah jumlah pengurus diperhitungkan (${p})`,
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor; 154 untuk persentase realisasi)",
     },
     intro: [
@@ -193,7 +196,7 @@ const text = {
     panel36: {
       number: "Panel 36",
       title: "Penggunaan dan Persepsi Efektivitas Platform Media Sosial",
-      note: "Dari 156 Ormawa pelapor, boleh memilih lebih dari satu",
+      note: "Dari 156 Ormawa, boleh memilih lebih dari satu. Pertanyaannya terpisah, jadi platform bisa dinilai efektif tanpa dipakai",
       names: ["Dipakai", "Dinilai paling efektif"],
       tip: (used: string, best: string) => [`Dipakai ${used} Ormawa`, `Dinilai paling efektif oleh ${best} Ormawa`],
     },
@@ -238,10 +241,10 @@ const text = {
       number: "Gambar 20",
       title: "Hubungan Jumlah Pengikut Media Sosial dengan Total Peserta Program",
       note: "Tiap kotak mewakili satu Ormawa, garis putus menunjukkan trennya. Pilih klaster untuk menyorotnya",
-      axes: { x: "Pengikut akun utama (skala logaritmik)", y: "Total peserta" },
-      stat: { title: "Spearman, signifikan", note: "Asosiasi, bukan sebab-akibat" },
+      axes: { x: "Pengikut akun utama (tiap garis 10 kali lipat)", y: "Total peserta" },
+      stat: { title: "Korelasi moderat", note: "Yang pengikutnya banyak cenderung pesertanya juga banyak, tetapi belum tentu karena itu", ends: KORELASI },
       star: (cluster: string) => `(${cluster})`,
-      anon: { name: "Ormawa anonim", line: "Jauh di bawah tren", key: "Enam pencilan di bawah tren, sengaja tanpa nama" },
+      anon: { name: "Ormawa anonim", line: "Jauh di bawah tren", key: "Enam Ormawa jauh di bawah tren, sengaja tanpa nama" },
       tip: (cluster: string, x: string, y: string) => [cluster, `${x} pengikut`, `${y} peserta`],
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor, empat yang bernilai nol tidak tampil di skala ini)",
     },
@@ -253,8 +256,9 @@ const text = {
     figure21: {
       number: "Gambar 21",
       title: "Korelasi Indikator Digital dengan Jumlah Peserta Program",
+      note: "Makin dekat ke 1, makin beriringan dengan jumlah peserta. Yang tidak signifikan bisa jadi hanya kebetulan",
       names: { pengikut: "Jumlah pengikut akun utama", konten: "Statistik konten (insight)", partisipasi: "Persepsi peningkatan partisipasi", jangkauan: "Persepsi efektivitas jangkauan", interaksi: "Tingkat interaksi (engagement)" },
-      status: { pengikut: "signifikan", konten: "signifikan, tetapi lemah", partisipasi: "tidak signifikan", jangkauan: "tidak signifikan", interaksi: "tidak signifikan" },
+      status: { pengikut: "moderat dan signifikan", konten: "lemah, tetapi signifikan", partisipasi: "tidak signifikan", jangkauan: "tidak signifikan", interaksi: "tidak signifikan" },
       axis: "Korelasi Spearman (ρ) dengan total peserta",
       tip: (n: number) => `Dihitung dari ${n} pelapor`,
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor; 83 untuk tingkat interaksi)",
@@ -263,7 +267,7 @@ const text = {
     panel39: {
       number: "Panel 39",
       title: "Validitas Data Tingkat Interaksi Media Sosial",
-      note: "Tiap kotak mewakili satu Ormawa pelapor",
+      note: "Tiap kotak mewakili satu Ormawa pelapor. Isian di atas 100% kemungkinan jumlah interaksi, bukan persennya, jadi tidak dipakai",
       names: { valid: "Bisa diolah", kosong: "Tidak diisi", lebih: "Di atas 100%" },
       tip: (share: string) => `${share} dari 156 Ormawa pelapor`,
       median: (v: string) => `Median dari yang bisa diolah **${v}**`,

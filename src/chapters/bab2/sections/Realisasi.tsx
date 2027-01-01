@@ -63,7 +63,7 @@ export function Realisasi({ t, f: { num, pct, share }, names }: SectionProps<Tex
           hot={isPusat}
           format={(v) => pct(v)}
           axisFormat={(v) => pct(v, 0)}
-          note={(d) => `(${num(d.realisasi)}/${num(d.rencana)})`}
+          note={(d) => t.figure.of(num(d.realisasi), num(d.rencana))}
           gain={(d) => (isPusat(d) ? { text: t.figure.lowest, tone: "accent" } : undefined)}
           tip={(d) => t.figure.tip(num(d.realisasi), num(d.rencana), num(d.rencana - d.realisasi))}
         />
