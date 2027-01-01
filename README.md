@@ -23,7 +23,7 @@ Hasil `npm run build` ada di `out/`, bisa ditaruh di hosting statis mana pun.
 | 2. Kinerja dan Kapasitas Berkarya | Lengkap dari draft 1 Januari 2027 |
 | 3. Jejaring dan Jangkauan Ormawa | Lengkap dari draft 1 Januari 2027 |
 | 4. Refleksi Kinerja dan Arah Penguatan | Lengkap dari draft 1 Januari 2027 |
-| 5. Prestasi dan Program Unggulan | Lengkap dari draft 2 Januari 2027, baru bahasa Indonesia. Enam profil di 5.4 menunggu foto |
+| 5. Prestasi dan Program Unggulan | Lengkap dari draft 2 Januari 2027, baru bahasa Indonesia |
 | Beranda | Paling akhir, setelah semua bab jadi. Sekarang `/` menampilkan Bab 1 |
 
 ## Peta kode
@@ -117,4 +117,4 @@ dipangkas atau dikonversi.
 - [ ] Naskah 4.3 menyebut dana dan fasilitas punya porsi kurang puas terbesar (13,5%), padahal kemudahan komunikasi sama persis (21 Ormawa).
 - [ ] Cap di 4.4 menulis "indikator pemeringkatan", sementara naskahnya bilang "bukan pemeringkatan kualitas organisasi".
 - [ ] Panel 48 menulis 5,2% untuk kelompok yang rincian skalanya terisi, padahal dari tabel entri prestasi riset hasilnya 19 dari 218 deskripsi (8,7%). Yang 70,0% cocok (35 dari 50). Minta tim riset memastikan.
-- [ ] Foto keenam profil di 5.4 belum ada berkasnya: isi `photo` di `Profile`. Selama kosong, tempatnya diisi bukit dither.
+- [ ] Dua foto profil di 5.4 perlu berkas yang lebih besar: COMA (asli di Drive cuma 391 px) dan Kongres I FMEI (di Drive berupa tangkapan layar, aslinya IMG_1592.JPG).

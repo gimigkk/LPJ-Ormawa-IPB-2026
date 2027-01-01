@@ -209,6 +209,7 @@ const text = {
     profil: {
       kewirausahaan: {
         who: "HIMAPROTER",
+        photo: { alt: "Dua mahasiswa berjaket himpunan menyiapkan kopi luwak di depan layar presentasi", credit: "Foto: Dokumentasi Panitia ASSC 2026" },
         name: "Animal Science Show Competition (ASSC)",
         short: "Animal Science Show Competition",
         facts: ["peserta kegiatan", "panitia pelaksana", "rangkaian kegiatan"],
@@ -217,6 +218,7 @@ const text = {
       },
       kompetensi: {
         who: "COMA",
+        photo: { alt: "Pembicara di panggung dengan layar besar bertuliskan Building Financial Intelligence", credit: "Foto: Dokumentasi LPK COMA 2026" },
         name: "The 11th Management Euphoria",
         short: "The 11th Management Euphoria",
         facts: ["tim peserta", "panitia pelaksana", "bidang manajemen"],
@@ -225,6 +227,7 @@ const text = {
       },
       kepemimpinan: {
         who: "BEM FEM",
+        photo: { alt: "Ratusan peserta kongres berfoto bersama di halaman gedung rektorat IPB", credit: "Foto: Dokumentasi LPK Kongres I FMEI 2026" },
         name: "Kongres I Forum Mahasiswa Ekonomi Indonesia (FMEI) 2026",
         short: "Kongres I FMEI 2026",
         facts: ["peserta lintas PT", "panitia pelaksana", "hari pelaksanaan kegiatan"],
@@ -233,6 +236,7 @@ const text = {
       },
       pengabdian: {
         who: "HIMITEKA",
+        photo: { alt: "Mahasiswa dan warga menanam bibit mangrove dari perahu, dengan spanduk KONSURV 2026 di belakangnya", credit: "Foto: Dokumentasi LPK KONSURV 2026" },
         name: "Konservasi dan Survei Lapang Kelautan (KONSURV) 2026",
         short: "KONSURV Kelautan",
         facts: ["peserta kegiatan", "panitia pelaksana", "hari utama (2026)"],
@@ -241,6 +245,7 @@ const text = {
       },
       kompetisi: {
         who: "UKM Panahan IPB",
+        photo: { alt: "Empat foto kejuaraan: para pemanah berbaris, membidik sasaran, dan berfoto bersama", credit: "Foto: Kontingen UHB (IPB Archery Open 2026)" },
         name: "IPB Archery Open 2026",
         short: "IPB Archery Open 2026",
         facts: ["peserta kejuaraan", "panitia pelaksana", "hari pertandingan"],
@@ -249,6 +254,7 @@ const text = {
       },
       minat: {
         who: "HIMASIERA",
+        photo: { alt: "Mahasiswa berbincang dengan petani di kebun sayur desa", credit: "Foto: Dokumentasi LPK CONNECTION 2026" },
         name: "The 12th CONNECTION 2026 (fokus Eksplorasi)",
         short: "The 12th CONNECTION",
         facts: ["peserta keseluruhan", "panitia keseluruhan", "jenis luaran Eksplorasi"],

@@ -1,3 +1,4 @@
+import { foto } from "@/assets/foto/bab-5";
 import { karakter } from "@/assets/karakter";
 import { Figure } from "@/blocks/Figure";
 import { Panel } from "@/blocks/Panel";
@@ -18,7 +19,7 @@ const anchor = (id: string) => `profil-${id}`;
 /** 5.4 Program uniknya menurut pilar, lalu satu contoh praktik baik dari tiap pilar. */
 export function Unggulan({ t, f: { num, pct, share } }: SectionProps<Text["unggulan"]>) {
   const { figure, panel51 } = t;
-  const isi = profil.map((d, i) => ({ ...t.profil[d.id], id: anchor(d.id), kind: t.names[d.id], unit: t.units[d.id], goals: d.sdg, icons: d.ikon, seed: (0.15 + i * 0.37) % 1, angka: t.profil[d.id].facts.map((_, k) => (k in d.angka ? num(d.angka[k]!) : t.date)) }));
+  const isi = profil.map((d) => ({ ...t.profil[d.id], photo: { ...foto[d.id], ...t.profil[d.id].photo }, id: anchor(d.id), kind: t.names[d.id], unit: t.units[d.id], goals: d.sdg, icons: d.ikon, angka: t.profil[d.id].facts.map((_, k) => (k in d.angka ? num(d.angka[k]!) : t.date)) }));
   return (
     <Section
       {...head(t)}
