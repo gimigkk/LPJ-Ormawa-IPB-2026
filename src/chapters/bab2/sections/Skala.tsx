@@ -73,11 +73,9 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
           tip={(d) => t.figure8.tip(num(d.n), num(d.program), num(d.rasio))}
         />
       </Figure>
-      <Flow>
-        <Prose>{t.body2}</Prose>
-        <Subheading>{t.heading3}</Subheading>
-        <Prose>{t.body3}</Prose>
-      </Flow>
+      <Flow><Prose>{t.body2}</Prose></Flow>
+      <Subheading>{t.heading3}</Subheading>
+      <Flow><Prose>{t.body3}</Prose></Flow>
     </Section>
   );
 }
