@@ -25,7 +25,7 @@ export function Skala({ t, f: { num, pct, share }, names }: SectionProps<Text["s
   return (
     <Section
       {...head(t)}
-      art={karakter.media}
+      art={karakter.atlet}
       seed={0.8}
       backdrop={{ src: art.src, from: 0.1 }}
       figure={

@@ -263,7 +263,7 @@ kaitan.figure.number
 kaitan.figure.title
   Korelasi Intensitas Kolaborasi dan Keragaman Mitra dengan Indikator Kinerja Ormawa
 kaitan.figure.note
-  Korelasi 0 tidak berkaitan, 1 selalu beriringan. Panahnya menunjukkan yang tersisa setelah jumlah pengurus diperhitungkan
+  Korelasi 0 tidak berkaitan, 1 selalu beriringan. Angka akhir sudah memperhitungkan jumlah pengurus. Yang tidak signifikan bisa jadi hanya kebetulan
 kaitan.figure.head.name
   Indikator kinerja
 kaitan.figure.head.columns.0
@@ -272,12 +272,10 @@ kaitan.figure.head.columns.1
   Keragaman jenis mitra
 kaitan.figure.head.status
   Hasil akhirnya
-kaitan.figure.legend.from
-  Korelasi awal
-kaitan.figure.legend.to
-  Setelah jumlah pengurus diperhitungkan
-kaitan.figure.legend.faded
-  Tidak signifikan, bisa jadi hanya kebetulan
+kaitan.figure.ends.from
+  awal
+kaitan.figure.ends.to
+  akhir
 kaitan.figure.names.volume
   Volume program
 kaitan.figure.names.peserta

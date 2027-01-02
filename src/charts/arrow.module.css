@@ -3,7 +3,7 @@
 .shift[data-back] .sweep { scale: -1 1; } /* digambar mengarah ke kanan, lalu dicerminkan */
 .sweep, .arrow { position: absolute; inset: 0; }
 /* bulatan piksel abu-abu, berpusat tepat di nilai awalnya; pikselnya lebih kecil daripada anak tangga panahnya, supaya tetap bulat */
-.shift, .key { --dot: calc(16 / 3 * var(--step)); }
+.shift { --dot: calc(16 / 3 * var(--step)); }
 .dot {
   --a: calc(var(--dot) / 8);
   flex: none; width: var(--dot); height: var(--dot); background: color-mix(in srgb, var(--mute-solid) 72%, #fff);
@@ -37,10 +37,6 @@
 .to { left: calc(100% + var(--gap, 0px)); font: 700 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; color: var(--to, var(--main)); }
 [data-back] > .from { right: auto; left: calc(100% + var(--dot) / 2); }
 [data-back] > .to { left: auto; right: calc(100% + var(--gap, 0px)); }
-
-.key { --step: 3px; display: flex; flex: none; align-items: center; scale: -1 1; }
-.key .shape { width: 36px; height: 21px; margin-left: calc(var(--dot) / -2); }
-.key .dot { z-index: 1; }
 
 .pair { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--num-row)/1 var(--figure); letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: var(--muted); }
 .pair i { --step: 2px; width: 18px; height: 14px; background: var(--mute-solid); }

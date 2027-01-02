@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { niceTicks, pacer, sum } from "@/lib/scale";
 
 export type Row = { name: string };
@@ -32,6 +33,8 @@ export type BarsProps<D extends Row> = {
   names?: "left" | "top" | "none";
   /** Baris berjajar ke samping kalau tempatnya lebar (khusus names "top"). */
   across?: boolean;
+  /** Ikon di depan nama; namanya jadi rata kiri (khusus names "left"). */
+  icon?: (d: D) => ReactNode;
   /** Keterangan kecil di samping atau bawah nama. */
   sub?: (d: D) => string;
   format: (v: number) => string;
@@ -62,6 +65,8 @@ export type BarsProps<D extends Row> = {
   axisFormat?: (v: number) => string;
   /** Keterangan di kanan kolom terakhir (khusus v). */
   callouts?: (d: D) => Callout[];
+  /** Kurung di bawah baris terakhir yang menandai selisihnya, dari satu nilai ke nilai lain (khusus h, names "left"). */
+  between?: { from: number; to: number; text: string };
   /** Baris tooltip. */
   tip?: (d: D) => string[];
   thickness?: number;
@@ -121,6 +126,7 @@ export function layoutBars<D extends Row>(p: BarsProps<D>) {
   return {
     rows,
     refs,
+    between: p.between && { text: p.between.text, from: pos(Math.min(p.between.from, p.between.to)), to: pos(Math.max(p.between.from, p.between.to)) },
     /** Ujung terjauh yang terpakai, dalam persen. Di HP sumbunya tidak tampil, jadi chart dilebarkan sampai titik ini penuh. */
     reach: shares ? 100 : Math.max(...rows.flatMap((r) => [r.label?.at ?? 0, r.track?.to ?? 0, r.past?.to ?? 0, pos(trackOf(r.d))]), ...refs.map((r) => r.at)),
     ticks: ticks.map((v) => ({ at: pos(v), text: (p.axisFormat ?? format)(v) })),

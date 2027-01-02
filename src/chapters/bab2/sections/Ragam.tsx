@@ -36,7 +36,7 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
   return (
     <Section
       {...head(t)}
-      art={karakter.budaya}
+      art={karakter.evaluator}
       seed={0.2}
       figure={
         <Figure bare {...t.figure} legend={legend(t.figure.legend, "main", "mute")}>

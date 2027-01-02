@@ -23,7 +23,7 @@ describe.each(languages)("situs berbahasa $code", ({ code: lang }) => {
 
   test("footer memuat judul kelima bab, dan hanya yang sudah terbit yang jadi tautan", () => {
     for (const c of chapters) {
-      expect(footer).toContain(`>${c.title[lang]}<`);
+      expect(footer).toContain(`>${c.title[lang].replace("&", "&amp;")}<`);
       expect(footer.includes(`href="${path(lang, c.slug[lang])}"`), c.slug[lang]).toBe(published(c, lang));
     }
     for (const [, href] of footer.matchAll(/href="([^"]+)"/g)) expect(href).toMatch(/^(\/|#$|https:|mailto:)/);

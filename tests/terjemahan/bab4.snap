@@ -320,6 +320,20 @@ layanan.figure27.names.pembinaan
   Pembinaan, pendampingan, dan pelatihan
 layanan.figure27.names.pemerataan
   Pemerataan dan kelompok tertentu
+layanan.figure27.names.fasilitas
+  Fasilitas dan sarana
+layanan.figure27.names.pelibatan
+  Pelibatan dan aspirasi Ormawa
+layanan.figure27.names.jadwal
+  Jadwal dan linimasa kegiatan
+layanan.figure27.names.apresiasi
+  Apresiasi
+layanan.figure27.names.eksternal
+  Kerja sama dan jejaring eksternal
+layanan.figure27.names.kelembagaan
+  Sinkronisasi kelembagaan
+layanan.figure27.names.lain
+  Lainnya
 layanan.figure27.sides.0
   Saran
 layanan.figure27.sides.1
@@ -491,9 +505,9 @@ agenda.items.dana.title
 agenda.items.dana.who
   Untuk Ditmawa dan fakultas
 agenda.items.dana.act
-  Publikasikan kriteria alokasi BPPTN dan hibah, alur pengajuan, serta jadwal pencairan.
+  Publikasikan kriteria dan alokasi BPPTN, dan buka hibah kompetitif bagi Ormawa non-BPPTN (OMDA dan Komunitas).
 agenda.items.dana.why
-  (n) => `**${n.non}** dana Ormawa bukan dari BPPTN, dan **${n.tanpa} Ormawa** tidak mencatat dana BPPTN sama sekali.`
+  (n) => `**${n.non}** dana Ormawa bukan dari BPPTN. Porsinya **${n.nonOmda}** di OMDA dan **${n.nonKomunitas}** di Komunitas.`
 agenda.items.dana.watch
   (n) => `Skor layanan dana dan fasilitas, kini **${n.fasilitas}** dari 5`
 agenda.items.regenerasi.title

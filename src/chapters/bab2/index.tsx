@@ -4,6 +4,7 @@ import { Opener, Summary } from "@/blocks/Opener";
 import { Flow, Prose, Quote } from "@/blocks/Text";
 import { formatter } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
+import { hyphenated } from "@/lib/suku";
 import { klasterNames } from "../klaster";
 import type { ChapterModule } from "../types";
 import { PARTISIPASI, REALISASI, RENCANA, TOTAL_DANA } from "./data";
@@ -17,7 +18,7 @@ import { Skala } from "./sections/Skala";
 import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id, en };
+const texts: Partial<Record<Lang, Text>> = { id: hyphenated(id), en };
 
 /** Urutan isi Bab 2, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab2: ChapterModule["Page"] = ({ lang, next }) => {

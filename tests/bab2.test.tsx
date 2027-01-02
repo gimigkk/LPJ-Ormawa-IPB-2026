@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test, vi } from "vitest";
 import bab1 from "@/chapters/bab1";
@@ -71,8 +72,15 @@ test("tiap rujukan di teks menuju bagian yang ada, termasuk yang ke Bab 1", () =
   for (const ref of across) expect(first, ref).toContain(` id="${ref}"`);
 });
 
+test("ikon ketujuh belas SDG lengkap di Gambar 11, dan semuanya ada di berkas gambarnya", () => {
+  const used = [...html.matchAll(/gambar\.svg#g(\d+)"/g)].map((m) => +m[1]).sort((a, b) => a - b);
+  expect(used).toEqual(Array.from({ length: 17 }, (_, i) => i + 1));
+  const shapes = readFileSync("src/assets/sdg/gambar.svg", "utf8");
+  for (const n of used) expect(shapes).toContain(`id="g${n}"`);
+});
+
 test("angka dan naskah ada di HTML tanpa JavaScript, tanpa sisa tanda tebal atau tautan", () => {
-  for (const text of ["92,4%", "turun 0,8 poin", "202.303", "70,2%", "HIMPRO HKSA", "1.238", "80,1%", "Rp11,94 M", "Rp848,7 jt", "4/7", "Peringkat 1, 37 kegiatan", "Pusat tertinggal", "2,3", "4 dari 5 Ormawa berdana nol", "0,74", "4,27", "Rp806 rb", "0,68"])
+  for (const text of ["92,4%", "turun 0,8 poin", "202.303", "70,2%", "HIMPRO HKSA", "1.238", "80,1%", "Rp11,94 M", "Rp848,7 jt", "4/7", "Peringkat 1, 37 kegiatan", "14,8 poin", "2,3", "4 dari 5 Ormawa berdana nol", "0,74", "4,27", "Rp806 rb", "0,68"])
     expect(html.replaceAll("\u00a0", " "), text).toContain(text);
   expect(html).not.toMatch(/\*\*|\]\(|undefined|NaN/);
 });

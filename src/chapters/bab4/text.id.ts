@@ -8,7 +8,7 @@ const KOMUNIKASI = { kemudahan: "Kemudahan", respons: "Kecepatan respons", freku
  * Rujukan ke bab lain ditulis lengkap: [Gambar 8](/kinerja#gambar-8).
  */
 /** Angka yang dikutip kelima agenda di 4.5, sudah diformat. */
-type Bukti = Record<"dampak" | "mudah" | "mitra" | "omda" | "semua" | "non" | "tanpa" | "fasilitas" | "komitmen" | "partisipasi" | "sdm" | "akademik" | "realisasi" | "informasi" | "administrasi" | "mendadak" | "transisi" | "pilihan", string>;
+type Bukti = Record<"dampak" | "mudah" | "mitra" | "omda" | "semua" | "non" | "nonOmda" | "nonKomunitas" | "fasilitas" | "komitmen" | "partisipasi" | "sdm" | "akademik" | "realisasi" | "informasi" | "administrasi" | "mendadak" | "transisi" | "pilihan", string>;
 
 const text = {
   title: "Refleksi Kinerja dan Arah Penguatan",
@@ -175,6 +175,8 @@ const text = {
       names: {
         informasi: "Informasi tepat waktu dan jelas", administrasi: "Administrasi, birokrasi, dan perizinan", pendanaan: "Pendanaan dan pencairan",
         respons: "Responsivitas dan komunikasi", pembinaan: "Pembinaan, pendampingan, dan pelatihan", pemerataan: "Pemerataan dan kelompok tertentu",
+        fasilitas: "Fasilitas dan sarana", pelibatan: "Pelibatan dan aspirasi Ormawa", jadwal: "Jadwal dan linimasa kegiatan", apresiasi: "Apresiasi",
+        eksternal: "Kerja sama dan jejaring eksternal", kelembagaan: "Sinkronisasi kelembagaan", lain: "Lainnya",
       },
       sides: ["Saran", "Kritik"] as [string, string],
       legend: ["Dua tema teratas", "Tema lain"],
@@ -275,8 +277,8 @@ const text = {
       dana: {
         title: "Transparansi Pendanaan",
         who: "Untuk Ditmawa dan fakultas",
-        act: "Publikasikan kriteria alokasi BPPTN dan hibah, alur pengajuan, serta jadwal pencairan.",
-        why: (n: Bukti) => `**${n.non}** dana Ormawa bukan dari BPPTN, dan **${n.tanpa} Ormawa** tidak mencatat dana BPPTN sama sekali.`,
+        act: "Publikasikan kriteria dan alokasi BPPTN, dan buka hibah kompetitif bagi Ormawa non-BPPTN (OMDA dan Komunitas).",
+        why: (n: Bukti) => `**${n.non}** dana Ormawa bukan dari BPPTN. Porsinya **${n.nonOmda}** di OMDA dan **${n.nonKomunitas}** di Komunitas.`,
         watch: (n: Bukti) => `Skor layanan dana dan fasilitas, kini **${n.fasilitas}** dari 5`,
       },
       regenerasi: {

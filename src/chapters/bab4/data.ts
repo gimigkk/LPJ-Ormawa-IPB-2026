@@ -93,6 +93,13 @@ export const masukan = [
   { id: "respons", saran: 31, kritik: 33 },
   { id: "pembinaan", saran: 30, kritik: 15 },
   { id: "pemerataan", saran: 29, kritik: 19 },
+  { id: "fasilitas", saran: 24, kritik: 15 },
+  { id: "pelibatan", saran: 18, kritik: 6 },
+  { id: "jadwal", saran: 17, kritik: 20 },
+  { id: "apresiasi", saran: 17, kritik: 4 },
+  { id: "eksternal", saran: 7, kritik: 6 },
+  { id: "kelembagaan", saran: 5, kritik: 8 },
+  { id: "lain", saran: 5, kritik: 4 },
 ] as const;
 
 /** Panel 44: Ormawa menurut frekuensi komunikasinya dengan Ditmawa. rendah = skor 1 dan 2. */

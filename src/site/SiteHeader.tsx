@@ -14,7 +14,7 @@ export function SiteHeader({ lang, chapter }: { lang: Lang; chapter?: Chapter })
   const t = dict(lang);
   const sections = chapter?.module?.sections(lang).map((s) => ({ ...s, id: anchor(s.number) }));
   return (
-    <Glass className={css.bar}>
+    <Glass className={css.bar} data-over={chapter && ""}>
       <Link href={path(lang)} className={css.brand} title={t.siteName}>
         <Logo className={css.logo} />
         <span>{t.owner[0]} <b>{t.owner[1]}</b></span>

@@ -103,8 +103,7 @@ export function Tantangan({ t, faktor: nama, f: { num, pct, share }, names }: Se
           label={figure24.title}
           data={named(faktor, nama).map((d) => ({ name: d.name, status: change(d.skor > d.lalu, num(Math.abs(d.skor - d.lalu), 2)), strong: TERATAS.includes(d.id), cells: [{ from: d.lalu, to: d.skor }] }))}
           head={figure24.head}
-          legend={years}
-          direct
+          ends={years}
           least={48}
           span={[3.8, 4.6]}
           axis={4}

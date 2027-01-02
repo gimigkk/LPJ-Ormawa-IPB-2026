@@ -1,5 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
-import { Veil } from "@/dither/surfaces";
+import { OpenVeil } from "@/dither/OpenVeil";
 import { Words } from "@/ui/Words";
 import { Stats, type Stat } from "./Stats";
 import css from "./opener.module.css";
@@ -28,7 +28,7 @@ export const Opener = ({ art, wide, focus, count, title, aside }: OpenerProps) =
       <Image src={art} alt="" preload={!wide} loading={wide && "eager"} fetchPriority="high" className={css.art} style={{ "--focus": focus }} />
     </picture>
     <div className={css.text}>
-      <div className={css.scrim}><Veil className={css.veil} /></div>
+      <div className={css.scrim}><OpenVeil className={css.veil} /></div>
       <h1 className={css.title}><Words>{title}</Words></h1>
       <p className={css.count}>{count[0]}<span>/{count[1]}</span></p>
       <div className={css.aside}>

@@ -23,31 +23,31 @@ export const chapters: Chapter[] = [
   {
     number: 1, theme: "blue", module: bab1,
     slug: { id: "lanskap", en: "landscape" },
-    title: { id: "Lanskap dan Dinamika Ormawa", en: "Landscape and Dynamics" },
+    title: { id: "Lanskap dan Dinamika Ormawa", en: "Landscape & SO Dynamics" },
     short: { id: "Lanskap", en: "Landscape" },
   },
   {
     number: 2, theme: "green", module: bab2,
     slug: { id: "kinerja", en: "performance" },
-    title: { id: "Kinerja dan Kapasitas Berkarya", en: "Performance and the Capacity to Create" },
+    title: { id: "Kinerja dan Kapasitas Berkarya", en: "Performance and Capacity to Deliver" },
     short: { id: "Kinerja", en: "Performance" },
   },
   {
     number: 3, theme: "purple", module: bab3,
     slug: { id: "jejaring", en: "networks" },
-    title: { id: "Jejaring dan Jangkauan Ormawa", en: "Networks and Reach" },
+    title: { id: "Jejaring dan Jangkauan Ormawa", en: "Networks & SO Reach" },
     short: { id: "Jejaring", en: "Networks" },
   },
   {
     number: 4, theme: "gold", module: bab4,
     slug: { id: "refleksi", en: "reflection" },
-    title: { id: "Refleksi Kinerja dan Arah Penguatan", en: "Reflection and the Way Forward" },
+    title: { id: "Refleksi Kinerja dan Arah Penguatan", en: "Performance Review & Strengthening" },
     short: { id: "Refleksi", en: "Reflection" },
   },
   {
     number: 5, theme: "maroon", module: bab5,
     slug: { id: "prestasi", en: "flagship" },
-    title: { id: "Prestasi dan Program Unggulan", en: "Awards and Flagship Programmes" },
+    title: { id: "Prestasi dan Program Unggulan", en: "Awards & Flagship Programmes" },
     short: { id: "Prestasi", en: "Flagship" },
   },
 ];

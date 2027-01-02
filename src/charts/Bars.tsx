@@ -20,7 +20,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
   const v = dir === "v";
   const names = v ? "left" : (p.names ?? "left");
   const stacked = names !== "left";
-  const { rows, ticks, refs, reach } = layoutBars(p);
+  const { rows, ticks, refs, between, reach } = layoutBars(p);
   const ink = (r: (typeof rows)[number]) => `var(--${r.hot ? "accent" : r.mute ? "mute" : typeof p.tone === "string" ? p.tone : "main"})`;
 
   /** Rentang from..to searah tumbuh; `cut` = celah 2px di awal atau akhirnya. */
@@ -52,6 +52,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
     >
       {names !== "none" && (
         <div className={css.name}>
+          {p.icon?.(r.d)}
           <span>{breakable(r.d.name)}</span>
           {p.sub?.(r.d) && <small>{p.sub(r.d)}</small>}
           {!v && !stacked && r.label && (r.label.note || r.label.gain) && ( // di layar sempit catatannya pindah ke samping nama
@@ -123,6 +124,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-axis-label={!!p.axisLabel || undefined}
         data-notes={p.above === "notes" ? "own" : p.above || rows.some((r) => r.label?.note || r.label?.gain) || undefined}
         data-column={p.column || undefined}
+        data-icons={!!p.icon || undefined}
         data-parts={!!p.parts || undefined}
         data-inside={!!p.inside || undefined}
         data-past={!!p.past || undefined}
@@ -142,6 +144,12 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
           </div>
         )}
         {body}
+        {between && (
+          <div className={css.between} style={{ "--wait": `${wait(rows.length, rows.length + 1)}ms` }}>
+            <i style={{ left: `${between.from}%`, width: `${between.to - between.from}%` }} />
+            <span style={{ left: `${between.to}%` }}>{between.text}</span>
+          </div>
+        )}
       </div>
       {rows.some((r) => r.callouts.length) && ( // di layar sempit keterangannya pindah ke bawah chart
         <div className={css.calls} aria-hidden><Legend items={rows.flatMap((r) => r.callouts.map((c) => ({ name: c.title, tone: c.tone ?? "main" }))).reverse()} /></div>

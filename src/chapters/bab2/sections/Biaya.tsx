@@ -14,7 +14,7 @@ import type { Text } from "../text.id";
 /** 2.6 Biaya satu program, dan seberapa efisien pengurus menilainya. */
 export function Biaya({ t, f: { num, share, rupiah }, names }: SectionProps<Text["biaya"]>) {
   return (
-    <Section {...head(t)} art={karakter.atlet} seed={0.05}>
+    <Section {...head(t)} art={karakter.agro} seed={0.05}>
       <Flow>
         <Prose>{t.intro}</Prose>
         <Panel {...caption(t.panel26)}>

@@ -24,5 +24,5 @@ export function Dither({ tone, shades = [0], ...options }: DitherProps) {
     const texture = new Texture(canvas, { ...options, ramp: rampOf(canvas, tone).slice(...shades) });
     return () => texture.destroy();
   }, [tone, key]);
-  return <canvas ref={ref} width={0} height={0} className={css.canvas} aria-hidden />;
+  return <canvas ref={ref} width={0} height={0} className={css.canvas} aria-hidden suppressHydrationWarning />; // OpenVeil menggambarnya sebelum React jalan
 }

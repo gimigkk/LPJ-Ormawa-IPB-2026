@@ -11,7 +11,7 @@ import type { Text } from "../text.id";
 
 /** 3.4 Jejaring beriringan dengan banyaknya program, bahkan setelah ukuran kepengurusan diperhitungkan. */
 export function Kaitan({ t, f: { num } }: SectionProps<Text["kaitan"]>) {
-  const { names, status, legend, tip, ...figure } = t.figure;
+  const { names, status, ends, tip, ...figure } = t.figure;
   const p = (v: number) => (v < 0.001 ? `p < ${num(0.001, 3)}` : `p = ${num(v, 2)}`);
   return (
     <Section
@@ -25,7 +25,7 @@ export function Kaitan({ t, f: { num } }: SectionProps<Text["kaitan"]>) {
             label={figure.title}
             data={named(kaitan, names).map((d) => ({ name: d.name, status: status[d.id], strong: d.id === "volume", cells: d.cells.map((c) => ({ from: c.from, to: c.to, note: p(c.p) })) }))}
             head={figure.head}
-            legend={legend}
+            ends={ends}
             format={(v) => num(v, 2)}
             axisFormat={(v) => num(v, 1)}
             tip={(column, c) => tip(column, num(c.from, 2), num(c.to, 2), c.note!)}

@@ -24,7 +24,7 @@ test("format angka ikut bahasa", () => {
 test("rupiah memakai satuan yang pas, dan satuannya ikut bahasa", () => {
   const { rupiah } = formatter("id");
   expect([rupiah(11936232037), rupiah(848691500), rupiah(806202), rupiah(0), rupiah(2001903, 2)].map((t) => t.replace("\u00a0", " "))).toEqual(["Rp11,94 M", "Rp848,7 jt", "Rp806 rb", "Rp0", "Rp2,00 jt"]);
-  expect(formatter("en").rupiah(11936232037)).toBe("Rp11.94\u00a0bn");
+  expect(formatter("en").rupiah(11936232037)).toBe("Rp11.94B");
 });
 
 test("garis bantu bulat dan mencakup nilai terbesar", () => {

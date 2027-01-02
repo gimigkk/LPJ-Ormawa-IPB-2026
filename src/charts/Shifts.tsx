@@ -1,7 +1,7 @@
 import { wait } from "@/lib/scale";
 import { mark } from "@/ui/mark";
 import { Reveal } from "@/ui/Reveal";
-import { Arrow, ArrowKey } from "./Arrow";
+import { Arrow } from "./Arrow";
 import { layoutShifts, type ShiftRow } from "./shifts.layout";
 import css from "./shifts.module.css";
 
@@ -10,10 +10,8 @@ export type ShiftsProps = {
   data: ShiftRow[];
   /** Judul kolom nama, tiap kolom panah, dan kolom simpulannya. */
   head: { name: string; columns: string[]; status: string };
-  /** Arti pangkal dan ujung panahnya, lalu arti panah yang abu-abu kalau belum dijelaskan di catatan gambarnya. */
-  legend: { from: string; to: string; faded?: string };
-  /** Arahnya beda-beda, jadi panah contoh malah mengecoh: arti pangkal dan ujungnya ditulis di bawah angka baris pertama. */
-  direct?: boolean;
+  /** Arti angka di pangkal dan di ujung panahnya, ditulis di bawah angka baris pertama. Arahnya beda-beda, jadi panah contoh malah mengecoh. */
+  ends: { from: string; to: string };
   /** Panjang panah terpendek, dalam px. Untuk perubahan yang semuanya kecil; ujungnya tetap tepat di nilainya. */
   least?: number;
   /** Batas sumbunya kalau tidak mulai dari nol. Boleh, karena yang dibaca letak ujung panahnya; angka sumbunya tetap tampil. */
@@ -26,12 +24,12 @@ export type ShiftsProps = {
 };
 
 /** Tabel panah perubahan: pangkalnya angka awal, ujungnya angka setelah sesuatu diperhitungkan. */
-export function Shifts({ label, data, head, legend, direct, least, span, axis = 3, format, axisFormat, tip }: ShiftsProps) {
+export function Shifts({ label, data, head, ends, least, span, axis = 3, format, axisFormat, tip }: ShiftsProps) {
   const { rows, ticks } = layoutShifts(data, axis, span);
-  const end = (v: number, name: string, row: number) => <>{format(v)}{direct && !row && <small>{name}</small>}</>;
+  const end = (v: number, name: string, row: number) => <>{format(v)}{!row && <small>{name}</small>}</>;
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.grid} data-direct={direct || undefined} style={{ "--cols": head.columns.length, ...(least && { "--least": `${least}px` }) }}>
+      <div className={css.grid} style={{ "--cols": head.columns.length, ...(least && { "--least": `${least}px` }) }}>
         <div className={css.head}>
           <span>{head.name}</span>
           {head.columns.map((title) => <span key={title}>{title}</span>)}
@@ -55,7 +53,7 @@ export function Shifts({ label, data, head, legend, direct, least, span, axis = 
               <div key={head.columns[k]} className={css.cell}>
                 {cells.length > 1 && <small>{head.columns[k]}</small>}
                 <div className={css.plot}>
-                  <Arrow {...at} still={format(c.from) === format(c.to)} tone={d.strong ? "main" : "mute"} start={end(c.from, legend.from, i)} end={end(c.to, legend.to, i)} />
+                  <Arrow {...at} still={format(c.from) === format(c.to)} tone={d.strong ? "main" : "mute"} start={end(c.from, ends.from, i)} end={end(c.to, ends.to, i)} />
                 </div>
               </div>
             ))}
@@ -63,12 +61,6 @@ export function Shifts({ label, data, head, legend, direct, least, span, axis = 
           </div>
         ))}
       </div>
-      {!direct && (
-        <ul className={css.legend}>
-          <li>{legend.to}<ArrowKey tone="main" />{legend.from}</li>
-          {legend.faded && <li><ArrowKey tone="mute" />{legend.faded}</li>}
-        </ul>
-      )}
     </Reveal>
   );
 }

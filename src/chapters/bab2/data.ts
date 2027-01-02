@@ -9,6 +9,8 @@ export const PELAPOR = 156;
 export const RENCANA = 3824;
 export const REALISASI = 3532;
 export const REALISASI_2025 = 94.6; // persen
+/** Panel 15: selisih UKM (94,0%) dan Pusat (79,2%) dalam poin persentase, dari angka yang sudah dibulatkan seperti di bukunya. */
+export const SELISIH = 14.8;
 export const PARTISIPASI = 288260;
 
 /* ---------- 2.1 ---------- */
@@ -97,8 +99,8 @@ export const bentuk = [
 
 /** Gambar 11. */
 export const sdg = [
-  { id: "s4", n: 1238 }, { id: "s17", n: 849 }, { id: "s16", n: 525 }, { id: "s3", n: 439 }, { id: "s8", n: 375 },
-  { id: "s9", n: 288 }, { id: "s10", n: 229 }, { id: "lingkungan", n: 400 }, { id: "lain", n: 683 },
+  { id: "s4", n: 1238, goals: [4] }, { id: "s17", n: 849, goals: [17] }, { id: "s16", n: 525, goals: [16] }, { id: "s3", n: 439, goals: [3] }, { id: "s8", n: 375, goals: [8] },
+  { id: "s9", n: 288, goals: [9] }, { id: "s10", n: 229, goals: [10] }, { id: "lingkungan", n: 400, goals: [6, 7, 13, 14, 15] }, { id: "lain", n: 683, goals: [1, 2, 5, 11, 12] },
 ] as const;
 /** Panel 22. */
 export const lingkungan = [{ id: "s13", n: 138 }, { id: "s15", n: 126 }, { id: "s14", n: 59 }, { id: "s6", n: 42 }, { id: "s7", n: 35 }] as const;

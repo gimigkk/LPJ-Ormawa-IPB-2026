@@ -1,7 +1,8 @@
-import { expect, test } from "vitest";
-import { compile, pack, print, render, type Shape } from "@/dither/engine";
+import { expect, test, vi } from "vitest";
+import { BAYER, compile, pack, print, render, type Shape } from "@/dither/engine";
 import { flow } from "@/dither/flow";
 import { hills } from "@/dither/hills";
+import { drawVeil } from "@/dither/OpenVeil";
 import { VEIL } from "@/dither/surfaces";
 
 const colors = ["#dbeafe", "#5ba0e8", "#0066cc", "#0a3a82", "#071770"];
@@ -132,6 +133,22 @@ test("tepi yang larut: baris terbawah selalu tertutup penuh, baris teratas selal
     expect(out.slice(-cols).every((v) => v === veil[0])).toBe(true);
     expect(out.slice(0, cols).every((v) => v === 0)).toBe(true);
   }
+});
+
+test("tirai di frame pertama sama persis dengan hasil mesinnya, jadi tidak berkedip waktu skrip utamanya mulai", () => {
+  const [cols, rows] = [230, 64];
+  const drawn = new Set<number>();
+  const pen = { fillStyle: "", fillRect: (x: number, y: number) => drawn.add(y * cols + x) };
+  const canvas = { parentElement: { offsetWidth: cols * 3, offsetHeight: rows * 3 }, getContext: () => pen, style: {} };
+  vi.stubGlobal("devicePixelRatio", 1);
+  vi.stubGlobal("getComputedStyle", () => ({ getPropertyValue: () => "#ffffff" }));
+  drawVeil(canvas as unknown as HTMLCanvasElement, [...BAYER], VEIL, 3);
+  vi.unstubAllGlobals();
+
+  const out = new Uint32Array(cols * rows);
+  render(compile({ cols, rows, shape: { type: "bar", dir: "up" }, wave: VEIL, spread: 1, levels: 2 }), out, pack(["#ffffff", "transparent"]), 0, 0);
+  expect([...out.keys()].filter((i) => (out[i] !== 0) !== drawn.has(i))).toEqual([]);
+  expect(drawn.size).toBeGreaterThan(cols);
 });
 
 test("cetakan latar: larut di tepi dan di ujung gambar, tengahnya kosong untuk teks", () => {

@@ -92,14 +92,12 @@ realisasi.panel15.title
   Selisih Realisasi UKM dan Ormawa Pusat
 realisasi.panel15.note
   Porsi rencana program yang terealisasi
-realisasi.panel15.sub
-  (n, of) => `${n} dari ${of} program`
-realisasi.panel15.foot.title
-  Pusat tertinggal
-realisasi.panel15.foot.note
-  Padahal keduanya sama-sama kurang 30 program
 realisasi.panel15.unit
   poin persentase
+realisasi.panel15.gap
+  (v) => `${v} poin`
+realisasi.panel15.tip
+  (n, of) => `${n} dari ${of} program`
 realisasi.heading3
   Ukuran Kepengurusan Bukan Jaminan Ketercapaian
 realisasi.body3
@@ -380,10 +378,6 @@ sdg.figure.number
   Gambar 11
 sdg.figure.title
   Distribusi Keterkaitan Program Ormawa dengan SDGs
-sdg.figure.sub.lingkungan
-  SDG 6, 7, 13, 14, 15
-sdg.figure.sub.lain
-  SDG 1, 2, 5, 11, 12
 sdg.figure.tip
   (n, share) => [`${n} keterkaitan`, `${share} dari semuanya`]
 sdg.figure.legend.0

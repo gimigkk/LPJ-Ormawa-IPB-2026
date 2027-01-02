@@ -170,9 +170,9 @@ const text = {
     figure: {
       number: "Gambar 18",
       title: "Korelasi Intensitas Kolaborasi dan Keragaman Mitra dengan Indikator Kinerja Ormawa",
-      note: "Korelasi 0 tidak berkaitan, 1 selalu beriringan. Panahnya menunjukkan yang tersisa setelah jumlah pengurus diperhitungkan",
+      note: "Korelasi 0 tidak berkaitan, 1 selalu beriringan. Angka akhir sudah memperhitungkan jumlah pengurus. Yang tidak signifikan bisa jadi hanya kebetulan",
       head: { name: "Indikator kinerja", columns: ["Frekuensi kolaborasi", "Keragaman jenis mitra"], status: "Hasil akhirnya" },
-      legend: { from: "Korelasi awal", to: "Setelah jumlah pengurus diperhitungkan", faded: "Tidak signifikan, bisa jadi hanya kebetulan" },
+      ends: { from: "awal", to: "akhir" },
       names: { volume: "Volume program", peserta: "Total peserta", realisasi: "Persentase realisasi", prestasi: "Jumlah prestasi" },
       status: { volume: "Tetap signifikan", peserta: "Tidak lagi signifikan", realisasi: "Tidak signifikan", prestasi: "Tidak signifikan" },
       tip: (column: string, from: string, to: string, p: string) => `${column} ${from}, lalu ${to} setelah jumlah pengurus diperhitungkan (${p})`,

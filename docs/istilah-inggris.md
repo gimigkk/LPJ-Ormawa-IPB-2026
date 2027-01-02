@@ -1,86 +1,76 @@
 # Istilah Inggris
 
-Dipakai di semua `text.en.ts`, di `chapters/klaster.ts`, dan di `lib/i18n.ts`. Terjemahannya masih draf: baris **perlu dicek** menunggu
-konfirmasi Ditmawa. Kalau ada yang diganti, ganti di semua bab sekaligus.
+Acuannya halaman Inggris di buku. Yang terakhir dipakai: ekspor halaman 15 sampai 46 (Bab 2, 3, dan 4). Kalau bukunya berubah, ikuti
+yang terbaru dan ganti di semua bab sekaligus: `text.en.ts`, `chapters/klaster.ts`, `chapters/index.ts`, dan `lib/i18n.ts`.
 
-## Sudah dipakai di situs IPB
+Halaman Inggris Bab 1, Bab 5, dan ringkasan eksekutif belum ada. Teks dua bab itu terjemahan kita sendiri, istilahnya sudah disamakan
+dengan tabel ini.
+
+## Dari buku
 
 | Indonesia | Inggris |
 | --- | --- |
-| Direktorat Kemahasiswaan (Ditmawa) | Directorate of Student Affairs |
-| Organisasi kemahasiswaan (Ormawa) | student organizations; "Ormawa" disebut sekali di awal bab |
-| UKM | Student Activity Unit (UKM) |
-| OMDA | regional student organizations (OMDA) |
-| Fakultas Teknik dan Teknologi | Faculty of Engineering and Technology |
-| Fakultas Kedokteran dan Gizi | Faculty of Medicine and Nutrition |
-| Sekolah Vokasi | Vocational School |
+| Ormawa | Student Organisation (SO), jamaknya SOs |
+| Ditmawa | Ditmawa; lengkapnya Directorate of Student Affairs |
+| Klaster Wilayah, Pusat, Komunitas | Regional, Central, Community |
+| UKM, OMDA, IOMS | tetap |
+| Posisi kepengurusan; skala kepengurusan | board positions; board size atau board scale |
+| Realisasi program; tingkat realisasi | programme realisation; realisation rate |
+| Pelapor; Ormawa pelapor | reporters; reporting SOs |
+| LPJ; cakupan LPJ | LPJ; reporting coverage |
+| Skala IPB, Nasional, Internasional | IPB Scale, National Scale, International Scale |
+| Kategori orientasi | orientation category |
+| Kompetensi, Kepemimpinan, Publikasi, Pengabdian | Competence, Leadership, Publication, Community Service |
+| Minat Bakat, Kewirausahaan, Kompetisi | Interest & Talent, Entrepreneurship, Competition |
+| Keragaman mitra | partner diversity |
+| Perusahaan dan swasta; LSM dan NGO | Firms / Private Sector; CSO / NGO |
+| Indeks manfaat kolaborasi | benefit index |
+| Paling mudah diajak | easiest to engage |
+| Tema kendala | constraint themes |
+| Partisipasi anggota | member turnout |
+| SDM dan regenerasi | HR & renewal |
+| Pembinaan; fasilitasi Ormawa | coaching; SO facilitation |
+| Dukungan proporsional | proportional support |
+| Pencairan | payout; di nama tema "Funding & disbursement" |
+| Saran dan kritik | suggestions and critiques |
+| Praktik baik | best practices |
+| Ormawa Eksekutif PKU | Executive Student Organisation; di grafik sempit "Executive SO" |
+| Poin persentase | percentage points; di grafik "pp" |
 
-## Perlu dicek
+Judul bab: Landscape & SO Dynamics, Performance and Capacity to Deliver, Networks & SO Reach, Performance Review & Strengthening,
+Awards & Flagship Programmes.
+
+Ejaannya Inggris-Britania dengan *-ise*: *organisation*, *realised*, *programme*. Uang di grafik ditulis Rp11.94B, Rp848.7M, Rp806k.
+Bedanya dari buku cuma angka: di situs memakai gaya Inggris (68.6%, 10,928), di buku masih gaya Indonesia (68,6%, 10.928).
+
+## Belum ada di halaman Inggris bukunya
+
+Terjemahan kita sendiri. Cek lagi waktu halaman Inggris Bab 1 dan Bab 5 keluar, atau tanyakan Ditmawa.
 
 | Indonesia | Inggris | Catatan |
 | --- | --- | --- |
-| Klaster Wilayah | Faculty-based | Isinya organisasi tingkat fakultas dan departemen |
-| Klaster Pusat | Central | Organisasi tingkat universitas |
-| Klaster Komunitas | Community | |
-| IOMS | IOMS | Kepanjangannya belum pasti, jadi tidak diterjemahkan |
-| Posisi kepengurusan | officer positions | |
-| Skala kepengurusan | leadership size | |
-| LPJ | accountability report, lalu cukup "report" | |
 | SK Rektor | Rector’s Decree | |
-| Roster / daftar Ditmawa | Directorate roster | |
-| Cakupan pelaporan | reporting coverage | |
-| Belum melapor | yet to report | |
-| Pendampingan | support; sebagai jenis layanan Ditmawa "mentoring" | Supaya beda dari dukungan (support) di Gambar 26 dan 27 |
 | Lintas fakultas | cross-faculty | |
+| Belum melapor | yet to report | |
 | Fakultas Ilmu Sosial dan Ekologi Manusia | Faculty of Social Sciences and Human Ecology | Nama baru, belum ketemu versi resminya |
 | Sekolah Sains Data, Matematika, dan Informatika | School of Data Science, Mathematics and Informatics | Belum ketemu versi resminya |
 | Sekolah Kedokteran Hewan & Biomedis | School of Veterinary & Biomedical Sciences | Dipendekkan untuk grafik |
 | Program Kompetensi Umum | General Competency Programme | |
-| Judul Bab 5: Prestasi dan Program Unggulan | Awards and Flagship Programmes | |
-| Realisasi program | programme delivery; tingkatnya "delivery rate" | |
 | BPPTN | BPPTN; dijelaskan sekali sebagai "government funding for state universities" | Singkatan dan penjelasannya perlu dipastikan |
-| Non-BPPTN | Non-BPPTN | |
-| Partisipasi | participation | Jumlah kehadiran, bukan orang unik |
-| Skala kegiatan: Lingkup IPB, Nasional, Internasional | Within IPB, National, International | |
-| Kategori orientasi | focus category | |
-| Kompetensi, Kepemimpinan, Publikasi, Pengabdian Masyarakat | Competence, Leadership, Publicity, Community Service | |
-| Minat Bakat, Kewirausahaan, Kompetisi | Interests and Talents, Entrepreneurship, Competitions | |
-| Bentuk kegiatan (16 nama di Panel 20) | lihat `panel20.names` | Studi banding jadi "Benchmarking Visits", sidang jadi "Assemblies and Meetings" |
-| Persepsi efisiensi | perceived efficiency | Penilaian pengurus sendiri |
-| Ormawa Eksekutif PKU | Executive Student Organization, General Competency Programme (PKU) | Di grafik sempit: "Executive Org." |
-| BEM Fakultas | Student Executive Board, Faculty of … | Singkatannya tetap (BEM FEM) |
-| Jejaring; intensitas kolaborasi | network; how often organizations collaborate, "collaboration frequency" di grafik | |
-| Mitra; keragaman mitra | partner; partner variety | |
-| Perusahaan dan Swasta; Industri dan swasta | Private Companies; industry and the private sector | |
-| LSM dan NGO | NGOs | Keduanya sama artinya dalam bahasa Inggris |
-| Indeks (persepsi) manfaat kolaborasi | index of perceived collaboration benefits | |
-| Paling berdampak; paling mudah diajak | partner with the greatest impact; easiest partner | |
-| Jumlah prestasi | number of awards | Kalau termasuk pencapaian selain penghargaan, ganti "achievements" |
-| Tingkat interaksi | engagement rate | |
-| Pencilan | outlier | |
-| GSB | Statistics and Data Science Student Association (Gamma Sigma Beta) | |
-| Kendala | challenges | |
-| Pengurus; keaktifan pengurus | officers; officer engagement | |
-| SDM dan regenerasi; kaderisasi | people and succession; preparing future officers | |
-| Pembinaan (layanan) | coaching | |
-| Fasilitasi Ormawa | facilitation for organizations | |
-| Dukungan proporsional | proportionate support | |
-| Pencairan; hibah; narahubung | disbursement; grants; contact person | |
-| Saran dan kritik | suggestions and criticisms | |
-| LPK | LPK; sebutan pertama di tiap bab "flagship programme report (LPK)" | Kepanjangannya dari repo riset, Laporan Program Kegiatan Unggulan. Perlu dicek Ditmawa |
-| Prestasi, capaian | awards; "achievements" hanya untuk capaian secara umum | |
-| Skala prestasi (provinsi, nasional, internasional) | level (provincial, national, international) | |
-| Ajang; satuan pencatatan | event; unit of recording | |
-| Prestasi internal kampus | awards within the campus | |
+| LPK | LPK | Di repo riset: Laporan Program Kegiatan Unggulan. Perlu dicek Ditmawa |
+| IOMS | IOMS | Kepanjangannya belum pasti |
+| Prestasi; skala prestasi | awards; level (provincial, national, international) | |
 | Peringkat (juara 1–3, juara umum, harapan) | placing (1st to 3rd place, overall champion, honourable mention) | |
-| Kandidat sorotan | highlight candidates | Minimal satu internasional atau lima nasional |
-| Praktik baik; program unggulan; program unik | good practice; flagship programmes; unique programmes | |
 | Kongres I Forum Mahasiswa Ekonomi Indonesia (FMEI) | Congress I of the Indonesian Economics Students Forum (FMEI) | Belum ketemu versi resminya |
 | Konservasi dan Survei Lapang Kelautan (KONSURV) | Marine Conservation and Field Survey (KONSURV) | Belum ketemu versi resminya |
-| Eksplorasi (rangkaian CONNECTION) | Eksplorasi (exploration) | Nama acara, tidak diterjemahkan |
-| Fakultas Ekonomi dan Manajemen; Fakultas Kehutanan dan Lingkungan | Faculty of Economics and Management; Faculty of Forestry and Environment | |
 
 Nama SDG mengikuti versi PBB, dipendekkan untuk grafik (SDG 16 Strong Institutions).
 
-Ejaannya Inggris-Britania versi Oxford: *programme*, tapi *organization*. Angkanya 10,928 dan 78.0%. Uang di grafik Rp11.94 bn,
-Rp848.7 m, Rp806k; di kalimat ditulis utuh (Rp11.94 billion).
+## Yang janggal di halaman Inggris bukunya
+
+Belum dibetulkan di buku, jadi tanyakan dulu ke penulisnya.
+
+- Kepala halamannya "Performance and Output Capacity", judul babnya "Performance and Capacity to Deliver".
+- Gambar 28 sekarang satu skor per klaster (OMDA 2,88), sedangkan paragrafnya masih membahas sembilan skor di bawah 4,0 (OMDA 2,87). Yang ditulis "reporters" di gambar itu jumlah Ormawa terdaftar. Di situs kesembilan skornya yang tampil.
+- Gambar 15 menulis Komunitas 42,7%, paragrafnya 42,1%. Di situs 42.1%.
+- Donut Panel 23 menulis "11.94 M", padahal M dibaca million.

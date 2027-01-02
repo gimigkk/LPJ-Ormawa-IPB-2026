@@ -33,6 +33,7 @@ export function Konsentrasi({ t, f: { num, pct, share } }: SectionProps<Text["ko
             label={panel49.title}
             down={6}
             narrow={8}
+            slim={13}
             data={[[sepuluh.n, PELAPOR], [sepuluh.prestasi, PRESTASI]].map(([n, all], i) => ({
               name: panel49.names(num(sepuluh.n), num(sepuluh.prestasi))[i],
               sub: panel49.sub(num(PELAPOR), num(PRESTASI))[i],

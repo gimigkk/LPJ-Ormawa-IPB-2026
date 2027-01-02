@@ -3,26 +3,29 @@
 .card { border-radius: var(--radius); background: var(--paper); box-shadow: inset 0 0 0 1px var(--edge); }
 
 .header { position: relative; z-index: 1; isolation: isolate; container: header / inline-size; }
-.tab { position: relative; padding: 11px 32% 25px 18px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(90deg, var(--soft) 52%, var(--mid) 80%, var(--pale)); color: var(--ink); font: 600 1.0625rem/1.3 var(--sans); text-wrap: balance; }
+/* --card = tinggi tab dan banner kalau judulnya sebaris. Ukuran karakter dihitung dari situ (--tall, --rise), seperti di bukunya. */
+.tab, .banner, .art { --card: clamp(212px, 20.8cqi, 232px); --full: calc(var(--card) * var(--tall, 0)); --wide: calc(var(--full) * var(--art-w, 0) / var(--art-h, 1)); --right: 24px; }
+
+.tab { position: relative; padding: 11px max(32%, calc(var(--wide) + var(--right))) 25px 18px; border-radius: var(--radius) var(--radius) 0 0; background: linear-gradient(90deg, var(--soft) 52%, var(--mid) 80%, var(--pale)); color: var(--ink); font: 600 1.0625rem/1.3 var(--sans); text-wrap: balance; }
 .tab > span { position: relative; }
 .sky { border-radius: 0 var(--radius) 0 0; }
 
-.banner { --show: calc(clamp(141px, 25.4cqi, 201px) * var(--size, 1)); --tall: calc(var(--show) / (1 - var(--drop, 0))); --wide: calc(var(--tall) * var(--art-w, 0) / var(--art-h, 1)); --right: 24px; position: relative; isolation: isolate; display: grid; align-items: center; min-height: 168px; margin-top: -14px; padding: 22px 30px; border-radius: 18px; color: #fff; }
-/* garis tepi: utuh di belakang karakter, separuh bawahnya diulang di depan supaya kakinya selalu terpotong rapi */
-.banner::before, .banner::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); pointer-events: none; }
-.banner::after { z-index: 3; clip-path: inset(50% 0 0); }
+.banner { position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(var(--card) - 44px); margin-top: -14px; padding: 22px 30px; border-radius: 18px; color: #fff; }
+/* garis tepi: utuh di belakang karakter, bagian bawahnya diulang di depan supaya badannya selalu terpotong rapi */
+.banner::before, .header::after { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pale) 80%, var(--ink)); pointer-events: none; }
+.header::after { z-index: 3; top: auto; height: 110px; clip-path: inset(30px 0 0); }
 .back { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; }
 .glow { position: absolute; inset: 0; background: radial-gradient(60% 130% at calc(100% - 26px - var(--wide) / 2) 70%, var(--glow), transparent 78%); } /* cukup tua untuk teks putih di semua bab */
 .echo { position: absolute; right: -6%; top: -34%; width: auto; max-width: none; height: 250%; opacity: 0.42; filter: blur(13px); mask: linear-gradient(90deg, #0000, #000 50%); }
 
 .text { position: relative; z-index: 1; }
-.banner[data-art] .text { padding-right: calc(var(--wide) + 14px); }
+.banner[data-art] .text { padding-right: calc(var(--wide) + 8px); }
 .headline { font: 700 clamp(1.75rem, 3.9cqi, 2.375rem)/1.14 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
 .note { margin-top: 7px; font-size: 1rem; line-height: 1.35; color: rgb(255 255 255 / 0.92); text-wrap: balance; }
 
-/* bagian bawah gambar (--drop) terpotong tepi banner, kepalanya boleh keluar ke atas */
-.art { position: absolute; z-index: 2; right: var(--right); bottom: 1px; width: var(--wide); height: var(--show); clip-path: inset(-80px calc(1px - var(--right)) 0 -40px round 0 0 17px 0); pointer-events: none; }
-.art img { width: var(--wide); height: var(--tall); max-width: none; }
+/* kepalanya keluar di atas kartu, badannya terpotong tepi banner. Kalau judulnya panjang dan kartunya lebih tinggi, gambarnya ikut membesar supaya ujung bawahnya (--drop) tidak pernah kelihatan: ke kanan, terpotong tepi kartu, tidak pernah ke arah teks. */
+.art { position: absolute; z-index: 2; top: calc(var(--card) * var(--rise) * -1); right: var(--right); bottom: 1px; width: var(--wide); clip-path: inset(-20px calc(1px - var(--right)) 0 -80px round 0 0 17px 0); pointer-events: none; }
+.art img { position: absolute; top: 0; left: 0; width: auto; height: max(var(--full), 100% / (1 - var(--drop))); max-width: none; }
 
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.note, .art, .echo) { visibility: hidden; }
@@ -36,10 +39,14 @@
 @keyframes float { 0% { transform: translateY(0) rotate(0); } 10% { transform: translateY(-0.10px) rotate(0.010deg); } 20% { transform: translateY(-0.41px) rotate(0.041deg); } 30% { transform: translateY(-0.94px) rotate(0.094deg); } 40% { transform: translateY(-1.66px) rotate(0.166deg); } 50% { transform: translateY(-2.50px) rotate(0.250deg); } 60% { transform: translateY(-3.34px) rotate(0.334deg); } 70% { transform: translateY(-4.06px) rotate(0.406deg); } 80% { transform: translateY(-4.59px) rotate(0.459deg); } 90% { transform: translateY(-4.90px) rotate(0.490deg); } 100% { transform: translateY(-5.00px) rotate(0.500deg); } }
 
 @container header (max-width: 520px) {
-  .tab { padding: 10px 24% 24px 15px; font-size: 0.9375rem; background: linear-gradient(90deg, var(--soft) 66%, var(--mid) 92%, var(--pale)); }
+  /* teksnya butuh tempat: lebar gambarnya dipatok. Kalau kartunya tinggi, gambarnya membesar ke kanan dan kelebihannya terpotong tepi kartu, bukan menutupi teks */
+  .tab, .banner, .art { --wide: calc(var(--slim, 0) * 1cqi); --full: calc(var(--wide) * var(--art-h, 1) / var(--art-w, 1)); --right: min(0px, calc((44cqi - var(--wide)) * 0.8)); }
+  .tab { padding: 10px max(24%, calc((var(--wide) + var(--right)) * 0.84)) 24px 15px; font-size: 0.9375rem; background: linear-gradient(90deg, var(--soft) 66%, var(--mid) 92%, var(--pale)); }
   .sky { width: 26%; }
-  .banner { --right: 2px; --show: calc(clamp(112px, 37cqi, 179px) * var(--size, 1)); padding: 18px 16px; }
-  .banner[data-art] .text { padding-right: calc(var(--wide) * 0.88); }
+  .banner { min-height: 124px; padding: 16px; }
+  .banner[data-art] .text { padding-right: calc(var(--wide) + var(--right) - 20px); }
+  .art { top: -14px; clip-path: inset(-40px calc(1px - var(--right)) 0 -40px round 0 0 17px 0); }
+  .art img { --h: clamp(var(--full), 100% / (1 - var(--drop)), var(--full) * 1.34); top: auto; bottom: calc(var(--h) * var(--drop) * -1); height: var(--h); }
   .headline { font-size: 1.25rem; }
   .note { font-size: 0.875rem; }
   .echo { opacity: 0.26; }

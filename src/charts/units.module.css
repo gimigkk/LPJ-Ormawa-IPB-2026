@@ -6,10 +6,12 @@
 .units { --across: var(--wide); --tail: var(--wide-tail); --u: min(28px, (100cqi - var(--tail)) / var(--across)); }
 @supports (width: round(down, 1px, 1px)) { .units { --u: min(28px, round(down, (100cqi - var(--tail)) / var(--across), 2px)); } }
 @container (max-width: 640px) { .units { --across: var(--narrow); --tail: var(--narrow-tail); } }
+@container (max-width: 400px) { .units { --across: var(--slim); --tail: var(--slim-tail); } }
 
 .squares { position: relative; flex: none; width: calc(var(--u) * var(--cols)); height: calc(var(--u) * var(--down)); }
-.squares[data-at="narrow"] { display: none; }
-@container (max-width: 640px) { .squares[data-at="wide"] { display: none; } .squares[data-at="narrow"] { display: block; } }
+@container (min-width: 640.02px) { .squares[data-at]:not([data-at~="wide"]) { display: none; } }
+@container (400px < width <= 640px) { .squares[data-at]:not([data-at~="narrow"]) { display: none; } }
+@container (max-width: 400px) { .squares[data-at]:not([data-at~="slim"]) { display: none; } }
 .part { position: absolute; inset: 0; overflow: hidden; }
 
 .item, .change { transition: opacity 0.2s ease; }
@@ -59,6 +61,11 @@
   .units[data-rows] .value b { font-size: var(--num-row); }
 }
 
+/* kelompok terakhirnya bisa lebih sempit dari namanya: rata kanan, jadi kelebihannya ke kiri dan tidak menembus tepi kartu */
+@container (max-width: 759.98px) {
+  .units[data-end] .item:last-child { display: grid; justify-items: end; }
+  .units[data-end] .item:last-child .head { align-items: end; margin-left: -60px; }
+}
 @container (min-width: 760px) {
   .units[data-end] .head { align-items: end; margin-left: auto; text-align: right; }
   .units[data-end] .value b { font-size: var(--num-lead); }

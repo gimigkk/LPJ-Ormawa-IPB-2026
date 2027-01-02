@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type ComponentProps } from "react";
 
-/** Wadah yang tahu apakah di baliknya ilustrasi pembuka (`data-over`) atau kertas, supaya kacanya bisa bening atau pekat. */
-export function Glass(props: Omit<ComponentProps<"div">, "ref">) {
+/** Wadah yang tahu apakah di baliknya ilustrasi pembuka (`data-over`) atau kertas, supaya kacanya bisa bening atau pekat. Halaman bab dikirim dengan `data-over` sudah terpasang, karena selalu mulai dari ilustrasinya. */
+export function Glass(props: Omit<ComponentProps<"div">, "ref"> & { "data-over"?: "" }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const art = document.querySelector("main [data-full]");

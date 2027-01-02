@@ -7,6 +7,7 @@ import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { Donut } from "@/charts/Donut";
 import { sum } from "@/lib/scale";
+import { Goals } from "@/ui/Goals";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { kaitan, lingkungan, PELAPOR, sdg } from "../data";
@@ -29,17 +30,17 @@ export function Sdg({ t, f: { num, pct, share } }: SectionProps<Text["sdg"]>) {
         <Figure bare {...t.figure} legend={legend(t.figure.legend, "main", "accent", "mute")}>
           <Bars
             label={t.figure.title}
-            data={named(sdg, t.names)}
+            data={named(sdg, t.names).map((d) => ({ ...d, name: d.name.replace(/^SDG (\d+)/, "$1.") }))}
+            icon={(d) => <Goals of={d.goals} />}
             value="n"
             thickness={22}
             gap={10}
             axis={4}
             hot={(d) => d.id === "lingkungan"}
             mute={(d) => d.id === "lain"}
-            sub={(d) => (d.id === "lingkungan" || d.id === "lain" ? t.figure.sub[d.id] : "")}
             format={num}
             note={note}
-            tip={tip}
+            tip={(d) => [...tip(d), ...(d.goals.length > 1 ? [`SDG ${d.goals.join(", ")}`] : [])]}
           />
         </Figure>
       }

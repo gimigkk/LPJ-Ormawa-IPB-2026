@@ -23,7 +23,7 @@ export function Dana({ t, orgs, f: { num, pct, share, rupiah, signed }, names }:
   const split = (d: { non: number; bpptn: number }) => [`${t.sources[0]} ${rupiah(d.non)}`, `${t.sources[1]} ${rupiah(d.bpptn)}`];
 
   return (
-    <Section {...head(t)} art={karakter.pusat} seed={0.5}>
+    <Section {...head(t)} art={karakter.media} seed={0.5}>
       <Flow>
         <Prose>{t.intro}</Prose>
         <Panel {...caption(t.panel23)}>

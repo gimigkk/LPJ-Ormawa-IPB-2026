@@ -5,6 +5,7 @@ import { Flow, Prose, Quote } from "@/blocks/Text";
 import { formatter } from "@/lib/format";
 import type { Lang } from "@/lib/i18n";
 import { sum } from "@/lib/scale";
+import { hyphenated } from "@/lib/suku";
 import { klasterNames } from "../klaster";
 import type { ChapterModule } from "../types";
 import { frekuensi, INDEKS, partisipasi, PELAPOR } from "./data";
@@ -17,7 +18,7 @@ import { Mitra } from "./sections/Mitra";
 import en from "./text.en";
 import id, { type Text } from "./text.id";
 
-const texts: Partial<Record<Lang, Text>> = { id, en };
+const texts: Partial<Record<Lang, Text>> = { id: hyphenated(id), en };
 
 /** Urutan isi Bab 3, sama untuk semua bahasa. Kata-katanya di text.*.ts, angkanya di data.ts, tiap subbab di sections/. */
 const Bab3: ChapterModule["Page"] = ({ lang, next }) => {

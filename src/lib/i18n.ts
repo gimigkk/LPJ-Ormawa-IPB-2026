@@ -35,8 +35,8 @@ const id = {
 export type Dict = typeof id;
 
 const en: Dict = {
-  siteName: "IPB Student Organizations Report 2026",
-  siteTitle: "IPB University Student Organizations Accountability Report 2026",
+  siteName: "IPB Student Organisations Report 2026",
+  siteTitle: "IPB University Student Organisations Accountability Report 2026",
   owner: ["Directorate of Student Affairs", "IPB University"],
   skip: "Skip to content",
   chapters: "Chapters",
@@ -48,7 +48,7 @@ const en: Dict = {
   draft: "Preview from a draft. Figures, text, and images are not final.",
   footer: {
     report: "Accountability Report",
-    name: ["IPB Student Organizations", "2026"],
+    name: ["IPB Student Organisations", "2026"],
     address: ["Andi Hakim Nasoetion Building, 1st Floor,", "IPB Dramaga Campus,", "Bogor 16680, West Java, Indonesia"],
     contents: "Contents",
     related: "Related links",

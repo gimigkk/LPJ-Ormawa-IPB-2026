@@ -7,10 +7,13 @@ import { BeforeAfter } from "./Arrow";
 import { layoutChanges, layoutUnits, type Change, type UnitItem } from "./units.layout";
 import css from "./units.module.css";
 
+/** Lebar kartu yang punya susunan sendiri: di atas 640 px, sampai 640 px, sampai 400 px. */
+const AT = ["wide", "narrow", "slim"];
+
 type Piece = { from: number; to: number; tone: string; speed: number };
 
-/** Sekumpulan kotak, satu kotak = satu satuan. Lebar kotaknya --u, diatur pembungkusnya. */
-const Squares = ({ parts, down, cols, at }: { parts: Piece[]; down: number; cols: number; at?: "wide" | "narrow" }) => (
+/** Sekumpulan kotak, satu kotak = satu satuan. Lebar kotaknya --u, diatur pembungkusnya. `at` = lebar kartu yang memakai susunan ini. */
+const Squares = ({ parts, down, cols, at }: { parts: Piece[]; down: number; cols: number; at?: string }) => (
   <div className={css.squares} data-at={at} style={{ "--cols": cols, "--down": down }}>
     {parts.map((p) => (
       <div key={p.from} className={css.part}>
@@ -24,9 +27,10 @@ export type UnitsProps = {
   /** Judul chart untuk pembaca layar. */
   label: string;
   data: UnitItem[];
-  /** Tinggi tiap kelompok, dalam kotak; `narrow` = tingginya di layar sempit. */
+  /** Tinggi tiap kelompok, dalam kotak; `narrow` = tingginya di kartu sempit, `slim` = di HP. Makin tinggi, makin besar kotaknya. */
   down: number;
   narrow?: number;
+  slim?: number;
   /** Kelompoknya berjajar ke samping, bukan ke bawah. */
   side?: boolean;
   /** Tiap kelompok satu baris: nama, kotak, angka. */
@@ -36,19 +40,20 @@ export type UnitsProps = {
 };
 
 /** Kelompok kotak satuan: jumlahnya bisa dihitung, bukan cuma dikira-kira dari panjang bar. */
-export function Units({ label, data, down, narrow = down, side, rows, end }: UnitsProps) {
-  const items = layoutUnits(data, down);
-  const slim = layoutUnits(data, narrow);
+export function Units({ label, data, down, narrow = down, slim = narrow, side, rows, end }: UnitsProps) {
+  const tiers = [down, narrow, slim].map((d) => layoutUnits(data, d));
+  const items = tiers[0];
   const slimLast = side && items[items.length - 1].cols === 1; // kelompok terakhir selebar satu kotak: namanya butuh ruang lebih, minimal selebar kata terpanjangnya
   const word = Math.max(...data[data.length - 1].name.split(" ").map((w) => w.length));
   const fit = (cols: number[]) => ({
     across: side ? cols.reduce((s, c) => s + c + 1, -1) : Math.max(...cols),
     tail: slimLast ? `${Math.max(52, Math.round(word * 7.5) - 12)}px` : "0px",
   });
-  const [wide, small] = [items, slim].map((set) => fit(set.map((d) => d.cols)));
+  const sizes = Object.fromEntries(tiers.flatMap((set, i) => { const { across, tail } = fit(set.map((d) => d.cols)); return [[`--${AT[i]}`, across], [`--${AT[i]}-tail`, tail]]; }));
+  const same = down === narrow && narrow === slim;
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="">
-      <div className={css.units} data-side={side || undefined} data-rows={rows || undefined} data-end={end || undefined} style={{ "--wide": wide.across, "--wide-tail": wide.tail, "--narrow": small.across, "--narrow-tail": small.tail, "--last": slimLast ? "calc(var(--u) + var(--tail))" : undefined, "--longest": Math.max(...items.map((d) => d.name.length)) }}>
+      <div className={css.units} data-side={side || undefined} data-rows={rows || undefined} data-end={end || undefined} style={{ ...sizes, "--last": slimLast ? "calc(var(--u) + var(--tail))" : undefined, "--longest": Math.max(...items.map((d) => d.name.length)) }}>
         {items.map((d, i) => (
           <div key={d.name} className={css.item} style={{ "--wait": `${wait(i, items.length)}ms` }} {...mark(d.name, d.tip ?? [d.value], i === 0)}>
             <p className={css.head}>
@@ -57,8 +62,9 @@ export function Units({ label, data, down, narrow = down, side, rows, end }: Uni
                 ? <span className={css.figures}>{d.figures.map((f) => <span key={f.value} data-hi={!!f.tag || undefined}><b><Num>{f.value}</Num></b>{f.tag && <small>{f.tag}</small>}</span>)}</span>
                 : <span className={css.value}><b><Num>{d.value}</Num></b>{d.note && <small>{d.note}</small>}</span>}
             </p>
-            <Squares parts={d.parts} down={down} cols={d.cols} at={narrow === down ? undefined : "wide"} />
-            {narrow !== down && <Squares parts={d.parts} down={narrow} cols={slim[i].cols} at="narrow" />}
+            {same
+              ? <Squares parts={d.parts} down={down} cols={d.cols} />
+              : [down, narrow, slim].map((n, k, all) => all.indexOf(n) === k && <Squares key={n} parts={d.parts} down={n} cols={tiers[k][i].cols} at={AT.filter((_, j) => all[j] === n).join(" ")} />)}
           </div>
         ))}
       </div>

@@ -31,6 +31,12 @@ const numbers = (text: string, lang: "id" | "en") =>
     .map(([n]) => (lang === "id" ? n.replace(/^(\d{1,3})\.(\d{3})$/, "$1$2").replace(",", ".") : n.replace(/,(?=\d{3})/g, "")))
     .sort();
 
+/** Judul dan label buku edisi Inggris yang angkanya beda dari yang Indonesia. */
+const own: Record<string, string[]> = {
+  "bab2 skala.figure8.title": ["2026"], "bab2 sdg.figure.title": ["17"], "bab2 biaya.heading1": ["4"],
+  "bab2 sdg.names.lingkungan": ["5"], "bab2 sdg.names.lain": ["5"], "bab4 kesenjangan.figure.title": ["1", "5"], "bab4 kesenjangan.figure.note": ["4.0", "4.0"], // skalanya pindah ke judul
+};
+
 describe.each(pairs)("terjemahan $bab", ({ bab, id, en }) => {
   const [from, to] = [lines(id), new Map(lines(en))];
 
@@ -42,12 +48,12 @@ describe.each(pairs)("terjemahan $bab", ({ bab, id, en }) => {
     await expect(from.map(([at, text]) => `${at}\n  ${text}`).join("\n")).toMatchFileSnapshot(`./terjemahan/${bab}.snap`);
   });
 
-  test("angka dan tebalnya sama dengan naskah Indonesia", () => {
+  test("angkanya sama dengan naskah Indonesia", () => {
     for (const [at, text] of from.filter(([, text]) => text)) { // yang sengaja kosong tidak perlu diterjemahkan
       const translated = to.get(at);
       expect(translated, at).toBeTruthy();
-      expect(numbers(translated!, "en"), at).toEqual(numbers(text, "id"));
-      expect(translated!.split("**").length, at).toBe(text.split("**").length);
+      expect(numbers(translated!, "en"), at).toEqual(own[`${bab} ${at}`] ?? numbers(text, "id"));
+      expect(translated!.split("**").length % 2, at).toBe(1); // yang ditebalkan boleh beda (ikut buku edisi Inggris), asal tandanya berpasangan
     }
   });
 });

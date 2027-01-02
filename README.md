@@ -100,7 +100,7 @@ dipangkas atau dikonversi.
 ## Sebelum rilis
 
 - [ ] Hapus `robots: { index: false }` di `views/pages.tsx` supaya bisa ditemukan di Google, lalu isi `metadataBase` dan `alternates.languages` di situ dengan domain aslinya.
-- [ ] Terjemahan Inggris dibaca orang, dan istilah "perlu dicek" di `docs/istilah-inggris.md` dikonfirmasi Ditmawa.
+- [ ] Terjemahan Inggris dibaca orang, dan istilah di `docs/istilah-inggris.md` yang belum ada di buku dikonfirmasi Ditmawa. Samakan Bab 1 dan Bab 5 begitu halaman Inggrisnya keluar.
 - [ ] Hapus catatan pratinjau (`draft` di `lib/i18n.ts`).
 - [ ] Isi `potret.end.text` di naskah Bab 1 (teks kecil di bawah "Organisasi Digerakkan oleh Manusia").
 - [ ] Karakter di Subbab 1.1–1.6 masih sementara; dua karakter di draft belum ada berkasnya.

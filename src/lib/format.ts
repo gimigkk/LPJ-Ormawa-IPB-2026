@@ -3,7 +3,7 @@ import type { Lang } from "./i18n";
 /** Satuan uang dari yang terbesar. Jarak ke angkanya spasi yang tidak bisa terpotong. */
 const MONEY: Record<Lang, [number, string][]> = {
   id: [[1e9, "\u00a0M"], [1e6, "\u00a0jt"], [1e3, "\u00a0rb"]],
-  en: [[1e9, "\u00a0bn"], [1e6, "\u00a0m"], [1e3, "k"]],
+  en: [[1e9, "B"], [1e6, "M"], [1e3, "k"]],
 };
 const LOCALE: Record<Lang, string> = { id: "id-ID", en: "en-GB" };
 

@@ -13,7 +13,7 @@ export function Kaitan({ t, f: { num, pct } }: SectionProps<Text["kaitan"]>) {
   const rows = kelompokDana.map((d, i) => ({ ...d, name: t.groups[i] }));
   const shared = { data: rows, thickness: 20, gap: 12 };
   return (
-    <Section {...head(t)} art={karakter.agro} seed={0.7}>
+    <Section {...head(t)} art={karakter.evaluator} seed={0.7}>
       <Flow>
         <Prose>{t.intro}</Prose>
         <Subheading>{t.heading1}</Subheading>

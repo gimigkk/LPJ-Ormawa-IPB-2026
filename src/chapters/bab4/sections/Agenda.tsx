@@ -5,6 +5,8 @@ import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
 import { sum } from "@/lib/scale";
+import { dana } from "@/chapters/bab2/data";
+import type { Klaster } from "@/chapters/klaster";
 import { head, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
 import { aspek, JAWABAN, KRITIK, layanan, masukan, MENDADAK, nonBpptn, PELAPOR, perbaikan, REALISASI, skorKomunikasi, SWASTA, tema, TRANSISI } from "../data";
@@ -16,10 +18,11 @@ const of = <D extends { id: string }>(rows: readonly D[], id: D["id"]) => rows.f
 export function Agenda({ t, f: { num, pct, share } }: SectionProps<Text["agenda"]>) {
   const kendala = (id: (typeof tema)[number]["id"]) => share(sum([...of(tema, id).klaster]), sum(JAWABAN));
   const kritik = (id: (typeof masukan)[number]["id"]) => share(of(masukan, id).kritik, KRITIK);
+  const non = (id: Klaster) => { const d = of(dana, id); return d.bpptn ? share(d.non, d.non + d.bpptn) : pct(100, 0); };
   const n = {
     dampak: pct(SWASTA.dampak), mudah: pct(SWASTA.mudah), mitra: kendala("mitra"),
     omda: num(aspek.OMDA, 2), semua: num(aspek.semua, 2), transisi: num(TRANSISI),
-    non: pct(nonBpptn.total), tanpa: num(nonBpptn.tanpa), fasilitas: num(of(layanan, "dana").skor, 2),
+    non: pct(nonBpptn.total), nonOmda: non("OMDA"), nonKomunitas: non("Komunitas"), fasilitas: num(of(layanan, "dana").skor, 2),
     komitmen: kendala("komitmen"), partisipasi: kendala("partisipasi"), sdm: kendala("sdm"), akademik: kendala("waktu"), realisasi: pct(REALISASI),
     informasi: kritik("informasi"), administrasi: kritik("administrasi"), mendadak: num(MENDADAK), pilihan: share(of(perbaikan, "administrasi").n, PELAPOR),
   };
