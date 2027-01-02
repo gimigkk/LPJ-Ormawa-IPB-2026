@@ -1,32 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { Chevron } from "./Chevron";
 import css from "./site.module.css";
 
 export type Item = { id: string; number: string; title: string };
 
-/** Subbab yang sedang dibaca; undefined selama masih di pembuka bab. */
-function useReading(items: Item[]) {
-  const [at, setAt] = useState(-1);
-  const ids = items.map((it) => it.id).join();
+type Spy = { at: number; heard: Set<() => void>; stop: () => void };
+const spies = new Map<string, Spy>(); // semua penunjuk di navigasi berbagi satu pengamat
 
-  useEffect(() => {
+function listen(ids: string, hear: () => void) {
+  let spy = spies.get(ids);
+  if (!spy) {
     const passed = new Set<Element>();
-    const spy = new IntersectionObserver(
+    const watcher = new IntersectionObserver(
       (entries) => {
         for (const { isIntersecting, target } of entries) passed[isIntersecting ? "add" : "delete"](target);
-        setAt(passed.size - 1);
+        made.at = passed.size - 1;
+        made.heard.forEach((run) => run());
       },
       { rootMargin: "99999px 0px -69% 0px" }, // semua yang puncaknya sudah lewat sepertiga atas layar
     );
+    const made: Spy = { at: -1, heard: new Set(), stop: () => watcher.disconnect() };
     ids.split(",").forEach((id) => {
       const section = document.getElementById(id);
-      if (section) spy.observe(section);
+      if (section) watcher.observe(section);
     });
-    return () => spy.disconnect();
-  }, [ids]);
+    spies.set(ids, (spy = made));
+  }
+  const { heard, stop } = spy;
+  heard.add(hear);
+  return () => {
+    heard.delete(hear);
+    if (heard.size) return;
+    stop();
+    spies.delete(ids);
+  };
+}
 
+/** Subbab yang sedang dibaca; undefined selama masih di pembuka bab. */
+function useReading(items: Item[]) {
+  const ids = items.map((it) => it.id).join();
+  const at = useSyncExternalStore(useCallback((hear: () => void) => listen(ids, hear), [ids]), () => spies.get(ids)?.at ?? -1, () => -1);
   return items[at] as Item | undefined;
 }
 

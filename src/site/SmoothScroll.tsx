@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { useEffect } from "react";
 import { getMotion, onMotion } from "@/lib/motion";
 
@@ -9,21 +9,32 @@ const GRIP = 0.12; // bagian jarak yang dikejar tiap frame; 1 = langsung sampai,
 /**
  * Melembutkan gulir roda mouse, sedikit di bawah bawaan Lenis. Sentuhan, keyboard, dan tautan di dalam halaman tetap milik browser.
  * Mati kalau perangkatnya minta gerak dikurangi, dan tidur sendiri saat halamannya diam.
+ * Di HP tidak dipasang sama sekali: Lenis ikut mendengarkan sentuhan, dan browsernya jadi menunggu skrip di tiap awal gulir.
  */
 export function SmoothScroll() {
   useEffect(() => {
     let lenis: Lenis | undefined;
-    const follow = () => {
-      if (getMotion() === "still") lenis = void lenis?.destroy();
-      else lenis ??= new Lenis({ autoRaf: true, lerp: GRIP });
+    let gone = false;
+    const follow = async () => {
+      if (getMotion() === "still") return void (lenis = void lenis?.destroy());
+      const { default: Lenis } = await import("lenis");
+      if (!gone && getMotion() === "flow") lenis ??= new Lenis({ autoRaf: true, lerp: GRIP });
     };
-    follow();
-    const off = onMotion(follow);
     // menekan apa pun menghentikan sisa luncurannya, supaya tidak berebut dengan tautan atau scrollbar yang ditarik
     const stop = () => { if (lenis?.isScrolling === "smooth") lenis.reset(); };
-    addEventListener("pointerdown", stop, true);
+    let off: (() => void) | undefined;
+    const start = () => {
+      follow();
+      off = onMotion(follow);
+      addEventListener("pointerdown", stop, true);
+    };
+    const mouse = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+    if (mouse.matches) start();
+    else mouse.addEventListener("change", start, { once: true }); // mouse-nya baru dicolok
     return () => {
-      off();
+      gone = true;
+      mouse.removeEventListener("change", start);
+      off?.();
       removeEventListener("pointerdown", stop, true);
       lenis?.destroy();
     };

@@ -54,10 +54,10 @@ src/
                 Pixels           sebaran: satu kotak satu Ormawa di dua sumbu logaritmik, dengan histogram di tepinya.
                                  Satu-satunya yang digambar penuh di kanvas (pixels.canvas.ts)
                 Donut            bagian dari keseluruhan
-  dither/     mesin tekstur: engine dan hills (murni), stage (satu detak 30x per detik untuk semua yang bergerak terus), surfaces (latar bergerak),
+  dither/     mesin tekstur: engine dan hills (murni), stage (satu detak 30x per detik untuk semua tekstur, dan cuma yang dekat layar), surfaces (latar bergerak),
               Backdrop (ilustrasi bab jadi latar abu-abu; diam)
   theme/      satu-satunya tempat warna. Tema dipilih lewat data-theme
-  ui/         alat kecil untuk isi: angka bergulir, tooltip, gerak masuk, teks bertanda
+  ui/         alat kecil untuk isi: angka bergulir (Num teksnya, roll gulungannya), tooltip, gerak masuk, teks bertanda
   site/       navigasi, footer, dan perilaku halaman (gulir lembut, scrollbar tipis,
               tempat mendarat tautan, ganti bahasa tanpa kehilangan posisi baca, daftar yang menutup sendiri)
   views/      kerangka satu halaman utuh

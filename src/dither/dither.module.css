@@ -1,11 +1,11 @@
 .canvas { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; pointer-events: none; }
 
-/* latar bersama; ukurannya diatur pemakainya lewat className */
-.surface { position: absolute; overflow: hidden; pointer-events: none; }
-.dune { inset: 0; background: linear-gradient(100deg, var(--deep-ramp)); }
-.mist { top: 0; right: 0; width: min(56%, 260px); height: min(70%, 150px); }
-.sky { top: 0; bottom: 0; right: 0; width: 38%; }
-.veil { inset: 0; }
+/* latar bersama; ukurannya diatur pemakainya lewat className. :where() = selalu kalah dari pemakainya, di urutan berkas yang mana pun */
+:where(.surface) { position: absolute; overflow: hidden; pointer-events: none; }
+:where(.dune) { inset: 0; background: linear-gradient(100deg, var(--deep-ramp)); }
+:where(.mist) { top: 0; right: 0; width: min(56%, 260px); height: min(70%, 150px); }
+:where(.sky) { top: 0; bottom: 0; right: 0; width: 38%; }
+:where(.veil) { inset: 0; }
 
 /* selebar layar, sedikit lebih tinggi dari induknya; di belakang isinya */
 .backdrop { position: absolute; z-index: -1; inset: -112px calc(50% - 50vw) -16px; pointer-events: none; }

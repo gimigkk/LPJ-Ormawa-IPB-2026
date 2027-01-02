@@ -35,7 +35,7 @@ const shade = (ramp: string[], x: number, y: number, travel: number, gain: numbe
 
 /** Plot sebar dan kedua histogram tepinya di satu kanvas. Posisinya dalam px dari pojok kiri bawah plot. */
 export class PixelCanvas implements Actor {
-  private host: HTMLElement;
+  readonly host: HTMLElement;
   private ctx: CanvasRenderingContext2D;
   private items: Item[] = [];
   private seats: Point[] = [];
@@ -45,7 +45,6 @@ export class PixelCanvas implements Actor {
   private small = SMALL;
   private per = 3; // lebar satu lajur histogram, dalam kotak
   private ready = false;
-  private visible = false;
   private begun = false;
   private clock = 0; // ms sejak mulai bergerak masuk
   private travel = 0;
@@ -56,12 +55,11 @@ export class PixelCanvas implements Actor {
   constructor(private canvas: HTMLCanvasElement, private o: PixelOptions) {
     this.host = canvas.parentElement!;
     this.ctx = canvas.getContext("2d")!;
-    this.destroy = join(this.host, this);
+    this.destroy = join(this);
   }
   destroy: () => void;
 
   see(visible: boolean) {
-    this.visible = visible;
     if (visible && !this.ready) this.build();
     if (visible) wake();
   }
@@ -148,7 +146,7 @@ export class PixelCanvas implements Actor {
   }
 
   step(dt: number, onBeat: boolean, flow: boolean) {
-    if (!this.visible || !this.ready) return REST;
+    if (!this.ready) return REST;
     if (!this.begun) {
       if (flow && !this.host.closest("[data-in]")) return NEXT; // menunggu Reveal
       this.begun = true;

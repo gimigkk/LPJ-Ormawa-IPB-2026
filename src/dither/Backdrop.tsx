@@ -7,12 +7,8 @@ import css from "./dither.module.css";
 
 const CELL = 3; // px CSS
 
-const pictures = new Map<string, Promise<HTMLImageElement>>();
-const load = (src: string) => {
-  const image = new Image();
-  image.src = src;
-  return image.decode().then(() => image);
-};
+/** Dibuka di luar jalur utama: di HP lemot, membuka ilustrasi sebesar ini membekukan halaman seperempat detik. */
+const load = async (src: string) => createImageBitmap(await (await fetch(src)).blob());
 
 const LOCAL = 14; // sel, jarak pembanding untuk kontras setempat
 
@@ -21,10 +17,11 @@ const LOCAL = 14; // sel, jarak pembanding untuk kontras setempat
  * Dibandingkan juga dengan sekitarnya, supaya bentuk di daerah yang sama gelap tetap terbaca.
  * Dicicil, karena seluruhnya makan beberapa frame.
  */
-async function darkness(image: HTMLImageElement, cols: number, rows: number, wide: number, height: number, skip: number) {
+async function darkness(image: ImageBitmap, cols: number, rows: number, wide: number, height: number, skip: number) {
   const left = (wide - cols) / 2;
   const light = (draw: (g: CanvasRenderingContext2D) => void) => {
     const g = Object.assign(document.createElement("canvas"), { width: cols, height: rows }).getContext("2d", { willReadFrequently: true })!;
+    g.imageSmoothingQuality = "medium"; // gambarnya mengecil belasan kali; tanpa ini garis tipisnya putus-putus
     draw(g);
     const { data } = g.getImageData(0, 0, cols, rows);
     const out = new Float64Array(cols * rows);
@@ -65,22 +62,22 @@ export function Backdrop({ src, from = 0, clear = false }: BackdropProps) {
     const host = canvas.parentElement!;
     let gone = false;
     const paint = async () => {
-      if (!pictures.has(src)) pictures.set(src, load(src));
-      const image = await pictures.get(src)!.catch(() => undefined); // tanpa gambar, latarnya polos saja
+      const image = await load(src).catch(() => undefined); // tanpa gambar, latarnya polos saja
       const [cols, rows] = [Math.ceil(host.offsetWidth / CELL), Math.ceil(host.offsetHeight / CELL)];
-      if (gone || !image || !cols || !rows) return;
+      if (gone || !image || !cols || !rows) return image?.close();
       const colors = pack(getComputedStyle(canvas).getPropertyValue("--print-ramp").split(",").map((c) => c.trim()));
       const wide = Math.max(cols, rows * 1.6); // di HP digedein, supaya garis cakrawala di tengah gambarnya tidak memotong layar
       const height = (wide / image.width) * image.height;
       const skip = from * height;
       const dark = await darkness(image, cols, rows, wide, height, skip);
+      image.close();
       const out = new ImageData(cols, rows);
       print(new Uint32Array(out.data.buffer), colors, dark, { cols, end: height - skip, clear });
       await breathe();
       if (gone) return;
       Object.assign(canvas, { width: cols, height: rows });
       Object.assign(canvas.style, { width: `${cols * CELL}px`, height: `${rows * CELL}px`, opacity: "1" });
-      canvas.getContext("2d")!.putImageData(out, 0, 0);
+      canvas.getContext("2d", { willReadFrequently: true })!.putImageData(out, 0, 0); // kanvas CPU digambar bersama latarnya; kanvas GPU jadi lapisan sendiri, dan seluruh isi halaman di atasnya ikut digandakan
     };
 
     let busy = false;

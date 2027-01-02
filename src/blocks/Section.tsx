@@ -4,7 +4,6 @@ import type { Art } from "@/assets/karakter";
 import { Backdrop, type BackdropProps } from "@/dither/Backdrop";
 import { Dune, Sky } from "@/dither/surfaces";
 import { anchor, glue } from "@/ui/rich";
-import { Floating } from "@/ui/Floating";
 import { Reveal } from "@/ui/Reveal";
 import { Words } from "@/ui/Words";
 import css from "./section.module.css";
@@ -38,7 +37,7 @@ export function Header({ number, title, headline, note, art, seed }: HeaderProps
           <p className={css.headline}><Words>{headline}</Words></p>
           {note && <p className={css.note}>{glue(note)}</p>}
         </div>
-        {art && <div className={css.art}><Floating src={art.src} alt="" /></div>}
+        {art && <div className={css.art}><Image src={art.src} alt="" /></div>}
       </div>
     </Reveal>
   );

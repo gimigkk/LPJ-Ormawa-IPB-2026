@@ -164,13 +164,13 @@
 @media screen {
   :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.seg:not(.flat), .value, .rail, .callout, .dot) { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .value { transform: translate(calc(var(--from-x, 0px) * var(--away)), calc(var(--from-y, 0px) * var(--away))); opacity: var(--seen); }
-  :root[data-motion="flow"] [data-in] .seg:not(.flat) { animation: grow 0.85s var(--wait, 0ms) var(--ease-grow) backwards; }
+  :root[data-motion="flow"] [data-in] .seg:not(.flat) { transform: translate(calc(var(--from-x, 0px) * var(--away)), calc(var(--from-y, 0px) * var(--away))); animation: grow 0.85s var(--wait, 0ms) var(--ease-grow) backwards; }
   :root[data-motion="flow"] [data-in] .dot { animation: glide 0.85s var(--wait, 0ms) var(--ease-grow) backwards; }
   :root[data-motion="flow"] [data-in] .value { animation: ride 0.85s var(--wait, 0ms) var(--ease-grow) backwards, appear 0.12s var(--wait, 0ms) backwards; }
   :root[data-motion="flow"] [data-in] .callout, :root[data-motion="flow"] [data-in] .rail[data-text] { animation: fade 0.4s calc(0.55s + var(--wait, 0ms)) backwards; }
 }
 @keyframes grow {
-  from { transform: translate(var(--from-x, 0px), var(--from-y, 0px)); clip-path: inset(var(--hide) round var(--corner)); }
+  from { --away: 1; clip-path: inset(var(--hide) round var(--corner)); }
   to { clip-path: inset(0 round var(--corner)); }
 }
 @keyframes glide { from { transform: translateX(var(--from-x)); } }

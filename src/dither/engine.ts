@@ -149,7 +149,7 @@ export function compile({ cols, rows, levels, shape = { type: "bar" }, spread = 
       n++;
     }
   }
-  return { cols, rows, top, index: index.subarray(0, n), base: base.subarray(0, n), crest: crest.subarray(0, n) };
+  return { cols, rows, top, full: n === size, index: index.subarray(0, n), base: base.subarray(0, n), crest: crest.subarray(0, n) };
 }
 
 /** Hex (juga yang dipendekkan jadi "#fff" oleh peringkas CSS) atau "transparent" -> piksel RGBA 32-bit. */
@@ -164,22 +164,35 @@ const LIFT = 2.5; // cukup untuk menutup gradien yang curam sekalipun
 const swell = new Int16Array(256);
 let swellHeight = -1; // tabel gelombang cuma dihitung ulang kalau tingginya berubah
 
-/**
- * Tulis piksel ke `out` (sepanjang cols × rows). travel 0..1 = posisi gelombang, gain = tingginya.
- * lift menggeser semua sel di ramp: -1 = semuanya warna pertama, 0 = apa adanya.
- */
-export function render({ index, base, crest, top }: Compiled, out: Uint32Array, colors: Uint32Array, travel = 0, gain = 0, lift = 0) {
-  const offset = Math.round(lift * LIFT * top * 256);
-  const shift = Math.floor(travel * 256);
-  const height = gain * top * 256;
+/** Tabel gelombang, tetap dipakai selama tingginya sama. */
+export function swellTo(height: number) {
   if (height !== swellHeight) {
     swellHeight = height;
     for (let i = 0; i < 256; i++) swell[i] = Math.sin((i / 256) * TAU) * height;
   }
-  for (let i = 0; i < index.length; i++) {
-    const k = (base[i] + offset + swell[(crest[i] - shift) & 255]) >> 8;
-    out[index[i]] = colors[k < 0 ? 0 : k > top ? top : k];
-  }
+  return swell;
+}
+
+const tables = new WeakMap<Uint32Array, Uint32Array>();
+/** Warna untuk tingkat -128..127, dicari dengan `tingkat & 255`. Di luar ramp ikut warna ujungnya, jadi tidak perlu dijepit tiap piksel. */
+export function shades(colors: Uint32Array) {
+  let table = tables.get(colors);
+  if (!table) tables.set(colors, (table = Uint32Array.from({ length: 256 }, (_, i) => colors[i < 128 ? Math.min(i, colors.length - 1) : 0])));
+  return table;
+}
+
+/**
+ * Tulis piksel ke `out` (sepanjang cols × rows). travel 0..1 = posisi gelombang, gain = tingginya.
+ * lift menggeser semua sel di ramp: -1 = semuanya warna pertama, 0 = apa adanya.
+ */
+export function render({ index, base, crest, top, full }: Compiled, out: Uint32Array, colors: Uint32Array, travel = 0, gain = 0, lift = 0) {
+  const offset = Math.round(lift * LIFT * top * 256);
+  const shift = Math.floor(travel * 256);
+  const wave = swellTo(gain * top * 256);
+  const color = shades(colors);
+  const n = base.length;
+  if (full) for (let i = 0; i < n; i++) out[i] = color[((base[i] + offset + wave[(crest[i] - shift) & 255]) >> 8) & 255];
+  else for (let i = 0; i < n; i++) out[index[i]] = color[((base[i] + offset + wave[(crest[i] - shift) & 255]) >> 8) & 255];
 }
 
 const smooth = (v: number) => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };

@@ -1,13 +1,18 @@
-.drum { display: inline-flex; user-select: none; }
-.drum > span { white-space: pre; }
+/* tanpa kerning, supaya lebarnya sama dengan gulungannya yang dirakit huruf demi huruf */
+.num { position: relative; display: inline-flex; white-space: pre; font-kerning: none; font-variant-ligatures: none; }
+
+/* selama bergulir: angka aslinya bening tapi tetap terbaca pembaca layar, gulungannya tepat di atasnya */
+.num[data-rolling] { -webkit-text-fill-color: transparent; }
+.drum { position: absolute; top: 0; left: 0; display: flex; -webkit-text-fill-color: currentcolor; user-select: none; }
 .digit { position: relative; display: block; overflow: visible clip; } /* angka lebar boleh lewat ke samping */
 .drum[data-words] .digit { padding-bottom: 0.24em; margin-bottom: -0.24em; } /* ruang untuk kaki huruf j, p, g */
+.drum[data-words] .reel { bottom: 0.24em; }
 .size { visibility: hidden; } /* lebar kolom ikut angka akhirnya */
-.reel { position: absolute; top: 0; left: 50%; width: max-content; translate: -50% 0; white-space: pre; text-align: center; transform: translateY(calc(var(--to) * (1 - var(--away)))); }
+.reel { position: absolute; inset: auto -2em 0; text-align: center; transform: translateY(calc(var(--from) * var(--away))); } /* baris terakhirnya tepat di tempat angkanya */
 
 @media screen {
-  :root[data-motion="flow"] [data-reveal]:not([data-in]) .drum { visibility: hidden; }
-  :root[data-motion="flow"] [data-in] .reel { animation: roll 2s var(--wait, 0ms) cubic-bezier(0.1, 0.95, 0.2, 1) backwards; }
-  :root[data-motion="flow"] [data-in] .drum[data-words] .reel { animation-duration: 0.9s; animation-delay: calc(var(--wait, 0ms) + var(--i) * 45ms); animation-timing-function: var(--ease-out); }
+  :root[data-motion="flow"] [data-reveal]:not([data-in]) .num { visibility: hidden; }
+  :root[data-motion="flow"] .reel { animation: roll 2s var(--wait, 0ms) cubic-bezier(0.1, 0.95, 0.2, 1) backwards; }
+  :root[data-motion="flow"] .drum[data-words] .reel { animation-duration: 0.9s; animation-delay: calc(var(--wait, 0ms) + var(--i) * 45ms); animation-timing-function: var(--ease-out); }
 }
 @keyframes roll { from { --away: 1; } }

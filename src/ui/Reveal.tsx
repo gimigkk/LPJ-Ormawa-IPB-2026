@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps, ElementType } from "react";
+import { roll } from "./roll";
 
 /** Cukup terlihat: 35% tingginya, atau (kalau lebih tinggi dari layar) 40% layar terisi. */
 const seen = (e: IntersectionObserverEntry) => e.intersectionRatio >= 0.35 || e.intersectionRect.height > innerHeight * 0.4;
@@ -15,12 +16,17 @@ let observers: { enter: IntersectionObserver; leave: IntersectionObserver } | un
 function watch(node: Element | null) {
   if (!node) return;
   observers ??= {
-    enter: new IntersectionObserver((entries) => entries.filter(seen).forEach(({ target }) => {
-      target.setAttribute("data-in", "");
-      waiting.delete(target);
-      observers!.enter.unobserve(target);
-      observers!.leave.observe(target);
-    }), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }),
+    enter: new IntersectionObserver((entries) => {
+      const cards = new Set(entries.filter(seen).map((e) => e.target)); // satu kartu bisa dikabarkan dua kali sekaligus kalau halamannya sedang sibuk
+      const fresh = [...cards].filter((card) => !card.hasAttribute("data-in"));
+      for (const card of cards) {
+        card.setAttribute("data-in", "");
+        waiting.delete(card);
+        observers!.enter.unobserve(card);
+        observers!.leave.observe(card);
+      }
+      fresh.forEach(roll);
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }),
     leave: new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting) return;
       settle(target);

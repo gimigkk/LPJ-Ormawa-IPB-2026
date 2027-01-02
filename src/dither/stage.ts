@@ -1,5 +1,5 @@
 /**
- * Panggung: satu detak untuk semua yang bergerak terus di halaman, yaitu kanvas dither dan karakter yang mengambang.
+ * Panggung: satu detak untuk semua kanvas dither di halaman.
  * Yang jauh dari layar tidak dihitung maupun digambar. Detaknya 30 kali per detik; di antaranya panggung tidur,
  * supaya layar 144 Hz tidak ikut membangunkan halaman 144 kali per detik.
  */
@@ -31,54 +31,73 @@ export type TextureOptions = {
 export const REST = 0, NEXT = 1, NOW = 2;
 export type Need = typeof REST | typeof NEXT | typeof NOW;
 
+/** Satu kanvas di panggung. */
 export type Actor = {
-  /** Baca ukuran di sini, sebelum ada yang menulis ke halaman; kalau bergantian, browsernya menata ulang halaman untuk tiap kanvas. */
+  host: Element;
+  /** Baca ukuran di sini, sebelum ada yang menulis ke halaman. */
   measure?: () => void;
+  resize: () => void;
   /** Terlihat, atau hampir (160 px dari layar). */
   see: (visible: boolean) => void;
-  /** Masih agak jauh, tapi sudah waktunya bersiap. */
-  approach?: () => void;
-  resize?: () => void;
   /** Satu langkah waktu, dalam detik. */
   step: (dt: number, onBeat: boolean, flow: boolean) => Need;
 };
 
+/*
+ * Satu halaman punya ratusan tekstur, dan tiap elemen yang diawasi dihitung browser di setiap frame.
+ * Jadi yang diawasi terus cuma kartunya; teksturnya baru diawasi satu per satu selama kartunya dekat.
+ */
+const CARD = "figure, article, header, footer, [data-reveal]";
+const cards = new Map<Element, Set<Actor>>();
 const byHost = new Map<Element, Set<Actor>>();
-const each = (run: (a: Actor) => void) => byHost.forEach((set) => set.forEach(run));
+const on = (target: Element) => [...(byHost.get(target) ?? [])];
+const shown = new Set<Actor>(); // yang terlihat, atau hampir
 
-/** Satu rombongan: semua mengukur dulu, baru semua bekerja. */
-function together<E extends { target: Element }>(entries: E[], run: (a: Actor, e: E) => void) {
-  const cast = entries.flatMap((e) => [...(byHost.get(e.target) ?? [])].map((a) => [a, e] as const));
-  cast.forEach(([a]) => a.measure?.());
-  cast.forEach(([a, e]) => run(a, e));
+/** Semua mengukur dulu, baru semua menulis; kalau bergantian, browsernya menata ulang halaman untuk tiap kanvas. */
+function resize(all: Actor[]) {
+  all.forEach((a) => a.measure?.());
+  all.forEach((a) => a.resize());
+}
+
+function show(t: Actor, visible: boolean) {
+  shown[visible ? "add" : "delete"](t);
+  t.see(visible);
 }
 
 let observers: { size: ResizeObserver; view: IntersectionObserver; near: IntersectionObserver } | undefined;
 function watch() {
   if (observers) return observers;
   const watchDpr = () =>
-    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { each((a) => a.measure?.()); each((a) => a.resize?.()); watchDpr(); }, { once: true });
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { resize([...byHost.values()].flatMap((set) => [...set])); watchDpr(); }, { once: true });
   watchDpr();
   onMotion(wake);
-  return (observers = {
-    size: new ResizeObserver((entries) => together(entries, (a) => a.resize?.())),
-    view: new IntersectionObserver((entries) => together(entries, (a, e) => a.see(e.isIntersecting)), { rootMargin: "160px" }),
-    near: new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && byHost.get(e.target)?.forEach((a) => a.approach?.())), { rootMargin: "1000px" }),
-  });
+  const size = new ResizeObserver((entries) => resize(entries.flatMap((e) => on(e.target))));
+  const view = new IntersectionObserver((entries) => entries.forEach((e) => on(e.target).forEach((t) => show(t, e.isIntersecting))), { rootMargin: "160px" });
+  const near = new IntersectionObserver((entries) => entries.forEach((e) => cards.get(e.target)?.forEach((t) => {
+    for (const o of [size, view]) o[e.isIntersecting ? "observe" : "unobserve"](t.host);
+    if (!e.isIntersecting) show(t, false);
+  })), { rootMargin: "1000px" });
+  return (observers = { size, view, near });
 }
 
-/** Ikut panggung selama `host` ada. Mengembalikan cara keluarnya. */
-export function join(host: Element, actor: Actor) {
-  if (!byHost.has(host)) byHost.set(host, new Set());
-  byHost.get(host)!.add(actor);
-  const all = Object.values(watch());
-  all.forEach((o) => o.observe(host));
+const put = (map: Map<Element, Set<Actor>>, key: Element, t: Actor) => { map.set(key, (map.get(key) ?? new Set()).add(t)); };
+const drop = (map: Map<Element, Set<Actor>>, key: Element, t: Actor) => {
+  map.get(key)?.delete(t);
+  return !map.get(key)?.size && map.delete(key);
+};
+
+/** Ikut panggung. Mengembalikan cara keluarnya. */
+export function join(t: Actor) {
+  const { size, view, near } = watch();
+  const card = t.host.closest(CARD) ?? t.host;
+  put(cards, card, t);
+  put(byHost, t.host, t);
+  near.unobserve(card); // supaya dikabari lagi, kalau kartunya sudah diawasi sebelum tekstur ini datang
+  near.observe(card);
   return () => {
-    const set = byHost.get(host);
-    set?.delete(actor);
-    if (set?.size) return;
-    byHost.delete(host);
-    all.forEach((o) => o.unobserve(host));
+    shown.delete(t);
+    if (drop(cards, card, t)) near.unobserve(card);
+    if (drop(byHost, t.host, t)) for (const o of [size, view]) o.unobserve(t.host);
   };
 }
 
@@ -107,7 +126,7 @@ function tick(time: number) {
   if (onBeat) beat = now;
   const flow = getMotion() === "flow";
   let need = REST as Need;
-  each((a) => { need = Math.max(need, a.step(dt, onBeat, flow)) as Need; });
+  shown.forEach((t) => { need = Math.max(need, t.step(dt, onBeat, flow)) as Need; });
   chained = need === NOW || (need === NEXT && !onBeat);
   frame = chained ? requestAnimationFrame(tick) : 0;
   due = 0;
@@ -116,37 +135,17 @@ function tick(time: number) {
   nap = window.setTimeout(() => { wake(); due = slot; }, Math.max(0, slot - gap / 2 - performance.now())); // bangun di tengah-tengah, tepat sebelum frame yang dituju
 }
 
-/** Jalankan animasi CSS yang tidak ada habisnya menurut detak panggung, bukan tiap frame layar. */
-export function follow(host: Element, loop: Animation) {
-  let visible = false;
-  let late = 0; // detik sejak terakhir digerakkan
-  loop.pause();
-  return join(host, {
-    see(now) { visible = now; if (now) wake(); },
-    step(dt, onBeat) {
-      if (!visible || loop.playState !== "paused") return REST; // animasinya dicabut kalau gerak dimatikan
-      late += dt;
-      if (onBeat) {
-        loop.currentTime = Number(loop.currentTime) + late * 1000;
-        late = 0;
-      }
-      return NEXT;
-    },
-  });
-}
-
 /** Satu kanvas dither yang mengisi induknya. */
 export class Texture implements Actor {
-  private host: HTMLElement;
+  readonly host: HTMLElement;
   private colors: Uint32Array;
   private levels: number;
   private paint?: (out: Uint32Array, colors: Uint32Array, now: Moment) => void;
   private image?: ImageData;
   private pixels?: Uint32Array;
-  private visible = false;
-  private near = false;
-  private stale = true;
+  private stale = false; // perlu digambar ulang di ukuran baru
   private room = [0, 0]; // ukuran induknya, px
+  private built = ""; // ukuran terakhir yang digambar
   private shown = ""; // keadaan yang terakhir digambar
   travel = 0;
   time = 0; // detik bergerak
@@ -159,27 +158,24 @@ export class Texture implements Actor {
     this.colors = pack(o.ramp);
     this.levels = o.ramp.length;
     this.entered = o.enter && getMotion() === "flow" ? 0 : 1;
-    this.destroy = join(this.host, this);
+    this.destroy = join(this);
   }
 
   measure() {
     this.room = [this.host.offsetWidth, this.host.offsetHeight];
   }
 
+  /** Digambar sekarang kalau terlihat; kalau belum, selagi browsernya santai, supaya tidak menyendat saat akhirnya terlihat. */
   resize() {
+    const now = `${this.room} ${devicePixelRatio}`;
+    if (now === this.built) return;
+    this.built = now;
     this.stale = true;
-    if (this.visible) this.build();
-    else if (this.near) this.approach();
-  }
-
-  /** Disiapkan selagi browsernya santai, supaya tidak menyendat saat akhirnya terlihat. */
-  approach() {
-    this.near = true;
-    if (this.stale) calm(() => { if (this.stale && this.near) { this.measure(); this.build(); } });
+    if (shown.has(this)) this.build();
+    else calm(() => { if (this.stale) this.build(); });
   }
 
   see(visible: boolean) {
-    this.visible = visible;
     if (!visible) return;
     if (this.stale) this.build();
     wake();
@@ -213,7 +209,7 @@ export class Texture implements Actor {
     this.pixels = new Uint32Array(this.image.data.buffer);
     this.shown = "";
     this.draw();
-    if (this.visible) wake();
+    if (shown.has(this)) wake();
   }
 
   private draw() {
@@ -230,7 +226,7 @@ export class Texture implements Actor {
   step(dt: number, onBeat: boolean, flow: boolean) {
     const { speed = 0, swell = 0.13, enter = 0 } = this.o;
     const entering = this.entered < 1;
-    if (!this.visible || !this.paint || !(speed || entering)) return REST;
+    if (!this.paint || !(speed || entering)) return REST;
     if (entering) this.entered = flow ? Math.min(1, this.entered + (dt * 1000) / enter) : 1;
     const target = flow && speed ? swell : 0;
     if (!this.gain && !target && !entering) return REST;

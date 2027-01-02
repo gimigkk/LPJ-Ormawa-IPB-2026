@@ -28,11 +28,12 @@
   :root[data-motion="flow"] [data-reveal]:not([data-in]) :is(.note, .art, .echo) { visibility: hidden; }
   :root[data-motion="flow"] [data-in] .note { animation: fade 0.6s 0.45s backwards; }
   :root[data-motion="flow"] [data-in] .echo { animation: fade 0.9s 0.3s backwards; }
-  :root[data-motion="flow"] [data-in] .art img { animation: emerge 1.1s 0.15s var(--ease-out) backwards, float 3.4s 1.2s ease-in-out infinite alternate; }
+  :root[data-motion="flow"] [data-in] .art img { animation: emerge 1.1s 0.15s var(--ease-out) backwards, float 3.4s 1.2s steps(5) infinite alternate; }
 }
 @keyframes fade { from { opacity: 0; } }
 @keyframes emerge { from { translate: 0 72%; } }
-@keyframes float { to { transform: translateY(-5px) rotate(0.5deg); } }
+/* ease-in-out yang dipecah jadi 50 langkah, paling jauh seperenam piksel tiap langkahnya: geraknya dikerjakan kompositor tanpa membangunkan halamannya, dan layar 144 Hz tidak ikut menggambar 144 kali */
+@keyframes float { 0% { transform: translateY(0) rotate(0); } 10% { transform: translateY(-0.10px) rotate(0.010deg); } 20% { transform: translateY(-0.41px) rotate(0.041deg); } 30% { transform: translateY(-0.94px) rotate(0.094deg); } 40% { transform: translateY(-1.66px) rotate(0.166deg); } 50% { transform: translateY(-2.50px) rotate(0.250deg); } 60% { transform: translateY(-3.34px) rotate(0.334deg); } 70% { transform: translateY(-4.06px) rotate(0.406deg); } 80% { transform: translateY(-4.59px) rotate(0.459deg); } 90% { transform: translateY(-4.90px) rotate(0.490deg); } 100% { transform: translateY(-5.00px) rotate(0.500deg); } }
 
 @container header (max-width: 520px) {
   .tab { padding: 10px 24% 24px 15px; font-size: 0.9375rem; background: linear-gradient(90deg, var(--soft) 66%, var(--mid) 92%, var(--pale)); }
