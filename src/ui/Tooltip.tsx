@@ -76,7 +76,7 @@ export function Tooltip() {
       const group = mark && groupOf(mark);
       if (!group || !STEP[e.key]) return;
       e.preventDefault();
-      const all = [...group.querySelectorAll<HTMLElement>("[data-mark]")];
+      const all = [...group.querySelectorAll<HTMLElement>("[data-mark]")].filter((m) => m.getClientRects().length); // yang tidak tampil di lebar ini dilewati
       const next = all[(all.indexOf(mark) + STEP[e.key] + all.length) % all.length];
       mark.tabIndex = -1;
       next.tabIndex = 0;
@@ -84,6 +84,7 @@ export function Tooltip() {
       showAt(next);
     };
 
+    const blur = () => { if (!pointing) hide(); }; // sentuhan di mark kedua juga melepas fokus mark pertama, sesudah tooltipnya pindah
     const scroll = () => { if (pointing) hide(); };
 
     const stop = new AbortController();
@@ -92,7 +93,7 @@ export function Tooltip() {
     document.addEventListener("pointerdown", point, { signal, passive: true });
     document.addEventListener("scroll", scroll, { signal, passive: true });
     document.addEventListener("focusin", focus, { signal });
-    document.addEventListener("focusout", hide, { signal });
+    document.addEventListener("focusout", blur, { signal });
     document.addEventListener("keydown", key, { signal });
     return () => {
       cancel();
