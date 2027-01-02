@@ -4,17 +4,18 @@ import { Panel, PanelNote } from "@/blocks/Panel";
 import { Section } from "@/blocks/Section";
 import { Flow, Prose, Subheading } from "@/blocks/Text";
 import { Bars } from "@/charts/Bars";
-import { BarTable } from "@/charts/BarTable";
+import { Growth } from "@/charts/Growth";
 import { Legend } from "@/charts/Legend";
+import { Sankey } from "@/charts/Sankey";
 import { Units } from "@/charts/Units";
 import { sum } from "@/lib/scale";
 import { caption, head, legend, named } from "@/chapters/tools";
 import type { SectionProps } from "@/chapters/types";
-import { dana, dana2025, GINI, konsentrasi, MEDIAN_DANA, ormawa, PELAPOR, programOf, teratas, TOTAL_DANA } from "../data";
+import { dana, dana2025, danaKlaster2025, GINI, konsentrasi, MEDIAN_DANA, ormawa, PELAPOR, programOf, teratas, TOTAL_DANA } from "../data";
 import type { Text } from "../text.id";
 
 /** 2.5 Dari mana dananya, dan di siapa dana itu terkumpul. Kuning selalu berarti BPPTN. */
-export function Dana({ t, orgs, f: { num, pct, share, rupiah }, names }: SectionProps<Text["dana"]> & { orgs: Text["orgs"] }) {
+export function Dana({ t, orgs, f: { num, pct, share, rupiah, signed }, names }: SectionProps<Text["dana"]> & { orgs: Text["orgs"] }) {
   const bpptn = sum(dana.map((d) => d.bpptn));
   const tanpa = sum(dana.map((d) => d.tanpa));
   const sumber = legend(t.sources, "main", "accent");
@@ -46,18 +47,30 @@ export function Dana({ t, orgs, f: { num, pct, share, rupiah }, names }: Section
       </Flow>
 
       <Subheading>{t.heading1}</Subheading>
-      <Figure {...t.figure12} legend={sumber}>
-        <BarTable
+      <Figure {...t.figure12}>
+        <Sankey
           label={t.figure12.title}
-          data={klaster}
-          head={t.figure12.head}
-          columns={[
-            { key: "total", title: t.figure12.total, bar: true, format: (v) => rupiah(v), note: (d) => `(${share(d.total, TOTAL_DANA)})` },
-            { key: "porsi", title: t.figure12.share, bar: true, rest: "accent", weight: 1.2, format: (v) => pct(v) },
-          ]}
-          tip={split}
+          head={{ from: t.figure12.from, to: t.figure12.head, value: t.figure12.total, side: t.figure12.share }}
+          sources={[
+            { name: t.sources[1], amount: bpptn, tone: "accent", face: { tone: "accent2", shades: [0, 2] as [number, number] } },
+            { name: t.sources[0], amount: TOTAL_DANA - bpptn, tone: "main", face: { tone: "step4" } },
+          ].map(({ amount, ...s }) => {
+            const porsi = share(amount, TOTAL_DANA);
+            return { ...s, value: rupiah(amount), share: porsi, note: t.panel23.of(porsi), tip: [rupiah(amount), t.panel23.of(porsi)] };
+          })}
+          data={klaster.map((d) => ({ name: d.name, parts: [d.bpptn, d.non], value: rupiah(d.total), share: share(d.total, TOTAL_DANA), side: pct(d.porsi), tip: split(d) }))}
         />
       </Figure>
+      <Panel {...caption(t.change)}>
+        <Growth
+          label={t.change.title}
+          head={t.change.head}
+          data={klaster.map((d) => ({ name: d.name, from: danaKlaster2025[d.id], to: d.total }))}
+          format={(v) => rupiah(v)}
+          changeFormat={(v) => `${signed(v, 1)}%`}
+          tip={(d) => (d.to > d.from ? t.change.up : t.change.down)(rupiah(Math.abs(d.to - d.from)))}
+        />
+      </Panel>
       <Flow><Prose>{t.body1}</Prose></Flow>
       <Panel {...caption(t.panel24)}>
         <Units

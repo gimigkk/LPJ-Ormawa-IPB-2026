@@ -119,6 +119,8 @@ export const dana: { id: Klaster; bpptn: number; non: number; tanpa: number }[] 
 export const TOTAL_DANA = 11936232037;
 /** Panel 23. Angka 2025 pembulatan di LPJ tahun lalu. */
 export const dana2025 = { total: 12.02e9, non: 10.62e9, bpptn: 1.4e9 };
+/** Kartu panah di bawah Gambar 12: dana tiap klaster di LPJ 2025. Yang Komunitas pembulatan, rincian di web 2025-nya keliru [riset]. */
+export const danaKlaster2025: Record<Klaster, number> = { Wilayah: 8544950873, UKM: 1699322705, Komunitas: 809.7e6, Pusat: 731128151, OMDA: 231816274, IOMS: 2965220 };
 
 /** Gambar 13. */
 export const teratas = [

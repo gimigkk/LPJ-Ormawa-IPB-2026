@@ -273,10 +273,18 @@ const text = {
       number: "Gambar 12",
       title: "Distribusi Sumber Pendanaan Berdasarkan Klaster Ormawa",
       note: "BPPTN dana pemerintah lewat IPB, Non-BPPTN dari sumber lain. Porsi Non-BPPTN yang tinggi belum tentu berarti lebih mandiri",
+      from: "Sumber dana",
       head: "Klaster",
       total: "Total dana (porsi)",
       share: "Porsi dana Non-BPPTN",
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor)",
+    },
+    change: {
+      title: "Perubahan Dana Tiap Klaster",
+      note: "Panah berangkat dari dana 2025. Panah IOMS putus karena kenaikannya di luar skala. Jumlah pelapor kedua tahun berbeda",
+      head: { name: "Klaster", from: "2025", to: "2026" },
+      up: (v: string) => `Naik ${v}`,
+      down: (v: string) => `Turun ${v}`,
     },
     heading2: "Lima Ormawa Menghimpun 39,2% dari Total Dana",
     figure13: {

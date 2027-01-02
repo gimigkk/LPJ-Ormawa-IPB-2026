@@ -10,6 +10,10 @@ export type ArrowProps = {
   speed: number;
   /** Angkanya tidak berubah: bulatannya saja, tanpa arah. */
   still?: boolean;
+  /** Yang tepat di nilainya pangkalnya, bukan ujungnya: untuk panah-panah yang berangkat dari satu garis. */
+  pin?: boolean;
+  /** Melewati skalanya, jadi batangnya digambar putus. */
+  broken?: boolean;
   tone: string;
   /** Tulisan di pangkal dan di ujung. */
   start: ReactNode;
@@ -17,12 +21,13 @@ export type ArrowProps = {
 };
 
 /** Panah piksel satu perubahan: bulatan abu-abunya nilai awal, ujungnya nilai akhir. Ditaruh di dalam kotak ber-position. */
-export const Arrow = ({ from, to, back, speed, still, tone, start, end }: ArrowProps) => (
+export const Arrow = ({ from, to, back, speed, still, pin, broken, tone, start, end }: ArrowProps) => (
   <div
     className={css.shift}
     data-back={back || undefined}
     data-still={still || undefined}
-    style={{ [back ? "left" : "right"]: `${back ? to : 100 - to}%`, width: still ? 0 : `${Math.abs(from - to)}%` }}
+    data-broken={broken || undefined}
+    style={{ ...(pin ? { [back ? "right" : "left"]: `${back ? 100 - from : from}%` } : { [back ? "left" : "right"]: `${back ? to : 100 - to}%` }), width: still ? 0 : `${Math.abs(from - to)}%` }}
   >
     <div className={css.sweep}><div className={`${css.arrow} ${css.shape}`}>
       <Dither tone={tone} speed={speed} swell={0.24} wave={{ base: 0.46, along: 0.44, skew: 0, amp: 0.04 }} />

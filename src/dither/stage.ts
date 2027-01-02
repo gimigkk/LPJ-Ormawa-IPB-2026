@@ -6,6 +6,7 @@
 import { calm } from "@/lib/calm";
 import { getMotion, onMotion } from "@/lib/motion";
 import { compile, pack, render, type Shape, type Wave } from "./engine";
+import { flow, type Flow } from "./flow";
 import { hills, type Hills, type Moment } from "./hills";
 
 const BEAT = 1000 / 30 - 2; // ms; detaknya jatuh di frame pertama sesudah ini
@@ -13,7 +14,7 @@ const WAVELENGTH = 150; // px CSS antar puncak
 
 export type TextureOptions = {
   ramp: string[];
-  shape?: Shape | Hills;
+  shape?: Shape | Hills | Flow;
   wave?: Wave;
   spread?: number;
   /** ukuran satu sel (px) */
@@ -199,6 +200,7 @@ export class Texture implements Actor {
     this.wave = Math.max(8 * cell, WAVELENGTH);
     const size = { cols, rows, levels: this.levels, wavelength: this.wave / cell };
     if (shape?.type === "hills") this.paint = hills({ ...size, ...shape });
+    else if (shape?.type === "flow") this.paint = flow({ ...size, ...shape, spread, pace: (this.o.speed ?? 0) / cell });
     else {
       const tex = compile({ ...size, shape, spread, wave });
       this.paint = (out, colors, now) => render(tex, out, colors, now.travel, now.gain, -((1 - now.entered) ** 3));
@@ -217,7 +219,7 @@ export class Texture implements Actor {
   private draw() {
     if (!this.paint) return;
     const { shape } = this.o;
-    const moved = shape?.type === "hills" && shape.drift ? this.time : 0;
+    const moved = shape?.type === "flow" || (shape?.type === "hills" && shape.drift) ? this.time : 0;
     const state = `${Math.floor(this.travel * 256)} ${this.gain} ${this.entered} ${moved}`; // semua yang menentukan gambarnya
     if (state === this.shown) return;
     this.shown = state;

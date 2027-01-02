@@ -6,6 +6,8 @@ import { layoutHeat } from "@/charts/heat.layout";
 import { layoutLeaders } from "@/charts/leaders.layout";
 import { layoutPixels, pile, seat, type Dot } from "@/charts/pixels.layout";
 import { layoutRange } from "@/charts/range.layout";
+import { layoutGrowth } from "@/charts/growth.layout";
+import { layoutSankey, SLIM } from "@/charts/sankey.layout";
 import { layoutShifts } from "@/charts/shifts.layout";
 import { layoutTable } from "@/charts/table.layout";
 import { layoutChanges, layoutUnits } from "@/charts/units.layout";
@@ -176,4 +178,36 @@ test("sebaran: satu kotak satu tempat, dan histogramnya memuat semuanya", () => 
   /* kelompok yang dipilih duduk di dasar lajurnya */
   const lane = (i: number) => Math.floor(at[i][0] / 3);
   placed.forEach((d, i) => { if (d.rank === 1) for (const [j, e] of placed.entries()) if (e.rank !== 1 && lane(j) === lane(i)) expect(at[j][1]).toBeGreaterThanOrEqual(at[i][1]); });
+});
+
+test("perubahan: semua panah berangkat dari garis nol, dan yang melonjak tidak menggencet yang lain", () => {
+  const { zero, rows } = layoutGrowth([{ name: "naik", from: 100, to: 110 }, { name: "turun", from: 100, to: 50 }, { name: "melonjak", from: 1, to: 17 }]);
+  expect(rows.map((r) => r.from)).toEqual([zero, zero, zero]);
+  expect(rows.map((r) => [r.back, r.broken])).toEqual([[false, false], [true, false], [false, true]]);
+  expect(rows[1].to).toBe(0);
+  expect(rows[2].to).toBe(100);
+  expect((rows[0].to - zero) / (zero - rows[1].to)).toBeCloseTo(10 / 50); // skalanya sama ke kiri dan ke kanan
+  expect(rows[2].to - zero).toBeGreaterThan(zero - rows[1].to); // yang melonjak panahnya paling panjang
+  expect(rows[2].change).toBe(1600);
+});
+
+test("aliran: tebalnya sebanding nilainya, menyambung di kedua ujung, dan yang nol tidak digambar", () => {
+  const { sources, targets, height } = layoutSankey([{ name: "a", parts: [10, 70] }, { name: "b", parts: [5, 15] }, { name: "c", parts: [0, 0.01] }]);
+  const [a, b, c] = targets;
+  expect(a.flows[1].size / b.flows[0].size).toBeCloseTo(70 / 5, 1);
+  expect(a.flows[1].at).toBeCloseTo(a.flows[0].size); // di tujuan, pita kedua tepat di bawah yang pertama
+  expect(c.flows.map((f) => f.source)).toEqual([1]);
+  expect(c.flows[0].size).toBe(2); // yang terkecil tetap kelihatan
+  expect(sources[1].size).toBeCloseTo(a.flows[1].size + b.flows[1].size + 2, 1);
+  expect(c.top + c.size).toBeLessThanOrEqual(height);
+  expect(a.flows[1].speed).toBeGreaterThan(b.flows[1].speed);
+});
+
+test("aliran di HP: tiap tujuan yang tipis punya ruang tulisan di atasnya, dan pitanya sudah lurus di sana", () => {
+  const { targets } = layoutSankey([{ name: "a", parts: [10, 70] }, { name: "b", parts: [5, 15] }, { name: "c", parts: [0, 0.01] }], SLIM);
+  const [a, b, c] = targets;
+  expect([a.roomy, b.roomy, c.roomy]).toEqual([true, false, false]); // yang tebal memuat tulisannya sendiri
+  for (const [above, below] of [[a, b], [b, c]]) expect(below.top - above.top - above.size).toBeCloseTo(SLIM.gap + SLIM.head, 1);
+  const edge = b.flows[1].clip.slice(8, -1).split(",").map((p) => p.split(" ").map(parseFloat)).filter(([x]) => x >= 100 * SLIM.bend.thin);
+  expect(new Set(edge.map(([, y]) => y)).size).toBe(2); // tinggal tepi atas dan tepi bawahnya
 });

@@ -26,6 +26,8 @@
     calc(100% - 3 * var(--a)) calc(7 * var(--a)), calc(100% - 4 * var(--a)) calc(7 * var(--a)), calc(100% - 4 * var(--a)) calc(5 * var(--a)), 0 calc(5 * var(--a))
   );
 }
+/* dua celah di tengah batangnya */
+.shift[data-broken] .sweep { --cut: calc(50% - 2 * var(--step)); mask-image: linear-gradient(90deg, #000 calc(var(--cut) - 2.5 * var(--step)), #0000 0 calc(var(--cut) - var(--step)), #000 0 calc(var(--cut) + var(--step)), #0000 0 calc(var(--cut) + 2.5 * var(--step)), #000 0); }
 /* angkanya tidak berubah: bulatannya saja, tanpa arah */
 .shift[data-still] { min-width: 0; --gap: calc(var(--dot) / 2); }
 .shift[data-still] .sweep { display: none; }

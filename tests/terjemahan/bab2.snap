@@ -484,6 +484,8 @@ dana.figure12.title
   Distribusi Sumber Pendanaan Berdasarkan Klaster Ormawa
 dana.figure12.note
   BPPTN dana pemerintah lewat IPB, Non-BPPTN dari sumber lain. Porsi Non-BPPTN yang tinggi belum tentu berarti lebih mandiri
+dana.figure12.from
+  Sumber dana
 dana.figure12.head
   Klaster
 dana.figure12.total
@@ -492,6 +494,20 @@ dana.figure12.share
   Porsi dana Non-BPPTN
 dana.figure12.source
   Sumber: LPJ Ormawa 2026 (156 pelapor)
+dana.change.title
+  Perubahan Dana Tiap Klaster
+dana.change.note
+  Panah berangkat dari dana 2025. Panah IOMS putus karena kenaikannya di luar skala. Jumlah pelapor kedua tahun berbeda
+dana.change.head.name
+  Klaster
+dana.change.head.from
+  2025
+dana.change.head.to
+  2026
+dana.change.up
+  (v) => `Naik ${v}`
+dana.change.down
+  (v) => `Turun ${v}`
 dana.heading2
   Lima Ormawa Menghimpun 39,2% dari Total Dana
 dana.figure13.number

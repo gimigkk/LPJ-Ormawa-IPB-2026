@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { compile, pack, print, render, type Shape } from "@/dither/engine";
+import { flow } from "@/dither/flow";
 import { hills } from "@/dither/hills";
 import { VEIL } from "@/dither/surfaces";
 
@@ -49,6 +50,45 @@ test("bukit mengisi penuh, dan cuma berjalan kalau diberi drift", () => {
   expect(at(1, 5)).not.toEqual(at(1, 0));
   expect(at(1, 0, 0)).not.toEqual(at(1, 0));
 });
+
+test("arus: cuma mengisi pitanya, makin tua ke ujung, dan mengalir ke arah ujungnya", () => {
+  const [cols, rows] = [120, 60];
+  const paint = flow({ cols, rows, levels: colors.length, from: 0.5, to: 0, size: 0.5, pace: 20 });
+  const at = (time: number) => { const out = new Uint32Array(cols * rows); paint(out, pack(colors), { time }); return out; };
+  const still = at(0);
+  expect([still[0], still[rows * cols - 1]]).toEqual([0, 0]); // pojok kiri atas dan kanan bawah di luar pita
+  expect(Array.from({ length: cols }, (_, x) => [...still].filter((v, i) => i % cols === x && v).length).every((n) => n >= rows / 2)).toBe(true); // tidak ada kolom yang bolong
+
+  const dark = (out: Uint32Array, x: number) => [...out].reduce((sum, v, i) => sum + (i % cols === x ? pack(colors).indexOf(v) + 1 : 0), 0); // 0 = kosong
+  const part = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => dark(still, from + i) / rows).reduce((a, b) => a + b);
+  expect(part(90, 120)).toBeGreaterThan(part(0, 30));
+
+  // sesudah sebentar, polanya lebih mirip pola awal yang digeser ke kanan daripada yang digeser ke kiri
+  const tall = paintFlat(20);
+  const gapTo = (shift: number) => tall.before.slice(20, 100).reduce((sum, v, i) => sum + Math.abs(tall.after[20 + i + shift] - v), 0);
+  expect(gapTo(6)).toBeLessThan(gapTo(-6));
+});
+
+test("arus yang beloknya selesai lebih awal, sisanya lurus", () => {
+  const [cols, rows] = [120, 60];
+  const out = new Uint32Array(cols * rows);
+  flow({ cols, rows, levels: colors.length, from: 0.5, to: 0, size: 0.5, bend: 0.5, pace: 20 })(out, pack(colors), { time: 0 });
+  const filled = (x: number) => Array.from({ length: rows }, (_, y) => +!!out[y * cols + x]).join("");
+  expect(new Set([70, 90, 119].map(filled)).size).toBe(1);
+  expect(filled(10)).not.toBe(filled(70));
+});
+
+/** Pita lurus sebelum dan sesudah 0,3 detik: tua rata-rata tiap kolom. */
+function paintFlat(pace: number) {
+  const [cols, rows] = [120, 60];
+  const paint = flow({ cols, rows, levels: colors.length, from: 0, to: 0, size: 1, pace });
+  const mean = (time: number) => {
+    const out = new Uint32Array(cols * rows);
+    paint(out, pack(colors), { time });
+    return Array.from({ length: cols }, (_, x) => Array.from({ length: rows }, (_, y) => pack(colors).indexOf(out[y * cols + x])).reduce((a, b) => a + b) / rows);
+  };
+  return { before: mean(0), after: mean(0.3) };
+}
 
 test("kotak satuan: jumlahnya pas, kolom demi kolom, dan tidak saling menempel", () => {
   const filled = (from: number, to: number) => new Set(compile({ cols: 40, rows: 20, levels: 5, shape: { type: "units", down: 2, from, to } }).index);

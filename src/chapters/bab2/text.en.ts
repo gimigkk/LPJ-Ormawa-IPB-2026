@@ -273,10 +273,18 @@ const text: Text = {
       number: "Figure 12",
       title: "Funding Sources by Cluster",
       note: "BPPTN is government funding through IPB, Non-BPPTN comes from other sources. A high Non-BPPTN share does not necessarily mean more independence",
+      from: "Source",
       head: "Cluster",
       total: "Total funding (share)",
       share: "Share from Non-BPPTN",
       source: "Source: 2026 reports (156 reporting)",
+    },
+    change: {
+      title: "Change in Funding by Cluster",
+      note: "Arrows start from 2025 funding. The IOMS arrow is broken because its increase runs off the scale. The number of reporting organizations differs between the two years",
+      head: { name: "Cluster", from: "2025", to: "2026" },
+      up: (v) => `Up ${v}`,
+      down: (v) => `Down ${v}`,
     },
     heading2: "Five Organizations Raised 39.2% of All Funding",
     figure13: {
