@@ -64,9 +64,10 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
               { key: "kepemimpinan", name: t.panel18.series[1], tone: "step2" },
               { key: "lain", name: t.panel18.series[2], tone: "mute" },
             ]}
-            thickness={20}
-            gap={10}
+            thickness={24}
+            gap={8}
             format={num}
+            inside={(d, key) => pct((d[key as "lain"] / d.total) * 100, 0)}
             rail={(d) => share(d.kedua, d.total)}
             tip={(d) => [
               ...(["kompetensi", "kepemimpinan", "lain"] as const).map((key, i) => `${t.panel18.series[i]} ${share(d[key], d.total)}`),
@@ -96,13 +97,12 @@ export function Ragam({ t, orgs, f: { num, pct, share }, names }: SectionProps<T
             data={DUA.map((id) => {
               const slots = kategori.map((k) => {
                 const at = k.top.findIndex(([org]) => org === id);
-                return { name: k.name, tone: PERINGKAT[at], tip: at < 0 ? t.panel19.none : t.panel19.tip(num(k.top[at][1]), at + 1) };
+                return { name: k.name, tone: PERINGKAT[at], text: t.panel19.place[at], tip: at < 0 ? t.panel19.none : t.panel19.tip(num(k.top[at][1]), at + 1) };
               });
               const masuk = slots.filter((s) => s.tone);
               return { name: ormawa[id], logo: logo[id], sub: masuk.map((s) => s.name).join(", "), value: `${masuk.length}/${slots.length}`, slots };
             })}
           />
-          <Legend items={legend(t.panel19.legend, ...PERINGKAT)} />
         </Panel>
       </Flow>
       <Subheading>{t.heading2}</Subheading>

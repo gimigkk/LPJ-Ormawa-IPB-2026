@@ -35,6 +35,7 @@ export function Mitra({ t, partners, f: { num, pct, share }, names }: SectionPro
             center={{ value: share(mitra[0].n, pilihan), label: t.panel31.center }}
             data={kelompok.map((d) => ({ name: d.name, value: d.n, tone: tones[d.id] }))}
             format={(v) => share(v, pilihan)}
+            extra={(v) => `(${num(v)})`}
             tip={(d) => [share(d.value, pilihan), t.panel31.tip(num(d.value))]}
           />
         </Panel>

@@ -70,6 +70,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
           return (
             <div key={s.id} className={css.seg} data-tip-end={last || undefined} data-over={(last && p.track === "dither" && !!r.track) || undefined} style={{ ...along(s.from, s.to, last ? undefined : "end"), "--fill": `var(--${s.tone}-ramp)` }}>
               <Dither tone={s.tone} speed={s.speed} shape={{ type: "bar", dir: v ? "up" : "right" }} wave={{ phase: s.phase }} />
+              {p.inside && <span className={css.inside} style={{ color: `var(--${s.tone}-in)` }}><b>{p.inside(r.d, s.id)}</b></span>}
             </div>
           );
         })}
@@ -123,6 +124,7 @@ export function Bars<D extends Row>(p: BarsProps<D>) {
         data-notes={p.above === "notes" ? "own" : p.above || rows.some((r) => r.label?.note || r.label?.gain) || undefined}
         data-column={p.column || undefined}
         data-parts={!!p.parts || undefined}
+        data-inside={!!p.inside || undefined}
         data-past={!!p.past || undefined}
         data-dot={p.dot || undefined}
         data-long={rows.length > 10 || undefined}

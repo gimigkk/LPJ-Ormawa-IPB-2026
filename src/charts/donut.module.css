@@ -16,8 +16,15 @@
 .key li + li { border-top: 1px solid var(--line); }
 .key i { width: 10px; height: 10px; border-radius: 2px; }
 .key span { text-wrap: balance; }
-.key small { display: block; font-size: 0.8125rem; color: var(--muted); }
+.key span small { display: block; font-size: 0.8125rem; color: var(--muted); }
 .key b { font: 700 var(--num-row)/1 var(--figure); font-variant-numeric: lining-nums tabular-nums; color: var(--ink); }
+
+/* angka kedua di kolomnya sendiri, supaya kedua angkanya lurus dari atas ke bawah */
+.box:has(.key[data-extra]) { column-gap: 24px; }
+.key[data-extra] { grid-template-columns: 10px minmax(0, 1fr) auto auto; column-gap: 8px; }
+.key[data-extra] li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.key[data-extra] b { text-align: right; }
+.key li > small { translate: 0 1px; margin-left: -3px; font-size: 0.8125rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* keterangannya turun ke bawah: donutnya di tengah kartu */
 @container (max-width: 413px) { .face { margin-inline: auto; } }

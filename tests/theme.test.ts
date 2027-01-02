@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { themeCss } from "@/theme/css";
-import { contrast, THEMES } from "@/theme/tones";
+import { contrast, inside, THEMES } from "@/theme/tones";
 
 const all = Object.entries(THEMES);
 
@@ -18,6 +18,13 @@ test("semua tema punya peran yang sama, dan cahaya banner aman untuk teks putih"
   const glows = [...themeCss().matchAll(/--glow:(#\w{6})/g)].map((m) => m[1]);
   expect(glows).toHaveLength(all.length);
   for (const glow of glows) expect(contrast("#ffffff", glow)).toBeGreaterThanOrEqual(4.5);
+});
+
+test("angka di dalam bar bertumpuk terbaca di tengah ramp-nya (4:1)", () => {
+  for (const [name, t] of all) for (const key of ["step1", "step2", "step3", "step4", "mute"] as const) {
+    const { ramp } = t[key];
+    expect(contrast(inside(t[key], t.ink), ramp[Math.floor(ramp.length / 2)]), `${name} ${key}`).toBeGreaterThanOrEqual(4);
+  }
 });
 
 test("angka heatmap terbaca di seluruh ramp: warna bab di empat warna mudanya, putih di empat warna tuanya (4,5:1)", () => {

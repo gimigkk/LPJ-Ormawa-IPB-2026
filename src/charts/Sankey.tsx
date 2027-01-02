@@ -10,8 +10,8 @@ import css from "./sankey.module.css";
 type Text = { value: string; share: string; tip: string[] };
 export type SankeyProps = {
   label: string;
-  /** Yang paling atas diurutkan duluan. side = kolom tambahan, cuma ada di layar lebar. */
-  data: (SankeyRow & Text & { side: string })[];
+  /** Yang paling atas diurutkan duluan. side = kolom tambahan dengan porsinya, cuma ada di layar lebar. */
+  data: (SankeyRow & Text & { side: [string, string] })[];
   /** tone = warna alirannya; face = warna kotaknya, cukup tua untuk teks putih. */
   sources: (Text & { name: string; note: string; tone: string; face: Pick<DitherProps, "tone" | "shades"> })[];
   head: Record<"from" | "to" | "value" | "side", string>;
@@ -66,7 +66,7 @@ export function Sankey({ label, data, sources, head }: SankeyProps) {
           data={data}
           sources={sources}
           source={(s) => <><span>{s.name}</span><b><Num>{s.value}</Num></b><small>{s.note}</small></>}
-          target={(d) => <><span>{d.name}</span><p><b><Num>{d.value}</Num></b> <small>({d.share})</small></p><em>{d.side}</em></>}
+          target={(d) => <><span>{d.name}</span><p><b><Num>{d.value}</Num></b> <small>({d.share})</small></p><em>{d.side[0]} <small>({d.side[1]})</small></em></>}
         />
       </div>
       <div className={css.slim}>

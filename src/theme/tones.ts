@@ -117,6 +117,13 @@ const mix = (a: string, b: string, k: number) => {
   return `#${channels(a).map((v, i) => Math.round(v + (to[i] - v) * k).toString(16).padStart(2, "0")).join("")}`;
 };
 
+/** Warna angka di dalam bar: putih, atau warna bab yang dituakan kalau itu yang lebih terbaca di tengah ramp-nya. */
+export function inside({ ramp }: Tone, ink: string) {
+  const mid = ramp[Math.floor(ramp.length / 2)];
+  const dark = mix(ink, "#000000", 0.45);
+  return contrast("#ffffff", mid) >= contrast(dark, mid) ? "#ffffff" : dark;
+}
+
 /** Tuakan warna sampai teks putih di atasnya terbaca (4,5:1). */
 export function underWhite(hex: string, dark: string) {
   let out = hex;

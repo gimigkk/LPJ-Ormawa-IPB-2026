@@ -179,10 +179,10 @@ const text = {
     panel19: {
       number: "Panel 19",
       title: "Dua Ormawa yang Masuk Tiga Besar di Empat Kategori",
-      note: "Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil",
+      note: "Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil, dan berisi peringkatnya",
       tip: (n: string, rank: number) => `Peringkat ${rank}, ${n} kegiatan`,
       none: "Di luar tiga besar",
-      legend: ["Peringkat 1", "Peringkat 2", "Peringkat 3"],
+      place: ["ke-1", "ke-2", "ke-3"],
     },
     heading2: "Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama",
     body2: "Publikasi dan Hubungan Masyarakat mencatat 564 kegiatan, diikuti Pengembangan Kapasitas (413) serta Seminar dan Lokakarya (322). Ketiga bentuk tersebut mencakup **33,8% dari keseluruhan catatan kegiatan**, sedangkan Ekspedisi menjadi bentuk kegiatan paling sedikit (41) (Panel 20). Ormawa Wilayah menyumbang 68,9% dari seluruh catatan bentuk kegiatan, sejalan dengan besarnya kontribusi partisipasi pada klaster tersebut (Gambar 8).",
@@ -276,7 +276,7 @@ const text = {
       from: "Sumber dana",
       head: "Klaster",
       total: "Total dana (porsi)",
-      share: "Porsi dana Non-BPPTN",
+      share: "Dana Non-BPPTN (porsi)",
       source: "Sumber: LPJ Ormawa 2026 (156 pelapor)",
     },
     change: {
@@ -291,6 +291,7 @@ const text = {
       number: "Gambar 13",
       title: "Ormawa dengan Pendanaan Terbesar Tahun 2026",
       share: (v: string) => `${v} Non-BPPTN`,
+      most: (v: string) => `BPPTN terbesar: ${v}`,
       full: {
         fem: "Badan Eksekutif Mahasiswa Fakultas Ekonomi dan Manajemen", fahutan: "Badan Eksekutif Mahasiswa Fakultas Kehutanan dan Lingkungan",
         gsb: "Himpunan Mahasiswa Statistika dan Sains Data (Gamma Sigma Beta)", sv: "Badan Eksekutif Mahasiswa Sekolah Vokasi IPB",

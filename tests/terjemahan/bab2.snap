@@ -285,17 +285,17 @@ ragam.panel19.number
 ragam.panel19.title
   Dua Ormawa yang Masuk Tiga Besar di Empat Kategori
 ragam.panel19.note
-  Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil
+  Tiap kotak mewakili satu dari tujuh kategori, dari yang terbesar ke terkecil, dan berisi peringkatnya
 ragam.panel19.tip
   (n, rank) => `Peringkat ${rank}, ${n} kegiatan`
 ragam.panel19.none
   Di luar tiga besar
-ragam.panel19.legend.0
-  Peringkat 1
-ragam.panel19.legend.1
-  Peringkat 2
-ragam.panel19.legend.2
-  Peringkat 3
+ragam.panel19.place.0
+  ke-1
+ragam.panel19.place.1
+  ke-2
+ragam.panel19.place.2
+  ke-3
 ragam.heading2
   Publikasi, Pengembangan Kapasitas, dan Seminar Menjadi Bentuk Kegiatan Utama
 ragam.body2
@@ -491,7 +491,7 @@ dana.figure12.head
 dana.figure12.total
   Total dana (porsi)
 dana.figure12.share
-  Porsi dana Non-BPPTN
+  Dana Non-BPPTN (porsi)
 dana.figure12.source
   Sumber: LPJ Ormawa 2026 (156 pelapor)
 dana.change.title
@@ -516,6 +516,8 @@ dana.figure13.title
   Ormawa dengan Pendanaan Terbesar Tahun 2026
 dana.figure13.share
   (v) => `${v} Non-BPPTN`
+dana.figure13.most
+  (v) => `BPPTN terbesar: ${v}`
 dana.figure13.full.fem
   Badan Eksekutif Mahasiswa Fakultas Ekonomi dan Manajemen
 dana.figure13.full.fahutan

@@ -42,6 +42,8 @@ export type BarsProps<D extends Row> = {
   gain?: (d: D) => { text: string; tone?: string } | undefined;
   /** Teks di kolom kanan sebagai ganti angka di ujung bar. */
   rail?: (d: D) => string;
+  /** Angka di dalam tiap bagian bar bertumpuk. Yang bagiannya terlalu sempit tidak tampil dan tinggal di tooltip (khusus h). */
+  inside?: (d: D, key: string) => string;
   /** Keterangan di bawah tiap bagian bar bertumpuk (khusus names "top"). */
   parts?: (d: D, key: string) => string;
   /** Warna barnya, kalau bukan warna utama bab. */

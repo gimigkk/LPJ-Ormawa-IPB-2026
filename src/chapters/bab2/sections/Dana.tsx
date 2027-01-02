@@ -58,7 +58,7 @@ export function Dana({ t, orgs, f: { num, pct, share, rupiah, signed }, names }:
             const porsi = share(amount, TOTAL_DANA);
             return { ...s, value: rupiah(amount), share: porsi, note: t.panel23.of(porsi), tip: [rupiah(amount), t.panel23.of(porsi)] };
           })}
-          data={klaster.map((d) => ({ name: d.name, parts: [d.bpptn, d.non], value: rupiah(d.total), share: share(d.total, TOTAL_DANA), side: pct(d.porsi), tip: split(d) }))}
+          data={klaster.map((d) => ({ name: d.name, parts: [d.bpptn, d.non], value: rupiah(d.total), share: share(d.total, TOTAL_DANA), side: [rupiah(d.non), pct(d.porsi)], tip: split(d) }))}
         />
       </Figure>
       <Panel {...caption(t.change)}>
@@ -98,6 +98,7 @@ export function Dana({ t, orgs, f: { num, pct, share, rupiah, signed }, names }:
           format={(v) => rupiah(v)}
           axisFormat={(v) => rupiah(v, v > 1e9 && v % 1e9 ? 1 : 0)}
           note={(d) => t.figure13.share(share(d.non, d.total))}
+          gain={(d) => (d.id === "eksekutif" ? { text: t.figure13.most(rupiah(d.bpptn)), tone: "accent" } : undefined)}
           tip={(d) => [t.figure13.full[d.id], ...split(d)]}
         />
       </Figure>

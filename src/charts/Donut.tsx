@@ -10,13 +10,15 @@ export type DonutProps = {
   data: Slice[];
   center: { value: string; label: string };
   format: (v: number) => string;
+  /** Angka kedua yang lebih kecil, misalnya jumlahnya kalau yang utama persen. */
+  extra?: (v: number) => string;
   tip: (d: Slice, share: number) => string[];
 };
 
 const HOLE = 0.6; // bagian jari-jari yang kosong
 
 /** Donut: masuk sebagai pie utuh, lalu lubangnya terbuka. Keterangannya di samping, muncul searah jarum jam. */
-export function Donut({ label, data, center, format, tip }: DonutProps) {
+export function Donut({ label, data, center, format, extra, tip }: DonutProps) {
   const slices = layoutDonut(data);
   return (
     <Reveal className={css.box} role="group" aria-label={label} data-marks="" data-donut="">
@@ -30,10 +32,10 @@ export function Donut({ label, data, center, format, tip }: DonutProps) {
           ))}
         </div>
       </div>
-      <ul className={css.key}>
+      <ul className={css.key} data-extra={!!extra || undefined}>
         {slices.map((s) => (
           <li key={s.name} style={{ "--wait": `${Math.round(450 + ((s.from + s.to) / 2) * 350)}ms` }}>
-            <i style={{ background: `var(--${s.tone}-solid)` }} /><span>{s.name}{s.note && <small>{s.note}</small>}</span><b>{format(s.value)}</b>
+            <i style={{ background: `var(--${s.tone}-solid)` }} /><span>{s.name}{s.note && <small>{s.note}</small>}</span><b>{format(s.value)}</b>{extra && <small>{extra(s.value)}</small>}
           </li>
         ))}
       </ul>

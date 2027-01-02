@@ -53,7 +53,8 @@ export function Sdg({ t, f: { num, pct, share } }: SectionProps<Text["sdg"]>) {
             label={t.panel21.title}
             center={{ value: share(kaitan[0].n + kaitan[1].n, PELAPOR), label: t.panel21.center }}
             data={named(kaitan, t.panel21.names).map((d) => ({ name: d.name, value: d.n, tone: tones[d.id] }))}
-            format={num}
+            format={(v) => share(v, PELAPOR)}
+            extra={(v) => `(${num(v)})`}
             tip={(d, part) => [t.panel21.tip(d.value), pct(part * 100)]}
           />
         </Panel>

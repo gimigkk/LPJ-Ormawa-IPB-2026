@@ -179,10 +179,10 @@ const text: Text = {
     panel19: {
       number: "Panel 19",
       title: "Two Organizations in the Top Three of Four Categories",
-      note: "Each square is one of the seven categories, from the largest to the smallest",
+      note: "Each square is one of the seven categories, from the largest to the smallest, and shows the organization’s rank",
       tip: (n, rank) => `Rank ${rank}, ${n} activities`,
       none: "Outside the top three",
-      legend: ["Rank 1", "Rank 2", "Rank 3"],
+      place: ["1st", "2nd", "3rd"],
     },
     heading2: "Publicity, Capacity Building, and Seminars Are the Main Formats",
     body2: "Publicity and Public Relations has 564 activities, followed by Capacity Building (413) and Seminars and Workshops (322). Together, these three formats make up **33.8% of all activity records**, while Expeditions are the least common (41) (Panel 20). Faculty-based organizations account for 68.9% of the records, in line with their large share of participation (Figure 8).",
@@ -275,8 +275,8 @@ const text: Text = {
       note: "BPPTN is government funding through IPB, Non-BPPTN comes from other sources. A high Non-BPPTN share does not necessarily mean more independence",
       from: "Source",
       head: "Cluster",
-      total: "Total funding (share)",
-      share: "Share from Non-BPPTN",
+      total: "Total (share)",
+      share: "Non-BPPTN (share)",
       source: "Source: 2026 reports (156 reporting)",
     },
     change: {
@@ -291,6 +291,7 @@ const text: Text = {
       number: "Figure 13",
       title: "Organizations with the Most Funding, 2026",
       share: (v) => `${v} Non-BPPTN`,
+      most: (v) => `Most BPPTN: ${v}`,
       full: {
         fem: "Student Executive Board, Faculty of Economics and Management", fahutan: "Student Executive Board, Faculty of Forestry and Environment",
         gsb: "Statistics and Data Science Student Association (Gamma Sigma Beta)", sv: "Student Executive Board, IPB Vocational School",

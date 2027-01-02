@@ -15,7 +15,7 @@ import type { Text } from "../text.id";
 const TONES = { tidak: "mute", jarang: "step1", sedang: "step2", sering: "step4" };
 
 /** 3.1 Seberapa sering Ormawa berkolaborasi, dan klaster mana yang paling jarang. */
-export function Intensitas({ t, f: { num, share }, names }: SectionProps<Text["intensitas"]>) {
+export function Intensitas({ t, f: { num, pct, share }, names }: SectionProps<Text["intensitas"]>) {
   const semua = Object.fromEntries(FREKUENSI.map((key) => [key, sum(frekuensi.map((d) => d[key]))])) as Record<(typeof FREKUENSI)[number], number>;
   const rows = [{ name: t.figure.all, id: "semua", ...semua }, ...named(frekuensi, names)].map((d) => ({ ...d, n: sum(FREKUENSI.map((key) => d[key])) }));
   const label = FREKUENSI.map((key) => t.names[key]);
@@ -34,6 +34,7 @@ export function Intensitas({ t, f: { num, share }, names }: SectionProps<Text["i
             series={FREKUENSI.map((key) => ({ key, name: t.names[key], tone: TONES[key] }))}
             hot={(d) => d.id === "OMDA"}
             format={num}
+            inside={(d, key) => pct((d[key as "sering"] / d.n) * 100, 0)}
             rail={(d) => share(d.sering, d.n)}
             tip={(d) => FREKUENSI.map((key) => t.figure.tip(t.names[key], d[key], share(d[key], d.n)))}
           />
